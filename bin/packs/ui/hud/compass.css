@@ -38,7 +38,7 @@
 #compass-strip {
     position: absolute;
     left: 0;
-    bottom: 14px;
+    top: 16px;
     width: 450px;
     height: 41px;
 
@@ -51,7 +51,7 @@
 #compass-pointer {
     position: absolute;
     left: 215px;
-    bottom: 0;
+    top: 57px;
     width: 20px;
     height: 14px;
 

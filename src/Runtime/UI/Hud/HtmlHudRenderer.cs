@@ -291,11 +291,8 @@ namespace Runtime.UI.Hud
                 effectsY = regionHeight + 3;
             }
 
-            int compassX =
-                (screenWidth - compassWidth) / 2;
-
-            int compassY =
-                (int)(screenHeight * 0.075f);
+            int compassX = (screenWidth - compassWidth) / 2;
+            int compassY = 3;
 
             if (compassX < mainWidth + 3)
             {
