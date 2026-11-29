@@ -9,7 +9,7 @@ using ZoneReborn.World.Items;
 
 namespace Editor.Items
 {
-    public sealed class ItemEditorWindow : Window
+    public sealed partial class ItemEditorWindow : Window
     {
         private readonly AssetPaths _assets;
 
@@ -127,7 +127,9 @@ namespace Editor.Items
                 await SaveAsync();
 
             Opened += async (_, _) =>
+            {
                 await ReloadAsync();
+            };
 
             Closed += (_, _) =>
             {
@@ -164,7 +166,17 @@ namespace Editor.Items
             browserTitle.Margin =
                 new Thickness(0, 0, 0, 10);
 
-            browser.Children.Add(browserTitle);
+            var browserHeader = new StackPanel
+            {
+                Spacing = 4
+            };
+
+            browserHeader.Children.Add(browserTitle);
+
+            browserHeader.Children.Add(
+                BuildCatalogToolbar());
+
+            browser.Children.Add(browserHeader);
 
             Grid.SetRow(_category, 1);
 
@@ -230,6 +242,11 @@ namespace Editor.Items
 
             properties.Children.Add(_details);
 
+            properties.Children.Add(
+                Header("РЕДАКТИРОВАНИЕ ХАРАКТЕРИСТИК"));
+
+            properties.Children.Add(_propertyPanel);
+
             properties.Children.Add(new Separator());
 
             properties.Children.Add(
@@ -260,9 +277,9 @@ namespace Editor.Items
 
             properties.Children.Add(_maxStack);
 
-            properties.Children.Add(_dropOnDeath);
+            properties.Children.Add(_enabled);
 
-            properties.Children.Add(_save);
+            properties.Children.Add(_dropOnDeath);
 
             var scroll = new ScrollViewer
             {
@@ -278,19 +295,38 @@ namespace Editor.Items
             _status.Margin =
                 new Thickness(0, 10, 0, 0);
 
-            Grid.SetRow(_status, 1);
+            var footer = new Grid
+            {
+                ColumnDefinitions =
+                    new ColumnDefinitions("*,220"),
 
-            root.Children.Add(_status);
+                Margin =
+                    new Thickness(0, 10, 0, 0)
+            };
+
+            _status.VerticalAlignment =
+                VerticalAlignment.Center;
+
+            footer.Children.Add(_status);
+
+            Grid.SetColumn(_save, 1);
+
+            footer.Children.Add(_save);
+
+            Grid.SetRow(footer, 1);
+
+            root.Children.Add(footer);
 
             Content = root;
         }
 
-        private async Task ReloadAsync(
+        private async Task<bool> ReloadAsync(
             int? selectedTypeId = null)
         {
             SetBusy(true);
 
-            _status.Text = "Загрузка каталога предметов...";
+            _status.Text =
+                "Загрузка каталога предметов...";
 
             try
             {
@@ -299,24 +335,33 @@ namespace Editor.Items
 
                 if (_closed)
                 {
-                    return;
+                    return false;
                 }
+
+                Dictionary<int, ItemOverride> overrides =
+                    ItemDatabase.ReadOverrides(
+                        database.SourceDirectory);
 
                 _database = database;
 
-                _overrides = ItemDatabase.ReadOverrides(
-                    database.SourceDirectory);
+                _overrides = overrides;
 
                 Filter(selectedTypeId);
 
                 _status.Text =
-                    $"Загружено предметов: {database.Count}. " +
-                    $"Предупреждений: {database.Warnings.Count}.";
+                    $"Всего: {database.AllItems.Count} | " +
+                    $"Активные: {database.Count} | " +
+                    $"Собственные: {database.AllItems.Count(item => item.IsCustom)} | " +
+                    $"Предупреждения: {database.Warnings.Count}";
+
+                return true;
             }
             catch (Exception exception)
             {
                 _status.Text =
                     $"Ошибка загрузки: {exception.Message}";
+
+                return false;
             }
             finally
             {
@@ -344,7 +389,7 @@ namespace Editor.Items
 
             string query = _search.Text?.Trim() ?? "";
 
-            ItemDefinition[] result = _database.Items
+            ItemDefinition[] result = _database.AllItems
                 .Where(item =>
                     category == "ALL ITEMS" ||
                     item.Category == category)
@@ -379,12 +424,18 @@ namespace Editor.Items
             }
 
             _status.Text =
-                $"Найдено: {result.Length} из {_database.Count}";
+                $"Найдено: {result.Length} из {_database.AllItems.Count}";
         }
 
         private void ShowSelected()
         {
             ClearIcon();
+
+            _propertyPanel.Children.Clear();
+
+            _propertyInputs.Clear();
+
+            _enabled.IsChecked = false;
 
             _iconStatus.Text = "";
 
@@ -401,6 +452,8 @@ namespace Editor.Items
 
                 _save.IsEnabled = false;
 
+                UpdateCatalogControls();
+
                 return;
             }
 
@@ -409,7 +462,9 @@ namespace Editor.Items
             _identity.Text =
                 $"TypeID: {item.TypeId}\n" +
                 $"{item.Category} / Category ID: {item.CategoryId}\n" +
-                $"Script: {item.ScriptName}";
+                $"Script: {item.ScriptName}\n" +
+                $"Источник: {(item.IsCustom ? "Собственный" : "Stalker Online")}\n" +
+                $"Состояние: {(item.IsEnabled ? "Включён" : "Отключён")}";
 
             _description.Text =
                 string.IsNullOrWhiteSpace(item.Description)
@@ -417,6 +472,10 @@ namespace Editor.Items
                     : item.Description;
 
             _details.Text = BuildDetails(item);
+
+            _enabled.IsChecked = item.IsEnabled;
+
+            BuildPropertyEditor(item);
 
             _resources.Text =
                 $"Icon: {item.IconPath}\n\n" +
@@ -462,6 +521,7 @@ namespace Editor.Items
             }
 
             _save.IsEnabled = !_busy;
+            UpdateCatalogControls();
         }
 
         private static string BuildDetails(
@@ -469,78 +529,40 @@ namespace Editor.Items
         {
             var text = new StringBuilder();
 
-            AddValue(text, "Weight (kg)", item.Weight);
-            AddValue(text, "Cost", item.Cost);
-            AddValue(text, "Max Condition", item.MaxCondition);
-            AddValue(text, "Max Stack", item.MaxStack);
-            AddValue(text, "Stackable", item.IsStackable);
-            AddValue(text, "Drop On Death", item.DropOnDeath);
-            AddValue(text, "SO DropPercent", item.OriginalDropPercent);
-            AddValue(text, "Repair Difficulty", item.RepairDifficulty);
-            AddValue(text, "Old Item", item.IsOldItem);
+            text.AppendLine(
+                $"Класс: {item.Category}");
 
-            switch (item.Class)
+            text.AppendLine(
+                $"Подкатегория: {item.CategoryId}");
+
+            text.AppendLine(
+                $"Тип: {(item.IsCustom ? "Собственный" : "Оригинальный")}");
+
+            text.AppendLine(
+                $"Стакается: {(item.IsStackable ? "Да" : "Нет")}");
+
+            text.AppendLine(
+                $"Выпадает при смерти: {(item.DropOnDeath ? "Да" : "Нет")}");
+
+            if (item.OriginalDropPercent is double drop)
             {
-                case ItemClass.Weapon:
-                    AddValue(text, "Gun Type", item.GunType);
-                    AddValue(text, "Weapon Slot", item.WeaponSlot);
-                    AddValue(text, "Rate Of Fire (SO)", item.RateOfFire);
-                    AddValue(text, "Spread", item.Spread);
-                    AddValue(text, "Penetration", item.Penetration);
-                    break;
+                text.AppendLine(
+                    $"Оригинальный шанс выпадения SO: {drop:P1}");
+            }
 
-                case ItemClass.Cloth:
-                    AddValue(text, "Slot Type",
-                        item.GetProperty("SlotType"));
+            if (item.TemplateTypeId is int templateId)
+            {
+                text.AppendLine(
+                    $"TypeID шаблона: {templateId}");
+            }
 
-                    AddValue(text, "Defence", item.Defence);
-
-                    AddValue(text, "Equip Effect",
-                        item.EquipEffect);
-
-                    AddValue(text, "Gadget Slots",
-                        item.ReadInt("GadjetSlots"));
-
-                    break;
-
-                case ItemClass.Buff:
-                    AddValue(text, "Can Use", item.CanUse);
-                    AddValue(text, "Package Size", item.PackageSize);
-                    AddValue(text, "Initial Uses", item.InitialUses);
-                    AddValue(text, "Use Time (sec)", item.UseTime);
-                    AddValue(text, "Effect", item.Effect);
-                    AddValue(text, "Sub Effects", item.SubEffects);
-                    break;
-
-                case ItemClass.Ammo:
-                case ItemClass.Explosion:
-                    AddValue(text, "Damage Main", item.DamageMain);
-
-                    AddValue(text, "Damage Additional",
-                        item.DamageAdditional);
-
-                    AddValue(text, "Penetration", item.Penetration);
-                    break;
-
-                default:
-                    AddValue(text, "Can Use", item.CanUse);
-                    AddValue(text, "Effect", item.Effect);
-                    AddValue(text, "Equip Effect", item.EquipEffect);
-                    break;
+            if (item.IsProtected)
+            {
+                text.AppendLine(
+                    "Системный предмет — отключение запрещено.");
             }
 
             return text.ToString().TrimEnd();
-        }
-
-        private static void AddValue(
-            StringBuilder text,
-            string name,
-            object? value)
-        {
-            if (value != null)
-            {
-                text.AppendLine($"{name}: {value}");
-            }
         }
 
         private async Task SaveAsync()
@@ -557,7 +579,8 @@ namespace Editor.Items
                 stack > int.MaxValue ||
                 stack != decimal.Truncate(stack))
             {
-                _status.Text = "Некорректный размер стака.";
+                _status.Text =
+                    "Некорректный размер стака.";
 
                 return;
             }
@@ -567,45 +590,53 @@ namespace Editor.Items
             string description =
                 _descriptionOverride.Text?.Trim() ?? "";
 
-            var itemOverride = new ItemOverride
-            {
-                Name = name.Length > 0
-                    ? name
-                    : null,
+            _overrides.TryGetValue(
+                item.TypeId,
+                out ItemOverride? previous);
 
-                Description = description.Length > 0
-                    ? description
-                    : null,
-
-                MaxStack = (int)stack,
-
-                DropOnDeath = _dropOnDeath.IsChecked == true
-            };
+            previous ??= new ItemOverride();
 
             try
             {
-                ItemDatabase.SaveOverride(
-                    _database.SourceDirectory,
+                var itemOverride = previous with
+                {
+                    Name = name.Length > 0
+                        ? name
+                        : null,
+
+                    Description = description.Length > 0
+                        ? description
+                        : null,
+
+                    MaxStack = (int)stack,
+
+                    Enabled = _enabled.IsChecked == true,
+
+                    DropOnDeath =
+                    _dropOnDeath.IsChecked == true,
+
+                    Properties =
+                    ReadPropertyChanges(previous)
+                };
+
+                _database.SaveChanges(
+                    _assets,
                     item.TypeId,
                     itemOverride);
+
+                bool loaded = await ReloadAsync(item.TypeId);
+
+                if (!_closed && loaded)
+                {
+                    _status.Text =
+                        $"Предмет {item.TypeId} сохранён. " +
+                        "Для применения в игровых системах перезапустите приложение.";
+                }
             }
             catch (Exception exception)
             {
                 _status.Text =
                     $"Ошибка сохранения: {exception.Message}";
-
-                return;
-            }
-
-            await ReloadAsync(item.TypeId);
-
-            if (!_closed)
-            {
-                _status.Text =
-                    $"Предмет {item.TypeId} сохранён. " +
-                    "Для применения в игровых системах " +
-                    "перезапустите приложение. " +
-                    _status.Text;
             }
         }
 
@@ -614,16 +645,24 @@ namespace Editor.Items
             _busy = busy;
 
             _category.IsEnabled = !busy;
+
             _search.IsEnabled = !busy;
+
             _items.IsEnabled = !busy;
+
             _name.IsEnabled = !busy;
+
             _descriptionOverride.IsEnabled = !busy;
+
             _maxStack.IsEnabled = !busy;
+
             _dropOnDeath.IsEnabled = !busy;
 
             _save.IsEnabled =
                 !busy &&
                 _items.SelectedItem is ItemDefinition;
+
+            UpdateCatalogControls();
         }
 
         private void ClearIcon()

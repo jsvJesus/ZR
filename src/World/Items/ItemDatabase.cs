@@ -34,6 +34,8 @@ namespace ZoneReborn.World.Items
 
         public IReadOnlyList<ItemDefinition> Items { get; }
 
+        public IReadOnlyList<ItemDefinition> AllItems { get; }
+
         public IReadOnlyList<string> Warnings { get; }
 
         public int Count => Items.Count;
@@ -55,6 +57,14 @@ namespace ZoneReborn.World.Items
                 .ToArray();
 
             Items = Array.AsReadOnly(visible);
+
+            AllItems = Array.AsReadOnly(
+                items.Values
+                    .Where(item => item.TypeId > 0)
+                    .OrderBy(item => item.Class)
+                    .ThenBy(item => item.Name)
+                    .ThenBy(item => item.TypeId)
+                    .ToArray());
 
             Warnings = Array.AsReadOnly(warnings.ToArray());
 
@@ -107,6 +117,10 @@ namespace ZoneReborn.World.Items
 
             var items = new Dictionary<int, ItemDefinition>();
 
+            var originals = new Dictionary<
+                int,
+                (ItemClass Class, Dictionary<object, object?> Data)>();
+
             var warnings = new List<string>();
 
             ItemLocalization localization = ItemLocalization.Read(
@@ -157,14 +171,36 @@ namespace ZoneReborn.World.Items
 
                     int typeId = (int)id;
 
+                    if (!originals.TryAdd(
+                            typeId,
+                            (itemClass, data)))
+                    {
+                        throw new InvalidDataException(
+                            $"Повторный оригинальный TypeID: {typeId}");
+                    }
+
                     overrides.TryGetValue(
                         typeId,
                         out ItemOverride? itemOverride);
 
+                    if (itemOverride?.CustomClass != null)
+                    {
+                        throw new InvalidDataException(
+                            $"Собственный предмет конфликтует с ID оригинала: {typeId}");
+                    }
+
+                    Dictionary<object, object?> effectiveData =
+                        ItemPropertyFields.Apply(
+                            data,
+                            itemClass,
+                            false,
+                            itemOverride?.Properties,
+                            assets);
+
                     var definition = new ItemDefinition(
                         typeId,
                         itemClass,
-                        data,
+                        effectiveData,
                         itemOverride,
                         localization);
 
@@ -173,6 +209,74 @@ namespace ZoneReborn.World.Items
                         throw new InvalidDataException(
                             $"Duplicate item TypeID: {typeId}");
                     }
+                }
+            }
+
+            foreach (var pair in overrides
+                         .Where(pair => pair.Value.CustomClass != null)
+                         .OrderBy(pair => pair.Key))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                int typeId = pair.Key;
+
+                ItemOverride itemOverride = pair.Value;
+
+                ItemClass itemClass = itemOverride.CustomClass!.Value;
+
+                if (typeId < 1_000_000 ||
+                    !Enum.IsDefined(typeof(ItemClass), itemClass))
+                {
+                    throw new InvalidDataException(
+                        $"Некорректный собственный предмет: {typeId}");
+                }
+
+                Dictionary<object, object?> source;
+
+                if (itemOverride.TemplateTypeId is int templateId)
+                {
+                    if (!originals.TryGetValue(
+                            templateId,
+                            out var template) ||
+                        template.Class != itemClass)
+                    {
+                        throw new InvalidDataException(
+                            $"Не найден шаблон {templateId} для предмета {typeId}.");
+                    }
+
+                    source = ItemPropertyFields.Copy(
+                        template.Data);
+                }
+                else
+                {
+                    source = CreateBlankSource(itemClass);
+                }
+
+                source["TypeID"] = (long)typeId;
+
+                source["_script_name_"] = $"CUSTOM_{typeId}";
+
+                source["isOldItem"] = false;
+
+                Dictionary<object, object?> effectiveData =
+                    ItemPropertyFields.Apply(
+                        source,
+                        itemClass,
+                        true,
+                        itemOverride.Properties,
+                        assets);
+
+                var definition = new ItemDefinition(
+                    typeId,
+                    itemClass,
+                    effectiveData,
+                    itemOverride,
+                    localization);
+
+                if (!items.TryAdd(typeId, definition))
+                {
+                    throw new InvalidDataException(
+                        $"Повторный TypeID: {typeId}");
                 }
             }
 
@@ -264,6 +368,254 @@ namespace ZoneReborn.World.Items
             return _byId.Values
                 .Where(item => item.Class == itemClass)
                 .Select(item => item.Source);
+        }
+
+        private static Dictionary<object, object?> CreateBlankSource(
+            ItemClass itemClass)
+        {
+            if (itemClass is ItemClass.Weapon or ItemClass.Cloth)
+            {
+                throw new InvalidDataException(
+                    "Для оружия и одежды необходимо выбрать шаблон.");
+            }
+
+            var source = new Dictionary<object, object?>
+            {
+                ["Category"] = itemClass switch
+                {
+                    ItemClass.Ammo => 8L,
+                    ItemClass.Artifact => 37L,
+                    ItemClass.Buff => 35L,
+                    ItemClass.Explosion => 33L,
+                    _ => 42L
+                },
+
+                ["Weight"] = 0d,
+                ["Cost"] = 0L,
+                ["MaxCondition"] = 0L,
+                ["IconName"] = "",
+                ["ModelPath"] = "",
+                ["OnFlorModel"] = "",
+
+                ["ModelNames"] =
+                    new Dictionary<object, object?>()
+            };
+
+            if (itemClass == ItemClass.Buff)
+            {
+                source["CanUse"] = true;
+
+                source["PackageSize"] = 1L;
+
+                source["InconstantProperties"] =
+                    new Dictionary<object, object?>
+                    {
+                        [0L] = 1L
+                    };
+
+                source["Action_use_time"] = 0d;
+
+                source["Effect"] = new Dictionary<object, object?>
+                {
+                    [0L] = 0L
+                };
+
+                source["SubEffects"] = new List<object?>();
+            }
+
+            if (itemClass is ItemClass.Ammo or ItemClass.Explosion)
+            {
+                long damageType =
+                    itemClass == ItemClass.Ammo ? 1L : 2L;
+
+                source["Penetration"] = 0d;
+
+                source["DamageMain"] =
+                    new Dictionary<object, object?>
+                    {
+                        [damageType] = new List<object?>
+                        {
+                            0d,
+                            0d
+                        }
+                    };
+            }
+
+            return source;
+        }
+
+        public int CreateCustom(
+            ItemClass itemClass,
+            ItemDefinition? template,
+            bool copy)
+        {
+            if (!Enum.IsDefined(typeof(ItemClass), itemClass))
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(itemClass));
+            }
+
+            bool equipment =
+                itemClass is ItemClass.Weapon or ItemClass.Cloth;
+
+            if (copy && template == null)
+            {
+                throw new InvalidOperationException(
+                    "Выберите предмет для копирования.");
+            }
+
+            if (equipment && template == null)
+            {
+                throw new InvalidOperationException(
+                    "Выберите шаблон оружия или одежды.");
+            }
+
+            if (template != null &&
+                (template.Class != itemClass ||
+                 template.TypeId <= 0 ||
+                 template.IsProtected))
+            {
+                throw new InvalidOperationException(
+                    "Выбранный предмет нельзя использовать как шаблон.");
+            }
+
+            Dictionary<int, ItemOverride> overrides =
+                ReadOverrides(SourceDirectory);
+
+            int maximum = _byId.Keys
+                .Concat(overrides.Keys)
+                .Where(id => id >= 1_000_000)
+                .DefaultIfEmpty(999_999)
+                .Max();
+
+            int typeId = checked(maximum + 1);
+
+            int? templateTypeId = template == null
+                ? null
+                : template.IsCustom
+                    ? template.TemplateTypeId
+                    : template.TypeId;
+
+            if (equipment && templateTypeId == null)
+            {
+                throw new InvalidOperationException(
+                    "У экипировки отсутствует оригинальный шаблон.");
+            }
+
+            ItemOverride? templateOverride = null;
+
+            if (template != null)
+            {
+                overrides.TryGetValue(
+                    template.TypeId,
+                    out templateOverride);
+            }
+
+            var itemOverride = new ItemOverride
+            {
+                CustomClass = itemClass,
+
+                TemplateTypeId = templateTypeId,
+
+                Enabled = false,
+
+                Name = copy
+                    ? $"{template!.Name} (копия)"
+                    : $"Новый предмет {typeId}",
+
+                Description = copy
+                    ? template!.Description
+                    : null,
+
+                DropOnDeath = template?.DropOnDeath ?? true,
+
+                MaxStack = template?.MaxStack ??
+                    (itemClass is ItemClass.Ammo or
+                        ItemClass.Explosion or
+                        ItemClass.Loot
+                        ? 1000
+                        : 1),
+
+                Properties =
+                    templateOverride?.Properties == null
+                        ? null
+                        : new Dictionary<string, string>(
+                            templateOverride.Properties,
+                            StringComparer.Ordinal)
+            };
+
+            SaveOverride(
+                SourceDirectory,
+                typeId,
+                itemOverride);
+
+            return typeId;
+        }
+
+        public void SaveChanges(
+            AssetPaths assets,
+            int typeId,
+            ItemOverride itemOverride)
+        {
+            ArgumentNullException.ThrowIfNull(assets);
+            ArgumentNullException.ThrowIfNull(itemOverride);
+
+            ItemDefinition item = Get(typeId);
+
+            if (itemOverride.CustomClass !=
+                (item.IsCustom ? item.Class : (ItemClass?)null) ||
+                itemOverride.TemplateTypeId != item.TemplateTypeId)
+            {
+                throw new InvalidOperationException(
+                    "Нельзя изменить тип или шаблон существующего предмета.");
+            }
+
+            if (item.IsProtected && itemOverride.Enabled == false)
+            {
+                throw new InvalidOperationException(
+                    "Системный предмет нельзя отключить.");
+            }
+
+            if (item.IsCustom &&
+                string.IsNullOrWhiteSpace(itemOverride.Name))
+            {
+                throw new InvalidDataException(
+                    "Введите название собственного предмета.");
+            }
+
+            Dictionary<object, object?> effectiveData =
+                ItemPropertyFields.Apply(
+                    item.Source,
+                    item.Class,
+                    item.IsCustom,
+                    itemOverride.Properties,
+                    assets);
+
+            if (item.IsCustom &&
+                itemOverride.Enabled == true)
+            {
+                string iconPath =
+                    effectiveData.TryGetValue(
+                        "IconName",
+                        out object? iconValue)
+                        ? iconValue as string ?? ""
+                        : "";
+
+                if (string.IsNullOrWhiteSpace(iconPath) ||
+                    !File.Exists(
+                        AssetPathResolver.Resolve(
+                            assets.Root,
+                            iconPath.Replace('\\', '/'))))
+                {
+                    throw new InvalidDataException(
+                        "Перед включением предмета укажите существующую DDS-иконку.");
+                }
+            }
+
+            SaveOverride(
+                SourceDirectory,
+                typeId,
+                itemOverride);
         }
 
         public static ItemDatabase ReadForEditor(

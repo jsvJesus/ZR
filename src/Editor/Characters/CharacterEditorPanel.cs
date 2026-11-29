@@ -219,7 +219,12 @@ public sealed class CharacterEditorPanel : UserControl
         var selected = _equippedList.SelectedItem as CharacterEquipmentItem;
         var ids = outfit.ItemTypes.ToHashSet();
         if (outfit.WeaponType is { } weapon) ids.Add(weapon);
-        var items = _catalog.Items.Where(i => ids.Contains(i.TypeId)).OrderBy(i => i.Category).ToArray();
+
+        var items = _catalog.AllItems
+            .Where(item => ids.Contains(item.TypeId))
+            .OrderBy(item => item.Category)
+            .ToArray();
+
         _equippedList.ItemsSource = items;
         if (selected != null) _equippedList.SelectedItem = items.FirstOrDefault(i => i.TypeId == selected.TypeId);
     }

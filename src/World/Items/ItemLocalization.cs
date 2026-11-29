@@ -11,6 +11,9 @@ namespace ZoneReborn.World.Items
         private readonly Dictionary<string, string> _descriptions =
             new(StringComparer.Ordinal);
 
+        private readonly Dictionary<string, string> _effects =
+            new(StringComparer.Ordinal);
+
         public static ItemLocalization Read(
             AssetPaths assets,
             List<string> warnings,
@@ -38,6 +41,12 @@ namespace ZoneReborn.World.Items
                 ReadFile(
                     Path.Combine(directory, "ItemsDescription.xml"),
                     localization._descriptions,
+                    warnings,
+                    cancellationToken);
+
+                ReadFile(
+                    Path.Combine(directory, "EffectDataName.xml"),
+                    localization._effects,
                     warnings,
                     cancellationToken);
             }
@@ -96,6 +105,15 @@ namespace ZoneReborn.World.Items
                 out string? value)
                 ? value
                 : "";
+        }
+
+        public string GetEffectName(int effectId)
+        {
+            return _effects.TryGetValue(
+                $"EFFNAME_{effectId}",
+                out string? value)
+                ? value
+                : $"Эффект #{effectId}";
         }
     }
 }

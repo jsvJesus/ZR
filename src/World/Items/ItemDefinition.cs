@@ -9,6 +9,8 @@ namespace ZoneReborn.World.Items
     {
         internal Dictionary<object, object?> Source { get; }
 
+        private readonly ItemLocalization _localization;
+
         public int TypeId { get; }
 
         public ItemClass Class { get; }
@@ -39,7 +41,29 @@ namespace ZoneReborn.World.Items
 
         public bool IsStackable => MaxStack > 1;
 
-        public bool IsSpawnable => TypeId > 0;
+        public bool IsEnabled { get; }
+
+        public bool IsCustom { get; }
+
+        public int? TemplateTypeId { get; }
+
+        public bool IsSpawnable => TypeId > 0 && IsEnabled;
+
+        public bool IsProtected =>
+            !IsCustom &&
+            (
+                TypeId is 0 or 11010 or 11020 or 11025 or 11030 or 11035 ||
+                ModelNames.Any(model =>
+                    model.Equals(
+                        "characters2/clothing/body/body_adidas/body_adidas.model",
+                        StringComparison.OrdinalIgnoreCase) ||
+                    model.Equals(
+                        "characters2/clothing/legs/legs_adidas/legs_adidas.model",
+                        StringComparison.OrdinalIgnoreCase) ||
+                    model.Equals(
+                        "characters2/clothing/boots/boots_adidas/boots_adidas.model",
+                        StringComparison.OrdinalIgnoreCase))
+            );
 
         public bool IsOldItem => ReadBool("isOldItem");
 
@@ -95,9 +119,11 @@ namespace ZoneReborn.World.Items
             TypeId = typeId;
             Class = itemClass;
             Source = source;
-
+            _localization = localization;
+            IsEnabled = itemOverride?.Enabled ?? true;
+            IsCustom = itemOverride?.CustomClass != null;
+            TemplateTypeId = itemOverride?.TemplateTypeId;
             CategoryId = ReadInt("Category") ?? 0;
-
             ScriptName = ReadText("_script_name_");
 
             string localizedName = FirstText(
@@ -167,6 +193,12 @@ namespace ZoneReborn.World.Items
             ModelNames = ReadModels();
 
             InitialUses = ReadInitialUses();
+
+            if (IsProtected && !IsEnabled)
+            {
+                throw new InvalidDataException(
+                    $"Системный предмет {TypeId} нельзя отключить.");
+            }
         }
 
         public double? ReadNumber(string key)
@@ -362,9 +394,25 @@ namespace ZoneReborn.World.Items
                 ?.Trim() ?? "";
         }
 
+        public IReadOnlyList<ItemPropertyField> GetEditableFields()
+        {
+            return ItemPropertyFields.Read(this);
+        }
+
+        public string GetEffectName(int effectId)
+        {
+            return _localization.GetEffectName(effectId);
+        }
+
         public override string ToString()
         {
-            return $"[{TypeId}] {Name}";
+            string prefix = !IsEnabled
+                ? "[OFF] "
+                : IsCustom
+                    ? "[NEW] "
+                    : "";
+
+            return $"{prefix}[{TypeId}] {Name}";
         }
     }
 }

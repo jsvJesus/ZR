@@ -16,15 +16,30 @@ public sealed class CharacterEquipmentCatalog
     private readonly int[] _defaultTypes;
 
     public IReadOnlyList<CharacterEquipmentItem> Items { get; }
+    public IReadOnlyList<CharacterEquipmentItem> AllItems { get; }
     public CharacterOutfit DefaultOutfit => new((int[])_defaultTypes.Clone());
 
-    private CharacterEquipmentCatalog(AssetPaths assets, CharacterEquipmentItem[] items,
-        CharacterEquipmentItem[] nudeParts, int[] defaultTypes)
+    private CharacterEquipmentCatalog(
+        AssetPaths assets,
+        CharacterEquipmentItem[] items,
+        CharacterEquipmentItem[] nudeParts,
+        int[] defaultTypes,
+        ItemDatabase database)
     {
         _assets = assets;
-        Items = Array.AsReadOnly(items);
-        _byType = items.ToDictionary(item => item.TypeId);
+
+        AllItems = Array.AsReadOnly(items);
+
+        Items = Array.AsReadOnly(
+            items.Where(item =>
+                    database.Get(item.TypeId).IsEnabled)
+                .ToArray());
+
+        _byType = items.ToDictionary(
+            item => item.TypeId);
+
         _nudeParts = nudeParts;
+
         _defaultTypes = defaultTypes;
     }
 
@@ -116,10 +131,26 @@ public sealed class CharacterEquipmentCatalog
             "characters2/clothing/legs/legs_adidas/legs_adidas.model",
             "characters2/clothing/boots/boots_adidas/boots_adidas.model"
         ];
-        int[] defaultTypes = defaults.Select(model => visible.SingleOrDefault(item => !item.IsWeapon &&
-            item.ModelNames.Contains(model, StringComparer.OrdinalIgnoreCase))?.TypeId
-            ?? throw new InvalidDataException($"В каталоге SDK отсутствует исходная одежда: {model}")).ToArray();
-        var catalog = new CharacterEquipmentCatalog(assets, visible, nude, defaultTypes);
+
+        int[] defaultTypes = defaults.Select(model =>
+                visible.SingleOrDefault(item =>
+                        !item.IsWeapon &&
+                        !database.Get(item.TypeId).IsCustom &&
+                        item.ModelNames.Contains(
+                            model,
+                            StringComparer.OrdinalIgnoreCase))
+                    ?.TypeId ??
+                throw new InvalidDataException(
+                    $"В каталоге SDK отсутствует исходная одежда: {model}"))
+            .ToArray();
+
+        var catalog = new CharacterEquipmentCatalog(
+            assets,
+            visible,
+            nude,
+            defaultTypes,
+            database);
+
         catalog.Compose(catalog.DefaultOutfit);
         cancellationToken.ThrowIfCancellationRequested();
         return catalog;
@@ -130,6 +161,13 @@ public sealed class CharacterEquipmentCatalog
         ArgumentNullException.ThrowIfNull(item);
         var current = Validate(outfit);
         item = Find(item.TypeId);
+
+        if (!Items.Any(available => available.TypeId == item.TypeId))
+        {
+            throw new InvalidOperationException(
+                $"Предмет {item.TypeId} отключён.");
+        }
+
         if (item.IsWeapon) return new((int[])outfit.ItemTypes.Clone(), item.TypeId);
         return new(current.Where(previous => !previous.SlotTypes.Intersect(item.SlotTypes).Any())
             .Select(previous => previous.TypeId).Append(item.TypeId).ToArray(), outfit.WeaponType);
