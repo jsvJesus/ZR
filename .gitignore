@@ -79,6 +79,8 @@ appsettings.*.local.json
 # System
 !/bin/packs/shaders/
 !/bin/packs/shaders/**
+!/bin/packs/local/
+!/bin/packs/local/**
 !/bin/packs/system/
 !/bin/packs/system/**
 !/bin/packs/weather/

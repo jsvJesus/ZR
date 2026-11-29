@@ -4,9 +4,25 @@
     <RootNamespace>ZoneReborn.World</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="AssimpNetter" />
     <PackageReference Include="StbImageSharp" />
     <PackageReference Include="Alimer.Bindings.MeshOptimizer" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content
+      Include="$(MSBuildThisFileDirectory)../../sdk/scripts/common/data/items_pyson/*.pyson"
+      Exclude="$(MSBuildThisFileDirectory)../../sdk/scripts/common/data/items_pyson/removed.pyson;$(MSBuildThisFileDirectory)../../sdk/scripts/common/data/items_pyson/tracker_global.pyson">
+
+      <Link>packs/items/%(Filename)%(Extension)</Link>
+
+      <TargetPath>packs/items/%(Filename)%(Extension)</TargetPath>
+
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 </Project>

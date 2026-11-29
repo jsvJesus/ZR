@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using ZoneReborn.World.Assets;
+using ZoneReborn.World.Items;
 
 namespace ZoneReborn.World.Characters;
 
@@ -30,13 +31,29 @@ public sealed class CharacterEquipmentCatalog
     public static CharacterEquipmentCatalog Read(AssetPaths assets, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(assets);
-        string source = Path.GetFullPath(Path.Combine(assets.Root, "..", "..", "sdk", "scripts", "common", "data", "items_pyson"));
+        ItemDatabase database = ItemDatabase.Read(
+            assets,
+            cancellationToken);
+
         var all = new Dictionary<int, CharacterEquipmentItem>();
-        foreach (string file in new[] { "CLOTH.pyson", "WEAPON.pyson" })
+
+        foreach (ItemClass itemClass in new[]
+                 {
+                     ItemClass.Cloth,
+                     ItemClass.Weapon
+                 })
         {
-            string path = Path.Combine(source, file);
-            bool isWeapon = file == "WEAPON.pyson";
-            var entries = List(PysonLiteralReader.Read(path, cancellationToken), path);
+            string file =
+                $"{itemClass.ToString().ToUpperInvariant()}.pyson";
+
+            string path = Path.Combine(
+                database.SourceDirectory,
+                file);
+
+            bool isWeapon = itemClass == ItemClass.Weapon;
+
+            var entries = database.GetSourceEntries(itemClass);
+
             foreach (object? entry in entries)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -79,7 +96,7 @@ public sealed class CharacterEquipmentCatalog
                 int categoryId = weaponDefinition?.CategoryId ?? Integer(Get(data, "Category", 42L), context);
                 string category = weaponDefinition != null
                     ? $"{WeaponCategory(categoryId)} / {weaponDefinition.TypeName}" : Category(slots);
-                string name = DisplayName(data, script, models, category, type, context);
+                string name = database.Get(type).Name;
                 var item = new CharacterEquipmentItem(type, name, category, slots, models, tints, isWeapon,
                     overrides.ToArray(), alternatives.ToArray(), OptionalText(data, "SetEquip", context),
                     Get(data, "SetEquipMain", false) is true, categoryId, weaponDefinition);

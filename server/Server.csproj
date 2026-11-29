@@ -4,4 +4,8 @@
     <AssemblyName>Server</AssemblyName>
     <RootNamespace>Server</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../src/World/World.csproj" />
+  </ItemGroup>
 </Project>
