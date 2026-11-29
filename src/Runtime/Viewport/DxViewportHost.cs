@@ -70,7 +70,7 @@ namespace Runtime.Viewport
         public bool ShowGrid { get; set; } = true;
         public bool ShowSelectedCollision { get; set; }
         public bool IsGameClient { get; set; }
-        public string PlayerName { get; set; } = "ZSV JESUS";
+        public string PlayerName { get; private set; } = string.Empty;
 
         public bool IsRendererReady =>
             _renderer != null &&

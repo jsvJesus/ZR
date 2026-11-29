@@ -4,6 +4,7 @@ using ZoneReborn.World.Characters.Locomotion;
 using ZoneReborn.World.Terrain;
 using ZoneReborn.World.Actors;
 using ZoneReborn.World.Characters.Stats;
+using Runtime.Gameplay.Player;
 
 namespace Runtime.Viewport;
 
@@ -76,6 +77,8 @@ public sealed partial class DxViewportHost
 
         try
         {
+            PlayerName = LocalPlayerProfile.Load(assets).Name;
+
             if (spawn != null &&
                 (!spawn.Enabled || spawn.Kind != ActorKind.PlayerSpawn))
             {

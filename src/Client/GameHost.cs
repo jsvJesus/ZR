@@ -64,8 +64,6 @@ namespace Client
                 Width = settings.WindowWidth;
                 Height = settings.WindowHeight;
 
-                Title = $"Client - {settings.PlayerName}";
-
                 DateTime deadline = DateTime.UtcNow.AddSeconds(10);
 
                 while (!_viewport.IsRendererReady)

@@ -65,7 +65,6 @@ namespace Client.Gameplay
             viewport.ShowGrid = false;
             viewport.ShowSelectedCollision = false;
             viewport.ActorEditingEnabled = false;
-            viewport.PlayerName = settings.PlayerName;
 
             viewport.LootItemCatalog = itemCatalog;
 

@@ -8,8 +8,6 @@ namespace Client.Configuration
 
         public string PlayerSpawn { get; init; } = "ClientSpawn";
 
-        public string PlayerName { get; init; } = "ZSV JESUS";
-
         public int WindowWidth { get; init; } = 1600;
 
         public int WindowHeight { get; init; } = 900;
@@ -39,7 +37,6 @@ namespace Client.Configuration
             }
 
             if (string.IsNullOrWhiteSpace(settings.Level) ||
-                string.IsNullOrWhiteSpace(settings.PlayerName) ||
                 settings.WindowWidth < 640 ||
                 settings.WindowHeight < 480)
             {

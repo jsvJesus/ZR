@@ -99,3 +99,7 @@ appsettings.*.local.json
 !/bin/packs/ui/**/*.js
 !/bin/packs/ui/**/*.json
 !/bin/packs/ui/**/*.png
+
+# Game configuration
+!/bin/packs/config/
+!/bin/packs/config/**/*.json

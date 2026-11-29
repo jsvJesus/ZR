@@ -10,7 +10,7 @@ namespace Runtime.Viewport
 
         private PlayerStatsSnapshot? _hudSnapshot;
 
-        private string _hudPlayerName = "TestPlayer";
+        private string _hudPlayerName = string.Empty;
 
         public void SetHudSnapshot(
             PlayerStatsSnapshot? snapshot,

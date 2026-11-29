@@ -354,8 +354,7 @@ window.updateHud = function (state, playerName) {
         return;
     }
 
-    elements.name.textContent =
-        playerName || "ZSV JESUS";
+    elements.name.textContent = playerName ?? "";
 
     updateBarWidths(
         state.maxHitPoints,
