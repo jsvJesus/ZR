@@ -444,6 +444,11 @@ public sealed partial class DxViewportHost
             _fireHeld
         );
 
+        if (IsInventoryOpen)
+        {
+            input = default;
+        }
+
         AnimState previousState = _player.State;
 
         if (_playerStats != null)

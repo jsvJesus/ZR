@@ -618,6 +618,7 @@ namespace Runtime.Viewport
             if (playing)
             {
                 RenderHud(camera);
+                RenderInventory();
             }
 
             _swapChain.Present(1, PresentFlags.None);
@@ -679,6 +680,7 @@ namespace Runtime.Viewport
         {
             _context?.ClearState();
             DisposeHud();
+            ClearInventory();
             DisposeEnvironment();
 
             _terrain?.Dispose();

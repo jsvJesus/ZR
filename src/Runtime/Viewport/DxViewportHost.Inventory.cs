@@ -1,3 +1,4 @@
+using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
@@ -35,6 +36,14 @@ namespace Runtime.Viewport
                 AddInitialEquipment(
                     inventory,
                     weaponType);
+            }
+
+            if (_assets != null)
+            {
+                SeedTestInventory(
+                    inventory,
+                    database,
+                    _assets);
             }
 
             _inventory = inventory;
@@ -80,6 +89,91 @@ namespace Runtime.Viewport
             }
         }
 
+        private static void SeedTestInventory(
+            PlayerInventory inventory,
+            ItemDatabase database,
+            AssetPaths assets)
+        {
+            string marker = Path.Combine(
+                assets.Root,
+                "config",
+                "inventory-test.enabled");
+
+            if (!File.Exists(marker))
+            {
+                return;
+            }
+
+            ItemClass[] classes =
+            [
+                ItemClass.Weapon,
+                ItemClass.Cloth,
+                ItemClass.Ammo,
+                ItemClass.Buff,
+                ItemClass.Artifact,
+                ItemClass.Gadget,
+                ItemClass.Loot,
+                ItemClass.Part
+            ];
+
+            foreach (ItemClass itemClass in classes)
+            {
+                ItemDefinition? definition =
+                    database.Items.FirstOrDefault(item =>
+                        item.Class == itemClass &&
+                        item.IsSpawnable &&
+                        !item.IsProtected &&
+                        item.Weight is > 0 &&
+                        !string.IsNullOrWhiteSpace(
+                            item.IconPath) &&
+                        File.Exists(
+                            item.ResolveIconPath(assets)) &&
+                        (itemClass != ItemClass.Ammo ||
+                         item.MaxStack > 1));
+
+                if (definition == null)
+                {
+                    continue;
+                }
+
+                int quantity =
+                    definition.IsStackable
+                        ? Math.Min(
+                            definition.MaxStack,
+                            itemClass == ItemClass.Ammo
+                                ? 30
+                                : 5)
+                        : 1;
+
+                if (!inventory.TryCreate(
+                        definition.TypeId,
+                        quantity))
+                {
+                    continue;
+                }
+
+                ItemInstance created =
+                    inventory.Backpack.Last();
+
+                if (itemClass == ItemClass.Ammo)
+                {
+                    inventory.TryCreate(
+                        definition.TypeId,
+                        Math.Min(
+                            15,
+                            definition.MaxStack));
+                }
+
+                if (itemClass == ItemClass.Buff &&
+                    definition.CanUse)
+                {
+                    inventory.TryAssignQuickSlot(
+                        0,
+                        created.InstanceId);
+                }
+            }
+        }
+
         private void OnInventoryChanged()
         {
             if (_inventory != null &&
@@ -94,6 +188,8 @@ namespace Runtime.Viewport
 
         private void ReleaseInventory()
         {
+            ReleaseInventoryWindow();
+
             if (_inventory == null)
             {
                 return;

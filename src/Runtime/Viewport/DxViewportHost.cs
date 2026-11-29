@@ -315,6 +315,8 @@ namespace Runtime.Viewport
                                 : null,
                             PlayerName);
 
+                        PublishInventoryUi();
+
                         _renderer.Render(
                             IsPlaying ? ActivePlayCamera : _camera,
                             width,
@@ -387,6 +389,17 @@ namespace Runtime.Viewport
             nint wParam,
             nint lParam)
         {
+            if (HandleInventoryInput(
+                    window,
+                    message,
+                    wParam,
+                    lParam))
+            {
+                return message == WmSetCursor
+                    ? (nint)1
+                    : nint.Zero;
+            }
+
             switch (message)
             {
                 case WmLeftDown:

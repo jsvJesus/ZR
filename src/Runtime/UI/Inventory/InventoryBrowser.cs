@@ -1,0 +1,383 @@
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using CefSharp;
+using CefSharp.OffScreen;
+using ZoneReborn.World.Assets;
+using ZoneReborn.World.Items;
+using ZoneReborn.World.Items.Inventory;
+
+namespace Runtime.UI.Inventory
+{
+    internal sealed class InventoryBrowser : IDisposable
+    {
+        public const int Width = 1280;
+        public const int Height = 720;
+
+        private static readonly JsonSerializerOptions JsonOptions =
+            new()
+            {
+                PropertyNamingPolicy =
+                    JsonNamingPolicy.CamelCase
+            };
+
+        private readonly ChromiumWebBrowser _browser;
+        private readonly InventoryTextures _textures;
+
+        private byte[]? _pendingFrame;
+
+        private long _lastRevision = -1;
+        private float _lastMaxWeight = -1;
+
+        private int _pageVersion;
+        private int _publishedPageVersion;
+        private int _closeRequested;
+
+        private bool _disposed;
+
+        public InventoryBrowser(AssetPaths assets)
+        {
+            _textures = new InventoryTextures(assets);
+
+            string path = Path.Combine(
+                assets.Root,
+                "ui",
+                "inventory",
+                "index.html");
+
+            if (!File.Exists(path))
+            {
+                throw new FileNotFoundException(
+                    "Inventory HTML was not found.",
+                    path);
+            }
+
+            _browser = new ChromiumWebBrowser(
+                new Uri(Path.GetFullPath(path)).AbsoluteUri,
+                automaticallyCreateBrowser: false);
+
+            try
+            {
+                _browser.Size =
+                    new System.Drawing.Size(
+                        Width,
+                        Height);
+
+                _browser.DeviceScaleFactor = 1f;
+
+                _browser.Paint += OnPaint;
+                _browser.FrameLoadEnd += OnFrameLoadEnd;
+
+                _browser.JavascriptMessageReceived +=
+                    OnJavascriptMessage;
+
+                _browser.CreateBrowser(
+                    browserSettings: new BrowserSettings
+                    {
+                        BackgroundColor = 0x00000000,
+                        WindowlessFrameRate = 30
+                    });
+            }
+            catch
+            {
+                Dispose();
+
+                throw;
+            }
+        }
+
+        private void OnFrameLoadEnd(
+            object? sender,
+            FrameLoadEndEventArgs e)
+        {
+            if (e.Frame.IsMain)
+            {
+                Interlocked.Increment(
+                    ref _pageVersion);
+            }
+        }
+
+        private void OnJavascriptMessage(
+            object? sender,
+            JavascriptMessageReceivedEventArgs e)
+        {
+            if (e.Message is string message &&
+                message == "close")
+            {
+                Interlocked.Exchange(
+                    ref _closeRequested,
+                    1);
+            }
+        }
+
+        public bool TakeCloseRequest()
+        {
+            return Interlocked.Exchange(
+                ref _closeRequested,
+                0) != 0;
+        }
+
+        public void Publish(
+            PlayerInventory inventory,
+            string playerName,
+            float maxWeight)
+        {
+            int version =
+                Volatile.Read(ref _pageVersion);
+
+            if (_disposed ||
+                version == 0 ||
+                !_browser.IsBrowserInitialized ||
+                !_browser.CanExecuteJavascriptInMainFrame)
+            {
+                return;
+            }
+
+            bool newPage =
+                _publishedPageVersion != version;
+
+            if (newPage)
+            {
+                string textures =
+                    JsonSerializer.Serialize(
+                        _textures.ReadInterface(),
+                        JsonOptions);
+
+                _browser.ExecuteScriptAsync(
+                    $"window.setInventoryTextures({textures});");
+
+                _publishedPageVersion = version;
+            }
+
+            if (!newPage &&
+                inventory.Revision == _lastRevision &&
+                maxWeight == _lastMaxWeight)
+            {
+                return;
+            }
+
+            var backpack = inventory.Backpack
+                .Select(item => ReadItem(
+                    inventory,
+                    item))
+                .ToArray();
+
+            var equipment = inventory.Equipment
+                .ToDictionary(
+                    pair => (int)pair.Key,
+                    pair => ReadItem(
+                        inventory,
+                        pair.Value));
+
+            var quickSlots = Enumerable
+                .Range(0, PlayerInventory.QuickSlotCount)
+                .Select(index =>
+                {
+                    ItemInstance? item =
+                        inventory.GetQuickSlot(index);
+
+                    return item == null
+                        ? null
+                        : ReadItem(inventory, item);
+                })
+                .ToArray();
+
+            var snapshot = new
+            {
+                PlayerName = playerName,
+                Revision = inventory.Revision,
+
+                Weight = inventory.TotalWeight,
+                MaxWeight = maxWeight,
+                UnknownWeightCount =
+                    inventory.UnknownWeightCount,
+
+                UsedSlots = inventory.UsedSlots,
+                MaxSlots = inventory.MaxSlots,
+
+                Backpack = backpack,
+                Equipment = equipment,
+                QuickSlots = quickSlots
+            };
+
+            string json = JsonSerializer.Serialize(
+                snapshot,
+                JsonOptions);
+
+            _browser.ExecuteScriptAsync(
+                $"window.updateInventory({json});");
+
+            _lastRevision = inventory.Revision;
+            _lastMaxWeight = maxWeight;
+        }
+
+        private InventoryItemView ReadItem(
+            PlayerInventory inventory,
+            ItemInstance item)
+        {
+            ItemDefinition definition =
+                inventory.GetDefinition(item.TypeId);
+
+            return new InventoryItemView(
+                item.InstanceId,
+                item.TypeId,
+                definition.Name,
+                definition.Description,
+                definition.Class.ToString(),
+                item.Quantity,
+                item.GetConditionPercentForView(definition),
+                item.UsesRemaining,
+                definition.Weight,
+                _textures.Get(definition.IconPath));
+        }
+
+        public void MouseMove(
+            int x,
+            int y,
+            bool leave,
+            CefEventFlags modifiers)
+        {
+            if (_disposed ||
+                !_browser.IsBrowserInitialized)
+            {
+                return;
+            }
+
+            _browser.GetBrowserHost().SendMouseMoveEvent(
+                new MouseEvent(x, y, modifiers),
+                leave);
+        }
+
+        public void MouseClick(
+            int x,
+            int y,
+            bool right,
+            bool released,
+            CefEventFlags modifiers)
+        {
+            if (_disposed ||
+                !_browser.IsBrowserInitialized)
+            {
+                return;
+            }
+
+            var host = _browser.GetBrowserHost();
+
+            host.SetFocus(true);
+
+            host.SendMouseClickEvent(
+                new MouseEvent(x, y, modifiers),
+                right
+                    ? MouseButtonType.Right
+                    : MouseButtonType.Left,
+                released,
+                1);
+        }
+
+        public void MouseWheel(
+            int x,
+            int y,
+            int delta,
+            CefEventFlags modifiers)
+        {
+            if (_disposed ||
+                !_browser.IsBrowserInitialized)
+            {
+                return;
+            }
+
+            _browser.GetBrowserHost().SendMouseWheelEvent(
+                new MouseEvent(x, y, modifiers),
+                0,
+                delta);
+        }
+
+        private void OnPaint(
+            object? sender,
+            OnPaintEventArgs e)
+        {
+            if (_disposed ||
+                e.IsPopup ||
+                e.Width != Width ||
+                e.Height != Height)
+            {
+                return;
+            }
+
+            var pixels = new byte[
+                Width * Height * 4];
+
+            Marshal.Copy(
+                e.BufferHandle,
+                pixels,
+                0,
+                pixels.Length);
+
+            Interlocked.Exchange(
+                ref _pendingFrame,
+                pixels);
+
+            e.Handled = true;
+        }
+
+        public byte[]? TakeFrame()
+        {
+            return Interlocked.Exchange(
+                ref _pendingFrame,
+                null);
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+
+            _browser.Paint -= OnPaint;
+            _browser.FrameLoadEnd -= OnFrameLoadEnd;
+
+            _browser.JavascriptMessageReceived -=
+                OnJavascriptMessage;
+
+            _browser.Dispose();
+
+            Interlocked.Exchange(
+                ref _pendingFrame,
+                null);
+        }
+
+        private sealed record InventoryItemView(
+            Guid InstanceId,
+            int TypeId,
+            string Name,
+            string Description,
+            string ItemClass,
+            int Quantity,
+            double? Condition,
+            int? UsesRemaining,
+            double? UnitWeight,
+            string? Icon);
+    }
+
+    internal static class InventoryItemViewExtensions
+    {
+        public static double? GetConditionPercentForView(
+            this ItemInstance item,
+            ItemDefinition definition)
+        {
+            if (item.Condition == null ||
+                definition.MaxCondition is not > 0)
+            {
+                return null;
+            }
+
+            return Math.Clamp(
+                item.Condition.Value /
+                definition.MaxCondition.Value * 100d,
+                0d,
+                100d);
+        }
+    }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Inventory</title>
+
+    <link rel="stylesheet"
+          href="../hud/assets/font.css">
+
+    <link rel="stylesheet"
+          href="inventory.css">
+</head>
+
+<body>
+    <div id="inventory-root">
+
+        <section id="character-window"
+                 class="window">
+
+            <header class="window-header">
+                <span>Персонаж</span>
+
+                <button class="close-button"
+                        data-close
+                        aria-label="Закрыть">
+                </button>
+            </header>
+
+            <div class="character-tabs">
+                <span class="active">
+                    Экипировка
+                </span>
+
+                <span>Достижения</span>
+                <span>PvP</span>
+                <span>Защита</span>
+            </div>
+
+            <div id="character-background"></div>
+
+            <div id="character-preview">
+                <div id="player-name"></div>
+            </div>
+
+            <div id="equipment-slots"></div>
+        </section>
+
+        <section id="inventory-window"
+                 class="window">
+
+            <header class="window-header">
+                <span>Инвентарь</span>
+
+                <button class="close-button"
+                        data-close
+                        aria-label="Закрыть">
+                </button>
+            </header>
+
+            <div id="inventory-filters">
+                <button data-filter="All"
+                        class="active">
+                    Все
+                </button>
+
+                <button data-filter="Weapon">
+                    Оружие
+                </button>
+
+                <button data-filter="Cloth">
+                    Одежда
+                </button>
+
+                <button data-filter="Ammo">
+                    Патроны
+                </button>
+
+                <button data-filter="Buff">
+                    Расходники
+                </button>
+
+                <button data-filter="Artifact">
+                    Артефакты
+                </button>
+
+                <button data-filter="Other">
+                    Прочее
+                </button>
+            </div>
+
+            <div id="inventory-scroll">
+                <div id="inventory-grid"></div>
+            </div>
+
+            <footer class="inventory-footer">
+
+                <div class="weight-block">
+                    <span class="weight-icon"></span>
+                    <span id="weight-value">—</span>
+                </div>
+
+                <div class="capacity-block">
+                    <span class="capacity-icon"></span>
+                    <span id="capacity-value">—</span>
+                </div>
+
+            </footer>
+        </section>
+
+        <div id="quick-slots"></div>
+
+        <div id="item-tooltip" hidden>
+            <div id="tooltip-name"></div>
+            <div id="tooltip-description"></div>
+            <div id="tooltip-properties"></div>
+        </div>
+
+    </div>
+
+    <script src="inventory.js"></script>
+</body>
+</html>
