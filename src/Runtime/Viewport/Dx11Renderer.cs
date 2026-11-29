@@ -617,7 +617,7 @@ namespace Runtime.Viewport
 
             if (playing)
             {
-                RenderHud();
+                RenderHud(camera);
             }
 
             _swapChain.Present(1, PresentFlags.None);

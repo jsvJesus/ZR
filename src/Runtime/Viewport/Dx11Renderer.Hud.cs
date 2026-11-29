@@ -10,7 +10,7 @@ namespace Runtime.Viewport
 
         private PlayerStatsSnapshot? _hudSnapshot;
 
-        private string _hudPlayerName = "ZSV JESUS";
+        private string _hudPlayerName = "TestPlayer";
 
         public void SetHudSnapshot(
             PlayerStatsSnapshot? snapshot,
@@ -26,7 +26,8 @@ namespace Runtime.Viewport
             _hudPlayerName = playerName;
         }
 
-        private void RenderHud()
+        private void RenderHud(
+            FreeCamera camera)
         {
             if (_hudSnapshot is not { } snapshot ||
                 _backBufferTarget == null)
@@ -44,7 +45,8 @@ namespace Runtime.Viewport
                 _width,
                 _height,
                 snapshot,
-                _hudPlayerName);
+                _hudPlayerName,
+                camera.Yaw);
         }
 
         private void DisposeHud()

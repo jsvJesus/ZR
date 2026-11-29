@@ -19,6 +19,7 @@ namespace Runtime.UI.Hud
         private VertexShader _vertexShader = null!;
         private PixelShader _pixelShader = null!;
         private PixelShader _effectsPixelShader = null!;
+        private PixelShader _compassPixelShader = null!;
 
         private BlendState _blend = null!;
         private DepthStencilState _depth = null!;
@@ -83,6 +84,15 @@ namespace Runtime.UI.Hud
             _effectsPixelShader = new PixelShader(
                 device,
                 effectsPixel.Bytecode);
+
+            using var compassPixel = compiler.Compile(
+                "UI/Hud.hlsl",
+                "PSCompass",
+                "ps_4_0");
+
+            _compassPixelShader = new PixelShader(
+                device,
+                compassPixel.Bytecode);
 
             _texture = new Texture2D(
                 device,
@@ -208,7 +218,8 @@ namespace Runtime.UI.Hud
             int screenWidth,
             int screenHeight,
             PlayerStatsSnapshot snapshot,
-            string playerName)
+            string playerName,
+            float cameraYaw)
         {
             if (_disposed ||
                 screenWidth <= 24 ||
@@ -219,7 +230,8 @@ namespace Runtime.UI.Hud
 
             _browser.Publish(
                 snapshot,
-                playerName);
+                playerName,
+                cameraYaw);
 
             byte[]? pixels = _browser.TakeFrame();
 
@@ -238,8 +250,8 @@ namespace Runtime.UI.Hud
             float scale = Math.Min(
                 1f,
                 Math.Min(
-                    (screenWidth - 6f) / 400f,
-                    (screenHeight - 6f) / 128f));
+                    (screenWidth - 6f) / 450f,
+                    (screenHeight - 6f) / 224f));
 
             int mainWidth = Math.Max(
                 1,
@@ -252,6 +264,14 @@ namespace Runtime.UI.Hud
             int effectsWidth = Math.Max(
                 1,
                 (int)(192f * scale));
+
+            int compassWidth = Math.Max(
+                1,
+                (int)(450f * scale));
+
+            int compassHeight = Math.Max(
+                1,
+                (int)(96f * scale));
 
             int effectsX = Math.Max(
                 3,
@@ -270,6 +290,32 @@ namespace Runtime.UI.Hud
                 effectsX = 3;
                 effectsY = regionHeight + 3;
             }
+
+            int compassX =
+                (screenWidth - compassWidth) / 2;
+
+            int compassY =
+                (int)(screenHeight * 0.075f);
+
+            if (compassX < mainWidth + 3)
+            {
+                compassY = Math.Max(
+                    compassY,
+                    regionHeight + 6);
+            }
+
+            if (compassX < effectsX + effectsWidth &&
+                compassX + compassWidth > effectsX)
+            {
+                compassY = Math.Max(
+                    compassY,
+                    effectsY + regionHeight + 3);
+            }
+
+            compassY = Math.Clamp(
+                compassY,
+                0,
+                screenHeight - compassHeight);
 
             context.ClearState();
 
@@ -299,31 +345,53 @@ namespace Runtime.UI.Hud
                     0,
                     _sampler);
 
-                context.Rasterizer.SetViewport(
+                DrawRegion(
+                    context,
+                    _pixelShader,
                     3,
                     3,
                     mainWidth,
                     regionHeight);
 
-                context.PixelShader.Set(_pixelShader);
-
-                context.Draw(3, 0);
-
-                context.Rasterizer.SetViewport(
+                DrawRegion(
+                    context,
+                    _effectsPixelShader,
                     effectsX,
                     effectsY,
                     effectsWidth,
                     regionHeight);
 
-                context.PixelShader.Set(
-                    _effectsPixelShader);
-
-                context.Draw(3, 0);
+                DrawRegion(
+                    context,
+                    _compassPixelShader,
+                    compassX,
+                    compassY,
+                    compassWidth,
+                    compassHeight);
             }
             finally
             {
                 context.ClearState();
             }
+        }
+
+        private static void DrawRegion(
+            DeviceContext context,
+            PixelShader shader,
+            int x,
+            int y,
+            int width,
+            int height)
+        {
+            context.Rasterizer.SetViewport(
+                x,
+                y,
+                width,
+                height);
+
+            context.PixelShader.Set(shader);
+
+            context.Draw(3, 0);
         }
 
         public void Dispose()
@@ -342,6 +410,7 @@ namespace Runtime.UI.Hud
             _depth?.Dispose();
             _blend?.Dispose();
 
+            _compassPixelShader?.Dispose();
             _effectsPixelShader?.Dispose();
             _pixelShader?.Dispose();
             _vertexShader?.Dispose();

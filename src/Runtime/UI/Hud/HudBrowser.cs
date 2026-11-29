@@ -9,8 +9,8 @@ namespace Runtime.UI.Hud
 {
     internal sealed class HudBrowser : IDisposable
     {
-        public const int Width = 400;
-        public const int Height = 220;
+        public const int Width = 450;
+        public const int Height = 224;
 
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
@@ -69,11 +69,13 @@ namespace Runtime.UI.Hud
 
         public void Publish(
             PlayerStatsSnapshot snapshot,
-            string playerName)
+            string playerName,
+            float cameraYaw)
         {
             if (_disposed ||
                 !_browser.IsBrowserInitialized ||
-                !_browser.CanExecuteJavascriptInMainFrame)
+                !_browser.CanExecuteJavascriptInMainFrame ||
+                !float.IsFinite(cameraYaw))
             {
                 return;
             }
@@ -83,7 +85,7 @@ namespace Runtime.UI.Hud
             if (_lastUpdate != 0 &&
                 Stopwatch.GetElapsedTime(
                     _lastUpdate,
-                    now).TotalMilliseconds < 100)
+                    now).TotalMilliseconds < 33)
             {
                 return;
             }
@@ -97,8 +99,12 @@ namespace Runtime.UI.Hud
             string name = JsonSerializer.Serialize(
                 playerName);
 
+            string yaw = JsonSerializer.Serialize(
+                cameraYaw);
+
             _browser.ExecuteScriptAsync(
-                $"window.updateHud?.({json}, {name});");
+                $"window.updateHud?.({json}, {name});" +
+                $"window.updateCompass?.({yaw});");
         }
 
         private void OnPaint(

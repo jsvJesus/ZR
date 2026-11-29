@@ -1,6 +1,10 @@
 Texture2D HudTexture : register(t0);
 SamplerState HudSampler : register(s0);
 
+static const float2 AtlasSize = float2(
+    450.0f,
+    224.0f);
+
 struct VertexOutput
 {
     float4 Position : SV_POSITION;
@@ -26,26 +30,44 @@ VertexOutput VSMain(uint vertexId : SV_VertexID)
     return output;
 }
 
-float4 PSMain(VertexOutput input) : SV_TARGET
+float4 SampleRegion(
+    float2 texCoord,
+    float2 origin,
+    float2 size)
 {
-    float2 uv = input.TexCoord *
-        float2(1.0f, 64.0f / 220.0f);
+    float2 pixelPosition =
+        origin + texCoord * size;
+
+    pixelPosition = clamp(
+        pixelPosition,
+        origin + 0.5f,
+        origin + size - 0.5f);
 
     return HudTexture.Sample(
         HudSampler,
-        uv);
+        pixelPosition / AtlasSize);
+}
+
+float4 PSMain(VertexOutput input) : SV_TARGET
+{
+    return SampleRegion(
+        input.TexCoord,
+        float2(0.0f, 0.0f),
+        float2(400.0f, 64.0f));
 }
 
 float4 PSEffects(VertexOutput input) : SV_TARGET
 {
-    float2 uv = input.TexCoord *
-        float2(
-            192.0f / 400.0f,
-            64.0f / 220.0f);
+    return SampleRegion(
+        input.TexCoord,
+        float2(0.0f, 64.0f),
+        float2(192.0f, 64.0f));
+}
 
-    uv.y += 64.0f / 220.0f;
-
-    return HudTexture.Sample(
-        HudSampler,
-        uv);
+float4 PSCompass(VertexOutput input) : SV_TARGET
+{
+    return SampleRegion(
+        input.TexCoord,
+        float2(0.0f, 128.0f),
+        float2(450.0f, 96.0f));
 }

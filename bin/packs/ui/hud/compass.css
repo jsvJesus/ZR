@@ -1,0 +1,49 @@
+#compass-frame {
+    position: absolute;
+    left: 0;
+    top: 128px;
+    width: 450px;
+    height: 96px;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#compass-frame.ready {
+    visibility: visible;
+}
+
+#compass-mask {
+    position: absolute;
+    inset: 0;
+
+    mask-image: url("assets/compass/mask_compass.png");
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    mask-mode: alpha;
+}
+
+#compass-strip {
+    position: absolute;
+    left: 0;
+    bottom: 14px;
+    width: 450px;
+    height: 41px;
+
+    background-image: url("assets/compass/ru_compass.png");
+    background-size: 1536px 41px;
+    background-repeat: repeat-x;
+    background-position: -543px 0;
+}
+
+#compass-pointer {
+    position: absolute;
+    left: 215px;
+    bottom: 0;
+    width: 20px;
+    height: 14px;
+
+    background-image: url("assets/compass/pointer.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
