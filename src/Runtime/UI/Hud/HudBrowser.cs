@@ -67,7 +67,9 @@ namespace Runtime.UI.Hud
             }
         }
 
-        public void Publish(PlayerStatsSnapshot snapshot)
+        public void Publish(
+            PlayerStatsSnapshot snapshot,
+            string playerName)
         {
             if (_disposed ||
                 !_browser.IsBrowserInitialized ||
@@ -92,8 +94,11 @@ namespace Runtime.UI.Hud
                 snapshot,
                 JsonOptions);
 
+            string name = JsonSerializer.Serialize(
+                playerName);
+
             _browser.ExecuteScriptAsync(
-                $"window.updateHud?.({json});");
+                $"window.updateHud?.({json}, {name});");
         }
 
         private void OnPaint(

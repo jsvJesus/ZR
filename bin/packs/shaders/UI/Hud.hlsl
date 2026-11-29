@@ -28,7 +28,24 @@ VertexOutput VSMain(uint vertexId : SV_VertexID)
 
 float4 PSMain(VertexOutput input) : SV_TARGET
 {
+    float2 uv = input.TexCoord *
+        float2(1.0f, 64.0f / 220.0f);
+
     return HudTexture.Sample(
         HudSampler,
-        input.TexCoord);
+        uv);
+}
+
+float4 PSEffects(VertexOutput input) : SV_TARGET
+{
+    float2 uv = input.TexCoord *
+        float2(
+            192.0f / 400.0f,
+            64.0f / 220.0f);
+
+    uv.y += 64.0f / 220.0f;
+
+    return HudTexture.Sample(
+        HudSampler,
+        uv);
 }

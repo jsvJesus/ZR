@@ -18,6 +18,7 @@ namespace Runtime.UI.Hud
 
         private VertexShader _vertexShader = null!;
         private PixelShader _pixelShader = null!;
+        private PixelShader _effectsPixelShader = null!;
 
         private BlendState _blend = null!;
         private DepthStencilState _depth = null!;
@@ -73,6 +74,15 @@ namespace Runtime.UI.Hud
             _pixelShader = new PixelShader(
                 device,
                 pixel.Bytecode);
+
+            using var effectsPixel = compiler.Compile(
+                "UI/Hud.hlsl",
+                "PSEffects",
+                "ps_4_0");
+
+            _effectsPixelShader = new PixelShader(
+                device,
+                effectsPixel.Bytecode);
 
             _texture = new Texture2D(
                 device,
@@ -197,7 +207,8 @@ namespace Runtime.UI.Hud
             RenderTargetView target,
             int screenWidth,
             int screenHeight,
-            PlayerStatsSnapshot snapshot)
+            PlayerStatsSnapshot snapshot,
+            string playerName)
         {
             if (_disposed ||
                 screenWidth <= 24 ||
@@ -206,7 +217,9 @@ namespace Runtime.UI.Hud
                 return;
             }
 
-            _browser.Publish(snapshot);
+            _browser.Publish(
+                snapshot,
+                playerName);
 
             byte[]? pixels = _browser.TakeFrame();
 
@@ -225,16 +238,38 @@ namespace Runtime.UI.Hud
             float scale = Math.Min(
                 1f,
                 Math.Min(
-                    (screenWidth - 24f) / HudBrowser.Width,
-                    (screenHeight - 24f) / HudBrowser.Height));
+                    (screenWidth - 6f) / 400f,
+                    (screenHeight - 6f) / 128f));
 
-            int width = Math.Max(
+            int mainWidth = Math.Max(
                 1,
-                (int)(HudBrowser.Width * scale));
+                (int)(400f * scale));
 
-            int height = Math.Max(
+            int regionHeight = Math.Max(
                 1,
-                (int)(HudBrowser.Height * scale));
+                (int)(64f * scale));
+
+            int effectsWidth = Math.Max(
+                1,
+                (int)(192f * scale));
+
+            int effectsX = Math.Max(
+                3,
+                (int)(screenWidth * 0.675f));
+
+            effectsX = Math.Min(
+                effectsX,
+                screenWidth - effectsWidth - 3);
+
+            int effectsY = Math.Max(
+                0,
+                (int)(screenHeight * 0.001f));
+
+            if (effectsX < mainWidth + 3)
+            {
+                effectsX = 3;
+                effectsY = regionHeight + 3;
+            }
 
             context.ClearState();
 
@@ -249,19 +284,12 @@ namespace Runtime.UI.Hud
 
                 context.Rasterizer.State = _rasterizer;
 
-                context.Rasterizer.SetViewport(
-                    12,
-                    12,
-                    width,
-                    height);
-
                 context.InputAssembler.InputLayout = null;
 
                 context.InputAssembler.PrimitiveTopology =
                     PrimitiveTopology.TriangleList;
 
                 context.VertexShader.Set(_vertexShader);
-                context.PixelShader.Set(_pixelShader);
 
                 context.PixelShader.SetShaderResource(
                     0,
@@ -270,6 +298,25 @@ namespace Runtime.UI.Hud
                 context.PixelShader.SetSampler(
                     0,
                     _sampler);
+
+                context.Rasterizer.SetViewport(
+                    3,
+                    3,
+                    mainWidth,
+                    regionHeight);
+
+                context.PixelShader.Set(_pixelShader);
+
+                context.Draw(3, 0);
+
+                context.Rasterizer.SetViewport(
+                    effectsX,
+                    effectsY,
+                    effectsWidth,
+                    regionHeight);
+
+                context.PixelShader.Set(
+                    _effectsPixelShader);
 
                 context.Draw(3, 0);
             }
@@ -295,6 +342,7 @@ namespace Runtime.UI.Hud
             _depth?.Dispose();
             _blend?.Dispose();
 
+            _effectsPixelShader?.Dispose();
             _pixelShader?.Dispose();
             _vertexShader?.Dispose();
 

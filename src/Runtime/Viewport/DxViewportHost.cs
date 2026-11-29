@@ -70,6 +70,7 @@ namespace Runtime.Viewport
         public bool ShowGrid { get; set; } = true;
         public bool ShowSelectedCollision { get; set; }
         public bool IsGameClient { get; set; }
+        public string PlayerName { get; set; } = "ZSV JESUS";
 
         public bool IsRendererReady =>
             _renderer != null &&
@@ -311,7 +312,8 @@ namespace Runtime.Viewport
                             !IsCharacterEditing &&
                             !IsPlayInspecting
                                 ? _playerStats?.Snapshot
-                                : null);
+                                : null,
+                            PlayerName);
 
                         _renderer.Render(
                             IsPlaying ? ActivePlayCamera : _camera,

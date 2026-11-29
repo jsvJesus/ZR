@@ -10,10 +10,20 @@ namespace Runtime.Viewport
 
         private PlayerStatsSnapshot? _hudSnapshot;
 
+        private string _hudPlayerName = "ZSV JESUS";
+
         public void SetHudSnapshot(
-            PlayerStatsSnapshot? snapshot)
+            PlayerStatsSnapshot? snapshot,
+            string playerName)
         {
+            if (snapshot == null &&
+                _hudSnapshot != null)
+            {
+                DisposeHud();
+            }
+
             _hudSnapshot = snapshot;
+            _hudPlayerName = playerName;
         }
 
         private void RenderHud()
@@ -33,7 +43,8 @@ namespace Runtime.Viewport
                 _backBufferTarget,
                 _width,
                 _height,
-                snapshot);
+                snapshot,
+                _hudPlayerName);
         }
 
         private void DisposeHud()

@@ -98,3 +98,4 @@ appsettings.*.local.json
 !/bin/packs/ui/**/*.css
 !/bin/packs/ui/**/*.js
 !/bin/packs/ui/**/*.json
+!/bin/packs/ui/**/*.png

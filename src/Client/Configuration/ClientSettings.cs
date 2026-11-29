@@ -8,7 +8,7 @@ namespace Client.Configuration
 
         public string PlayerSpawn { get; init; } = "ClientSpawn";
 
-        public string PlayerName { get; init; } = "TestPlayer";
+        public string PlayerName { get; init; } = "ZSV JESUS";
 
         public int WindowWidth { get; init; } = 1600;
 
