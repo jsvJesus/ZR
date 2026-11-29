@@ -4,6 +4,7 @@
 /bin/packs/**
 !/bin/packs/.gitkeep
 !/bin/packs/shaders/
+!/sdk/tools/
 !/bin/packs/shaders/**/
 !/bin/packs/shaders/**/*.hlsl
 **/obj/
