@@ -1,5 +1,5 @@
 {
-  "TimeOfDay": 15.00901,
+  "TimeOfDay": 15.048622,
   "RunTimeOfDay": true,
   "SecondsPerGameHour": 3600,
   "SunAzimuth": 106.206894,
@@ -16,7 +16,7 @@
   "AoIntensity": 0.32950193,
   "AoRadius": 5,
   "AoQuality": 3,
-  "TaaEnabled": true,
+  "TaaEnabled": false,
   "TaaFeedback": 0.96,
   "TaaJitterStrength": 0.06896552,
   "ShadowsEnabled": true,

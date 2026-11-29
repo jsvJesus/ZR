@@ -17,7 +17,19 @@
     position: absolute;
     inset: 0;
 
-    mask-image: url("assets/compass/mask_compass.png");
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 13%,
+        rgba(0, 0, 0, 0.6) 22%,
+        rgba(0, 0, 0, 0.86) 33%,
+        black 50%,
+        rgba(0, 0, 0, 0.86) 67%,
+        rgba(0, 0, 0, 0.6) 78%,
+        rgba(0, 0, 0, 0.3) 87%,
+        transparent 100%
+    );
+
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
     mask-mode: alpha;
