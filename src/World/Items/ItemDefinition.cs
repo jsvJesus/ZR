@@ -21,6 +21,8 @@ namespace ZoneReborn.World.Items
 
         public string Name { get; }
 
+        public string ShortName { get; }
+
         public string Description { get; }
 
         public double? Weight { get; }
@@ -87,7 +89,8 @@ namespace ZoneReborn.World.Items
             int typeId,
             ItemClass itemClass,
             Dictionary<object, object?> source,
-            ItemOverride? itemOverride)
+            ItemOverride? itemOverride,
+            ItemLocalization localization)
         {
             TypeId = typeId;
             Class = itemClass;
@@ -97,21 +100,28 @@ namespace ZoneReborn.World.Items
 
             ScriptName = ReadText("_script_name_");
 
-            Name = FirstText(
+            string localizedName = FirstText(
                 itemOverride?.Name,
+                localization.GetName(TypeId),
                 ReadText("nameRU"),
                 ReadText("nameEN"),
                 ScriptName.Replace('_', ' '),
                 $"Item {TypeId}");
 
-            Name = Name.Split(
+            string[] names = localizedName.Split(
                 '|',
                 StringSplitOptions.TrimEntries |
-                StringSplitOptions.RemoveEmptyEntries)
-                .FirstOrDefault() ?? Name;
+                StringSplitOptions.RemoveEmptyEntries);
+
+            ShortName = names.FirstOrDefault() ?? localizedName;
+
+            Name = names.Length > 1
+                ? names[1]
+                : ShortName;
 
             Description = FirstText(
                 itemOverride?.Description,
+                localization.GetDescription(TypeId),
                 ReadText("descriptionRU"),
                 ReadText("descriptionEN"));
 

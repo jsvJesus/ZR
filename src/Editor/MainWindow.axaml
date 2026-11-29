@@ -52,6 +52,7 @@
                 <MenuItem Header="Погода" Click="Weather_Click" />
               </MenuItem>
               <MenuItem x:Name="CharacterEditorMenu" Header="Персонаж" Click="CharacterEditor_Click" />
+              <MenuItem x:Name="ItemEditorMenu" Header="Предметы" Click="ItemEditor_Click" />
             </MenuItem>
           </Menu>
           <TextBlock Grid.Column="2" Text="WORLD EDITOR" Classes="eyebrow" VerticalAlignment="Center" />

@@ -5,7 +5,7 @@ using ZoneReborn.World.Textures.Dds;
 namespace Runtime.Viewport.Scene;
 
 /// <summary>Supplies filtering levels for source DDS files exported without mipmaps.</summary>
-internal static class SceneTextureMips
+public static class SceneTextureMips
 {
     public static DdsImage Complete(DdsImage image, CancellationToken token)
     {
@@ -40,6 +40,28 @@ internal static class SceneTextureMips
             pixels = next; width = nextWidth; height = nextHeight;
         }
         return new(image.Width, image.Height, DdsPixelFormat.Rgba8, mips);
+    }
+
+    public static byte[] DecodeTopLevel(
+        DdsImage image,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(image);
+
+        if (image.MipLevels.Count == 0)
+        {
+            throw new InvalidDataException(
+                "DDS image contains no mip levels.");
+        }
+
+        DdsMipLevel mip = image.MipLevels[0];
+
+        return image.Format == DdsPixelFormat.Rgba8
+            ? mip.Data
+            : Decode(
+                mip,
+                image.Format,
+                cancellationToken);
     }
 
     private static byte[] Decode(DdsMipLevel mip, DdsPixelFormat format, CancellationToken token)

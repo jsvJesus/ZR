@@ -1,0 +1,27 @@
+using Avalonia.Interactivity;
+using Editor.Items;
+
+namespace Editor
+{
+    public sealed partial class MainWindow
+    {
+        private async void ItemEditor_Click(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            if (!CanSwitchWorkspace ||
+                Viewport.IsPlaying)
+            {
+                StatusText.Text =
+                    "Завершите Play Mode перед открытием Item Editor.";
+
+                return;
+            }
+
+            var window = new ItemEditorWindow(
+                _workspace.Assets);
+
+            await window.ShowDialog(this);
+        }
+    }
+}

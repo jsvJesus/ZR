@@ -107,3 +107,7 @@ appsettings.*.local.json
 # Game configuration
 !/bin/packs/config/
 !/bin/packs/config/**/*.json
+
+# Item Database configuration
+!/bin/packs/items/
+!/bin/packs/items/overrides.json

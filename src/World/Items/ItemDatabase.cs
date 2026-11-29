@@ -109,6 +109,11 @@ namespace ZoneReborn.World.Items
 
             var warnings = new List<string>();
 
+            ItemLocalization localization = ItemLocalization.Read(
+                assets,
+                warnings,
+                cancellationToken);
+
             foreach (ItemClass itemClass in Classes)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -160,7 +165,8 @@ namespace ZoneReborn.World.Items
                         typeId,
                         itemClass,
                         data,
-                        itemOverride);
+                        itemOverride,
+                        localization);
 
                     if (!items.TryAdd(typeId, definition))
                     {
@@ -260,7 +266,75 @@ namespace ZoneReborn.World.Items
                 .Select(item => item.Source);
         }
 
-        private static Dictionary<int, ItemOverride> ReadOverrides(
+        public static ItemDatabase ReadForEditor(
+            AssetPaths assets,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(assets);
+
+            return Load(assets, cancellationToken);
+        }
+
+        public static void SaveOverride(
+            string directory,
+            int typeId,
+            ItemOverride itemOverride)
+        {
+            ArgumentNullException.ThrowIfNull(itemOverride);
+
+            if (typeId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(typeId));
+            }
+
+            if (itemOverride.MaxStack is < 1)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(itemOverride.MaxStack));
+            }
+
+            Directory.CreateDirectory(directory);
+
+            Dictionary<int, ItemOverride> overrides =
+                ReadOverrides(directory);
+
+            overrides[typeId] = itemOverride;
+
+            string path = Path.Combine(
+                directory,
+                "overrides.json");
+
+            string temporaryPath = path + ".tmp";
+
+            string json = JsonSerializer.Serialize(
+                overrides,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    DefaultIgnoreCondition =
+                        System.Text.Json.Serialization
+                            .JsonIgnoreCondition.WhenWritingNull
+                });
+
+            try
+            {
+                File.WriteAllText(temporaryPath, json);
+
+                File.Move(
+                    temporaryPath,
+                    path,
+                    overwrite: true);
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath))
+                {
+                    File.Delete(temporaryPath);
+                }
+            }
+        }
+
+        public static Dictionary<int, ItemOverride> ReadOverrides(
             string directory)
         {
             string path = Path.Combine(
