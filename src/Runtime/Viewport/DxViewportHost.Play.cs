@@ -4,6 +4,7 @@ using ZoneReborn.World.Characters.Locomotion;
 using ZoneReborn.World.Terrain;
 using ZoneReborn.World.Actors;
 using ZoneReborn.World.Characters.Stats;
+using ZoneReborn.World.Items;
 using Runtime.Gameplay.Player;
 
 namespace Runtime.Viewport;
@@ -86,20 +87,29 @@ public sealed partial class DxViewportHost
                     "Назначена некорректная точка появления персонажа.");
             }
 
-            if (spawn == null &&
-                _characterCatalog == null &&
-                OutfitStore?.Exists(assets) == true)
-            {
+            var characterCatalog =
                 await LoadCharacterCatalogAsync(
                     assets,
                     cancellation.Token);
-            }
 
             cancellation.Token.ThrowIfCancellationRequested();
 
-            var parts = spawn != null || _characterOutfit == null
-                ? null
-                : _characterCatalog?.Compose(_characterOutfit);
+            CharacterOutfit initialOutfit = spawn != null
+                ? characterCatalog.DefaultOutfit
+                : _characterOutfit ??
+                  characterCatalog.DefaultOutfit;
+
+            var parts = characterCatalog.Compose(
+                initialOutfit);
+
+            ItemDatabase itemDatabase =
+                await Task.Run(
+                    () => ItemDatabase.Read(
+                        assets,
+                        cancellation.Token),
+                    cancellation.Token);
+
+            cancellation.Token.ThrowIfCancellationRequested();
 
             var saved = _savedCamera;
 
@@ -213,6 +223,13 @@ public sealed partial class DxViewportHost
                         "ui",
                         "player-stats.json")));
 
+            if (!IsCharacterEditing)
+            {
+                InitializeInventory(
+                    itemDatabase,
+                    initialOutfit);
+            }
+
             _sprintExhausted = false;
 
             PublishCharacterWeaponState();
@@ -291,6 +308,8 @@ public sealed partial class DxViewportHost
 
         _surface = null;
         _player = null;
+
+        ReleaseInventory();
 
         _playerStats = null;
         _sprintExhausted = false;
