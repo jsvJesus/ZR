@@ -303,7 +303,8 @@ namespace Runtime.UI.Inventory
                 PlayerInventory,
                 InventoryCommand,
                 Task<InventoryCommandResult>> execute,
-            CharacterAsset? characterAsset)
+            CharacterAsset? characterAsset,
+            InventoryUsageView usage)
         {
             if (_disposed ||
                 screenWidth < 1 ||
@@ -311,6 +312,8 @@ namespace Runtime.UI.Inventory
             {
                 return;
             }
+
+            _browser.PublishUsage(usage);
 
             _browser.ProcessCommands(
                 inventory,
@@ -590,6 +593,26 @@ namespace Runtime.UI.Inventory
         public bool TakeCloseRequest()
         {
             return _browser.TakeCloseRequest();
+        }
+
+        public void CloseWindow()
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _browser.SetCommandInputEnabled(false);
+
+            _browser.CancelInteraction();
+
+            _browser.SetPreviewAvailable(false);
+
+            _characterPreview?.Dispose();
+
+            _characterPreview = null;
+
+            _failedPreviewAsset = null;
         }
 
         public void Dispose()

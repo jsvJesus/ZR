@@ -414,6 +414,12 @@ function showTooltip(item, event) {
         `Количество: ${item.quantity}`
     ];
 
+    if (item.canUse && item.useTime != null) {
+        properties.push(
+            `Время применения: ${Number(item.useTime).toFixed(1)} сек.`
+        );
+    }
+
     if (item.unitWeight !== null &&
         item.unitWeight !== undefined) {
         properties.push(

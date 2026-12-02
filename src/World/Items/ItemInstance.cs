@@ -140,6 +140,33 @@ namespace ZoneReborn.World.Items
             };
         }
 
+        public ItemInstance? ConsumeOne()
+        {
+            if (UsesRemaining is <= 0)
+            {
+                throw new InvalidOperationException(
+                    "Предмет полностью израсходован.");
+            }
+
+            if (UsesRemaining is > 1)
+            {
+                if (Quantity != 1)
+                {
+                    throw new InvalidOperationException(
+                        "Сначала необходимо разделить упаковки.");
+                }
+
+                return ConsumeUse();
+            }
+
+            return Quantity > 1
+                ? this with
+                {
+                    Quantity = Quantity - 1
+                }
+                : null;
+        }
+
         public bool CanStackWith(
             ItemDatabase database,
             ItemInstance other)

@@ -33,6 +33,7 @@ public sealed partial class DxViewportHost
     {
         if (_characterChange != null ||
             IsEquipmentChanging ||
+            IsUsingItem ||
             _player?.Weapon.Definition == null)
         {
             return;

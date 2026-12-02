@@ -2,6 +2,7 @@ using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Items.Usage;
 
 namespace Runtime.Viewport
 {
@@ -64,6 +65,14 @@ namespace Runtime.Viewport
                     null).ActiveWeapon?.InstanceId;
 
             _inventory = inventory;
+
+            if (_assets != null)
+            {
+                SeedItemUsageTest(
+                    inventory,
+                    database,
+                    _assets);
+            }
 
             _inventory.Changed +=
                 OnInventoryChanged;
@@ -276,6 +285,83 @@ namespace Runtime.Viewport
             }
         }
 
+        private void SeedItemUsageTest(
+            PlayerInventory inventory,
+            ItemDatabase database,
+            AssetPaths assets)
+        {
+            string marker = Path.Combine(
+                assets.Root,
+                "config",
+                "item-use-test.enabled");
+
+            if (!File.Exists(marker) ||
+                _playerStats == null)
+            {
+                return;
+            }
+
+            int[] testItems =
+            [
+                400,
+                476,
+                475,
+                410017,
+                810201,
+                410076
+            ];
+
+            for (int index = 0;
+                 index < testItems.Length;
+                 index++)
+            {
+                int typeId = testItems[index];
+
+                if (!database.TryGet(
+                        typeId,
+                        out ItemDefinition? definition) ||
+                    definition == null ||
+                    !definition.IsSpawnable ||
+                    ItemUseDefinition.Read(definition) == null)
+                {
+                    continue;
+                }
+
+                ItemInstance? item = inventory.Backpack
+                    .FirstOrDefault(value =>
+                        value.TypeId == typeId &&
+                        inventory.CanConsume(value));
+
+                if (item == null)
+                {
+                    if (!inventory.TryCreate(typeId))
+                    {
+                        continue;
+                    }
+
+                    item = inventory.Backpack.Last();
+                }
+
+                inventory.TryAssignQuickSlot(
+                    index,
+                    item.InstanceId);
+            }
+
+            _playerStats.ApplyDamage(
+                _playerStats.MaxHitPoints * 0.5f);
+
+            _playerStats.ConsumeStamina(
+                _playerStats.MaxStamina * 0.5f);
+
+            _playerStats.ConsumeSatiety(0.65f);
+
+            _playerStats.ConsumeHydration(0.65f);
+
+            _playerStats.SetBleedingStacks(4);
+
+            _playerStats.SetRadiationStacks(20);
+        }
+
         private void OnInventoryChanged()
         {
             if (_inventory != null &&
@@ -291,6 +377,7 @@ namespace Runtime.Viewport
         private void ReleaseInventory()
         {
             ReleaseInventoryWindow();
+            ReleaseItemUsage();
             _activeInventoryWeaponId = null;
 
             if (_inventory == null)

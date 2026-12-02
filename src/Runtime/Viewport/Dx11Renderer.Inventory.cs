@@ -10,12 +10,18 @@ namespace Runtime.Viewport
 
         private PlayerInventory? _inventoryUiState;
 
-        private string _inventoryPlayerName =
-            string.Empty;
+        private string _inventoryPlayerName = string.Empty;
 
         private float _inventoryMaxWeight;
 
-        internal Func< PlayerInventory, InventoryCommand, Task<InventoryCommandResult>>? InventoryCommandExecutor { get; set; }
+        internal InventoryUsageView InventoryUsage { get; set; } =
+            new(false, false, string.Empty, 0, string.Empty);
+
+        internal Func<
+            PlayerInventory,
+            InventoryCommand,
+            Task<InventoryCommandResult>>?
+            InventoryCommandExecutor { get; set; }
 
         public void SetInventorySnapshot(
             PlayerInventory? inventory,
@@ -23,7 +29,9 @@ namespace Runtime.Viewport
             float maxWeight)
         {
             _inventoryUiState = inventory;
+
             _inventoryPlayerName = playerName;
+
             _inventoryMaxWeight = maxWeight;
         }
 
@@ -36,10 +44,9 @@ namespace Runtime.Viewport
                 return;
             }
 
-            _inventoryUi ??=
-                new HtmlInventoryRenderer(
-                    _device,
-                    AssetPaths.FromApplication());
+            _inventoryUi ??= new HtmlInventoryRenderer(
+                _device,
+                AssetPaths.FromApplication());
 
             _inventoryUi.Render(
                 _context,
@@ -50,7 +57,10 @@ namespace Runtime.Viewport
                 _inventoryPlayerName,
                 _inventoryMaxWeight,
                 InventoryCommandExecutor,
-                _character?.Asset);
+                InventoryUsage.Open
+                    ? _character?.Asset
+                    : null,
+                InventoryUsage);
         }
 
         public void SendInventoryMouse(
@@ -60,7 +70,8 @@ namespace Runtime.Viewport
             int wheelDelta,
             int buttons)
         {
-            if (_inventoryUiState == null)
+            if (_inventoryUiState == null ||
+                !InventoryUsage.Open)
             {
                 return;
             }
@@ -86,9 +97,28 @@ namespace Runtime.Viewport
                 ?? false;
         }
 
+        public void CloseInventoryWindow()
+        {
+            InventoryUsage = InventoryUsage with
+            {
+                Open = false
+            };
+
+            _inventoryUi?.CloseWindow();
+        }
+
         public void ClearInventory()
         {
             _inventoryUiState = null;
+
+            InventoryUsage = new InventoryUsageView(
+                false,
+                false,
+                string.Empty,
+                0,
+                string.Empty);
+
+            InventoryCommandExecutor = null;
 
             _inventoryUi?.Dispose();
 

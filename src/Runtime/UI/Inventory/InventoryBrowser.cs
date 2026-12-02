@@ -33,6 +33,10 @@ namespace Runtime.UI.Inventory
         private int _publishedPageVersion;
         private int _closeRequested;
 
+        private InventoryUsageView? _lastUsage;
+        private int _usagePageVersion = -1;
+        private int _commandInputEnabled;
+
         private readonly ConcurrentQueue<InventoryCommand> _commands = new();
         private Task<InventoryCommandResult>? _pendingCommand;
         private int _pendingRequestId;
@@ -43,6 +47,13 @@ namespace Runtime.UI.Inventory
         private bool _previewAvailable;
 
         private bool _disposed;
+
+        internal sealed record InventoryUsageView(
+            bool Open,
+            bool Active,
+            string Name,
+            int Progress,
+            string Notice);
 
         public InventoryBrowser(AssetPaths assets)
         {
@@ -170,6 +181,10 @@ namespace Runtime.UI.Inventory
             }
 
             const string prefix = "inventory:";
+            if (Volatile.Read(ref _commandInputEnabled) == 0)
+            {
+                return;
+            }
 
             if (!message.StartsWith(
                     prefix,
@@ -341,6 +356,51 @@ namespace Runtime.UI.Inventory
                 0) != 0;
         }
 
+        public void SetCommandInputEnabled(bool enabled)
+        {
+            Volatile.Write(
+                ref _commandInputEnabled,
+                enabled ? 1 : 0);
+
+            if (!enabled)
+            {
+                _commands.Clear();
+            }
+        }
+
+        public void PublishUsage(
+            InventoryUsageView state)
+        {
+            SetCommandInputEnabled(state.Open);
+
+            int version = Volatile.Read(ref _pageVersion);
+
+            if (_disposed ||
+                version == 0 ||
+                !_browser.IsBrowserInitialized ||
+                !_browser.CanExecuteJavascriptInMainFrame)
+            {
+                return;
+            }
+
+            if (_usagePageVersion == version &&
+                _lastUsage == state)
+            {
+                return;
+            }
+
+            string json = JsonSerializer.Serialize(
+                state,
+                JsonOptions);
+
+            _browser.ExecuteScriptAsync(
+                $"window.updateInventoryUsage?.({json});");
+
+            _usagePageVersion = version;
+
+            _lastUsage = state;
+        }
+
         public void Publish(
             PlayerInventory inventory,
             string playerName,
@@ -468,7 +528,9 @@ namespace Runtime.UI.Inventory
                 _textures.Get(definition.IconPath),
                 definition.MaxStack,
                 definition.IsEnabled,
-                allowedSlots);
+                allowedSlots,
+                inventory.CanConsume(item),
+                definition.UseTime);
         }
 
         public void MouseMove(
@@ -603,7 +665,9 @@ namespace Runtime.UI.Inventory
             string? Icon,
             int MaxStack,
             bool IsEnabled,
-            int[] AllowedSlots);
+            int[] AllowedSlots,
+            bool CanUse,
+            double? UseTime);
     }
 
     internal static class InventoryItemViewExtensions

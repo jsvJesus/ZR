@@ -239,7 +239,13 @@ namespace Runtime.Viewport
             try
             {
                 if (IsPlaying) UpdatePlayMouseCapture();
-                if (IsPlaying) UpdatePlayer(deltaTime);
+
+                if (IsPlaying)
+                {
+                    UpdateItemUsage(deltaTime);
+                    UpdatePlayer(deltaTime);
+                }
+
                 if (IsPlayInspecting) _inspectionCamera.Move(
                     IsPressed(KeyW),
                     IsPressed(KeyS),
@@ -389,6 +395,14 @@ namespace Runtime.Viewport
             nint wParam,
             nint lParam)
         {
+            if (HandleItemUsageInput(
+                    message,
+                    wParam,
+                    lParam))
+            {
+                return nint.Zero;
+            }
+
             if (HandleInventoryInput(
                     window,
                     message,

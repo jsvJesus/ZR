@@ -60,7 +60,7 @@ namespace Runtime.Viewport
 
                 ReleaseInventoryPointer();
 
-                _renderer?.ClearInventory();
+                _renderer?.CloseInventoryWindow();
 
                 if (_windowHandle != nint.Zero)
                 {
@@ -87,15 +87,23 @@ namespace Runtime.Viewport
             UpdateEquipmentChange();
 
             _renderer.InventoryCommandExecutor =
-                ExecuteInventoryCommand;
+                (inventory, command) =>
+                    ExecuteInventoryCommand(
+                        inventory,
+                        command);
+
+            bool available =
+                IsPlaying &&
+                !IsStarting &&
+                !IsCharacterEditing &&
+                !IsPlayInspecting;
+
+            _renderer.InventoryUsage =
+                ReadItemUsageView();
 
             _renderer.SetInventorySnapshot(
-                _inventoryOpen
-                    ? _inventory
-                    : null,
-
+                available ? _inventory : null,
                 PlayerName,
-
                 _playerStats?.MaxWeight ?? 0f);
         }
 

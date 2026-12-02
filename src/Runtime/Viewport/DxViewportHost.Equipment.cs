@@ -32,6 +32,8 @@ namespace Runtime.Viewport
 
         private sealed class PendingEquipmentChange
         {
+            public bool AllowClosedInventory { get; init; }
+
             public required PlayerInventory Inventory
             {
                 get;
@@ -195,14 +197,15 @@ namespace Runtime.Viewport
         private Task<InventoryCommandResult>
             ExecuteInventoryCommand(
                 PlayerInventory inventory,
-                InventoryCommand command)
+                InventoryCommand command,
+                bool fromQuickSlot = false)
         {
             if (!ReferenceEquals(
                     _inventory,
                     inventory) ||
 
                 !IsPlaying ||
-                !IsInventoryOpen ||
+                (!IsInventoryOpen && !fromQuickSlot) ||
                 IsCharacterEditing ||
                 IsPlayInspecting ||
 
@@ -224,6 +227,37 @@ namespace Runtime.Viewport
                         command,
                         false,
                         "Выполняется смена экипировки."));
+            }
+
+            if (IsUsingItem)
+            {
+                return Task.FromResult(
+                    EquipmentResult(
+                        inventory,
+                        command,
+                        false,
+                        "Сначала завершите использование предмета."));
+            }
+
+            if (command.Action == "use")
+            {
+                bool success = false;
+
+                string error = "Инвентарь изменился.";
+
+                if (command.Revision == inventory.Revision)
+                {
+                    success = TryBeginItemUse(
+                        command.SourceId,
+                        out error);
+                }
+
+                return Task.FromResult(
+                    EquipmentResult(
+                        inventory,
+                        command,
+                        success,
+                        error));
             }
 
             if (command.Action is not (
@@ -402,7 +436,9 @@ namespace Runtime.Viewport
                 PreserveWeapon = preserveWeapon,
 
                 WeaponWasRequested =
-                    player.Weapon.RequestedHeld
+                    player.Weapon.RequestedHeld,
+
+                AllowClosedInventory = fromQuickSlot
             };
 
             _pendingEquipmentChange = pending;
@@ -421,7 +457,7 @@ namespace Runtime.Viewport
             }
 
             if (!IsPlaying ||
-                !IsInventoryOpen ||
+                (!IsInventoryOpen && !pending.AllowClosedInventory) ||
                 IsCharacterEditing ||
                 IsPlayInspecting ||
                 _playerStats?.IsAlive != true ||

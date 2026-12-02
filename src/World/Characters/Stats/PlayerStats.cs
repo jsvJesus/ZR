@@ -26,6 +26,7 @@ namespace ZoneReborn.World.Characters.Stats
 
         public StatModifier HealthRegenerationModifier { get; } = new();
         public StatModifier StaminaRegenerationModifier { get; } = new();
+        public PlayerConsumableEffects ConsumableEffects { get; } = new();
 
         public bool IsAlive => HitPoints > 0f;
 
@@ -52,8 +53,10 @@ namespace ZoneReborn.World.Characters.Stats
             Stamina >= _settings.JumpStaminaUsage;
 
         public float HitPointsRegeneration =>
-            HealthRegenerationModifier.Evaluate(
-                _settings.HitPointsRegeneration);
+            EvaluateModifiers(
+                _settings.HitPointsRegeneration,
+                HealthRegenerationModifier,
+                ConsumableEffects.HealthRegeneration);
 
         public float StaminaRegeneration
         {
@@ -71,7 +74,10 @@ namespace ZoneReborn.World.Characters.Stats
                     value -= _settings.ThirstRegenerationPenalty;
                 }
 
-                return StaminaRegenerationModifier.Evaluate(value);
+                return EvaluateModifiers(
+                    value,
+                    StaminaRegenerationModifier,
+                    ConsumableEffects.StaminaRegeneration);
             }
         }
 
@@ -123,6 +129,7 @@ namespace ZoneReborn.World.Characters.Stats
 
             HealthRegenerationModifier.Clear();
             StaminaRegenerationModifier.Clear();
+            ConsumableEffects.Clear();
 
             _regenerationElapsed = 0f;
         }
@@ -144,6 +151,10 @@ namespace ZoneReborn.World.Characters.Stats
                 _settings.SatietyDrainPerSecond * deltaTime,
                 0f,
                 1f);
+
+            ConsumableEffects.Update(
+                this,
+                deltaTime);
 
             Hydration = Math.Clamp(
                 Hydration -
@@ -294,6 +305,39 @@ namespace ZoneReborn.World.Characters.Stats
         public void SetIntoxicationStacks(int stacks)
         {
             IntoxicationStacks = Math.Max(0, stacks);
+        }
+
+        private static float EvaluateModifiers(
+            float baseValue,
+            StatModifier first,
+            StatModifier second)
+        {
+            return (baseValue + first.Before + second.Before) *
+                   first.Multiplier *
+                   second.Multiplier *
+                   (1f + (first.Percent + second.Percent) / 100f) +
+                   first.After +
+                   second.After;
+        }
+
+        public void ConsumeSatiety(float amount)
+        {
+            ValidateAmount(amount);
+
+            Satiety = Math.Clamp(
+                Satiety - amount,
+                0f,
+                1f);
+        }
+
+        public void ConsumeHydration(float amount)
+        {
+            ValidateAmount(amount);
+
+            Hydration = Math.Clamp(
+                Hydration - amount,
+                0f,
+                1f);
         }
 
         private static void ValidateAmount(float amount)

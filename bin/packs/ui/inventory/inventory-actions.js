@@ -514,6 +514,17 @@
     }
 
     function handleDefaultAction(source) {
+        if (source.item.canUse &&
+            (source.container === "backpack" ||
+                source.container === "quick")) {
+            sendCommand(
+                "use",
+                source.id
+            );
+
+            return;
+        }
+
         if (source.container === "backpack" &&
             source.item.allowedSlots.length > 0) {
             sendCommand(
@@ -827,6 +838,18 @@
         const item = source.item;
 
         addMenuTitle(item.name);
+
+        if (item.canUse &&
+            (source.container === "backpack" ||
+                source.container === "quick")) {
+            addMenuButton(
+                "Использовать",
+                () => sendCommand(
+                    "use",
+                    source.id
+                )
+            );
+        }
 
         if (source.container === "backpack") {
             if (item.allowedSlots.length > 0) {

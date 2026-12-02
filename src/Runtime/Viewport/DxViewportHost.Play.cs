@@ -444,9 +444,17 @@ public sealed partial class DxViewportHost
             _fireHeld
         );
 
-        if (IsInventoryOpen)
+        if (IsInventoryOpen || IsItemMovementBlocked)
         {
             input = default;
+        }
+        else if (IsUsingItem)
+        {
+            input = input with
+            {
+                Sprint = false,
+                JumpPressed = false
+            };
         }
 
         AnimState previousState = _player.State;
