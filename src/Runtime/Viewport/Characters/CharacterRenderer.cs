@@ -64,13 +64,14 @@ internal sealed partial class CharacterRenderer : IDisposable
         DeviceContext context,
         AssetPaths assets,
         CharacterAsset asset,
-        CharacterLocomotion locomotion)
+        CharacterLocomotion locomotion,
+        CharacterPose? preparedPose = null)
         : this(
             device,
             context,
             assets,
             asset,
-            locomotion.Animator.Pose,
+            preparedPose ?? locomotion.Animator.Pose,
             locomotion)
     {
     }

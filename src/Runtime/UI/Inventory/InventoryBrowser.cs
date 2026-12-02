@@ -34,6 +34,9 @@ namespace Runtime.UI.Inventory
         private int _closeRequested;
 
         private readonly ConcurrentQueue<InventoryCommand> _commands = new();
+        private Task<InventoryCommandResult>? _pendingCommand;
+        private int _pendingRequestId;
+
 
         private bool _disposed;
 
@@ -153,7 +156,11 @@ namespace Runtime.UI.Inventory
         }
 
         public void ProcessCommands(
-            PlayerInventory inventory)
+            PlayerInventory inventory,
+            Func<
+                PlayerInventory,
+                InventoryCommand,
+                Task<InventoryCommandResult>> execute)
         {
             if (_disposed ||
                 !_browser.IsBrowserInitialized ||
@@ -162,27 +169,65 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            for (int i = 0;
-                 i < 16 && _commands.TryDequeue(
-                     out InventoryCommand? command);
-                 i++)
+            if (_pendingCommand == null &&
+                _commands.TryDequeue(
+                    out InventoryCommand? command))
             {
-                InventoryCommandResult result =
-                    InventoryCommandHandler.Execute(
+                _pendingRequestId =
+                    command.RequestId;
+
+                try
+                {
+                    _pendingCommand = execute(
                         inventory,
                         command);
-
-                string json = JsonSerializer.Serialize(
-                    result,
-                    JsonOptions);
-
-                _browser.ExecuteScriptAsync(
-                    $"window.inventoryCommandResult?.({json});");
-
-                if (!result.Ok)
-                {
-                    _lastRevision = -1;
                 }
+                catch (Exception exception)
+                {
+                    _pendingCommand = Task.FromResult(
+                        new InventoryCommandResult(
+                            command.RequestId,
+                            false,
+                            inventory.Revision,
+                            exception.Message));
+                }
+            }
+
+            if (_pendingCommand is not
+                { IsCompleted: true } completed)
+            {
+                return;
+            }
+
+            _pendingCommand = null;
+
+            InventoryCommandResult result;
+
+            try
+            {
+                result = completed
+                    .GetAwaiter()
+                    .GetResult();
+            }
+            catch (Exception exception)
+            {
+                result = new InventoryCommandResult(
+                    _pendingRequestId,
+                    false,
+                    inventory.Revision,
+                    exception.Message);
+            }
+
+            string json = JsonSerializer.Serialize(
+                result,
+                JsonOptions);
+
+            _browser.ExecuteScriptAsync(
+                $"window.inventoryCommandResult?.({json});");
+
+            if (!result.Ok)
+            {
+                _lastRevision = -1;
             }
         }
 

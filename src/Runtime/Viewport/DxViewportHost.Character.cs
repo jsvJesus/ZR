@@ -28,10 +28,18 @@ public sealed partial class DxViewportHost
     public CharacterWeaponState? CurrentCharacterWeaponState => _player?.Weapon is { Definition: not null } weapon ? weapon.State : null;
     public bool CharacterWeaponRequestedHeld => _player?.Weapon.RequestedHeld == true;
 
-    public void SetCharacterWeaponInHands(bool held)
+    public void SetCharacterWeaponInHands(
+        bool held)
     {
-        if (_characterChange != null || _player?.Weapon.Definition == null) return;
+        if (_characterChange != null ||
+            IsEquipmentChanging ||
+            _player?.Weapon.Definition == null)
+        {
+            return;
+        }
+
         _player.Weapon.Request(held);
+
         CharacterWeaponChanged?.Invoke();
     }
 
@@ -75,6 +83,12 @@ public sealed partial class DxViewportHost
 
     public async Task EnterCharacterEditorAsync(AssetPaths assets, CancellationToken token)
     {
+        if (IsPlaying && _inventory != null)
+        {
+            throw new InvalidOperationException(
+                "Сначала завершите игровой Play Mode.");
+        }
+
         if (IsCharacterEditing && IsPlaying) return;
         if (IsStarting) throw new InvalidOperationException("Дождитесь завершения загрузки Play.");
         if (!HasLoadedLevel) throw new InvalidOperationException("Сначала откройте уровень.");

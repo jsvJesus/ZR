@@ -4,7 +4,7 @@ using ZoneReborn.World.Items;
 
 namespace ZoneReborn.World.Characters;
 
-public sealed class CharacterEquipmentCatalog
+public sealed partial class CharacterEquipmentCatalog
 {
     private static readonly int[] NudeTypes = [11010, 11020, 11025, 11030, 11035];
     private static readonly IReadOnlyDictionary<string, string> NoTints =

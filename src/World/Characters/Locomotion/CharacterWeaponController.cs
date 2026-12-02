@@ -8,6 +8,8 @@ public enum CharacterWeaponState { Holstered, EquippingIn, EquippingOut, Held, H
 public sealed class CharacterWeaponController
 {
     private readonly LocomotionLibrary _library;
+    private readonly string _holsterNode;
+    public string HolsterNode => _holsterNode;
     private const float CombatStanceDuration = 10f;
     private float _combatStanceRemaining;
     private float _time;
@@ -43,12 +45,28 @@ public sealed class CharacterWeaponController
         _ => 0
     };
 
-    public CharacterWeaponController(CharacterWeaponDefinition? definition, LocomotionLibrary library)
+    public CharacterWeaponController(
+        CharacterWeaponDefinition? definition,
+        LocomotionLibrary library,
+        string? holsterNode = null)
     {
         Definition = definition;
+
         _library = library;
-        Profile = definition?.ResolveProfile("bored", "idle");
-        RightCarryWeight = Profile?.ToAttachWeapon == "Right" ? 1f : 0f;
+
+        _holsterNode =
+            holsterNode ??
+            definition?.HolsterNode ??
+            "weaponback";
+
+        Profile = definition?.ResolveProfile(
+            "bored",
+            "idle");
+
+        RightCarryWeight =
+            Profile?.ToAttachWeapon == "Right"
+                ? 1f
+                : 0f;
     }
 
     public void Request(bool held) => _requestedHeld = Definition != null && held;
@@ -223,6 +241,6 @@ public sealed class CharacterWeaponController
         if (!IsChanging) { Overlay = null; return; }
         string verb = State is CharacterWeaponState.EquippingIn or CharacterWeaponState.EquippingOut ? "equipweapon" : "unEquipweapon";
         string phase = State is CharacterWeaponState.EquippingIn or CharacterWeaponState.HolsteringIn ? "in" : "out";
-        Overlay = _library.Actions[$"{verb}_{Definition!.HolsterNode}_{phase}"];
+        Overlay = _library.Actions[$"{verb}_{_holsterNode}_{phase}"];
     }
 }

@@ -20,7 +20,7 @@ public sealed partial class CharacterLocomotion
     private float _cameraBaseY;
 
     public CharacterAnimator Animator { get; }
-    public CharacterWeaponController Weapon { get; }
+    public CharacterWeaponController Weapon { get; private set; }
     public Vector3 Position { get; private set; }
     public float Yaw { get; private set; }
     public AnimState State { get; private set; } = AnimState.Idle;
@@ -74,7 +74,10 @@ public sealed partial class CharacterLocomotion
         _cameraBaseY = position.Y;
 
         Animator = new CharacterAnimator(asset);
-        Weapon = new CharacterWeaponController(asset.Weapon, _library);
+        Weapon = new CharacterWeaponController(
+            asset.Weapon,
+            _library,
+            asset.WeaponHolsterNode);
         Animator.Pose.Weapon = Weapon;
     }
 

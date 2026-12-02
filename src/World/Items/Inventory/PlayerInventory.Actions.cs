@@ -225,6 +225,119 @@ namespace ZoneReborn.World.Items.Inventory
             return true;
         }
 
+        private PlayerInventory? _equipmentPreviewOwner;
+
+        public PlayerInventory CreateEquipmentPreview()
+        {
+            var preview = new PlayerInventory(
+                _database,
+                MaxSlots)
+            {
+                Revision = Revision,
+
+                _equipmentPreviewOwner = this
+            };
+
+            foreach (var pair in _items)
+            {
+                preview._items.Add(
+                    pair.Key,
+                    pair.Value);
+            }
+
+            preview._backpack.AddRange(
+                _backpack);
+
+            foreach (var pair in _equipment)
+            {
+                preview._equipment.Add(
+                    pair.Key,
+                    pair.Value);
+            }
+
+            Array.Copy(
+                _quickSlots,
+                preview._quickSlots,
+                _quickSlots.Length);
+
+            return preview;
+        }
+
+        public bool CanCommitEquipmentPreview(
+            PlayerInventory preview,
+            long expectedRevision)
+        {
+            ArgumentNullException.ThrowIfNull(preview);
+
+            if (!ReferenceEquals(
+                    preview._equipmentPreviewOwner,
+                    this) ||
+
+                !ReferenceEquals(
+                    preview._database,
+                    _database) ||
+
+                Revision != expectedRevision ||
+
+                preview.Revision < expectedRevision ||
+
+                preview.MaxSlots != MaxSlots ||
+
+                preview._items.Count != _items.Count)
+            {
+                return false;
+            }
+
+            foreach (var pair in _items)
+            {
+                if (!preview._items.TryGetValue(
+                        pair.Key,
+                        out ItemInstance? item) ||
+                    item != pair.Value)
+                {
+                    return false;
+                }
+            }
+
+            return preview._quickSlots.SequenceEqual(
+                _quickSlots);
+        }
+
+        public bool TryCommitEquipmentPreview(
+            PlayerInventory preview,
+            long expectedRevision)
+        {
+            if (!CanCommitEquipmentPreview(
+                    preview,
+                    expectedRevision))
+            {
+                return false;
+            }
+
+            if (preview.Revision == expectedRevision)
+            {
+                return true;
+            }
+
+            _backpack.Clear();
+
+            _backpack.AddRange(
+                preview._backpack);
+
+            _equipment.Clear();
+
+            foreach (var pair in preview._equipment)
+            {
+                _equipment.Add(
+                    pair.Key,
+                    pair.Value);
+            }
+
+            NotifyChanged();
+
+            return true;
+        }
+
         public static bool IsVisibleEquipmentSlot(
             EquipmentSlot slot)
         {

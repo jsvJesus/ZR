@@ -323,10 +323,22 @@ namespace Runtime.Viewport
             return _terrain != null && _terrain.PickSurface(origin, direction, out position, includeHoles, maximumDistance);
         }
 
-        public void SetCharacter(AssetPaths assets, CharacterAsset asset, CharacterLocomotion locomotion)
+        public void SetCharacter(
+            AssetPaths assets,
+            CharacterAsset asset,
+            CharacterLocomotion locomotion,
+            CharacterPose? preparedPose = null)
         {
-            var character = new CharacterRenderer(_device, _context, assets, asset, locomotion);
+            var character = new CharacterRenderer(
+                _device,
+                _context,
+                assets,
+                asset,
+                locomotion,
+                preparedPose);
+
             ClearCharacter();
+
             _character = character;
         }
 

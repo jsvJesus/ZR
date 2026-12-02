@@ -76,7 +76,7 @@
                     "Нет ответа от игровой системы."
                 );
             }
-        }, 5000);
+        }, 25000);
 
         hideTooltip();
         closeMenu();
@@ -850,6 +850,15 @@
         }
 
         if (source.container === "equipment") {
+			if (item.itemClass === "Weapon") {
+				addMenuButton(
+					"Выбрать оружие",
+					() => sendCommand(
+						"selectWeapon",
+						source.id
+					)
+				);
+			}
             addMenuButton(
                 "Снять",
                 () => sendCommand(

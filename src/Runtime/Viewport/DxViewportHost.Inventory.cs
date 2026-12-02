@@ -44,7 +44,24 @@ namespace Runtime.Viewport
                     inventory,
                     database,
                     _assets);
+
+                if (_characterCatalog != null)
+                {
+                    SeedAdditionalEquipment(
+                        inventory,
+                        database,
+                        _characterCatalog,
+                        _assets);
+                }
             }
+
+            _inventory = inventory;
+
+            _activeInventoryWeaponId =
+                ReadInventoryAppearance(
+                    inventory,
+                    null,
+                    null).ActiveWeapon?.InstanceId;
 
             _inventory = inventory;
 
@@ -174,6 +191,91 @@ namespace Runtime.Viewport
             }
         }
 
+        private static void SeedAdditionalEquipment(
+            PlayerInventory inventory,
+            ItemDatabase database,
+            CharacterEquipmentCatalog catalog,
+            AssetPaths assets)
+        {
+            string marker = Path.Combine(
+                assets.Root,
+                "config",
+                "inventory-test.enabled");
+
+            if (!File.Exists(marker))
+            {
+                return;
+            }
+
+            EquipmentSlot[] slots =
+            [
+                EquipmentSlot.Helmet,
+                EquipmentSlot.Jacket,
+                EquipmentSlot.Pants,
+                EquipmentSlot.Gloves,
+                EquipmentSlot.Shoes,
+                EquipmentSlot.Armor,
+                EquipmentSlot.Backpack,
+                EquipmentSlot.PrimaryWeapon,
+                EquipmentSlot.SecondaryPrimaryWeapon,
+                EquipmentSlot.SecondaryWeapon
+            ];
+
+            var existing = inventory.Backpack
+                .Concat(inventory.Equipment.Values)
+
+                .Select(item => item.TypeId)
+
+                .ToHashSet();
+
+            foreach (EquipmentSlot slot in slots)
+            {
+                ItemDefinition? definition =
+                    catalog.Items
+
+                        .Select(item =>
+                            database.Get(item.TypeId))
+
+                        .Where(item =>
+                            item.IsSpawnable &&
+
+                            item.IsEnabled &&
+
+                            !item.IsProtected &&
+
+                            !existing.Contains(
+                                item.TypeId) &&
+
+                            item.Weight is > 0 &&
+
+                            EquipmentRules.CanEquip(
+                                item,
+                                slot) &&
+
+                            !string.IsNullOrWhiteSpace(
+                                item.IconPath) &&
+
+                            File.Exists(
+                                item.ResolveIconPath(assets)))
+
+                        .OrderBy(item => item.TypeId)
+
+                        .FirstOrDefault();
+
+                if (definition == null)
+                {
+                    continue;
+                }
+
+                if (inventory.TryCreate(
+                        definition.TypeId))
+                {
+                    existing.Add(
+                        definition.TypeId);
+                }
+            }
+        }
+
         private void OnInventoryChanged()
         {
             if (_inventory != null &&
@@ -189,6 +291,7 @@ namespace Runtime.Viewport
         private void ReleaseInventory()
         {
             ReleaseInventoryWindow();
+            _activeInventoryWeaponId = null;
 
             if (_inventory == null)
             {

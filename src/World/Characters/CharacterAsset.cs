@@ -53,6 +53,7 @@ public sealed record CharacterAsset(
     public LocomotionLibrary? Locomotion { get; init; }
     public CharacterRig? AvatarRig { get; init; }
     public CharacterWeaponDefinition? Weapon { get; init; }
+    public string? WeaponHolsterNode { get; init; }
 }
 
 [StructLayout(LayoutKind.Sequential)]

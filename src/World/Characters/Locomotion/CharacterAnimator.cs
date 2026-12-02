@@ -10,7 +10,7 @@ public sealed class CharacterAnimator
     private float _baseTime;
     private bool _loop;
     private float BlendWeight => Math.Clamp(_blendTime / _blendDuration, 0, 1);
-    public CharacterPose Pose { get; }
+    public CharacterPose Pose { get; private set; }
     public CharacterAction Current { get; private set; }
     public float Frame => Current.Clip.IsStatic ? Current.Clip.FirstFrame
         : Current.Clip.FirstFrame + (_loop ? _time % Current.Clip.Duration : Math.Min(_time, Current.Clip.Duration)) * Current.Clip.FrameRate * Current.Clip.Direction;
@@ -140,5 +140,59 @@ public sealed class CharacterAnimator
         if (interval < 0.0001f) return phase;
         float targetInterval = Cycle(CuePhase(next, targetFollowing) - CuePhase(next, target));
         return Cycle(CuePhase(next, target) + distance / interval * targetInterval);
+    }
+
+    internal CharacterPose PrepareAppearancePose(
+        CharacterAsset asset,
+        CharacterWeaponController weapon)
+    {
+        ArgumentNullException.ThrowIfNull(asset);
+        ArgumentNullException.ThrowIfNull(weapon);
+
+        var previous = Pose;
+
+        var pose = new CharacterPose(asset)
+        {
+            Weapon = weapon,
+
+            AimPitch = previous.AimPitch,
+
+            TorsoRoll = previous.TorsoRoll,
+
+            LookYaw = previous.LookYaw,
+
+            LookPitch = previous.LookPitch,
+
+            FirstPersonWeight =
+                previous.FirstPersonWeight,
+
+            FirstPersonAimBlend =
+                previous.FirstPersonAimBlend,
+
+            ViewAimTarget =
+                previous.ViewAimTarget
+        };
+
+        pose.AdvanceWeaponLayers(1f);
+
+        pose.Apply(
+            Current,
+            Frame,
+            1f,
+            FeetYaw,
+            TorsoYaw,
+            _baseTime);
+
+        return pose;
+    }
+
+    internal void CommitAppearancePose(
+        CharacterPose pose)
+    {
+        ArgumentNullException.ThrowIfNull(pose);
+
+        Pose = pose;
+
+        _blendTime = _blendDuration;
     }
 }

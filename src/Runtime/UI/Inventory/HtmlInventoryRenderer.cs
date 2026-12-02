@@ -214,7 +214,8 @@ namespace Runtime.UI.Inventory
             int screenHeight,
             PlayerInventory inventory,
             string playerName,
-            float maxWeight)
+            float maxWeight,
+            Func< PlayerInventory, InventoryCommand, Task<InventoryCommandResult>> execute)
         {
             if (_disposed ||
                 screenWidth < 1 ||
@@ -223,7 +224,7 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            _browser.ProcessCommands(inventory);
+            _browser.ProcessCommands( inventory, execute);
 
             _browser.Publish(
                 inventory,

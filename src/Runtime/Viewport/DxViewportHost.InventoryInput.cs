@@ -56,6 +56,8 @@ namespace Runtime.Viewport
             }
             else
             {
+                CancelEquipmentChange();
+
                 ReleaseInventoryPointer();
 
                 _renderer?.ClearInventory();
@@ -82,11 +84,18 @@ namespace Runtime.Viewport
                 SetInventoryOpen(false);
             }
 
+            UpdateEquipmentChange();
+
+            _renderer.InventoryCommandExecutor =
+                ExecuteInventoryCommand;
+
             _renderer.SetInventorySnapshot(
                 _inventoryOpen
                     ? _inventory
                     : null,
+
                 PlayerName,
+
                 _playerStats?.MaxWeight ?? 0f);
         }
 
@@ -109,8 +118,8 @@ namespace Runtime.Viewport
             _inventoryOpen = false;
             _inventoryEscapeHeld = false;
 
+            CancelEquipmentChange();
             ReleaseInventoryPointer();
-
             _renderer?.ClearInventory();
 
             if (wasOpen)

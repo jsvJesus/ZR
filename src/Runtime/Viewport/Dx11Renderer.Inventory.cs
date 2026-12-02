@@ -15,6 +15,8 @@ namespace Runtime.Viewport
 
         private float _inventoryMaxWeight;
 
+        internal Func< PlayerInventory, InventoryCommand, Task<InventoryCommandResult>>? InventoryCommandExecutor { get; set; }
+
         public void SetInventorySnapshot(
             PlayerInventory? inventory,
             string playerName,
@@ -28,7 +30,8 @@ namespace Runtime.Viewport
         private void RenderInventory()
         {
             if (_inventoryUiState == null ||
-                _backBufferTarget == null)
+                _backBufferTarget == null ||
+                InventoryCommandExecutor == null)
             {
                 return;
             }
@@ -45,7 +48,8 @@ namespace Runtime.Viewport
                 _height,
                 _inventoryUiState,
                 _inventoryPlayerName,
-                _inventoryMaxWeight);
+                _inventoryMaxWeight,
+                InventoryCommandExecutor);
         }
 
         public void SendInventoryMouse(

@@ -234,8 +234,32 @@ public static class CharacterLoader
         }
         cancellationToken.ThrowIfCancellationRequested();
         if (meshes.Count == 0) throw new InvalidDataException("The character selection has no visible geometry.");
-        return new(meshes.ToArray(), animation, frameRate) { AvatarRig = avatarRig,
-            Weapon = selections.Select(part => part.Weapon).FirstOrDefault(weapon => weapon != null) };
+
+        CharacterPartSelection? activeWeapon =
+            selections.FirstOrDefault(
+                part => part.Weapon != null);
+
+        string? holsterNode = null;
+
+        if (activeWeapon?.AttachmentNode is string attachmentNode &&
+            attachmentNode.StartsWith(
+                "HP_",
+                StringComparison.Ordinal))
+        {
+            holsterNode = attachmentNode[3..];
+        }
+
+        return new CharacterAsset(
+            meshes.ToArray(),
+            animation,
+            frameRate)
+        {
+            AvatarRig = avatarRig,
+
+            Weapon = activeWeapon?.Weapon,
+
+            WeaponHolsterNode = holsterNode
+        };
 
         CharacterSurfaceMaterial ReadSurface(PackedSection material)
         {
