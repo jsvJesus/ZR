@@ -1,0 +1,9 @@
+namespace Runtime.UI.Inventory
+{
+    internal sealed record InventoryUsageView(
+        bool Open,
+        bool Active,
+        string Name,
+        int Progress,
+        string Notice);
+}

@@ -48,13 +48,6 @@ namespace Runtime.UI.Inventory
 
         private bool _disposed;
 
-        internal sealed record InventoryUsageView(
-            bool Open,
-            bool Active,
-            string Name,
-            int Progress,
-            string Notice);
-
         public InventoryBrowser(AssetPaths assets)
         {
             _textures = new InventoryTextures(assets);
