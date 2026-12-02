@@ -1,0 +1,110 @@
+#character-preview {
+    position: absolute;
+    left: 155px;
+    top: 126px;
+    width: 266px;
+    height: 292px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#player-name {
+    position: absolute;
+    top: 294px;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    pointer-events: none;
+}
+
+#equipment-slots {
+    pointer-events: none;
+}
+
+#equipment-slots .slot {
+    pointer-events: auto;
+}
+
+.inventory-preview-ready #character-window {
+    isolation: isolate;
+
+    background: transparent;
+
+    --preview-cutout: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+
+        155px 126px,
+        421px 126px,
+        421px 418px,
+        155px 418px,
+        155px 126px,
+
+        0 0
+    );
+}
+
+.inventory-preview-ready #character-window::before {
+    z-index: -1;
+
+    clip-path: var(--preview-cutout);
+}
+
+.inventory-preview-ready #character-window::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    background: #111310;
+
+    clip-path: var(--preview-cutout);
+
+    pointer-events: none;
+}
+
+.inventory-preview-ready #character-background {
+    clip-path: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+
+        139px 75px,
+        405px 75px,
+        405px 445px,
+        139px 445px,
+        139px 75px,
+
+        0 0
+    );
+}
+
+.inventory-preview-ready #character-preview {
+    pointer-events: auto;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+}
+
+.inventory-preview-ready #character-preview.preview-rotating {
+    cursor: grabbing;
+}
+
+.inventory-dragging #character-preview {
+    pointer-events: none;
+}

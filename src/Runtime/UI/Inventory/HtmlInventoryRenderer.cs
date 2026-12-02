@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Diagnostics;
 using CefSharp;
 using Runtime.Rendering.Shaders;
 using SharpDX.Direct3D;
@@ -6,6 +7,7 @@ using SharpDX.Direct3D11;
 using SharpDX.DXGI;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Characters;
 using Device = SharpDX.Direct3D11.Device;
 
 namespace Runtime.UI.Inventory
@@ -13,6 +15,15 @@ namespace Runtime.UI.Inventory
     internal sealed class HtmlInventoryRenderer : IDisposable
     {
         private InventoryBrowser _browser = null!;
+
+        private readonly Device _device;
+        private readonly AssetPaths _assets;
+
+        private InventoryCharacterPreview? _characterPreview;
+
+        private CharacterAsset? _failedPreviewAsset;
+
+        private PixelShader _previewPixelShader = null!;
 
         private Texture2D _texture = null!;
         private ShaderResourceView _textureView = null!;
@@ -32,9 +43,14 @@ namespace Runtime.UI.Inventory
             Device device,
             AssetPaths assets)
         {
+            _device = device;
+            _assets = assets;
+
             try
             {
-                Initialize(device, assets);
+                Initialize(
+                    device,
+                    assets);
 
                 _browser =
                     new InventoryBrowser(assets);
@@ -70,6 +86,16 @@ namespace Runtime.UI.Inventory
             _pixelShader = new PixelShader(
                 device,
                 pixel.Bytecode);
+
+            using var previewPixel =
+                compiler.Compile(
+                    "UI/Inventory.hlsl",
+                    "PSPreview",
+                    "ps_4_0");
+
+            _previewPixelShader = new PixelShader(
+                device,
+                previewPixel.Bytecode);
 
             _texture = new Texture2D(
                 device,
@@ -207,6 +233,64 @@ namespace Runtime.UI.Inventory
             _hasFrame = true;
         }
 
+        private ShaderResourceView? PrepareCharacterPreview(
+            DeviceContext context,
+            CharacterAsset? asset)
+        {
+            if (asset == null)
+            {
+                _characterPreview?.Dispose();
+                _characterPreview = null;
+
+                _failedPreviewAsset = null;
+
+                return null;
+            }
+
+            if (ReferenceEquals(
+                    asset,
+                    _failedPreviewAsset))
+            {
+                return null;
+            }
+
+            try
+            {
+                _characterPreview ??=
+                    new InventoryCharacterPreview(
+                        _device,
+                        _assets);
+
+                var view =
+                    _browser.GetPreviewView();
+
+                ShaderResourceView texture =
+                    _characterPreview.Render(
+                        context,
+                        asset,
+                        view.Yaw,
+                        view.Zoom);
+
+                _failedPreviewAsset = null;
+
+                return texture;
+            }
+            catch (Exception exception)
+            {
+                Trace.WriteLine(
+                    $"Inventory character preview: {exception}");
+
+                context.ClearState();
+
+                _characterPreview?.Dispose();
+                _characterPreview = null;
+
+                _failedPreviewAsset = asset;
+
+                return null;
+            }
+        }
+
         public void Render(
             DeviceContext context,
             RenderTargetView target,
@@ -215,7 +299,11 @@ namespace Runtime.UI.Inventory
             PlayerInventory inventory,
             string playerName,
             float maxWeight,
-            Func< PlayerInventory, InventoryCommand, Task<InventoryCommandResult>> execute)
+            Func<
+                PlayerInventory,
+                InventoryCommand,
+                Task<InventoryCommandResult>> execute,
+            CharacterAsset? characterAsset)
         {
             if (_disposed ||
                 screenWidth < 1 ||
@@ -224,7 +312,9 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            _browser.ProcessCommands( inventory, execute);
+            _browser.ProcessCommands(
+                inventory,
+                execute);
 
             _browser.Publish(
                 inventory,
@@ -236,7 +326,9 @@ namespace Runtime.UI.Inventory
 
             if (pixels != null)
             {
-                Upload(context, pixels);
+                Upload(
+                    context,
+                    pixels);
             }
 
             if (!_hasFrame)
@@ -247,6 +339,14 @@ namespace Runtime.UI.Inventory
             var bounds = GetBounds(
                 screenWidth,
                 screenHeight);
+
+            ShaderResourceView? preview =
+                PrepareCharacterPreview(
+                    context,
+                    characterAsset);
+
+            _browser.SetPreviewAvailable(
+                preview != null);
 
             context.ClearState();
 
@@ -265,12 +365,6 @@ namespace Runtime.UI.Inventory
                 context.Rasterizer.State =
                     _rasterizer;
 
-                context.Rasterizer.SetViewport(
-                    bounds.X,
-                    bounds.Y,
-                    bounds.Width,
-                    bounds.Height);
-
                 context.InputAssembler.InputLayout =
                     null;
 
@@ -280,6 +374,66 @@ namespace Runtime.UI.Inventory
                 context.VertexShader.Set(
                     _vertexShader);
 
+                context.PixelShader.SetSampler(
+                    0,
+                    _sampler);
+
+                if (preview != null)
+                {
+                    float scaleX =
+                        bounds.Width /
+                        (float)InventoryBrowser.Width;
+
+                    float scaleY =
+                        bounds.Height /
+                        (float)InventoryBrowser.Height;
+
+                    float x =
+                        bounds.X +
+                        InventoryCharacterPreview.UiX *
+                        scaleX;
+
+                    float y =
+                        bounds.Y +
+                        InventoryCharacterPreview.UiY *
+                        scaleY;
+
+                    float width =
+                        InventoryCharacterPreview.UiWidth *
+                        scaleX;
+
+                    float height =
+                        InventoryCharacterPreview.UiHeight *
+                        scaleY;
+
+                    context.Rasterizer.SetViewport(
+                        x,
+                        y,
+                        width,
+                        height);
+
+                    context.PixelShader.Set(
+                        _previewPixelShader);
+
+                    context.PixelShader.SetShaderResource(
+                        0,
+                        preview);
+
+                    context.Draw(
+                        3,
+                        0);
+
+                    context.PixelShader.SetShaderResource(
+                        0,
+                        null);
+                }
+
+                context.Rasterizer.SetViewport(
+                    bounds.X,
+                    bounds.Y,
+                    bounds.Width,
+                    bounds.Height);
+
                 context.PixelShader.Set(
                     _pixelShader);
 
@@ -287,11 +441,9 @@ namespace Runtime.UI.Inventory
                     0,
                     _textureView);
 
-                context.PixelShader.SetSampler(
-                    0,
-                    _sampler);
-
-                context.Draw(3, 0);
+                context.Draw(
+                    3,
+                    0);
             }
             finally
             {
@@ -299,13 +451,9 @@ namespace Runtime.UI.Inventory
             }
         }
 
-        private static (
-            int X,
-            int Y,
-            int Width,
-            int Height) GetBounds(
-                int screenWidth,
-                int screenHeight)
+        private static (int X, int Y, int Width, int Height) GetBounds(
+            int screenWidth,
+            int screenHeight)
         {
             float scale = Math.Min(
                 screenWidth /
@@ -452,6 +600,13 @@ namespace Runtime.UI.Inventory
             }
 
             _disposed = true;
+
+            _characterPreview?.Dispose();
+            _characterPreview = null;
+
+            _failedPreviewAsset = null;
+
+            _previewPixelShader?.Dispose();
 
             _browser?.Dispose();
 

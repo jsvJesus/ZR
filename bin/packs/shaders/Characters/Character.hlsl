@@ -151,6 +151,47 @@ SurfaceOutput PSMain(PixelInput input)
     // the player's body because of scene collisions.
     color.a *= saturate(SurfaceOptions.z);
 
+    if (SurfaceOptions.w > 0.5f)
+    {
+        float3 normal = normalize(input.Normal);
+
+        float3 keyDirection = normalize(
+            float3(-0.45f, 0.75f, 0.65f));
+
+        float3 fillDirection = normalize(
+            float3(0.65f, 0.35f, 0.50f));
+
+        float3 rimDirection = normalize(
+            float3(0.15f, 0.60f, -0.80f));
+
+        float keyLight = saturate(
+            dot(normal, keyDirection));
+
+        float fillLight = saturate(
+            dot(normal, fillDirection));
+
+        float rimLight = saturate(
+            dot(normal, rimDirection));
+
+        float3 lighting =
+            float3(0.44f, 0.45f, 0.43f) +
+            keyLight * float3(0.66f, 0.63f, 0.58f) +
+            fillLight * float3(0.20f, 0.23f, 0.25f) +
+            rimLight * float3(0.16f, 0.18f, 0.15f);
+
+        color.rgb = saturate(
+            color.rgb * lighting);
+
+        if (SurfaceOptions.w < 1.5f)
+        {
+            color.a = 1.0f;
+        }
+
+        return MakeSurfaceOutput(
+            color,
+            float3(0.0f, 0.0f, 0.0f));
+    }
+
     float3 worldPosition =
         input.RelativeWorld + EnvironmentCamera.xyz;
 

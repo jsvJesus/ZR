@@ -49,7 +49,8 @@ namespace Runtime.Viewport
                 _inventoryUiState,
                 _inventoryPlayerName,
                 _inventoryMaxWeight,
-                InventoryCommandExecutor);
+                InventoryCommandExecutor,
+                _character?.Asset);
         }
 
         public void SendInventoryMouse(

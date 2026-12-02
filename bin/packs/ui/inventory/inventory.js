@@ -38,14 +38,14 @@ const equipmentSlots = [
     { id: 123, x: 434, y: 424, name: "Обувь", icon: "boots" },
     { id: 124, x: 502, y: 424, name: "Декор обуви", icon: "boots" },
 
-    { id: 125, x: 191, y: 220, name: "Разгрузка" },
-    { id: 126, x: 191, y: 288, name: "Броня", icon: "armor" },
-    { id: 127, x: 330, y: 152, name: "Рюкзак", icon: "backpack" },
-    { id: 133, x: 330, y: 220, name: "Пояс" },
+    { id: 125, x: 21, y: 356, name: "Разгрузка" },
+    { id: 126, x: 89, y: 356, name: "Броня", icon: "armor" },
+    { id: 127, x: 21, y: 424, name: "Рюкзак", icon: "backpack" },
+    { id: 133, x: 89, y: 424, name: "Пояс" },
 
-    { id: 50, x: 330, y: 288, name: "Основное оружие", icon: "primary" },
-    { id: 51, x: 331, y: 356, name: "Второе основное оружие", icon: "primary" },
-    { id: 52, x: 191, y: 356, name: "Дополнительное оружие", icon: "secondary" }
+    { id: 50, x: 190, y: 444, name: "Основное оружие", icon: "primary" },
+    { id: 51, x: 258, y: 444, name: "Второе основное оружие", icon: "primary" },
+    { id: 52, x: 326, y: 444, name: "Дополнительное оружие", icon: "secondary" }
 ];
 
 let textures = {};

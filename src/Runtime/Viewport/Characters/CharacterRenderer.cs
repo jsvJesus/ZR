@@ -323,7 +323,8 @@ internal sealed partial class CharacterRenderer : IDisposable
         Vector3 cameraPosition,
         float visibility,
         bool firstPerson,
-        RasterizerState? shadowRasterizer = null)
+        RasterizerState? shadowRasterizer = null,
+        bool preview = false)
     {
         if (visibility <= 0.001f)
         {
@@ -415,7 +416,7 @@ internal sealed partial class CharacterRenderer : IDisposable
                 surface.UsesAlpha ? 1f : 0f,
                 surface.AlphaCutoff,
                 visibility,
-                0f
+                preview ? (source.Alpha ? 2f : 1f) : 0f
             );
 
             _context.UpdateSubresource(ref constants, _constants);
@@ -470,7 +471,7 @@ internal sealed partial class CharacterRenderer : IDisposable
                 transparent ? _alpha : null
             );
 
-            if (shadowRasterizer == null)
+            if (shadowRasterizer == null && !preview)
             {
                 _velocityColorMeshes[i] = relativeViewProjection;
             }

@@ -37,6 +37,10 @@ namespace Runtime.UI.Inventory
         private Task<InventoryCommandResult>? _pendingCommand;
         private int _pendingRequestId;
 
+        private sealed record PreviewViewState( float Yaw, float Zoom);
+        private PreviewViewState _previewView = new(0f, 1f);
+        private int _previewPageVersion = -1;
+        private bool _previewAvailable;
 
         private bool _disposed;
 
@@ -117,6 +121,50 @@ namespace Runtime.UI.Inventory
                 Interlocked.Exchange(
                     ref _closeRequested,
                     1);
+
+                return;
+            }
+
+            const string previewPrefix =
+                "preview:";
+
+            if (message.StartsWith(
+                    previewPrefix,
+                    StringComparison.Ordinal))
+            {
+                if (message.Length > 256)
+                {
+                    return;
+                }
+
+                try
+                {
+                    PreviewViewState? view =
+                        JsonSerializer.Deserialize<PreviewViewState>(
+                            message[previewPrefix.Length..],
+                            JsonOptions);
+
+                    if (view != null &&
+                        float.IsFinite(view.Yaw) &&
+                        float.IsFinite(view.Zoom))
+                    {
+                        Interlocked.Exchange(
+                            ref _previewView,
+                            new PreviewViewState(
+                                MathF.IEEERemainder(
+                                    view.Yaw,
+                                    MathF.Tau),
+
+                                Math.Clamp(
+                                    view.Zoom,
+                                    0.75f,
+                                    1.65f)));
+                    }
+                }
+                catch (JsonException)
+                {
+                    // Некорректные параметры камеры игнорируются.
+                }
 
                 return;
             }
@@ -242,6 +290,48 @@ namespace Runtime.UI.Inventory
 
             _browser.ExecuteScriptAsync(
                 "window.cancelInventoryInteraction?.();");
+        }
+
+        public (float Yaw, float Zoom) GetPreviewView()
+        {
+            PreviewViewState view =
+                Volatile.Read(
+                    ref _previewView);
+
+            return (
+                view.Yaw,
+                view.Zoom);
+        }
+
+        public void SetPreviewAvailable(
+            bool available)
+        {
+            int version =
+                Volatile.Read(
+                    ref _pageVersion);
+
+            if (_disposed ||
+                version == 0 ||
+                !_browser.IsBrowserInitialized ||
+                !_browser.CanExecuteJavascriptInMainFrame)
+            {
+                return;
+            }
+
+            if (_previewPageVersion == version &&
+                _previewAvailable == available)
+            {
+                return;
+            }
+
+            _previewPageVersion = version;
+            _previewAvailable = available;
+
+            string value =
+                available ? "true" : "false";
+
+            _browser.ExecuteScriptAsync(
+                $"window.setInventoryPreviewAvailable?.({value});");
         }
 
         public bool TakeCloseRequest()
