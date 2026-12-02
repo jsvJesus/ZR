@@ -223,6 +223,8 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
+            _browser.ProcessCommands(inventory);
+
             _browser.Publish(
                 inventory,
                 playerName,
@@ -404,7 +406,8 @@ namespace Runtime.UI.Inventory
                 case 0x0202:
                 case 0x0204:
                 case 0x0205:
-                    if (!outside)
+                    if (!outside ||
+                        message is 0x0202 or 0x0205)
                     {
                         _browser.MouseClick(
                             localX,
@@ -428,6 +431,11 @@ namespace Runtime.UI.Inventory
 
                     break;
             }
+        }
+
+        public void CancelInteraction()
+        {
+            _browser.CancelInteraction();
         }
 
         public bool TakeCloseRequest()

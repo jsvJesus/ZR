@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using System.Collections.Concurrent;
 using CefSharp;
 using CefSharp.OffScreen;
 using ZoneReborn.World.Assets;
@@ -31,6 +32,8 @@ namespace Runtime.UI.Inventory
         private int _pageVersion;
         private int _publishedPageVersion;
         private int _closeRequested;
+
+        private readonly ConcurrentQueue<InventoryCommand> _commands = new();
 
         private bool _disposed;
 
@@ -100,13 +103,100 @@ namespace Runtime.UI.Inventory
             object? sender,
             JavascriptMessageReceivedEventArgs e)
         {
-            if (e.Message is string message &&
-                message == "close")
+            if (_disposed ||
+                e.Message is not string message)
+            {
+                return;
+            }
+
+            if (message == "close")
             {
                 Interlocked.Exchange(
                     ref _closeRequested,
                     1);
+
+                return;
             }
+
+            const string prefix = "inventory:";
+
+            if (!message.StartsWith(
+                    prefix,
+                    StringComparison.Ordinal) ||
+                message.Length > 2048 ||
+                _commands.Count >= 16)
+            {
+                return;
+            }
+
+            try
+            {
+                InventoryCommand? command =
+                    JsonSerializer.Deserialize<InventoryCommand>(
+                        message[prefix.Length..],
+                        JsonOptions);
+
+                if (command == null ||
+                    command.RequestId <= 0 ||
+                    command.SourceId == Guid.Empty ||
+                    string.IsNullOrWhiteSpace(command.Action))
+                {
+                    return;
+                }
+
+                _commands.Enqueue(command);
+            }
+            catch (JsonException)
+            {
+                // Некорректная команда не изменяет инвентарь.
+            }
+        }
+
+        public void ProcessCommands(
+            PlayerInventory inventory)
+        {
+            if (_disposed ||
+                !_browser.IsBrowserInitialized ||
+                !_browser.CanExecuteJavascriptInMainFrame)
+            {
+                return;
+            }
+
+            for (int i = 0;
+                 i < 16 && _commands.TryDequeue(
+                     out InventoryCommand? command);
+                 i++)
+            {
+                InventoryCommandResult result =
+                    InventoryCommandHandler.Execute(
+                        inventory,
+                        command);
+
+                string json = JsonSerializer.Serialize(
+                    result,
+                    JsonOptions);
+
+                _browser.ExecuteScriptAsync(
+                    $"window.inventoryCommandResult?.({json});");
+
+                if (!result.Ok)
+                {
+                    _lastRevision = -1;
+                }
+            }
+        }
+
+        public void CancelInteraction()
+        {
+            if (_disposed ||
+                !_browser.IsBrowserInitialized ||
+                !_browser.CanExecuteJavascriptInMainFrame)
+            {
+                return;
+            }
+
+            _browser.ExecuteScriptAsync(
+                "window.cancelInventoryInteraction?.();");
         }
 
         public bool TakeCloseRequest()
@@ -217,6 +307,19 @@ namespace Runtime.UI.Inventory
             ItemDefinition definition =
                 inventory.GetDefinition(item.TypeId);
 
+            int[] allowedSlots =
+                item.Quantity == 1 &&
+                definition.IsEnabled
+
+                    ? EquipmentRules
+                        .GetAllowedSlots(definition)
+                        .Where(
+                            PlayerInventory.IsVisibleEquipmentSlot)
+                        .Select(slot => (int)slot)
+                        .ToArray()
+
+                    : Array.Empty<int>();
+
             return new InventoryItemView(
                 item.InstanceId,
                 item.TypeId,
@@ -227,7 +330,10 @@ namespace Runtime.UI.Inventory
                 item.GetConditionPercentForView(definition),
                 item.UsesRemaining,
                 definition.Weight,
-                _textures.Get(definition.IconPath));
+                _textures.Get(definition.IconPath),
+                definition.MaxStack,
+                definition.IsEnabled,
+                allowedSlots);
         }
 
         public void MouseMove(
@@ -334,6 +440,7 @@ namespace Runtime.UI.Inventory
             }
 
             _disposed = true;
+            _commands.Clear();
 
             _browser.Paint -= OnPaint;
             _browser.FrameLoadEnd -= OnFrameLoadEnd;
@@ -358,7 +465,10 @@ namespace Runtime.UI.Inventory
             double? Condition,
             int? UsesRemaining,
             double? UnitWeight,
-            string? Icon);
+            string? Icon,
+            int MaxStack,
+            bool IsEnabled,
+            int[] AllowedSlots);
     }
 
     internal static class InventoryItemViewExtensions

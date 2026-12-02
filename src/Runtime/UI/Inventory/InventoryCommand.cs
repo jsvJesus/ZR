@@ -1,0 +1,225 @@
+using ZoneReborn.World.Items;
+using ZoneReborn.World.Items.Inventory;
+
+namespace Runtime.UI.Inventory
+{
+    internal sealed record InventoryCommand(
+        int RequestId,
+        long Revision,
+        string Action,
+        Guid SourceId,
+        Guid? TargetId,
+        int Slot,
+        int SourceSlot,
+        int Quantity,
+        bool Insert);
+
+    internal sealed record InventoryCommandResult(
+        int RequestId,
+        bool Ok,
+        long Revision,
+        string Message);
+
+    internal static class InventoryCommandHandler
+    {
+        public static InventoryCommandResult Execute(
+            PlayerInventory inventory,
+            InventoryCommand command)
+        {
+            if (command.Revision != inventory.Revision)
+            {
+                return Result(
+                    inventory,
+                    command,
+                    false,
+                    "Инвентарь изменился. Повторите действие.");
+            }
+
+            ItemInstance? item =
+                inventory.Find(command.SourceId);
+
+            if (item == null)
+            {
+                return Result(
+                    inventory,
+                    command,
+                    false,
+                    "Предмет не найден.");
+            }
+
+            bool success;
+
+            string error;
+
+            switch (command.Action)
+            {
+                case "move":
+                    success = inventory.TryMoveBackpack(
+                        item.InstanceId,
+                        command.TargetId,
+                        command.Insert);
+
+                    error =
+                        "Невозможно переместить предмет.";
+
+                    break;
+
+                case "equip":
+                    success = TryEquip(
+                        inventory,
+                        item,
+                        command.Slot);
+
+                    error =
+                        "Несовместимый слот или недостаточно места.";
+
+                    break;
+
+                case "autoEquip":
+                    success = inventory.TryAutoEquip(
+                        item.InstanceId);
+
+                    error =
+                        "Предмет нельзя экипировать.";
+
+                    break;
+
+                case "unequip":
+                    success = TryUnequip(
+                        inventory,
+                        item,
+                        command.Slot);
+
+                    error =
+                        "Невозможно снять предмет. Проверьте вместимость.";
+
+                    break;
+
+                case "split":
+                    success = inventory.TrySplit(
+                        item.InstanceId,
+                        command.Quantity,
+                        out _);
+
+                    error =
+                        "Невозможно разделить предмет.";
+
+                    break;
+
+                case "assignQuick":
+                    success = inventory.TryAssignQuickSlot(
+                        command.Slot,
+                        item.InstanceId);
+
+                    error =
+                        "Невозможно назначить быстрый слот.";
+
+                    break;
+
+                case "swapQuick":
+                    success =
+                        inventory.GetQuickSlot(
+                            command.SourceSlot)?.InstanceId ==
+                            item.InstanceId &&
+
+                        inventory.TrySwapQuickSlots(
+                            command.SourceSlot,
+                            command.Slot);
+
+                    error =
+                        "Невозможно переместить быстрый слот.";
+
+                    break;
+
+                case "clearQuick":
+                    success =
+                        inventory.GetQuickSlot(
+                            command.Slot)?.InstanceId ==
+                            item.InstanceId &&
+
+                        inventory.TryClearQuickSlot(
+                            command.Slot);
+
+                    error =
+                        "Невозможно очистить быстрый слот.";
+
+                    break;
+
+                default:
+                    success = false;
+
+                    error =
+                        "Неизвестная команда инвентаря.";
+
+                    break;
+            }
+
+            return Result(
+                inventory,
+                command,
+                success,
+                success ? string.Empty : error);
+        }
+
+        private static bool TryEquip(
+            PlayerInventory inventory,
+            ItemInstance item,
+            int slotId)
+        {
+            if (!Enum.IsDefined(
+                    typeof(EquipmentSlot),
+                    slotId))
+            {
+                return false;
+            }
+
+            var slot = (EquipmentSlot)slotId;
+
+            if (!PlayerInventory.IsVisibleEquipmentSlot(
+                    slot))
+            {
+                return false;
+            }
+
+            return inventory.TryMoveEquipment(
+                item.InstanceId,
+                slot);
+        }
+
+        private static bool TryUnequip(
+            PlayerInventory inventory,
+            ItemInstance item,
+            int slotId)
+        {
+            if (!Enum.IsDefined(
+                    typeof(EquipmentSlot),
+                    slotId))
+            {
+                return false;
+            }
+
+            var slot = (EquipmentSlot)slotId;
+
+            if (inventory.GetEquipped(slot)?.InstanceId !=
+                item.InstanceId)
+            {
+                return false;
+            }
+
+            return inventory.TryUnequip(slot);
+        }
+
+        private static InventoryCommandResult Result(
+            PlayerInventory inventory,
+            InventoryCommand command,
+            bool success,
+            string message)
+        {
+            return new InventoryCommandResult(
+                command.RequestId,
+                success,
+                inventory.Revision,
+                message);
+        }
+    }
+}

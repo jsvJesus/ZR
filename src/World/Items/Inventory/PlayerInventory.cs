@@ -1,6 +1,6 @@
 namespace ZoneReborn.World.Items.Inventory
 {
-    public sealed class PlayerInventory
+    public sealed partial class PlayerInventory
     {
         public const int QuickSlotCount = 9;
 
@@ -429,6 +429,21 @@ namespace ZoneReborn.World.Items.Inventory
             if (!definition.IsEnabled)
             {
                 return false;
+            }
+
+            if (definition.Class is
+                ItemClass.Weapon or
+                ItemClass.Cloth or
+                ItemClass.Gadget or
+                ItemClass.Part)
+            {
+                for (int i = 0; i < _quickSlots.Length; i++)
+                {
+                    if (_quickSlots[i] == instanceId)
+                    {
+                        _quickSlots[i] = null;
+                    }
+                }
             }
 
             _quickSlots[index] = instanceId;

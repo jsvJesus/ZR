@@ -70,6 +70,11 @@ namespace Runtime.Viewport
                 buttons);
         }
 
+        public void CancelInventoryInteraction()
+        {
+            _inventoryUi?.CancelInteraction();
+        }
+
         public bool TakeInventoryCloseRequest()
         {
             return _inventoryUi?.TakeCloseRequest()

@@ -7,8 +7,12 @@ namespace Runtime.Viewport
         private const int KeyInventory = 0x49;
         private const int KeyEscape = 0x1B;
 
+        private const uint WmInventoryDoubleClick =
+            0x0203;
+
         private bool _inventoryOpen;
         private bool _inventoryEscapeHeld;
+        private bool _inventoryPointerCaptured;
 
         public bool IsInventoryOpen =>
             _inventoryOpen;
@@ -52,10 +56,9 @@ namespace Runtime.Viewport
             }
             else
             {
-                _renderer?.SetInventorySnapshot(
-                    null,
-                    string.Empty,
-                    0f);
+                ReleaseInventoryPointer();
+
+                _renderer?.ClearInventory();
 
                 if (_windowHandle != nint.Zero)
                 {
@@ -87,6 +90,18 @@ namespace Runtime.Viewport
                 _playerStats?.MaxWeight ?? 0f);
         }
 
+        private void ReleaseInventoryPointer()
+        {
+            if (!_inventoryPointerCaptured)
+            {
+                return;
+            }
+
+            _inventoryPointerCaptured = false;
+
+            ReleaseCapture();
+        }
+
         private void ReleaseInventoryWindow()
         {
             bool wasOpen = _inventoryOpen;
@@ -94,12 +109,13 @@ namespace Runtime.Viewport
             _inventoryOpen = false;
             _inventoryEscapeHeld = false;
 
+            ReleaseInventoryPointer();
+
             _renderer?.ClearInventory();
 
             if (wasOpen)
             {
-                InventoryVisibilityChanged?.Invoke(
-                    false);
+                InventoryVisibilityChanged?.Invoke(false);
             }
         }
 
@@ -170,6 +186,11 @@ namespace Runtime.Viewport
                 return false;
             }
 
+            if (message == WmInventoryDoubleClick)
+            {
+                message = WmLeftDown;
+            }
+
             switch (message)
             {
                 case WmKeyDown:
@@ -188,8 +209,54 @@ namespace Runtime.Viewport
 
                     return true;
 
+                case WmKillFocus:
+                    ReleaseInventoryPointer();
+
+                    _renderer?.CancelInventoryInteraction();
+
+                    return false;
+
+                case WmCaptureChanged:
+                    if (_inventoryPointerCaptured)
+                    {
+                        _inventoryPointerCaptured = false;
+
+                        _renderer?.CancelInventoryInteraction();
+                    }
+
+                    return true;
+
                 case WmLeftDown:
+                    SetFocus(window);
+
+                    _inventoryPointerCaptured = true;
+
+                    SetCapture(window);
+
+                    ForwardInventoryMouse(
+                        window,
+                        message,
+                        wParam,
+                        lParam);
+
+                    return true;
+
                 case WmLeftUp:
+                    try
+                    {
+                        ForwardInventoryMouse(
+                            window,
+                            message,
+                            wParam,
+                            lParam);
+                    }
+                    finally
+                    {
+                        ReleaseInventoryPointer();
+                    }
+
+                    return true;
+
                 case WmRightDown:
                 case WmRightUp:
                 case WmMouseMove:
