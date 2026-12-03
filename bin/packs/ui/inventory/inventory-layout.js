@@ -5,10 +5,10 @@ const mainEquipmentLayout = [
         id: 105,
         name: "Шлем",
         icon: "helmet",
-        x: 18,
-        y: 46,
-        width: 86,
-        height: 108,
+        x: 44,
+        y: 41,
+        width: 60,
+        height: 86,
         modules: 3
     },
     {
@@ -16,90 +16,46 @@ const mainEquipmentLayout = [
         name: "Броня",
         icon: "armor",
         x: 334,
-        y: 46,
-        width: 86,
-        height: 108,
+        y: 41,
+        width: 60,
+        height: 86,
         modules: 3
     },
     {
         id: 121,
         name: "Перчатки",
         icon: "hands",
-        x: 18,
-        y: 188,
-        width: 86,
-        height: 78
+        x: 44,
+        y: 161,
+        width: 60,
+        height: 60
     },
     {
         id: 127,
         name: "Рюкзак",
         icon: "backpack",
         x: 334,
-        y: 188,
-        width: 86,
-        height: 78
+        y: 161,
+        width: 60,
+        height: 60
     },
     {
         id: 52,
         name: "Пистолет [3]",
         icon: "secondary",
-        x: 18,
-        y: 300,
-        width: 86,
-        height: 78
+        x: 44,
+        y: 281,
+        width: 60,
+        height: 60
     },
     {
         id: null,
         name: "Нож [B]",
+        icon: "melee",
         x: 334,
-        y: 300,
-        width: 86,
-        height: 78
-    },
-    {
-        id: 50,
-        name: "Основное оружие [1]",
-        icon: "primary",
-        x: 48,
-        y: 437,
-        width: 72,
-        height: 72
-    },
-    {
-        id: 51,
-        name: "Вторичное оружие [2]",
-        icon: "primary",
-        x: 135,
-        y: 437,
-        width: 72,
-        height: 72
-    },
-    {
-        id: 106,
-        name: "Лицо",
-        icon: "helmet",
-        x: 222,
-        y: 437,
-        width: 72,
-        height: 72
-    },
-    {
-        id: 108,
-        name: "Уши",
-        icon: "helmet",
-        x: 309,
-        y: 437,
-        width: 72,
-        height: 72
-    },
-    {
-        id: 107,
-        name: "Маска",
-        icon: "helmet",
-        x: 396,
-        y: 437,
-        width: 72,
-        height: 72
+        y: 281,
+        width: 60,
+        height: 60
     }
 ];
 

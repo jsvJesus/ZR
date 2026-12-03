@@ -321,15 +321,15 @@ body {
 #character-preview {
     position: absolute;
 
-    left: 122px;
-    top: 44px;
+    left: 119px;
+    top: 41px;
 
-    width: 194px;
-    height: 372px;
+    width: 200px;
+    height: 350px;
 
     z-index: 1;
 
-    outline: 1px solid #3f433b;
+    outline: 1px solid #42483c;
 }
 
 .inventory-preview-ready #character-window {
@@ -343,11 +343,11 @@ body {
         0 100%,
         0 0,
 
-        122px 44px,
-        316px 44px,
-        316px 416px,
-        122px 416px,
-        122px 44px,
+        119px 41px,
+        319px 41px,
+        319px 391px,
+        119px 391px,
+        119px 41px,
 
         0 0
     );
@@ -384,19 +384,9 @@ body {
 
 .gear-block {
     position: absolute;
-
-    background:
-        linear-gradient(
-            135deg,
-            #20241d,
-            #10130f
-        );
-
-    border: 1px solid #45493f;
-
-    box-shadow:
-        inset 0 0 0 1px #111410;
-
+    background: none;
+    border: 0;
+    box-shadow: none;
     pointer-events: auto;
 }
 
@@ -415,22 +405,25 @@ body {
 .gear-block .equipment-slot {
     position: absolute;
 
-    left: 4px;
-    right: 4px;
-    top: 18px;
-    bottom: 4px;
+    left: 50%;
+    right: auto;
+    top: 0;
+    bottom: auto;
 
-    width: auto;
-    height: auto;
+    width: var(--cell-size);
+    height: var(--cell-size);
+    transform: translateX(-50%);
 }
 
 .equipment-row {
     position: absolute;
     left: 50%;
-    top: 406px;
+    top: 402px;
+
     display: grid;
     grid-template-columns: repeat(5, var(--cell-size));
-    gap: 14px;
+    gap: 8px;
+
     transform: translateX(-50%);
 }
 
@@ -448,14 +441,14 @@ body {
 
 .gear-modules {
     position: absolute;
-    left: 4px;
-    right: 4px;
-    bottom: 4px;
-
+    left: 50%;
+    top: calc(var(--cell-size) + 8px);
+    width: var(--cell-size);
+    transform: translateX(-50%);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    height: 22px;
+    gap: 3px;
+    height: 18px;
 }
 
 .module-slot {
@@ -487,14 +480,14 @@ body {
 
 #quick-slots-title {
     position: absolute;
-    left: 18px;
-    right: 18px;
-    top: 530px;
+    left: 15px;
+    right: 15px;
+    top: 529px;
 
     height: 21px;
 
     text-align: center;
-    font-size: 13px;
+    font-size: 14px;
     color: #c4c7bb;
 
     border-top: 1px solid #454a3e;
@@ -506,15 +499,15 @@ body {
 }
 
 body.inventory-window-open #quick-slots {
-    left: 443px;
-    top: 614px;
+    left: 462px;
+    top: 601px;
     right: auto;
     bottom: auto;
 
-    width: 408px;
-    height: 60px;
+    width: 375px;
+    height: var(--cell-size);
 
-    gap: 4px;
+    gap: 3px;
 
     background: none;
     z-index: 5;
