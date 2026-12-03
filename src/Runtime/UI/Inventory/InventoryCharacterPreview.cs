@@ -74,6 +74,7 @@ namespace Runtime.UI.Inventory
 
         private float _lastYaw;
         private float _lastZoom = 1f;
+        private float _lastAspectRatio;
 
         private double _lastFrameTime =
             double.NegativeInfinity;
@@ -236,7 +237,8 @@ namespace Runtime.UI.Inventory
             DeviceContext context,
             CharacterAsset asset,
             float yaw,
-            float zoom)
+            float zoom,
+            float aspectRatio)
         {
             ObjectDisposedException.ThrowIf(
                 _disposed,
@@ -259,12 +261,17 @@ namespace Runtime.UI.Inventory
                     1.65f)
                 : 1f;
 
+            float aspect = float.IsFinite(aspectRatio) && aspectRatio > 0f
+                ? aspectRatio
+                : Width / (float)Height;
+
             double now =
                 _clock.Elapsed.TotalSeconds;
 
             bool viewChanged =
                 MathF.Abs(yaw - _lastYaw) > 0.0001f ||
-                MathF.Abs(zoom - _lastZoom) > 0.0001f;
+                MathF.Abs(zoom - _lastZoom) > 0.0001f ||
+                MathF.Abs(aspect - _lastAspectRatio) > 0.0001f;
 
             if (!_dirty &&
                 !viewChanged &&
@@ -283,9 +290,6 @@ namespace Runtime.UI.Inventory
 
             float halfHeight =
                 (_maximumY - _minimumY) * 0.5f;
-
-            float aspect =
-                Width / (float)Height;
 
             float tangentY =
                 MathF.Tan(
@@ -366,6 +370,7 @@ namespace Runtime.UI.Inventory
             _lastFrameTime = now;
             _lastYaw = yaw;
             _lastZoom = zoom;
+            _lastAspectRatio = aspect;
             _dirty = false;
 
             return _colorView;

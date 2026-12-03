@@ -92,9 +92,20 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
 }
 
 #game-menu {
-    top: 7px;
-    height: 42px;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 46px;
     padding: 5px;
+}
+
+#inventory-window {
+    left: 0;
+    width: 422px;
+}
+
+#profile-window {
+    width: 404px;
 }
 
 .menu-navigation {
@@ -154,8 +165,8 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
 .gold-icon {
     display: inline-block;
     flex-shrink: 0;
-    width: 24px;
-    height: 24px;
+    width: 16px;
+    height: 16px;
     border: 0;
     border-radius: 0;
     transform: none;
@@ -257,6 +268,26 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
     background: transparent;
 }
 
+.equipment-row .gear-caption {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    line-height: 13px;
+    text-align: center;
+    border: 0;
+}
+
+.equipment-row .gear-caption kbd {
+    position: absolute;
+    top: 34px;
+    left: 4px;
+    z-index: 6;
+    padding: 0;
+    min-width: 0;
+}
+
 .module-slot {
     border-color: #4c4c40;
     background: var(--ui-recess);
@@ -265,16 +296,6 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
 
 .module-slot img {
     filter: grayscale(1);
-}
-
-#extra-equipment summary {
-    color: #aaa48e;
-}
-
-#extra-equipment-slots {
-    border-color: #77715d;
-    background: var(--ui-surface);
-    box-shadow: 0 3px 12px #000c;
 }
 
 #quick-slots-title {
@@ -394,6 +415,10 @@ body.inventory-window-open .quick-slot-number {
 }
 
 #information-bar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30px;
     color: #aaa18d;
 }
 

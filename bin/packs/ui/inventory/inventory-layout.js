@@ -55,24 +55,32 @@ const mainEquipmentLayout = [
         y: 295,
         width: 100,
         height: 94
-    },
+    }
+];
+
+const lowerEquipmentLayout = [
     {
         id: 50,
         name: "Основное оружие [1]",
-        icon: "primary",
-        x: 15,
-        y: 401,
-        width: 406,
-        height: 56
+        icon: "primary"
     },
     {
         id: 51,
-        name: "Вторичное оружие [2]",
-        icon: "primary",
-        x: 15,
-        y: 462,
-        width: 406,
-        height: 56
+        name: "Доп. оружие [2]",
+        icon: "primary"
+    },
+    {
+        id: 107,
+        name: "Маска",
+        icon: "mask"
+    },
+    {
+        id: 108,
+        name: "Наушники"
+    },
+    {
+        id: 125,
+        name: "Разгрузка"
     }
 ];
 
@@ -105,17 +113,18 @@ function createEquipmentBlock(definition) {
         "gear-block"
     );
 
-    block.style.left = `${definition.x}px`;
-    block.style.top = `${definition.y}px`;
-    block.style.width = `${definition.width}px`;
-    block.style.height = `${definition.height}px`;
+    if (definition.x !== undefined) {
+        block.style.left = `${definition.x}px`;
+        block.style.top = `${definition.y}px`;
+        block.style.width = `${definition.width}px`;
+        block.style.height = `${definition.height}px`;
+    }
 
     const caption = createElement("div", "gear-caption");
     const binding = definition.name.match(/ \[([123B])\]$/);
     caption.textContent = definition.name.replace(/ \[[123B]\]$/, "");
     if (binding) {
         caption.appendChild(createElement("kbd", "", binding[1]));
-        block.dataset.weapon = binding[1];
     }
     block.appendChild(caption);
 
@@ -172,80 +181,6 @@ function createEquipmentBlock(definition) {
     return block;
 }
 
-function renderExtraEquipment() {
-    const panel =
-        document.getElementById("extra-equipment");
-
-    const container =
-        document.getElementById("extra-equipment-slots");
-
-    container.replaceChildren();
-
-    const mainIds = new Set(
-        mainEquipmentLayout
-            .filter(definition => definition.id !== null)
-            .map(definition => definition.id)
-    );
-
-    const availableIds = new Set();
-
-    Object.keys(
-        inventory.combatEquipment || {}
-    ).forEach(id => {
-        availableIds.add(Number(id));
-    });
-
-    inventory.backpack.forEach(item => {
-        if (item.wearableCategory !== "Equipment") {
-            return;
-        }
-
-        item.allowedSlots.forEach(id => {
-            availableIds.add(id);
-        });
-    });
-
-    const definitions = [
-        ...equipmentSlots,
-        ...additionalClothingSlots
-    ];
-
-    availableIds.forEach(id => {
-        if (mainIds.has(id) || id >= 1101) {
-            return;
-        }
-
-        const definition =
-            definitions.find(item => item.id === id) ||
-            {
-                id: id,
-                name: `Слот ${id}`
-            };
-
-        const slot = createElement(
-            "div",
-            "slot"
-        );
-
-        slot.dataset.container = "equipment";
-        slot.dataset.slotId = id;
-
-        const item =
-            inventory.combatEquipment?.[id];
-
-        if (item) {
-            renderItem(slot, item);
-        } else {
-            renderEmptySlot(slot, definition);
-        }
-
-        container.appendChild(slot);
-    });
-
-    panel.hidden =
-        container.children.length === 0;
-}
-
 renderEquipment = function () {
     elements.equipment.replaceChildren();
 
@@ -255,7 +190,11 @@ renderEquipment = function () {
         );
     });
 
-    renderExtraEquipment();
+    const row = createElement("div", "equipment-row");
+    lowerEquipmentLayout.forEach(definition => {
+        row.appendChild(createEquipmentBlock(definition));
+    });
+    elements.equipment.appendChild(row);
 };
 
 renderQuickSlots = function () {

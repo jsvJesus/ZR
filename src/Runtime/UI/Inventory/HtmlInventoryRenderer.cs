@@ -238,7 +238,8 @@ namespace Runtime.UI.Inventory
         private ShaderResourceView? PrepareCharacterPreview(
             DeviceContext context,
             CharacterAsset? asset,
-            bool customization)
+            bool customization,
+            float aspectRatio)
         {
             if (_customizationPreview != customization)
             {
@@ -281,7 +282,8 @@ namespace Runtime.UI.Inventory
                         context,
                         asset,
                         view.Yaw,
-                        view.Zoom);
+                        view.Zoom,
+                        aspectRatio);
 
                 _failedPreviewAsset = null;
 
@@ -358,7 +360,11 @@ namespace Runtime.UI.Inventory
 
             var bounds = GetBounds(
                 screenWidth,
-                screenHeight);
+                screenHeight,
+                usage.Open);
+
+            float scaleX = bounds.Width / (float)InventoryBrowser.Width;
+            float scaleY = bounds.Height / (float)InventoryBrowser.Height;
 
             bool customization =
                 usage.Open &&
@@ -368,11 +374,16 @@ namespace Runtime.UI.Inventory
                 InventoryCharacterPreview.GetUiBounds(
                     customization);
 
+            float previewAspectRatio =
+                previewBounds.Width * scaleX /
+                (previewBounds.Height * scaleY);
+
             ShaderResourceView? preview =
                 PrepareCharacterPreview(
                     context,
                     characterAsset,
-                    customization);
+                    customization,
+                    previewAspectRatio);
 
             _browser.SetPreviewAvailable(
                 preview != null);
@@ -409,14 +420,6 @@ namespace Runtime.UI.Inventory
 
                 if (preview != null)
                 {
-                    float scaleX =
-                        bounds.Width /
-                        (float)InventoryBrowser.Width;
-
-                    float scaleY =
-                        bounds.Height /
-                        (float)InventoryBrowser.Height;
-
                     float x =
                         bounds.X +
                         previewBounds.X *
@@ -482,8 +485,14 @@ namespace Runtime.UI.Inventory
 
         private static (int X, int Y, int Width, int Height) GetBounds(
             int screenWidth,
-            int screenHeight)
+            int screenHeight,
+            bool inventoryOpen)
         {
+            if (inventoryOpen)
+            {
+                return (0, 0, screenWidth, screenHeight);
+            }
+
             float scale = Math.Min(
                 screenWidth /
                 (float)InventoryBrowser.Width,
@@ -524,7 +533,8 @@ namespace Runtime.UI.Inventory
 
             var bounds = GetBounds(
                 screenWidth,
-                screenHeight);
+                screenHeight,
+                inventoryOpen: true);
 
             int localX = (int)Math.Floor(
                 (x - bounds.X) *

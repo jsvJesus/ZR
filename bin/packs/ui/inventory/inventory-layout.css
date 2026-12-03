@@ -4,7 +4,7 @@
     --accent: #dba54d;
     --border: #575449;
     --panel-color: #151815;
-    --cell-size: 52px;
+    --cell-size: 60px;
 }
 
 [hidden] {
@@ -237,14 +237,14 @@ body {
 }
 
 #inventory-grid {
-    grid-template-columns: repeat(6, 60px);
-    grid-auto-rows: 60px;
+    grid-template-columns: repeat(6, var(--cell-size));
+    grid-auto-rows: var(--cell-size);
     gap: 3px;
 }
 
 #inventory-grid .slot {
-    width: 60px;
-    height: 60px;
+    width: var(--cell-size);
+    height: var(--cell-size);
 }
 
 .slot {
@@ -414,17 +414,39 @@ body {
 .gear-block .equipment-slot {
     position: absolute;
 
-    left: 4px;
-    right: 4px;
+    left: 50%;
+    right: auto;
     top: 21px;
-    bottom: 4px;
+    bottom: auto;
 
-    width: auto;
-    height: auto;
+    width: var(--cell-size);
+    height: var(--cell-size);
+    transform: translateX(-50%);
 }
 
-.gear-block.has-modules .equipment-slot {
-    bottom: 39px;
+.equipment-row {
+    position: absolute;
+    left: 50%;
+    top: 406px;
+    display: grid;
+    grid-template-columns: repeat(5, var(--cell-size));
+    gap: 14px;
+    transform: translateX(-50%);
+}
+
+.equipment-row .gear-block {
+    position: relative;
+    width: var(--cell-size);
+    height: 94px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.equipment-row .equipment-slot {
+    left: 0;
+    top: 31px;
+    transform: none;
 }
 
 .gear-modules {
@@ -464,37 +486,6 @@ body {
     opacity: 0.6;
 }
 
-#extra-equipment {
-    position: absolute;
-    right: 10px;
-    top: 7px;
-
-    z-index: 8;
-    font-size: 11px;
-}
-
-#extra-equipment summary {
-    cursor: pointer;
-    color: #bcbfaf;
-}
-
-#extra-equipment-slots {
-    display: grid;
-    grid-template-columns: repeat(4, 64px);
-
-    padding: 8px;
-    gap: 5px;
-
-    background: #171a15;
-    border: 1px solid #777b6b;
-}
-
-#extra-equipment-slots .slot {
-    position: relative;
-    width: 64px;
-    height: 64px;
-}
-
 /* Быстрые слоты */
 
 #quick-slots-title {
@@ -518,13 +509,13 @@ body {
 }
 
 body.inventory-window-open #quick-slots {
-    left: 451px;
+    left: 462px;
     top: 601px;
     right: auto;
     bottom: auto;
 
-    width: 395px;
-    height: 65px;
+    width: 375px;
+    height: var(--cell-size);
 
     gap: 3px;
 
@@ -533,8 +524,8 @@ body.inventory-window-open #quick-slots {
 }
 
 body.inventory-window-open .quick-slot {
-    width: 63px;
-    height: 65px;
+    width: var(--cell-size);
+    height: var(--cell-size);
 
     background:
         linear-gradient(
@@ -547,7 +538,7 @@ body.inventory-window-open .quick-slot {
 
 body.inventory-window-open .quick-slot .item-icon {
     top: 12px;
-    height: 51px;
+    height: calc(var(--cell-size) - 12px);
 }
 
 body.inventory-window-open .quick-slot-number {
@@ -848,7 +839,6 @@ body.customization-open #inventory-filters,
 body.customization-open #inventory-scroll,
 body.customization-open .inventory-footer,
 body.customization-open #equipment-slots,
-body.customization-open #extra-equipment,
 body.customization-open #quick-slots,
 body.customization-open #quick-slots-title {
     display: none !important;
@@ -1033,15 +1023,6 @@ summary:focus-visible {
 
 .gear-block .item-icon {
     padding: 6px;
-}
-
-.gear-block[data-weapon] .equipment-slot {
-    left: 8px;
-    right: 8px;
-}
-
-.gear-block[data-weapon] .item-icon {
-    padding: 1px 8px 4px;
 }
 
 .gear-caption kbd {
