@@ -2,126 +2,208 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-
     <title>Inventory</title>
 
     <link rel="stylesheet" href="../hud/assets/font.css">
+
     <link rel="stylesheet" href="inventory.css">
-	<link rel="stylesheet" href="inventory-actions.css">
+    <link rel="stylesheet" href="inventory-actions.css">
     <link rel="stylesheet" href="inventory-preview.css">
     <link rel="stylesheet" href="inventory-usage.css">
+    <link rel="stylesheet" href="inventory-layout.css">
 </head>
 
 <body>
-    <div id="inventory-root">
+<div id="inventory-root">
 
-        <section id="character-window"
-                 class="window">
+    <header id="game-menu">
+        <nav class="menu-navigation">
+            <button data-page="customization">
+                Кастомизация
+            </button>
 
-            <header class="window-header">
-                <span>Персонаж</span>
+            <button data-page="inventory" class="active">
+                Инвентарь
+            </button>
 
-                <button class="close-button"
-                        data-close
-                        aria-label="Закрыть">
-                </button>
-            </header>
+            <button disabled>Крафт</button>
+            <button disabled>Миссии</button>
+            <button disabled>Карта</button>
+            <button disabled>Настройки</button>
+            <button data-close>Выход</button>
+        </nav>
 
-            <div class="character-tabs">
-                <span class="active"
-                      data-character-tab="equipment">
-                    Экипировка
+        <div id="player-currencies">
+            <div class="currency">
+                <span>Кредиты</span>
+                <span class="credit-icon">₽</span>
+                <strong id="credits-value">—</strong>
+            </div>
+
+            <div class="currency currency-gold">
+                <span>Золото</span>
+                <span class="gold-icon"></span>
+                <strong id="gold-value">—</strong>
+            </div>
+        </div>
+    </header>
+
+    <section id="inventory-window" class="window">
+        <header class="window-header">
+                <span id="inventory-title">
+                    Инвентарь игрока
                 </span>
+        </header>
 
-                <span data-character-tab="customization">
-                    Кастомизация
-                </span>
-            </div>
+        <div id="inventory-filters">
+            <button data-filter="All" class="active">
+                Все
+            </button>
 
-            <div id="character-background"></div>
+            <button data-filter="Weapon">
+                Оружие
+            </button>
 
-            <div id="character-preview">
-                <div id="player-name"></div>
-            </div>
+            <button data-filter="Cloth">
+                Одежда
+            </button>
 
-            <div id="equipment-slots"></div>
-        </section>
+            <button data-filter="Ammo">
+                Патроны
+            </button>
 
-        <section id="inventory-window"
-                 class="window">
+            <button data-filter="Buff">
+                Расходники
+            </button>
 
-            <header class="window-header">
-                <span>Инвентарь</span>
+            <button data-filter="Artifact">
+                Артефакты
+            </button>
 
-                <button class="close-button"
-                        data-close
-                        aria-label="Закрыть">
-                </button>
-            </header>
-
-            <div id="inventory-filters">
-                <button data-filter="All"
-                        class="active">
-                    Все
-                </button>
-
-                <button data-filter="Weapon">
-                    Оружие
-                </button>
-
-                <button data-filter="Cloth">
-                    Одежда
-                </button>
-
-                <button data-filter="Ammo">
-                    Патроны
-                </button>
-
-                <button data-filter="Buff">
-                    Расходники
-                </button>
-
-                <button data-filter="Artifact">
-                    Артефакты
-                </button>
-
-                <button data-filter="Other">
-                    Прочее
-                </button>
-            </div>
-
-            <div id="inventory-scroll">
-                <div id="inventory-grid"></div>
-            </div>
-
-            <footer class="inventory-footer">
-
-                <div class="weight-block">
-                    <span class="weight-icon"></span>
-                    <span id="weight-value">—</span>
-                </div>
-
-                <div class="capacity-block">
-                    <span class="capacity-icon"></span>
-                    <span id="capacity-value">—</span>
-                </div>
-
-            </footer>
-        </section>
-
-        <div id="quick-slots"></div>
-
-        <div id="item-tooltip" hidden>
-            <div id="tooltip-name"></div>
-            <div id="tooltip-description"></div>
-            <div id="tooltip-properties"></div>
+            <button data-filter="Other">
+                Прочее
+            </button>
         </div>
 
+        <div id="inventory-scroll">
+            <div id="inventory-grid"></div>
+        </div>
+
+        <footer class="inventory-footer">
+            <div class="weight-block">
+                <span class="weight-icon"></span>
+                <span id="weight-value">—</span>
+            </div>
+
+            <div class="capacity-block">
+                <span class="capacity-icon"></span>
+                <span id="capacity-value">—</span>
+            </div>
+        </footer>
+
+        <div id="wardrobe" hidden></div>
+    </section>
+
+    <section id="character-window" class="window">
+        <header class="window-header">
+                <span id="character-title">
+                    Экипировка игрока
+                </span>
+        </header>
+
+        <div id="character-background"></div>
+        <div id="character-preview"></div>
+        <div id="equipment-slots"></div>
+
+        <details id="extra-equipment" hidden>
+            <summary>Доп. экипировка</summary>
+            <div id="extra-equipment-slots"></div>
+        </details>
+
+        <div id="quick-slots-title">
+            Быстрые слоты
+        </div>
+    </section>
+
+    <section id="profile-window" class="window">
+        <div id="player-card">
+            <div id="player-portrait">
+                <span>Портрет</span>
+            </div>
+
+            <div class="player-identity">
+                <div id="player-name">—</div>
+
+                <div class="profile-row">
+                    Фракция:
+                    <span id="player-faction">—</span>
+                </div>
+
+                <div class="player-level">
+                    Уровень:
+                    <span id="player-level">—</span>
+                </div>
+
+                <div class="experience-track">
+                    <div id="experience-progress"></div>
+                </div>
+
+                <div id="experience-value">— / —</div>
+
+                <div class="profile-row">
+                    Репутация:
+                    <span id="player-reputation">—</span>
+                </div>
+            </div>
+
+            <div id="faction-emblem"></div>
+        </div>
+
+        <div class="stats-header">
+            Статистика
+        </div>
+
+        <div id="player-statistics"></div>
+    </section>
+
+    <div id="quick-slots"></div>
+
+    <footer id="information-bar">
+        <strong>Информация</strong>
+
+        <span>
+                <kbd>ЛКМ</kbd>
+                Переместить предмет
+            </span>
+
+        <span>
+                <kbd>ПКМ</kbd>
+                Действия с предметом
+            </span>
+
+        <span>
+                <kbd>H</kbd>
+                Достать / спрятать оружие
+            </span>
+
+        <span>
+                <kbd>Esc</kbd>
+                Назад
+            </span>
+    </footer>
+
+    <div id="item-tooltip" hidden>
+        <div id="tooltip-name"></div>
+        <div id="tooltip-description"></div>
+        <div id="tooltip-properties"></div>
     </div>
 
-    <script src="inventory.js"></script>
-	<script src="inventory-actions.js"></script>
-    <script src="inventory-preview.js"></script>
-    <script src="inventory-usage.js"></script>
+</div>
+
+<script src="inventory.js"></script>
+<script src="inventory-actions.js"></script>
+<script src="inventory-preview.js"></script>
+<script src="inventory-usage.js"></script>
+<script src="inventory-layout.js"></script>
 </body>
 </html>

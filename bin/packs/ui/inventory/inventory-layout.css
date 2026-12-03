@@ -1,0 +1,904 @@
+:root {
+    --text: #cfcec3;
+    --muted: #8b8e81;
+    --accent: #c6a16b;
+    --border: #4b4e42;
+    --panel-color: #151815;
+    --cell-size: 52px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: "Roboto Condensed", Arial, sans-serif;
+    color: var(--text);
+}
+
+#game-menu,
+#information-bar,
+.window {
+    border: 1px solid #58594e;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(47, 48, 41, 0.45),
+            rgba(10, 12, 10, 0.9)
+        ),
+        #171a16;
+
+    box-shadow:
+        inset 0 0 0 2px #10120f,
+        inset 0 0 0 3px #383b32,
+        inset 0 0 18px #080a08;
+}
+
+.window::before {
+    border: 0;
+    border-image: none;
+    pointer-events: none;
+}
+
+.window-header {
+    top: 5px;
+    left: 9px;
+    right: 9px;
+    height: 25px;
+    padding: 0 3px;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    border-bottom: 1px solid #494c41;
+    color: #c8c9bd;
+}
+
+/* Верхнее меню */
+
+#game-menu {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    gap: 10px;
+}
+
+.menu-navigation {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    gap: 2px;
+}
+
+.menu-navigation button {
+    width: 109px;
+    border: 1px solid #44473d;
+
+    background:
+        linear-gradient(
+            #252822,
+            #111310
+        );
+
+    color: #a8aaa0;
+    font-size: 14px;
+
+    box-shadow:
+        inset 0 0 0 1px #10120f;
+}
+
+.menu-navigation button.active {
+    color: #e0b675;
+    border-color: #87734e;
+
+    background:
+        radial-gradient(
+            ellipse at bottom,
+            #604728,
+            #24251e 75%
+        );
+
+    box-shadow:
+        inset 0 0 6px #93704355;
+}
+
+.menu-navigation button:not(:disabled):hover {
+    color: #f0d6ac;
+    border-color: #a08b64;
+}
+
+.menu-navigation button:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+#player-currencies {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 14px;
+}
+
+.currency {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.currency strong {
+    font-weight: 400;
+    color: #e3e2d9;
+}
+
+.credit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+
+    border: 1px solid #85877d;
+    background: #5c6056;
+    color: #e3e3d6;
+
+    font-size: 17px;
+}
+
+.currency-gold,
+.currency-gold strong {
+    color: #cda359;
+}
+
+.gold-icon {
+    display: inline-block;
+    width: 19px;
+    height: 12px;
+
+    transform: skew(-24deg);
+
+    background:
+        linear-gradient(
+            135deg,
+            #f2d797,
+            #967025
+        );
+
+    border: 1px solid #c09c57;
+    box-shadow: 0 3px #71551e;
+}
+
+/* Левая колонка */
+
+#inventory-window {
+    left: 12px;
+    right: auto;
+    top: 52px;
+
+    width: 410px;
+    height: 628px;
+}
+
+#inventory-filters {
+    left: 9px;
+    right: 9px;
+    top: 33px;
+    height: 27px;
+
+    display: flex;
+    gap: 2px;
+}
+
+#inventory-filters button {
+    min-width: 0;
+    flex: 1;
+    padding: 0 2px;
+
+    background:
+        linear-gradient(
+            #272a23,
+            #141713
+        );
+
+    border: 1px solid #41453b;
+    color: #aaa99e;
+
+    font-size: 10px;
+}
+
+#inventory-filters button.active {
+    color: #e1c18b;
+    background: #3c3828;
+    border-color: #85734d;
+}
+
+#inventory-scroll {
+    top: 66px;
+    left: 9px;
+    right: 6px;
+    bottom: 39px;
+    padding: 1px;
+}
+
+#inventory-grid {
+    grid-template-columns: repeat(7, 52px);
+    grid-auto-rows: 48px;
+    gap: 3px;
+}
+
+#inventory-grid .slot {
+    width: 52px;
+    height: 48px;
+}
+
+.slot {
+    background:
+        linear-gradient(
+            135deg,
+            #25282055,
+            #10130f
+        );
+
+    outline: 1px solid #464a3e;
+    outline-offset: -1px;
+
+    box-shadow:
+        inset 0 0 0 2px #10120f,
+        inset 0 0 0 3px #24281f;
+}
+
+.slot::before {
+    border: 0;
+    border-image: none;
+}
+
+.slot:hover {
+    background-color: #59624a44;
+    outline-color: #969b7f;
+}
+
+.item-icon {
+    padding: 4px;
+    filter: drop-shadow(1px 2px 2px #000);
+}
+
+.item-quantity {
+    right: 4px;
+    bottom: 3px;
+    font-size: 12px;
+    color: #deddd2;
+}
+
+.condition-track {
+    left: 4px;
+    right: 4px;
+    height: 3px;
+}
+
+.inventory-footer {
+    bottom: 5px;
+    height: 29px;
+}
+
+.weight-block,
+.capacity-block {
+    font-size: 13px;
+}
+
+/* Центральная колонка */
+
+#character-window {
+    left: 430px;
+    top: 52px;
+
+    width: 438px;
+    height: 628px;
+}
+
+#character-background {
+    display: none;
+}
+
+#character-preview {
+    position: absolute;
+
+    left: 119px;
+    top: 41px;
+
+    width: 200px;
+    height: 350px;
+
+    z-index: 1;
+
+    outline: 1px solid #42483c;
+}
+
+.inventory-preview-ready #character-window {
+    background: transparent;
+
+    --preview-cutout: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+
+        119px 41px,
+        319px 41px,
+        319px 391px,
+        119px 391px,
+        119px 41px,
+
+        0 0
+    );
+}
+
+.inventory-preview-ready #character-window::before {
+    position: absolute;
+    inset: 0;
+
+    border: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #2c3228,
+            #111410 80%
+        );
+
+    clip-path: var(--preview-cutout);
+
+    z-index: -1;
+}
+
+.inventory-preview-ready #character-window::after {
+    display: none;
+}
+
+#equipment-slots {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.gear-block {
+    position: absolute;
+
+    background:
+        linear-gradient(
+            135deg,
+            #242820,
+            #111410
+        );
+
+    border: 1px solid #4c5144;
+
+    box-shadow:
+        inset 0 0 0 2px #111410;
+
+    pointer-events: auto;
+}
+
+.gear-caption {
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    right: 5px;
+
+    color: #c6c8bb;
+    font-size: 12px;
+    line-height: 15px;
+}
+
+.gear-block .equipment-slot {
+    position: absolute;
+
+    left: 4px;
+    right: 4px;
+    top: 21px;
+    bottom: 4px;
+
+    width: auto;
+    height: auto;
+}
+
+.gear-block.has-modules .equipment-slot {
+    bottom: 39px;
+}
+
+.gear-modules {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    height: 30px;
+}
+
+.module-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #41483a;
+    background: #111410;
+}
+
+.module-slot img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    opacity: 0.45;
+}
+
+.module-slot span {
+    color: #50574a;
+    font-size: 17px;
+}
+
+.gear-locked {
+    opacity: 0.6;
+}
+
+#extra-equipment {
+    position: absolute;
+    right: 10px;
+    top: 7px;
+
+    z-index: 8;
+    font-size: 11px;
+}
+
+#extra-equipment summary {
+    cursor: pointer;
+    color: #bcbfaf;
+}
+
+#extra-equipment-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 64px);
+
+    padding: 8px;
+    gap: 5px;
+
+    background: #171a15;
+    border: 1px solid #777b6b;
+}
+
+#extra-equipment-slots .slot {
+    position: relative;
+    width: 64px;
+    height: 64px;
+}
+
+/* Быстрые слоты */
+
+#quick-slots-title {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 529px;
+
+    height: 21px;
+
+    text-align: center;
+    font-size: 14px;
+    color: #c4c7bb;
+
+    border-top: 1px solid #454a3e;
+}
+
+#quick-slots {
+    width: 389px;
+    height: 76px;
+}
+
+body.inventory-window-open #quick-slots {
+    left: 451px;
+    top: 601px;
+    right: auto;
+    bottom: auto;
+
+    width: 395px;
+    height: 65px;
+
+    gap: 3px;
+
+    background: none;
+    z-index: 5;
+}
+
+body.inventory-window-open .quick-slot {
+    width: 63px;
+    height: 65px;
+
+    background:
+        linear-gradient(
+            #252921,
+            #10130f
+        );
+
+    border: 1px solid #505649;
+}
+
+body.inventory-window-open .quick-slot .item-icon {
+    top: 12px;
+    height: 51px;
+}
+
+body.inventory-window-open .quick-slot-number {
+    left: 5px;
+    right: auto;
+    top: 2px;
+
+    color: #cba56d;
+    font-size: 12px;
+}
+
+/* Правая колонка */
+
+#profile-window {
+    left: 876px;
+    top: 52px;
+
+    width: 392px;
+    height: 628px;
+}
+
+#player-card {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    right: 9px;
+
+    height: 148px;
+
+    display: flex;
+    gap: 10px;
+
+    border: 1px solid #464b3f;
+    background: #111410;
+    padding: 5px;
+}
+
+#player-portrait {
+    width: 104px;
+    height: 136px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    padding-bottom: 10px;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #3d4436,
+            #151814
+        );
+
+    border: 1px solid #4e5446;
+    color: #858a7c;
+    font-size: 11px;
+}
+
+.player-identity {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+
+    padding: 6px 0;
+}
+
+#player-name {
+    position: static;
+    width: auto;
+    height: auto;
+
+    color: #e2e0d5;
+
+    font-size: 22px;
+    line-height: 27px;
+
+    text-align: left;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #aeb1a4;
+}
+
+.profile-row span {
+    color: #d6d7ce;
+}
+
+.player-level {
+    margin-top: 21px;
+    font-size: 13px;
+}
+
+.experience-track {
+    height: 6px;
+    margin-top: 5px;
+    background: #282e29;
+    border: 1px solid #3c453e;
+}
+
+#experience-progress {
+    width: 0;
+    height: 100%;
+    background: #4b929c;
+}
+
+#experience-value {
+    margin-top: 3px;
+    text-align: right;
+    color: #9ea79f;
+    font-size: 11px;
+}
+
+#faction-emblem {
+    width: 47px;
+    height: 55px;
+    flex-shrink: 0;
+
+    border: 1px solid #34392f;
+    background: #161a15;
+}
+
+.stats-header {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    top: 166px;
+
+    height: 26px;
+    padding: 3px 7px;
+
+    border: 1px solid #4c5144;
+    background: #22261e;
+
+    font-size: 15px;
+}
+
+#player-statistics {
+    position: absolute;
+    top: 198px;
+    left: 10px;
+    right: 7px;
+    bottom: 9px;
+
+    overflow-y: auto;
+    padding-right: 3px;
+}
+
+.stats-group {
+    margin-bottom: 10px;
+}
+
+.stats-group-title {
+    padding: 4px 3px;
+    margin-bottom: 4px;
+
+    color: #aeb29f;
+    border-bottom: 1px solid #41463a;
+
+    font-size: 13px;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: 139px 1fr 83px;
+    align-items: center;
+
+    min-height: 24px;
+    gap: 5px;
+
+    font-size: 12px;
+}
+
+.stat-row:nth-child(even) {
+    background: #ffffff03;
+}
+
+.stat-name {
+    color: #bfc1b5;
+}
+
+.stat-value {
+    color: #d5d7cd;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.stat-track {
+    height: 8px;
+    background: #292e27;
+}
+
+.stat-progress {
+    height: 100%;
+
+    background:
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent 9px,
+            #11141055 9px,
+            #11141055 10px
+        ),
+        var(--stat-color, #71884c);
+}
+
+.stat-number {
+    grid-column: 2 / 4;
+    text-align: right;
+    color: #b7c6a2;
+}
+
+/* Кастомизация */
+
+#wardrobe {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 39px;
+    bottom: 10px;
+
+    overflow-y: auto;
+}
+
+.wardrobe-card {
+    margin-bottom: 12px;
+    padding: 12px;
+
+    border: 1px solid #4d5345;
+    background:
+        linear-gradient(
+            #242921,
+            #151914
+        );
+}
+
+.wardrobe-title {
+    font-size: 16px;
+    color: #c9b38a;
+    margin-bottom: 13px;
+}
+
+.wardrobe-selector {
+    display: grid;
+    grid-template-columns: 38px 1fr 38px;
+    align-items: stretch;
+    gap: 7px;
+}
+
+.wardrobe-selector button {
+    border: 1px solid #5b6250;
+    background: #242a21;
+    color: #c5c9b9;
+    font-size: 22px;
+}
+
+.wardrobe-selector button:disabled {
+    opacity: 0.3;
+}
+
+.wardrobe-selection {
+    min-height: 70px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+
+    background: #111410;
+    border: 1px solid #454b3e;
+
+    text-align: center;
+    font-size: 14px;
+}
+
+.wardrobe-counter {
+    margin-top: 7px;
+    font-size: 11px;
+    color: #858d7c;
+}
+
+.wardrobe-note {
+    padding: 8px;
+    color: #969d8c;
+    font-size: 13px;
+    line-height: 19px;
+}
+
+body.customization-open #inventory-filters,
+body.customization-open #inventory-scroll,
+body.customization-open .inventory-footer,
+body.customization-open #equipment-slots,
+body.customization-open #extra-equipment,
+body.customization-open #quick-slots,
+body.customization-open #quick-slots-title {
+    display: none !important;
+}
+
+/* Нижняя панель */
+
+#information-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 7px;
+
+    height: 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 13px;
+
+    font-size: 12px;
+    color: #bfc0b4;
+}
+
+#information-bar strong {
+    font-weight: 400;
+    color: #d0a668;
+}
+
+#information-bar kbd {
+    padding: 1px 5px;
+
+    background: #151814;
+    border: 1px solid #53584c;
+
+    font-family: inherit;
+    color: #d7d8cf;
+}
+
+/* Закрытый инвентарь */
+
+body:not(.inventory-window-open) #game-menu,
+body:not(.inventory-window-open) #profile-window,
+body:not(.inventory-window-open) #information-bar {
+    display: none !important;
+}
+
+body:not(.inventory-window-open) #quick-slots {
+    display: flex !important;
+}
+
+body.inventory-window-open #item-use-hud {
+    top: 78px;
+    z-index: 500;
+}
+
+body.inventory-window-open #item-use-notice {
+    top: 78px;
+    z-index: 500;
+}

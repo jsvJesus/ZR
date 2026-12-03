@@ -260,6 +260,9 @@ namespace ZoneReborn.World.Items.Inventory
                 preview._quickSlots,
                 _quickSlots.Length);
 
+            preview._appearanceTypes.UnionWith(
+                _appearanceTypes);
+
             return preview;
         }
 
@@ -332,6 +335,11 @@ namespace ZoneReborn.World.Items.Inventory
                     pair.Key,
                     pair.Value);
             }
+
+            _appearanceTypes.Clear();
+
+            _appearanceTypes.UnionWith(
+                preview._appearanceTypes);
 
             NotifyChanged();
 

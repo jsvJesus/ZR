@@ -2,7 +2,7 @@ namespace ZoneReborn.World.Items.Inventory
 {
     public sealed partial class PlayerInventory
     {
-        public const int QuickSlotCount = 9;
+        public const int QuickSlotCount = 6;
 
         private readonly ItemDatabase _database;
 
@@ -426,7 +426,9 @@ namespace ZoneReborn.World.Items.Inventory
             ItemDefinition definition =
                 _database.Get(item.TypeId);
 
-            if (!definition.IsEnabled)
+            if (!definition.IsEnabled ||
+                definition.Class == ItemClass.Weapon ||
+                IsAppearanceOnly(definition))
             {
                 return false;
             }

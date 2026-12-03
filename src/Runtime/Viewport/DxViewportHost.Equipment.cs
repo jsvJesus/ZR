@@ -108,7 +108,6 @@ namespace Runtime.Viewport
             Guid? preferredWeapon)
         {
             var equipment = inventory.CombatEquipment;
-            var customization = inventory.Customization;
 
             var occupiedSlots = equipment
                 .Where(pair =>
@@ -125,12 +124,11 @@ namespace Runtime.Viewport
                 .Select(item => item.TypeId)
                 .ToArray();
 
-            int[] customizationClothing = customization.Values
-                .DistinctBy(item => item.InstanceId)
-                .Where(item =>
+            int[] customizationClothing = inventory.AppearanceTypes
+                .Where(typeId =>
                 {
                     ItemDefinition definition =
-                        inventory.GetDefinition(item.TypeId);
+                        inventory.GetDefinition(typeId);
 
                     EquipmentSlot[] slots =
                         EquipmentRules.GetOriginalClothingSlots(
@@ -138,7 +136,6 @@ namespace Runtime.Viewport
 
                     return !slots.Any(occupiedSlots.Contains);
                 })
-                .Select(item => item.TypeId)
                 .ToArray();
 
             int[] clothing = equipmentClothing
@@ -282,7 +279,8 @@ namespace Runtime.Viewport
                 "equip" or
                 "autoEquip" or
                 "unequip" or
-                "selectWeapon"))
+                "selectWeapon" or
+                "customizeAppearance"))
             {
                 return Task.FromResult(
                     InventoryCommandHandler.Execute(
@@ -310,10 +308,26 @@ namespace Runtime.Viewport
                         "Модель персонажа не готова."));
             }
 
-            PlayerInventory preview =
-                inventory.CreateEquipmentPreview();
+            if (command.Action == "customizeAppearance")
+            {
+                bool valid =
+                    command.Revision == inventory.Revision &&
+                    catalog.Items.Any(item =>
+                        item.TypeId == command.Slot &&
+                        !item.IsWeapon) &&
+                    preview.TrySetAppearance(command.Slot);
 
-            if (command.Action == "selectWeapon")
+                if (!valid)
+                {
+                    return Task.FromResult(
+                        EquipmentResult(
+                            inventory,
+                            command,
+                            false,
+                            "Этот вариант внешнего вида недоступен."));
+                }
+            }
+            else if (command.Action == "selectWeapon")
             {
                 bool valid =
                     command.Revision == inventory.Revision &&

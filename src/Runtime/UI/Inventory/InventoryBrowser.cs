@@ -6,6 +6,7 @@ using CefSharp.OffScreen;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Characters.Stats;
 
 namespace Runtime.UI.Inventory
 {
@@ -47,6 +48,57 @@ namespace Runtime.UI.Inventory
         private bool _previewAvailable;
 
         private bool _disposed;
+
+        private PlayerStatsSnapshot? _lastStats;
+        private int _statsPageVersion = -1;
+        private long _lastStatsPublish;
+
+        public void PublishStats(PlayerStatsSnapshot? stats)
+        {
+            if (_disposed ||
+                !_browser.IsBrowserInitialized ||
+                !_browser.CanExecuteJavascriptInMainFrame)
+            {
+                return;
+            }
+
+            int version =
+                Volatile.Read(ref _pageVersion);
+
+            if (version == 0)
+            {
+                return;
+            }
+
+            bool newPage =
+                _statsPageVersion != version;
+
+            if (!newPage && _lastStats == stats)
+            {
+                return;
+            }
+
+            long now =
+                Environment.TickCount64;
+
+            if (!newPage &&
+                now - _lastStatsPublish < 100)
+            {
+                return;
+            }
+
+            string json =
+                JsonSerializer.Serialize(
+                    stats,
+                    JsonOptions);
+
+            _browser.ExecuteScriptAsync(
+                $"window.updateInventoryStats?.({json});");
+
+            _lastStats = stats;
+            _statsPageVersion = version;
+            _lastStatsPublish = now;
+        }
 
         public InventoryBrowser(AssetPaths assets)
         {
@@ -197,8 +249,9 @@ namespace Runtime.UI.Inventory
 
                 if (command == null ||
                     command.RequestId <= 0 ||
-                    command.SourceId == Guid.Empty ||
-                    string.IsNullOrWhiteSpace(command.Action))
+                    string.IsNullOrWhiteSpace(command.Action) ||
+                    (command.SourceId == Guid.Empty &&
+                     command.Action != "customizeAppearance"))
                 {
                     return;
                 }
@@ -473,6 +526,17 @@ namespace Runtime.UI.Inventory
                 })
                 .ToArray();
 
+            var appearanceOptions = inventory
+                .GetAppearanceOptions()
+                .Select(definition => new
+                {
+                    TypeId = definition.TypeId,
+                    Name = definition.Name,
+                    Group = PlayerInventory.GetAppearanceGroup(
+                        definition)
+                })
+                .ToArray();
+
             var snapshot = new
             {
                 PlayerName = playerName,
@@ -480,6 +544,7 @@ namespace Runtime.UI.Inventory
 
                 Weight = inventory.TotalWeight,
                 MaxWeight = maxWeight,
+
                 UnknownWeightCount =
                     inventory.UnknownWeightCount,
 
@@ -490,6 +555,10 @@ namespace Runtime.UI.Inventory
                 Equipment = equipment,
                 CombatEquipment = combatEquipment,
                 Customization = customization,
+
+                AppearanceTypes = inventory.AppearanceTypes,
+                AppearanceOptions = appearanceOptions,
+
                 QuickSlots = quickSlots
             };
 

@@ -139,6 +139,51 @@ namespace Runtime.Viewport
             return true;
         }
 
+        private void SelectEquippedWeapon(
+            EquipmentSlot slot)
+        {
+            if (_inventory == null ||
+                _player == null ||
+                _playerStats?.IsAlive != true ||
+                IsInventoryOpen ||
+                IsUsingItem ||
+                IsEquipmentChanging ||
+                _quickEquipmentTask != null)
+            {
+                return;
+            }
+
+            ItemInstance? item =
+                _inventory.GetEquipped(slot);
+
+            if (item == null)
+            {
+                return;
+            }
+
+            ItemDefinition definition =
+                _inventory.GetDefinition(item.TypeId);
+
+            if (!definition.IsEnabled ||
+                definition.Class != ItemClass.Weapon)
+            {
+                return;
+            }
+
+            if (_activeInventoryWeaponId ==
+                item.InstanceId)
+            {
+                SetCharacterWeaponInHands(true);
+
+                return;
+            }
+
+            StartQuickEquipment(
+                item,
+                "selectWeapon",
+                drawWeapon: true);
+        }
+
         private void UpdateItemUsage(float deltaTime)
         {
             if (_itemUseNoticeRemaining > 0f)
@@ -524,13 +569,64 @@ namespace Runtime.Viewport
                 return true;
             }
 
-            if (key is >= 0x31 and <= 0x39)
+            if (IsInventoryOpen)
             {
-                if (!IsInventoryOpen &&
-                    message == WmKeyDown &&
-                    firstPress)
+                return false;
+            }
+
+            bool pressed =
+                message == WmKeyDown && firstPress;
+
+            switch (key)
+            {
+                case 0x31:
+                    if (pressed)
+                    {
+                        SelectEquippedWeapon(
+                            EquipmentSlot.PrimaryWeapon);
+                    }
+
+                    return true;
+
+                case 0x32:
+                    if (pressed)
+                    {
+                        SelectEquippedWeapon(
+                            EquipmentSlot.SecondaryPrimaryWeapon);
+                    }
+
+                    return true;
+
+                case 0x33:
+                    if (pressed)
+                    {
+                        SelectEquippedWeapon(
+                            EquipmentSlot.SecondaryWeapon);
+                    }
+
+                    return true;
+
+                case 0x34:
+                case 0x42:
+                    return true;
+            }
+
+            int quickIndex = key switch
+            {
+                0x35 => 0,
+                0x36 => 1,
+                0x37 => 2,
+                0x38 => 3,
+                0x39 => 4,
+                0x30 => 5,
+                _ => -1
+            };
+
+            if (quickIndex >= 0)
+            {
+                if (pressed)
                 {
-                    UseQuickSlot(key - 0x31);
+                    UseQuickSlot(quickIndex);
                 }
 
                 return true;

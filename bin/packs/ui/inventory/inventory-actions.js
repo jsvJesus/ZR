@@ -95,6 +95,16 @@
         }
     }
 
+    window.requestAppearance = function (typeId) {
+        sendCommand(
+            "customizeAppearance",
+            "00000000-0000-0000-0000-000000000000",
+            {
+                slot: typeId
+            }
+        );
+    };
+
     function clearPending() {
         if (!pending) {
             return;
@@ -277,7 +287,9 @@
         }
 
         if (target.container === "quick") {
-            if (!source.item.isEnabled) {
+            if (!source.item.isEnabled ||
+                source.item.itemClass === "Weapon" ||
+                source.item.wearableCategory === "Customization") {
                 return null;
             }
 
@@ -818,8 +830,8 @@
     function addMenuButton(text, action) {
         const button = createElement(
             "button",
-            "inventory-context-button",
-            text
+            "",
+            quickSlotKeys[index]
         );
 
         button.addEventListener("click", () => {
@@ -910,7 +922,11 @@
                     }
                 )
             );
-        } else if (item.isEnabled) {
+        } else if (
+            item.isEnabled &&
+            item.itemClass !== "Weapon" &&
+            item.wearableCategory !== "Customization"
+        ) {
             addMenuButton(
                 "В быстрый слот",
                 () => openQuickMenu(

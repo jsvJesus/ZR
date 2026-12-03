@@ -8,6 +8,7 @@ using SharpDX.DXGI;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items.Inventory;
 using ZoneReborn.World.Characters;
+using ZoneReborn.World.Characters.Stats;
 using Device = SharpDX.Direct3D11.Device;
 
 namespace Runtime.UI.Inventory
@@ -304,7 +305,8 @@ namespace Runtime.UI.Inventory
                 InventoryCommand,
                 Task<InventoryCommandResult>> execute,
             CharacterAsset? characterAsset,
-            InventoryUsageView usage)
+            InventoryUsageView usage,
+            PlayerStatsSnapshot? stats = null)
         {
             if (_disposed ||
                 screenWidth < 1 ||
@@ -323,6 +325,11 @@ namespace Runtime.UI.Inventory
                 inventory,
                 playerName,
                 maxWeight);
+
+            if (usage.Open)
+            {
+                _browser.PublishStats(stats);
+            }
 
             byte[]? pixels =
                 _browser.TakeFrame();

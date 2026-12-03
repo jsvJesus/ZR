@@ -87,9 +87,19 @@ namespace Runtime.Viewport
             ItemDefinition definition =
                 inventory.GetDefinition(typeId);
 
+            if (PlayerInventory.IsAppearanceOnly(definition))
+            {
+                if (!inventory.TrySetInitialAppearance(typeId))
+                {
+                    throw new InvalidDataException(
+                        $"Не удалось применить внешний вид {typeId}.");
+                }
+
+                return;
+            }
+
             EquipmentSlot[] slots =
-                EquipmentRules.GetAllowedSlots(
-                    definition);
+                EquipmentRules.GetAllowedSlots(definition);
 
             if (slots.Length == 0)
             {
@@ -225,13 +235,7 @@ namespace Runtime.Viewport
                 EquipmentSlot.Backpack,
                 EquipmentSlot.PrimaryWeapon,
                 EquipmentSlot.SecondaryPrimaryWeapon,
-                EquipmentSlot.SecondaryWeapon,
-
-                EquipmentSlot.CustomHat,
-                EquipmentSlot.CustomJacket,
-                EquipmentSlot.CustomPants,
-                EquipmentSlot.CustomGloves,
-                EquipmentSlot.CustomShoes
+                EquipmentSlot.SecondaryWeapon
             ];
 
             var existing = inventory.Backpack

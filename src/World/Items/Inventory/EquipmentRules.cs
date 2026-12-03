@@ -161,11 +161,10 @@ namespace ZoneReborn.World.Items.Inventory
             EquipmentSlot[] slots =
                 GetOriginalClothingSlots(definition);
 
-            if (category == WearableCategory.Customization)
+            if (category == WearableCategory.Customization ||
+                PlayerInventory.IsAppearanceOnly(definition))
             {
-                return slots
-                    .Select(ToCustomizationSlot)
-                    .ToArray();
+                return Array.Empty<EquipmentSlot>();
             }
 
             return slots;

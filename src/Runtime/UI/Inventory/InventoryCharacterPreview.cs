@@ -12,11 +12,11 @@ namespace Runtime.UI.Inventory
 {
     internal sealed class InventoryCharacterPreview : IDisposable
     {
-        public const int UiX = 164;
-        public const int UiY = 181;
+        public const int UiX = 550;
+        public const int UiY = 94;
 
-        public const int UiWidth = 266;
-        public const int UiHeight = 292;
+        public const int UiWidth = 200;
+        public const int UiHeight = 350;
 
         private const int RenderScale = 2;
 

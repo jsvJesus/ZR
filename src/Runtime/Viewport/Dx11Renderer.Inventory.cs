@@ -60,7 +60,8 @@ namespace Runtime.Viewport
                 InventoryUsage.Open
                     ? _character?.Asset
                     : null,
-                InventoryUsage);
+                InventoryUsage,
+                _hudSnapshot);
         }
 
         public void SendInventoryMouse(
