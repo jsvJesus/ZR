@@ -308,6 +308,8 @@ namespace Runtime.Viewport
                         "Модель персонажа не готова."));
             }
 
+            PlayerInventory preview = inventory.CreateEquipmentPreview();
+
             if (command.Action == "customizeAppearance")
             {
                 bool valid =

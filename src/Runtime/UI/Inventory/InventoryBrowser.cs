@@ -78,8 +78,7 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            long now =
-                Environment.TickCount64;
+            long now = System.Environment.TickCount64;
 
             if (!newPage &&
                 now - _lastStatsPublish < 100)
