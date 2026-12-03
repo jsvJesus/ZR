@@ -7,6 +7,16 @@ namespace Runtime.Gameplay.Player
     {
         public string Name { get; init; } = string.Empty;
 
+        public long Credits { get; init; }
+        public long Gold { get; init; }
+        public string Faction { get; init; } = string.Empty;
+        public int Level { get; init; } = 1;
+        public long Experience { get; init; }
+        public long ExperienceToNextLevel { get; init; }
+        public string Reputation { get; init; } = string.Empty;
+        public string PortraitPath { get; init; } = string.Empty;
+        public string FactionEmblemPath { get; init; } = string.Empty;
+
         public int[] OwnedSkinIds { get; init; } = [];
 
         public int[] SelectedSkinIds { get; init; } = [];
@@ -46,6 +56,15 @@ namespace Runtime.Gameplay.Player
             return new LocalPlayerProfile
             {
                 Name = profile.Name.Trim(),
+                Credits = Math.Max(0, profile.Credits),
+                Gold = Math.Max(0, profile.Gold),
+                Faction = profile.Faction,
+                Level = Math.Max(1, profile.Level),
+                Experience = Math.Max(0, profile.Experience),
+                ExperienceToNextLevel = Math.Max(0, profile.ExperienceToNextLevel),
+                Reputation = profile.Reputation,
+                PortraitPath = profile.PortraitPath,
+                FactionEmblemPath = profile.FactionEmblemPath,
 
                 OwnedSkinIds =
                     profile.OwnedSkinIds ?? [],

@@ -1,5 +1,7 @@
 "use strict";
 
+const quickSlotKeys = ["5", "6", "7", "8", "9", "0"];
+
 const elements = {
     root: document.documentElement,
     grid: document.getElementById("inventory-grid"),
@@ -222,6 +224,7 @@ function renderBackpack() {
 
         slot.dataset.slotIndex = index;
         slot.dataset.container = "backpack";
+        slot.classList.toggle("backpack-extension", index >= inventory.baseSlots);
 
         const item = items[index];
 
@@ -337,7 +340,7 @@ function renderQuickSlots() {
             createElement(
                 "span",
                 "quick-slot-number",
-                index + 1
+                quickSlotKeys[index]
             )
         );
 
@@ -467,6 +470,13 @@ function renderWeight() {
 
     elements.capacity.textContent =
         `${inventory.usedSlots} / ${inventory.maxSlots}`;
+
+    const bonus = document.getElementById("backpack-bonus");
+    bonus.hidden = !inventory.backpackSlotBonus && !inventory.backpackWeightBonus;
+    if (!bonus.hidden) {
+        const kg = Number(inventory.backpackWeightBonus).toLocaleString("ru-RU");
+        bonus.textContent = `Рюкзак  +${kg} кг · +${inventory.backpackSlotBonus} яч.`;
+    }
 }
 
 function showTooltip(item, event) {

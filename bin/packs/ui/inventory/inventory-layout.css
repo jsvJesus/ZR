@@ -1,8 +1,8 @@
 :root {
-    --text: #cfcec3;
+    --text: #d6cebb;
     --muted: #8b8e81;
-    --accent: #c6a16b;
-    --border: #4b4e42;
+    --accent: #dba54d;
+    --border: #575449;
     --panel-color: #151815;
     --cell-size: 52px;
 }
@@ -19,14 +19,15 @@ body {
 #game-menu,
 #information-bar,
 .window {
-    border: 1px solid #58594e;
+    border: 1px solid #686052;
 
     background:
         linear-gradient(
             180deg,
-            rgba(47, 48, 41, 0.45),
-            rgba(10, 12, 10, 0.9)
+            rgba(35, 38, 34, 0.94),
+            rgba(11, 13, 11, 0.98)
         ),
+        var(--metal, none) center / 400px repeat,
         #171a16;
 
     box-shadow:
@@ -36,8 +37,8 @@ body {
 }
 
 .window::before {
-    border: 0;
-    border-image: none;
+    border: 8px solid transparent;
+    border-image: var(--frame, none) 8 stretch;
     pointer-events: none;
 }
 
@@ -78,7 +79,7 @@ body {
 }
 
 .menu-navigation button {
-    width: 109px;
+    width: 105px;
     border: 1px solid #44473d;
 
     background:
@@ -95,7 +96,7 @@ body {
 }
 
 .menu-navigation button.active {
-    color: #e0b675;
+    color: #f1bd62;
     border-color: #87734e;
 
     background:
@@ -191,18 +192,22 @@ body {
 }
 
 #inventory-filters {
-    left: 9px;
-    right: 9px;
-    top: 33px;
-    height: 27px;
+    left: 10px;
+    right: 10px;
+    top: 36px;
+    height: 56px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+}
 
-    display: flex;
-    gap: 2px;
+#inventory-filters button:nth-child(n + 5) {
+    grid-column: span 4;
 }
 
 #inventory-filters button {
+    grid-column: span 3;
     min-width: 0;
-    flex: 1;
     padding: 0 2px;
 
     background:
@@ -214,32 +219,32 @@ body {
     border: 1px solid #41453b;
     color: #aaa99e;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 #inventory-filters button.active {
-    color: #e1c18b;
+    color: #efbd69;
     background: #3c3828;
     border-color: #85734d;
 }
 
 #inventory-scroll {
-    top: 66px;
+    top: 101px;
     left: 9px;
     right: 6px;
-    bottom: 39px;
-    padding: 1px;
+    bottom: 57px;
+    padding: 2px;
 }
 
 #inventory-grid {
-    grid-template-columns: repeat(7, 52px);
-    grid-auto-rows: 48px;
+    grid-template-columns: repeat(6, 60px);
+    grid-auto-rows: 60px;
     gap: 3px;
 }
 
 #inventory-grid .slot {
-    width: 52px;
-    height: 48px;
+    width: 60px;
+    height: 60px;
 }
 
 .slot {
@@ -259,8 +264,8 @@ body {
 }
 
 .slot::before {
-    border: 0;
-    border-image: none;
+    border: 5px solid transparent;
+    border-image: var(--cell, none) 16 stretch;
 }
 
 .slot:hover {
@@ -287,8 +292,11 @@ body {
 }
 
 .inventory-footer {
-    bottom: 5px;
-    height: 29px;
+    bottom: 7px;
+    height: 43px;
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 3px;
 }
 
 .weight-block,
@@ -578,7 +586,7 @@ body.inventory-window-open .quick-slot-number {
 }
 
 #player-portrait {
-    width: 104px;
+    width: 91px;
     height: 136px;
     flex-shrink: 0;
 
@@ -615,7 +623,7 @@ body.inventory-window-open .quick-slot-number {
 
     color: #e2e0d5;
 
-    font-size: 22px;
+    font-size: 20px;
     line-height: 27px;
 
     text-align: left;
@@ -710,10 +718,10 @@ body.inventory-window-open .quick-slot-number {
 
 .stat-row {
     display: grid;
-    grid-template-columns: 139px 1fr 83px;
+    grid-template-columns: minmax(0, 139px) minmax(24px, 1fr) 83px;
     align-items: center;
 
-    min-height: 24px;
+    min-height: 23px;
     gap: 5px;
 
     font-size: 12px;
@@ -945,4 +953,252 @@ body.customization-open #character-preview {
 
 body.customization-open #character-preview.preview-rotating {
     cursor: grabbing;
+}
+
+/* ????? ??????? ? ????????? ????????????? ?????????. */
+
+button:focus-visible,
+summary:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.window-header,
+.stats-header {
+    color: var(--text);
+    background: linear-gradient(90deg, #65604a22, transparent);
+    text-shadow: 1px 1px 2px #000;
+}
+
+#game-menu::after,
+#information-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 8px solid transparent;
+    border-image: var(--frame, none) 8 stretch;
+    pointer-events: none;
+}
+
+#game-menu button {
+    position: relative;
+    z-index: 1;
+}
+
+.currency + .currency {
+    border-left: 1px solid #575449;
+    padding-left: 20px;
+}
+
+.credit-icon,
+.gold-icon {
+    transform: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--creditsIcon, none) center / contain no-repeat;
+}
+
+.gold-icon {
+    background-image: var(--goldIcon, none);
+    width: 24px;
+    height: 21px;
+}
+
+.slot.backpack-extension {
+    outline-color: #65724a;
+}
+
+.slot.backpack-extension:hover {
+    outline-color: #b4bf83;
+}
+
+#backpack-bonus {
+    width: 100%;
+    color: #9daa72;
+    font-size: 11px;
+    text-align: right;
+}
+
+.item-icon,
+.empty-icon {
+    object-fit: contain;
+    object-position: center;
+}
+
+.empty-icon {
+    opacity: 0.25;
+    padding: 12px;
+}
+
+.gear-block .item-icon {
+    padding: 6px;
+}
+
+.gear-block[data-weapon] .equipment-slot {
+    left: 8px;
+    right: 8px;
+}
+
+.gear-block[data-weapon] .item-icon {
+    padding: 1px 8px 4px;
+}
+
+.gear-caption kbd {
+    float: right;
+    min-width: 18px;
+    padding: 0 3px;
+    text-align: center;
+    font: inherit;
+    color: var(--accent);
+    border: 1px solid #655d49;
+    background: #111410;
+}
+
+.module-slot {
+    position: relative;
+    width: auto;
+    height: auto;
+}
+
+.module-slot .item-icon {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    padding: 2px;
+}
+
+.quick-slot-number {
+    z-index: 6;
+    text-shadow: 1px 1px 2px #000;
+}
+
+#player-portrait,
+#faction-emblem {
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+#player-portrait img,
+#faction-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stat-name {
+    overflow-wrap: anywhere;
+}
+
+.stats-group-title {
+    color: #cec4a9;
+    background: linear-gradient(90deg, #5c62462b, transparent);
+    border: 1px solid #515443;
+    padding: 4px 6px;
+}
+
+.stat-track {
+    height: 7px;
+    box-shadow: inset 0 0 0 1px #090b0980;
+}
+
+.stat-number {
+    font-variant-numeric: tabular-nums;
+}
+
+#player-statistics {
+    scrollbar-gutter: stable;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555749;
+    border: 2px solid #191c16;
+}
+
+#item-tooltip,
+.inventory-dialog,
+.inventory-context {
+    border-color: #82745b;
+    background: #141712f7;
+    box-shadow: inset 0 0 0 2px #080b08, 0 4px 18px #000a;
+}
+
+#tooltip-name,
+.inventory-dialog-title,
+.inventory-context-title {
+    color: #e1ae59;
+}
+
+.inventory-context-button:hover,
+.inventory-dialog-button:hover {
+    color: #f0d6ac;
+    border-color: #8e7851;
+    background: #60472866;
+}
+
+.wardrobe-card {
+    min-height: 150px;
+    box-shadow: inset 0 0 0 2px #0b0e0b;
+}
+
+.wardrobe-selection {
+    position: relative;
+    min-height: 88px;
+}
+
+.wardrobe-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    margin-bottom: 6px;
+    filter: drop-shadow(1px 2px 3px #000);
+}
+
+.wardrobe-hint {
+    display: none;
+}
+
+body.customization-open .inventory-hint {
+    display: none;
+}
+
+body.customization-open .wardrobe-hint {
+    display: inline;
+}
+
+#player-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-row span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#player-portrait {
+    padding: 0;
+}
+
+#player-portrait img {
+    object-fit: contain;
+}
+
+#player-portrait.has-image {
+    background-color: #111410;
+}
+
+#faction-emblem img {
+    object-fit: contain;
+}
+
+.stats-group:last-child {
+    margin-bottom: 0;
 }

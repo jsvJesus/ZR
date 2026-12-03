@@ -18,11 +18,11 @@
 
     <header id="game-menu">
         <nav class="menu-navigation">
-            <button data-page="customization">
+            <button data-page="customization" aria-pressed="false">
                 Кастомизация
             </button>
 
-            <button data-page="inventory" class="active">
+            <button data-page="inventory" class="active" aria-pressed="true">
                 Инвентарь
             </button>
 
@@ -36,7 +36,7 @@
         <div id="player-currencies">
             <div class="currency">
                 <span>Кредиты</span>
-                <span class="credit-icon">₽</span>
+                <span class="credit-icon" aria-hidden="true"></span>
                 <strong id="credits-value">—</strong>
             </div>
 
@@ -90,15 +90,16 @@
         </div>
 
         <footer class="inventory-footer">
-            <div class="weight-block">
+            <div class="weight-block" title="Вес снаряжения / переносимый вес">
                 <span class="weight-icon"></span>
                 <span id="weight-value">—</span>
             </div>
 
-            <div class="capacity-block">
+            <div class="capacity-block" title="Занято / доступно ячеек">
                 <span class="capacity-icon"></span>
                 <span id="capacity-value">—</span>
             </div>
+            <span id="backpack-bonus" hidden></span>
         </footer>
 
         <div id="wardrobe" hidden></div>
@@ -127,9 +128,7 @@
 
     <section id="profile-window" class="window">
         <div id="player-card">
-            <div id="player-portrait">
-                <span>Портрет</span>
-            </div>
+            <div id="player-portrait" aria-label="Портрет персонажа"></div>
 
             <div class="player-identity">
                 <div id="player-name">—</div>
@@ -171,21 +170,23 @@
     <footer id="information-bar">
         <strong>Информация</strong>
 
-        <span>
+        <span class="inventory-hint">
                 <kbd>ЛКМ</kbd>
                 Переместить предмет
             </span>
 
-        <span>
+        <span class="inventory-hint">
                 <kbd>ПКМ</kbd>
                 Действия с предметом
             </span>
 
-        <span>
+        <span class="inventory-hint">
                 <kbd>H</kbd>
                 Достать / спрятать оружие
             </span>
 
+        <span class="wardrobe-hint"><kbd>ЛКМ</kbd> Вращать персонажа</span>
+        <span class="wardrobe-hint"><kbd>Колесо</kbd> Приблизить / отдалить</span>
         <span>
                 <kbd>Esc</kbd>
                 Назад

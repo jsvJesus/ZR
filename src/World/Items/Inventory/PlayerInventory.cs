@@ -19,7 +19,27 @@ namespace ZoneReborn.World.Items.Inventory
 
         public long Revision { get; private set; }
 
-        public int MaxSlots { get; }
+        public int BaseSlots { get; }
+
+        private ItemInstance? EquippedBackpack => GetEquipped(EquipmentSlot.Backpack);
+
+        public int BackpackSlotBonus => EquippedBackpack is { } pack
+            ? _database.Get(pack.TypeId).AdditionalInventorySlots : 0;
+
+        public float BackpackWeightBonus
+        {
+            get
+            {
+                if (EquippedBackpack is not { } pack)
+                    return 0f;
+
+                ItemDefinition definition = _database.Get(pack.TypeId);
+                return pack.Condition is <= 0 && definition.ReadBool("EquipEffectDisableIfBroken")
+                    ? 0f : definition.CarryWeightBonus;
+            }
+        }
+
+        public int MaxSlots => (int)Math.Min(int.MaxValue, (long)BaseSlots + BackpackSlotBonus);
 
         public int UsedSlots => _backpack.Count;
 
@@ -65,7 +85,7 @@ namespace ZoneReborn.World.Items.Inventory
             }
 
             _database = database;
-            MaxSlots = maxSlots;
+            BaseSlots = maxSlots;
         }
 
         public ItemDefinition GetDefinition(
@@ -208,7 +228,17 @@ namespace ZoneReborn.World.Items.Inventory
                 (fromBackpack ? 1 : 0) +
                 conflicts.Length;
 
-            if (usedAfter > MaxSlots)
+            int slotBonusAfter = BackpackSlotBonus;
+            if (required.Contains(EquipmentSlot.Backpack))
+            {
+                slotBonusAfter = definition.AdditionalInventorySlots;
+            }
+            else if (EquippedBackpack is { } pack && conflicts.Contains(pack.InstanceId))
+            {
+                slotBonusAfter = 0;
+            }
+
+            if (usedAfter > (long)BaseSlots + slotBonusAfter)
             {
                 return false;
             }
@@ -239,11 +269,14 @@ namespace ZoneReborn.World.Items.Inventory
         {
             if (!_equipment.TryGetValue(
                     slot,
-                    out Guid instanceId) ||
-                FreeSlots == 0)
+                    out Guid instanceId))
             {
                 return false;
             }
+
+            int slotsAfter = EquippedBackpack?.InstanceId == instanceId ? BaseSlots : MaxSlots;
+            if (UsedSlots >= slotsAfter)
+                return false;
 
             ClearEquipmentSlots(instanceId);
 

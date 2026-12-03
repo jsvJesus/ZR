@@ -30,6 +30,10 @@ namespace ZoneReborn.World.Items
 
         public double? Weight { get; }
 
+        public int AdditionalInventorySlots => Math.Max(0, ReadInt("AddInventorySlots") ?? 0);
+
+        public float CarryWeightBonus { get; }
+
         public decimal? Cost { get; }
 
         public double? MaxCondition { get; }
@@ -121,7 +125,8 @@ namespace ZoneReborn.World.Items
             ItemClass itemClass,
             Dictionary<object, object?> source,
             ItemOverride? itemOverride,
-            ItemLocalization localization)
+            ItemLocalization localization,
+            IReadOnlyDictionary<long, float> carryWeightEffects)
         {
             TypeId = typeId;
             Class = itemClass;
@@ -159,6 +164,10 @@ namespace ZoneReborn.World.Items
                 ReadText("descriptionEN"));
 
             Weight = ReadNumber("Weight");
+            if (Class == ItemClass.Cloth)
+            {
+                CarryWeightBonus = CarryWeightEffects.GetBonus(this, carryWeightEffects);
+            }
 
             double? cost = ReadNumber("Cost");
 

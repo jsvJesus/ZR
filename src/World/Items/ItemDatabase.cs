@@ -128,6 +128,17 @@ namespace ZoneReborn.World.Items
                 warnings,
                 cancellationToken);
 
+            string effectPath = Path.Combine(directory, "effects.pyson");
+            var carryWeightEffects = new Dictionary<long, float>();
+            if (File.Exists(effectPath))
+            {
+                carryWeightEffects = CarryWeightEffects.Read(effectPath, cancellationToken);
+            }
+            else
+            {
+                warnings.Add($"Effects catalog missing, using item WeightModifyer values: {effectPath}");
+            }
+
             foreach (ItemClass itemClass in Classes)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -202,7 +213,8 @@ namespace ZoneReborn.World.Items
                         itemClass,
                         effectiveData,
                         itemOverride,
-                        localization);
+                        localization,
+                        carryWeightEffects);
 
                     if (!items.TryAdd(typeId, definition))
                     {
@@ -271,7 +283,8 @@ namespace ZoneReborn.World.Items
                     itemClass,
                     effectiveData,
                     itemOverride,
-                    localization);
+                    localization,
+                    carryWeightEffects);
 
                 if (!items.TryAdd(typeId, definition))
                 {

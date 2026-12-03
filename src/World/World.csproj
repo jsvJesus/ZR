@@ -24,5 +24,10 @@
 
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
+    <Content Include="$(MSBuildThisFileDirectory)../../sdk/scripts/common/data/effects.pyson"
+             Link="packs/items/effects.pyson"
+             TargetPath="packs/items/effects.pyson"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

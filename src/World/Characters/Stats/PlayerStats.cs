@@ -7,6 +7,7 @@ namespace ZoneReborn.World.Characters.Stats
         private readonly PlayerStatsSettings _settings;
 
         private float _regenerationElapsed;
+        private float _backpackWeightBonus;
 
         public float HitPoints { get; private set; }
         public float Stamina { get; private set; }
@@ -22,7 +23,7 @@ namespace ZoneReborn.World.Characters.Stats
 
         public float MaxHitPoints => _settings.MaxHitPoints;
         public float MaxStamina => _settings.MaxStamina;
-        public float MaxWeight => _settings.MaxWeight;
+        public float MaxWeight => _settings.MaxWeight + _backpackWeightBonus;
 
         public StatModifier HealthRegenerationModifier { get; } = new();
         public StatModifier StaminaRegenerationModifier { get; } = new();
@@ -122,6 +123,7 @@ namespace ZoneReborn.World.Characters.Stats
             Hydration = 1f;
 
             CarryWeight = 0f;
+            _backpackWeightBonus = 0f;
 
             BleedingStacks = 0;
             RadiationStacks = 0;
@@ -285,11 +287,13 @@ namespace ZoneReborn.World.Characters.Stats
                 1f);
         }
 
-        public void SetCarryWeight(float value)
+        public void SetCarryWeight(float value, float backpackWeightBonus = 0f)
         {
             ValidateAmount(value);
+            ValidateAmount(backpackWeightBonus);
 
             CarryWeight = value;
+            _backpackWeightBonus = backpackWeightBonus;
         }
 
         public void SetBleedingStacks(int stacks)

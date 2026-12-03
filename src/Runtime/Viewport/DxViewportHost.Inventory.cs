@@ -25,7 +25,7 @@ namespace Runtime.Viewport
 
             var inventory = new PlayerInventory(
                 database,
-                maxSlots: 80);
+                maxSlots: 40);
 
             inventory.ConfigureSkins(skins);
 
@@ -374,7 +374,8 @@ namespace Runtime.Viewport
                 _playerStats != null)
             {
                 _playerStats.SetCarryWeight(
-                    (float)_inventory.TotalWeight);
+                    (float)_inventory.TotalWeight,
+                    _inventory.BackpackWeightBonus);
             }
 
             InventoryChanged?.Invoke();

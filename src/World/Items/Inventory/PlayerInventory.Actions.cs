@@ -231,7 +231,7 @@ namespace ZoneReborn.World.Items.Inventory
         {
             var preview = new PlayerInventory(
                 _database,
-                MaxSlots)
+                BaseSlots)
             {
                 Revision = Revision,
 
@@ -284,7 +284,7 @@ namespace ZoneReborn.World.Items.Inventory
 
                 preview.Revision < expectedRevision ||
 
-                preview.MaxSlots != MaxSlots ||
+                preview.BaseSlots != BaseSlots ||
 
                 preview._items.Count != _items.Count)
             {

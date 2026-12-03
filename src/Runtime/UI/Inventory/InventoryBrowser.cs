@@ -34,6 +34,8 @@ namespace Runtime.UI.Inventory
 
         private readonly ChromiumWebBrowser _browser;
         private readonly InventoryTextures _textures;
+        private readonly Runtime.Gameplay.Player.LocalPlayerProfile _profile;
+        private readonly PlayerStatsSettings _statsSettings;
 
         private byte[]? _pendingFrame;
 
@@ -112,6 +114,9 @@ namespace Runtime.UI.Inventory
         public InventoryBrowser(AssetPaths assets)
         {
             _textures = new InventoryTextures(assets);
+            _profile = Runtime.Gameplay.Player.LocalPlayerProfile.Load(assets);
+            _statsSettings = PlayerStatsSettings.Load(
+                Path.Combine(assets.Root, "ui", "player-stats.json"));
 
             string path = Path.Combine(
                 assets.Root,
@@ -557,6 +562,7 @@ namespace Runtime.UI.Inventory
                     SkinId = skin.Id,
                     Name = skin.Name,
                     Group = skin.Group,
+                    Icon = _textures.Get(inventory.GetDefinition(skin.ModelTypeId).IconPath),
                     IsDefault = skin.IsDefault
                 })
                 .ToArray();
@@ -564,15 +570,34 @@ namespace Runtime.UI.Inventory
             var snapshot = new
             {
                 PlayerName = playerName,
+                Profile = new
+                {
+                    _profile.Credits,
+                    _profile.Gold,
+                    _profile.Faction,
+                    _profile.Level,
+                    _profile.Experience,
+                    _profile.ExperienceToNextLevel,
+                    _profile.Reputation,
+                    Portrait = _textures.Get(
+                        string.IsNullOrWhiteSpace(_profile.PortraitPath)
+                            ? "soGUI/frame/minimap/avatar_icon.dds"
+                            : _profile.PortraitPath),
+                    FactionEmblem = _textures.Get(_profile.FactionEmblemPath)
+                },
+                StatsSettings = _statsSettings,
                 Revision = inventory.Revision,
 
                 Weight = inventory.TotalWeight,
                 MaxWeight = maxWeight,
+                BackpackWeightBonus = inventory.BackpackWeightBonus,
 
                 UnknownWeightCount =
                     inventory.UnknownWeightCount,
 
                 UsedSlots = inventory.UsedSlots,
+                BaseSlots = inventory.BaseSlots,
+                BackpackSlotBonus = inventory.BackpackSlotBonus,
                 MaxSlots = inventory.MaxSlots,
 
                 Backpack = backpack,
@@ -627,7 +652,8 @@ namespace Runtime.UI.Inventory
                 item.GetConditionPercentForView(definition),
                 item.UsesRemaining,
                 definition.Weight,
-                _textures.Get(definition.IconPath),
+                _textures.Get(definition.IconPath, trimTransparent: true) ??
+                    _textures.Get(definition.ShopIconPath, trimTransparent: true),
                 definition.MaxStack,
                 definition.IsEnabled,
                 allowedSlots,

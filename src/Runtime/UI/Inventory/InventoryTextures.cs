@@ -31,6 +31,15 @@ namespace Runtime.UI.Inventory
                 ["cell"] = Get(
                     "soGUI/items/cell.dds", true),
 
+                ["metal"] = Get(
+                    "textures/materials/metal/metal_scrath_tile.dds"),
+
+                ["creditsIcon"] = Get(
+                    "soGUI/frame/inventory/moneyIcon.dds"),
+
+                ["goldIcon"] = Get(
+                    "soGUI/frame/inventory/gold.dds"),
+
                 ["background"] = Get(
                     "soGUI/frame/equipment/background.dds"),
 
@@ -81,7 +90,8 @@ namespace Runtime.UI.Inventory
         public string? Get(
             string relativePath,
             bool frame = false,
-            bool firstSquare = false)
+            bool firstSquare = false,
+            bool trimTransparent = false)
         {
             if (string.IsNullOrWhiteSpace(relativePath))
             {
@@ -89,7 +99,7 @@ namespace Runtime.UI.Inventory
             }
 
             string key =
-                $"{relativePath}|{frame}|{firstSquare}";
+                $"{relativePath}|{frame}|{firstSquare}|{trimTransparent}";
 
             if (_cache.TryGetValue(key, out string? cached))
             {
@@ -106,6 +116,18 @@ namespace Runtime.UI.Inventory
 
                 if (File.Exists(path))
                 {
+                    if (!Path.GetExtension(path).Equals(
+                            ".dds", StringComparison.OrdinalIgnoreCase))
+                    {
+                        using var bitmap = new Bitmap(path);
+                        using var stream = new MemoryStream();
+                        bitmap.Save(stream);
+                        result = "data:image/png;base64," +
+                            Convert.ToBase64String(stream.ToArray());
+                        _cache[key] = result;
+                        return result;
+                    }
+
                     DdsImage image = DdsReader.Read(path);
 
                     byte[] pixels =
@@ -128,6 +150,11 @@ namespace Runtime.UI.Inventory
                             width * width * 4);
 
                         height = width;
+                    }
+
+                    if (trimTransparent)
+                    {
+                        pixels = TrimTransparent(pixels, ref width, ref height);
                     }
 
                     result = EncodePng(
@@ -222,6 +249,43 @@ namespace Runtime.UI.Inventory
             }
 
             return result;
+        }
+
+        private static byte[] TrimTransparent(byte[] pixels, ref int width, ref int height)
+        {
+            int left = width;
+            int top = height;
+            int right = -1;
+            int bottom = -1;
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    if (pixels[(y * width + x) * 4 + 3] <= 8)
+                        continue;
+
+                    left = Math.Min(left, x);
+                    top = Math.Min(top, y);
+                    right = Math.Max(right, x);
+                    bottom = Math.Max(bottom, y);
+                }
+            }
+
+            if (right < left || bottom < top)
+                return pixels;
+
+            int croppedWidth = right - left + 1;
+            int croppedHeight = bottom - top + 1;
+            var cropped = new byte[croppedWidth * croppedHeight * 4];
+            for (int y = 0; y < croppedHeight; y++)
+            {
+                Buffer.BlockCopy(pixels, ((top + y) * width + left) * 4,
+                    cropped, y * croppedWidth * 4, croppedWidth * 4);
+            }
+
+            width = croppedWidth;
+            height = croppedHeight;
+            return cropped;
         }
 
         private static string EncodePng(

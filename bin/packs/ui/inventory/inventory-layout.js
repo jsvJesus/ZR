@@ -1,9 +1,5 @@
 "use strict";
 
-const quickSlotKeys = [
-    "5", "6", "7", "8", "9", "0"
-];
-
 const mainEquipmentLayout = [
     {
         id: 105,
@@ -114,13 +110,14 @@ function createEquipmentBlock(definition) {
     block.style.width = `${definition.width}px`;
     block.style.height = `${definition.height}px`;
 
-    block.appendChild(
-        createElement(
-            "div",
-            "gear-caption",
-            definition.name
-        )
-    );
+    const caption = createElement("div", "gear-caption");
+    const binding = definition.name.match(/ \[([123B])\]$/);
+    caption.textContent = definition.name.replace(/ \[[123B]\]$/, "");
+    if (binding) {
+        caption.appendChild(createElement("kbd", "", binding[1]));
+        block.dataset.weapon = binding[1];
+    }
+    block.appendChild(caption);
 
     const slot = createElement(
         "div",
@@ -361,6 +358,10 @@ function renderWardrobe() {
             "wardrobe-selection"
         );
 
+        if (selected?.icon) {
+            selection.appendChild(createImage(selected.icon, "wardrobe-icon"));
+        }
+
         selection.appendChild(
             createElement(
                 "div",
@@ -374,7 +375,9 @@ function renderWardrobe() {
                 "div",
                 "wardrobe-counter",
                 variants.length > 0
-                    ? `${selectedIndex + 1} / ${variants.length}`
+                    ? selectedIndex >= 0
+                        ? `${selectedIndex + 1} / ${variants.length}`
+                        : `Доступно: ${variants.length}`
                     : "Нет доступных вариантов"
             )
         );
@@ -469,6 +472,7 @@ function setGamePage(page) {
             : "Экипировка игрока";
 
     document.querySelectorAll("[data-page]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.page === page));
         button.classList.toggle(
             "active",
             button.dataset.page === page
@@ -499,10 +503,42 @@ renderInventory = function () {
         return;
     }
 
+    renderPlayerProfile();
+
     if (activeGamePage === "customization") {
         renderWardrobe();
     }
 };
+
+function renderPlayerProfile() {
+    const profile = inventory.profile || {};
+    const number = value => Number(value || 0).toLocaleString("ru-RU");
+    document.getElementById("credits-value").textContent = number(profile.credits);
+    document.getElementById("gold-value").textContent = number(profile.gold);
+    document.getElementById("player-faction").textContent = profile.faction || "—";
+    document.getElementById("player-level").textContent = number(profile.level || 1);
+    document.getElementById("player-reputation").textContent = profile.reputation || "—";
+    document.getElementById("experience-value").textContent =
+        `${number(profile.experience)} / ${number(profile.experienceToNextLevel)}`;
+    const progress = profile.experienceToNextLevel > 0
+        ? Math.min(100, profile.experience / profile.experienceToNextLevel * 100)
+        : 0;
+    document.getElementById("experience-progress").style.width = `${progress}%`;
+    for (const [id, source] of [
+        ["player-portrait", profile.portrait],
+        ["faction-emblem", profile.factionEmblem]
+    ]) {
+        const element = document.getElementById(id);
+        element.replaceChildren();
+        element.classList.toggle("has-image", Boolean(source));
+        if (id === "faction-emblem") {
+            element.hidden = !source;
+        }
+        if (source) {
+            element.appendChild(createImage(source, ""));
+        }
+    }
+}
 
 function formatStat(value, digits = 0) {
     const number = Number(value);
@@ -745,6 +781,30 @@ window.updateInventoryStats = function (stats) {
         conditions,
         status
     );
+
+    const settings = inventory?.statsSettings;
+    if (settings) {
+        const parameters = createStatsGroup("Параметры организма");
+        const fields = [
+            ["Расход на спринт", "sprintStaminaUsage", "/с"],
+            ["Расход на прыжок", "jumpStaminaUsage", ""],
+            ["Минимум для спринта", "minimumSprintStamina", ""],
+            ["Расход сытости", "satietyDrainPerSecond", "/с"],
+            ["Расход гидратации", "hydrationDrainPerSecond", "/с"],
+            ["Порог голода", "hungryThreshold", ""],
+            ["Порог жажды", "thirstThreshold", ""],
+            ["Штраф регенерации от голода", "hungryRegenerationPenalty", ""],
+            ["Штраф регенерации от жажды", "thirstRegenerationPenalty", ""],
+            ["Порог критического здоровья", "criticalHealthThreshold", ""]
+        ];
+        for (const [label, key, suffix] of fields) {
+            addStatValue(parameters, label,
+                Number(settings[key]).toLocaleString("ru-RU", {
+                    maximumFractionDigits: 5
+                }) + suffix);
+        }
+        container.appendChild(parameters);
+    }
 };
 
 const originalUpdateInventoryUsage =

@@ -830,8 +830,8 @@
     function addMenuButton(text, action) {
         const button = createElement(
             "button",
-            "",
-            quickSlotKeys[index]
+            "inventory-context-button",
+            text
         );
 
         button.addEventListener("click", () => {
@@ -962,7 +962,7 @@
                 const button = createElement(
                     "button",
                     "",
-                    index + 1
+                    quickSlotKeys[index]
                 );
 
                 button.classList.toggle(
