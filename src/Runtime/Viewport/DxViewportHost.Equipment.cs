@@ -314,9 +314,6 @@ namespace Runtime.Viewport
             {
                 bool valid =
                     command.Revision == inventory.Revision &&
-                    catalog.Items.Any(item =>
-                        item.TypeId == command.Slot &&
-                        !item.IsWeapon) &&
                     preview.TrySetAppearance(command.Slot);
 
                 if (!valid)

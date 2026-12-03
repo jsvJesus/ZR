@@ -7,7 +7,12 @@ namespace Runtime.Gameplay.Player
     {
         public string Name { get; init; } = string.Empty;
 
-        public static LocalPlayerProfile Load(AssetPaths assets)
+        public int[] OwnedSkinIds { get; init; } = [];
+
+        public int[] SelectedSkinIds { get; init; } = [];
+
+        public static LocalPlayerProfile Load(
+            AssetPaths assets)
         {
             ArgumentNullException.ThrowIfNull(assets);
 
@@ -23,12 +28,13 @@ namespace Runtime.Gameplay.Player
                     path);
             }
 
-            var profile = JsonSerializer.Deserialize<LocalPlayerProfile>(
-                File.ReadAllText(path),
-                new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                });
+            var profile =
+                JsonSerializer.Deserialize<LocalPlayerProfile>(
+                    File.ReadAllText(path),
+                    new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
 
             if (profile == null ||
                 string.IsNullOrWhiteSpace(profile.Name))
@@ -39,7 +45,13 @@ namespace Runtime.Gameplay.Player
 
             return new LocalPlayerProfile
             {
-                Name = profile.Name.Trim()
+                Name = profile.Name.Trim(),
+
+                OwnedSkinIds =
+                    profile.OwnedSkinIds ?? [],
+
+                SelectedSkinIds =
+                    profile.SelectedSkinIds ?? []
             };
         }
     }

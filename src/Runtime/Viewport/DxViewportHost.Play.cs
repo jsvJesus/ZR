@@ -5,6 +5,8 @@ using ZoneReborn.World.Terrain;
 using ZoneReborn.World.Actors;
 using ZoneReborn.World.Characters.Stats;
 using ZoneReborn.World.Items;
+using ZoneReborn.World.Characters.Customization;
+using ZoneReborn.World.Items.Inventory;
 using Runtime.Gameplay.Player;
 
 namespace Runtime.Viewport;
@@ -78,7 +80,10 @@ public sealed partial class DxViewportHost
 
         try
         {
-            PlayerName = LocalPlayerProfile.Load(assets).Name;
+            LocalPlayerProfile profile =
+                LocalPlayerProfile.Load(assets);
+
+            PlayerName = profile.Name;
 
             if (spawn != null &&
                 (!spawn.Enabled || spawn.Kind != ActorKind.PlayerSpawn))
@@ -99,15 +104,67 @@ public sealed partial class DxViewportHost
                 : _characterOutfit ??
                   characterCatalog.DefaultOutfit;
 
-            var parts = characterCatalog.Compose(
-                initialOutfit);
-
             ItemDatabase itemDatabase =
                 await Task.Run(
                     () => ItemDatabase.Read(
                         assets,
                         cancellation.Token),
                     cancellation.Token);
+
+            SkinCatalog skinCatalog =
+                SkinCatalog.Read(
+                    itemDatabase,
+                    characterCatalog,
+                    assets.Root);
+
+            var accountSkins =
+                new AccountSkinCollection(
+                    skinCatalog,
+                    profile.OwnedSkinIds,
+                    profile.SelectedSkinIds);
+
+            if (!IsCharacterEditing)
+            {
+                int[] equipmentTypes =
+                    initialOutfit.ItemTypes
+                        .Where(typeId =>
+                        {
+                            ItemDefinition definition =
+                                itemDatabase.Get(typeId);
+
+                            return definition.IsCombatEquipment &&
+                                   !PlayerInventory.IsAppearanceOnly(
+                                       definition) &&
+                                   !accountSkins.SelectedModelTypes.Contains(
+                                       typeId);
+                        })
+                        .ToArray();
+
+                var occupiedSlots = equipmentTypes
+                    .SelectMany(typeId =>
+                        EquipmentRules.GetOriginalClothingSlots(
+                            itemDatabase.Get(typeId)))
+                    .ToHashSet();
+
+                int[] appearanceTypes =
+                    accountSkins.SelectedModelTypes
+                        .Where(typeId =>
+                            !EquipmentRules
+                                .GetOriginalClothingSlots(
+                                    itemDatabase.Get(typeId))
+                                .Any(occupiedSlots.Contains))
+                        .ToArray();
+
+                initialOutfit = new CharacterOutfit(
+                    equipmentTypes
+                        .Concat(appearanceTypes)
+                        .Distinct()
+                        .ToArray(),
+                    initialOutfit.WeaponType);
+            }
+
+            var parts = characterCatalog.Compose(
+                initialOutfit);
 
             cancellation.Token.ThrowIfCancellationRequested();
 
@@ -227,7 +284,8 @@ public sealed partial class DxViewportHost
             {
                 InitializeInventory(
                     itemDatabase,
-                    initialOutfit);
+                    initialOutfit,
+                    accountSkins);
             }
 
             _sprintExhausted = false;

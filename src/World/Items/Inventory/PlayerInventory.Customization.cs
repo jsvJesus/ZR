@@ -1,17 +1,25 @@
+using ZoneReborn.World.Characters.Customization;
+
 namespace ZoneReborn.World.Items.Inventory
 {
     public sealed partial class PlayerInventory
     {
-        private readonly HashSet<int> _appearanceTypes = new();
+        private AccountSkinCollection? _accountSkins;
 
         public IReadOnlyList<int> AppearanceTypes =>
-            _appearanceTypes.OrderBy(typeId => typeId).ToArray();
+            _accountSkins?.SelectedModelTypes ??
+            Array.Empty<int>();
+
+        public IReadOnlyList<int> SelectedSkinIds =>
+            _accountSkins?.SelectedSkinIds ??
+            Array.Empty<int>();
 
         public IReadOnlyDictionary<EquipmentSlot, ItemInstance>
             CombatEquipment =>
                 _equipment
                     .Where(pair =>
-                        EquipmentRules.IsEquipmentSlot(pair.Key))
+                        EquipmentRules.IsEquipmentSlot(
+                            pair.Key))
                     .ToDictionary(
                         pair => pair.Key,
                         pair => _items[pair.Value]);
@@ -20,10 +28,52 @@ namespace ZoneReborn.World.Items.Inventory
             Customization =>
                 _equipment
                     .Where(pair =>
-                        EquipmentRules.IsCustomizationSlot(pair.Key))
+                        EquipmentRules.IsCustomizationSlot(
+                            pair.Key))
                     .ToDictionary(
                         pair => pair.Key,
                         pair => _items[pair.Value]);
+
+        public void ConfigureSkins(
+            AccountSkinCollection collection)
+        {
+            ArgumentNullException.ThrowIfNull(
+                collection);
+
+            _accountSkins = collection.Copy();
+
+            NotifyChanged();
+        }
+
+        public IReadOnlyList<SkinDefinition>
+            GetAppearanceOptions()
+        {
+            return _accountSkins?.OwnedSkins ??
+                   Array.Empty<SkinDefinition>();
+        }
+
+        public bool TrySetAppearance(int skinId)
+        {
+            if (_accountSkins == null ||
+                !_accountSkins.Owns(skinId))
+            {
+                return false;
+            }
+
+            if (_accountSkins.IsSelected(skinId))
+            {
+                return true;
+            }
+
+            if (!_accountSkins.TrySelect(skinId))
+            {
+                return false;
+            }
+
+            NotifyChanged();
+
+            return true;
+        }
 
         public static bool IsAppearanceOnly(
             ItemDefinition definition)
@@ -31,11 +81,6 @@ namespace ZoneReborn.World.Items.Inventory
             if (definition.Class != ItemClass.Cloth)
             {
                 return false;
-            }
-
-            if (definition.IsCustomizationItem)
-            {
-                return true;
             }
 
             return definition.ModelNames.Any(model =>
@@ -50,174 +95,23 @@ namespace ZoneReborn.World.Items.Inventory
                     StringComparison.OrdinalIgnoreCase));
         }
 
-        public static string GetAppearanceGroup(
-            ItemDefinition definition)
+        public bool IsCombatEquipped(Guid instanceId)
         {
-            if (!IsAppearanceOnly(definition))
-            {
-                return string.Empty;
-            }
-
-            EquipmentSlot[] slots =
-                EquipmentRules.GetOriginalClothingSlots(definition);
-
-            bool jacket = slots.Any(slot =>
-                slot is EquipmentSlot.Body or
-                    EquipmentSlot.Jacket or
-                    EquipmentSlot.CosmeticBody or
-                    EquipmentSlot.MiddleShirt);
-
-            bool pants = slots.Any(slot =>
-                slot is EquipmentSlot.Legs or
-                    EquipmentSlot.Pants or
-                    EquipmentSlot.CosmeticPants);
-
-            bool shoes = slots.Any(slot =>
-                slot is EquipmentSlot.Feet or
-                    EquipmentSlot.Shoes or
-                    EquipmentSlot.CosmeticShoes);
-
-            int groups =
-                (jacket ? 1 : 0) +
-                (pants ? 1 : 0) +
-                (shoes ? 1 : 0);
-
-            if (groups != 1)
-            {
-                return string.Empty;
-            }
-
-            if (jacket)
-            {
-                return "Jacket";
-            }
-
-            if (pants)
-            {
-                return "Pants";
-            }
-
-            return "Shoes";
+            return _equipment.Any(pair =>
+                pair.Value == instanceId &&
+                EquipmentRules.IsEquipmentSlot(
+                    pair.Key));
         }
 
-        public IReadOnlyList<ItemDefinition> GetAppearanceOptions()
+        public bool IsCustomized(Guid instanceId)
         {
-            return _database.AllItems
-                .Where(definition =>
-                    definition.IsEnabled &&
-                    definition.ModelNames.Count > 0 &&
-                    GetAppearanceGroup(definition).Length > 0)
-                .OrderBy(GetAppearanceGroup)
-                .ThenBy(definition => definition.Name)
-                .ThenBy(definition => definition.TypeId)
-                .ToArray();
-        }
-
-        public bool TrySetInitialAppearance(int typeId)
-        {
-            return SetAppearance(typeId, false);
-        }
-
-        public bool TrySetAppearance(int typeId)
-        {
-            return SetAppearance(typeId, true);
-        }
-
-        private bool SetAppearance(
-            int typeId,
-            bool requireGroup)
-        {
-            if (!_database.TryGet(
-                    typeId,
-                    out ItemDefinition? definition) ||
-                definition == null ||
-                !definition.IsEnabled ||
-                !IsAppearanceOnly(definition) ||
-                definition.ModelNames.Count == 0)
-            {
-                return false;
-            }
-
-            string group =
-                GetAppearanceGroup(definition);
-
-            if (requireGroup && group.Length == 0)
-            {
-                return false;
-            }
-
-            EquipmentSlot[] slots =
-                EquipmentRules.GetOriginalClothingSlots(definition);
-
-            if (slots.Length == 0)
-            {
-                return false;
-            }
-
-            if (_appearanceTypes.Contains(typeId))
-            {
-                return true;
-            }
-
-            int[] conflicts = _appearanceTypes
-                .Where(currentType =>
-                {
-                    ItemDefinition current =
-                        _database.Get(currentType);
-
-                    bool sameGroup =
-                        group.Length > 0 &&
-                        GetAppearanceGroup(current) == group;
-
-                    bool sameSlots =
-                        EquipmentRules
-                            .GetOriginalClothingSlots(current)
-                            .Intersect(slots)
-                            .Any();
-
-                    return sameGroup || sameSlots;
-                })
-                .ToArray();
-
-            foreach (int conflict in conflicts)
-            {
-                _appearanceTypes.Remove(conflict);
-            }
-
-            _appearanceTypes.Add(typeId);
-
-            NotifyChanged();
-
-            return true;
+            return false;
         }
 
         public ItemInstance? GetCustomizationItem(
             EquipmentSlot slot)
         {
-            EquipmentSlot original =
-                EquipmentRules.ToOriginalSlot(slot);
-
-            if ((int)original is < 101 or > 133)
-            {
-                return null;
-            }
-
-            return GetEquipped(
-                EquipmentRules.ToCustomizationSlot(original));
-        }
-
-        public bool IsCustomized(Guid instanceId)
-        {
-            return _equipment.Any(pair =>
-                pair.Value == instanceId &&
-                EquipmentRules.IsCustomizationSlot(pair.Key));
-        }
-
-        public bool IsCombatEquipped(Guid instanceId)
-        {
-            return _equipment.Any(pair =>
-                pair.Value == instanceId &&
-                EquipmentRules.IsEquipmentSlot(pair.Key));
+            return null;
         }
 
         public bool TryCustomize(
@@ -230,16 +124,7 @@ namespace ZoneReborn.World.Items.Inventory
         public bool TryRemoveCustomization(
             EquipmentSlot slot)
         {
-            EquipmentSlot original =
-                EquipmentRules.ToOriginalSlot(slot);
-
-            if ((int)original is < 101 or > 133)
-            {
-                return false;
-            }
-
-            return TryUnequip(
-                EquipmentRules.ToCustomizationSlot(original));
+            return false;
         }
     }
 }

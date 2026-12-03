@@ -260,8 +260,8 @@ namespace ZoneReborn.World.Items.Inventory
                 preview._quickSlots,
                 _quickSlots.Length);
 
-            preview._appearanceTypes.UnionWith(
-                _appearanceTypes);
+            preview._accountSkins =
+                _accountSkins?.Copy();
 
             return preview;
         }
@@ -336,10 +336,8 @@ namespace ZoneReborn.World.Items.Inventory
                     pair.Value);
             }
 
-            _appearanceTypes.Clear();
-
-            _appearanceTypes.UnionWith(
-                preview._appearanceTypes);
+            _accountSkins =
+                preview._accountSkins?.Copy();
 
             NotifyChanged();
 

@@ -46,9 +46,12 @@ namespace ZoneReborn.World.Items.Inventory
 
             if (category.Equals(
                     "Customization",
+                    StringComparison.OrdinalIgnoreCase) ||
+                category.Equals(
+                    "None",
                     StringComparison.OrdinalIgnoreCase))
             {
-                return WearableCategory.Customization;
+                return WearableCategory.None;
             }
 
             if (slots.Any(slot =>
@@ -65,7 +68,7 @@ namespace ZoneReborn.World.Items.Inventory
                 return WearableCategory.Equipment;
             }
 
-            return WearableCategory.Customization;
+            return WearableCategory.None;
         }
 
         public static EquipmentSlot[] GetOriginalClothingSlots(

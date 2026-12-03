@@ -211,7 +211,7 @@ namespace ZoneReborn.World.Items
 
                     AddScalar(
                         "WearableCategory",
-                        "Назначение: Auto / Equipment / Customization",
+                        "Назначение: Auto / Equipment / None",
                         "Auto");
 
                     AddTree(
@@ -594,6 +594,10 @@ namespace ZoneReborn.World.Items
 
                 bool valid =
                     string.IsNullOrWhiteSpace(categoryName) ||
+
+                    categoryName.Equals(
+                        "None",
+                        StringComparison.OrdinalIgnoreCase) ||
 
                     categoryName.Equals(
                         "Auto",

@@ -310,8 +310,8 @@ function renderWardrobe() {
         }
     ];
 
-    const selectedTypes = new Set(
-        inventory.appearanceTypes || []
+    const selectedSkins = new Set(
+        inventory.selectedSkinIds || []
     );
 
     groups.forEach(group => {
@@ -320,7 +320,7 @@ function renderWardrobe() {
                 .filter(item => item.group === group.id);
 
         const selectedIndex = variants.findIndex(
-            item => selectedTypes.has(item.typeId)
+            item => selectedSkins.has(item.skinId)
         );
 
         const selected =
@@ -399,15 +399,15 @@ function renderWardrobe() {
             }
 
             window.requestAppearance?.(
-                variants[index].typeId
+                variants[index].skinId
             );
         }
 
         previous.disabled =
-            variants.length === 0;
+            variants.length <= 1;
 
         next.disabled =
-            variants.length === 0;
+            variants.length <= 1;
 
         previous.addEventListener(
             "click",
@@ -443,6 +443,12 @@ function setGamePage(page) {
 
     const customization =
         page === "customization";
+
+    window.CefSharp?.PostMessage(
+        customization
+            ? "preview-layout:customization"
+            : "preview-layout:inventory"
+    );
 
     document.body.classList.toggle(
         "customization-open",

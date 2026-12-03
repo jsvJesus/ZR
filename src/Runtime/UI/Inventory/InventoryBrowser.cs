@@ -22,6 +22,16 @@ namespace Runtime.UI.Inventory
                     JsonNamingPolicy.CamelCase
             };
 
+        private int _customizationPreview;
+        public bool IsCustomizationPreview => Volatile.Read(ref _customizationPreview) == 1;
+
+        public void ResetCustomizationPreview()
+        {
+            Interlocked.Exchange(
+                ref _customizationPreview,
+                0);
+        }
+
         private readonly ChromiumWebBrowser _browser;
         private readonly InventoryTextures _textures;
 
@@ -180,8 +190,23 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            const string previewPrefix =
-                "preview:";
+            if (message == "preview-layout:customization")
+            {
+                Interlocked.Exchange(
+                    ref _customizationPreview,
+                    1);
+
+                return;
+            }
+
+            if (message == "preview-layout:inventory")
+            {
+                ResetCustomizationPreview();
+
+                return;
+            }
+
+            const string previewPrefix = "preview:";
 
             if (message.StartsWith(
                     previewPrefix,
@@ -527,12 +552,12 @@ namespace Runtime.UI.Inventory
 
             var appearanceOptions = inventory
                 .GetAppearanceOptions()
-                .Select(definition => new
+                .Select(skin => new
                 {
-                    TypeId = definition.TypeId,
-                    Name = definition.Name,
-                    Group = PlayerInventory.GetAppearanceGroup(
-                        definition)
+                    SkinId = skin.Id,
+                    Name = skin.Name,
+                    Group = skin.Group,
+                    IsDefault = skin.IsDefault
                 })
                 .ToArray();
 
@@ -555,7 +580,7 @@ namespace Runtime.UI.Inventory
                 CombatEquipment = combatEquipment,
                 Customization = customization,
 
-                AppearanceTypes = inventory.AppearanceTypes,
+                SelectedSkinIds = inventory.SelectedSkinIds,
                 AppearanceOptions = appearanceOptions,
 
                 QuickSlots = quickSlots

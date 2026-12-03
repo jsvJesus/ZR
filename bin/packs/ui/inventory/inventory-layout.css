@@ -902,3 +902,47 @@ body.inventory-window-open #item-use-notice {
     top: 78px;
     z-index: 500;
 }
+
+/* Полноразмерное превью кастомизации */
+
+body.customization-open #character-preview {
+    left: 9px;
+    top: 34px;
+
+    width: 418px;
+    height: 584px;
+
+    outline: none;
+    border: none;
+}
+
+body.customization-open.inventory-preview-ready #character-window {
+    --preview-cutout: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+
+        9px 34px,
+        427px 34px,
+        427px 618px,
+        9px 618px,
+        9px 34px,
+
+        0 0
+    );
+}
+
+body.customization-open #character-window {
+    overflow: hidden;
+}
+
+body.customization-open #character-preview {
+    cursor: grab;
+}
+
+body.customization-open #character-preview.preview-rotating {
+    cursor: grabbing;
+}

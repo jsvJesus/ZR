@@ -3,6 +3,7 @@ using ZoneReborn.World.Characters;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
 using ZoneReborn.World.Items.Usage;
+using ZoneReborn.World.Characters.Customization;
 
 namespace Runtime.Viewport
 {
@@ -17,13 +18,16 @@ namespace Runtime.Viewport
 
         private void InitializeInventory(
             ItemDatabase database,
-            CharacterOutfit outfit)
+            CharacterOutfit outfit,
+            AccountSkinCollection skins)
         {
             ReleaseInventory();
 
             var inventory = new PlayerInventory(
                 database,
                 maxSlots: 80);
+
+            inventory.ConfigureSkins(skins);
 
             foreach (int typeId in outfit.ItemTypes)
             {
@@ -87,14 +91,9 @@ namespace Runtime.Viewport
             ItemDefinition definition =
                 inventory.GetDefinition(typeId);
 
-            if (PlayerInventory.IsAppearanceOnly(definition))
+            if (inventory.AppearanceTypes.Contains(typeId) ||
+                PlayerInventory.IsAppearanceOnly(definition))
             {
-                if (!inventory.TrySetInitialAppearance(typeId))
-                {
-                    throw new InvalidDataException(
-                        $"Не удалось применить внешний вид {typeId}.");
-                }
-
                 return;
             }
 
@@ -103,8 +102,7 @@ namespace Runtime.Viewport
 
             if (slots.Length == 0)
             {
-                throw new InvalidDataException(
-                    $"Не найдены слоты экипировки для {typeId}.");
+                return;
             }
 
             if (!inventory.TryCreate(typeId))

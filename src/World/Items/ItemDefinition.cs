@@ -48,7 +48,10 @@ namespace ZoneReborn.World.Items
 
         public int? TemplateTypeId { get; }
 
-        public bool IsSpawnable => TypeId > 0 && IsEnabled;
+        public bool IsSpawnable =>
+            TypeId > 0 &&
+            IsEnabled &&
+            !PlayerInventory.IsAppearanceOnly(this);
 
         public bool IsProtected =>
             !IsCustom &&

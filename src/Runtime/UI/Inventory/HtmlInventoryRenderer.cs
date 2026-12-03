@@ -21,6 +21,7 @@ namespace Runtime.UI.Inventory
         private readonly AssetPaths _assets;
 
         private InventoryCharacterPreview? _characterPreview;
+        private bool _customizationPreview;
 
         private CharacterAsset? _failedPreviewAsset;
 
@@ -236,13 +237,22 @@ namespace Runtime.UI.Inventory
 
         private ShaderResourceView? PrepareCharacterPreview(
             DeviceContext context,
-            CharacterAsset? asset)
+            CharacterAsset? asset,
+            bool customization)
         {
+            if (_customizationPreview != customization)
+            {
+                _characterPreview?.Dispose();
+                _characterPreview = null;
+                _failedPreviewAsset = null;
+
+                _customizationPreview = customization;
+            }
+
             if (asset == null)
             {
                 _characterPreview?.Dispose();
                 _characterPreview = null;
-
                 _failedPreviewAsset = null;
 
                 return null;
@@ -260,7 +270,8 @@ namespace Runtime.UI.Inventory
                 _characterPreview ??=
                     new InventoryCharacterPreview(
                         _device,
-                        _assets);
+                        _assets,
+                        customization);
 
                 var view =
                     _browser.GetPreviewView();
@@ -285,7 +296,6 @@ namespace Runtime.UI.Inventory
 
                 _characterPreview?.Dispose();
                 _characterPreview = null;
-
                 _failedPreviewAsset = asset;
 
                 return null;
@@ -350,10 +360,19 @@ namespace Runtime.UI.Inventory
                 screenWidth,
                 screenHeight);
 
+            bool customization =
+                usage.Open &&
+                _browser.IsCustomizationPreview;
+
+            var previewBounds =
+                InventoryCharacterPreview.GetUiBounds(
+                    customization);
+
             ShaderResourceView? preview =
                 PrepareCharacterPreview(
                     context,
-                    characterAsset);
+                    characterAsset,
+                    customization);
 
             _browser.SetPreviewAvailable(
                 preview != null);
@@ -400,20 +419,20 @@ namespace Runtime.UI.Inventory
 
                     float x =
                         bounds.X +
-                        InventoryCharacterPreview.UiX *
+                        previewBounds.X *
                         scaleX;
 
                     float y =
                         bounds.Y +
-                        InventoryCharacterPreview.UiY *
+                        previewBounds.Y *
                         scaleY;
 
                     float width =
-                        InventoryCharacterPreview.UiWidth *
+                        previewBounds.Width *
                         scaleX;
 
                     float height =
-                        InventoryCharacterPreview.UiHeight *
+                        previewBounds.Height *
                         scaleY;
 
                     context.Rasterizer.SetViewport(
@@ -609,16 +628,12 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
+            _browser.ResetCustomizationPreview();
             _browser.SetCommandInputEnabled(false);
-
             _browser.CancelInteraction();
-
             _browser.SetPreviewAvailable(false);
-
             _characterPreview?.Dispose();
-
             _characterPreview = null;
-
             _failedPreviewAsset = null;
         }
 

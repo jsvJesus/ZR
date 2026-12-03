@@ -18,13 +18,32 @@ namespace Runtime.UI.Inventory
         public const int UiWidth = 200;
         public const int UiHeight = 350;
 
+        public const int CustomizationUiX = 440;
+        public const int CustomizationUiY = 87;
+
+        public const int CustomizationUiWidth = 418;
+        public const int CustomizationUiHeight = 584;
+
         private const int RenderScale = 2;
 
-        private const int Width =
-            UiWidth * RenderScale;
+        private readonly int Width;
+        private readonly int Height;
 
-        private const int Height =
-            UiHeight * RenderScale;
+        public static (int X, int Y, int Width, int Height)
+            GetUiBounds(bool customization)
+        {
+            return customization
+                ? (
+                    CustomizationUiX,
+                    CustomizationUiY,
+                    CustomizationUiWidth,
+                    CustomizationUiHeight)
+                : (
+                    UiX,
+                    UiY,
+                    UiWidth,
+                    UiHeight);
+        }
 
         private const float FieldOfView =
             32f * MathF.PI / 180f;
@@ -64,10 +83,16 @@ namespace Runtime.UI.Inventory
 
         public InventoryCharacterPreview(
             Device device,
-            AssetPaths assets)
+            AssetPaths assets,
+            bool customization = false)
         {
             _device = device;
             _assets = assets;
+
+            var bounds = GetUiBounds(customization);
+
+            Width = bounds.Width * RenderScale;
+            Height = bounds.Height * RenderScale;
 
             try
             {
