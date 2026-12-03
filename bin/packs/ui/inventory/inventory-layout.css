@@ -321,15 +321,15 @@ body {
 #character-preview {
     position: absolute;
 
-    left: 119px;
-    top: 41px;
+    left: 122px;
+    top: 44px;
 
-    width: 200px;
-    height: 350px;
+    width: 194px;
+    height: 372px;
 
     z-index: 1;
 
-    outline: 1px solid #42483c;
+    outline: 1px solid #3f433b;
 }
 
 .inventory-preview-ready #character-window {
@@ -343,11 +343,11 @@ body {
         0 100%,
         0 0,
 
-        119px 41px,
-        319px 41px,
-        319px 391px,
-        119px 391px,
-        119px 41px,
+        122px 44px,
+        316px 44px,
+        316px 416px,
+        122px 416px,
+        122px 44px,
 
         0 0
     );
@@ -384,9 +384,19 @@ body {
 
 .gear-block {
     position: absolute;
-    background: none;
-    border: 0;
-    box-shadow: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #20241d,
+            #10130f
+        );
+
+    border: 1px solid #45493f;
+
+    box-shadow:
+        inset 0 0 0 1px #111410;
+
     pointer-events: auto;
 }
 
@@ -405,14 +415,13 @@ body {
 .gear-block .equipment-slot {
     position: absolute;
 
-    left: 50%;
-    right: auto;
-    top: 0;
-    bottom: auto;
+    left: 4px;
+    right: 4px;
+    top: 18px;
+    bottom: 4px;
 
-    width: var(--cell-size);
-    height: var(--cell-size);
-    transform: translateX(-50%);
+    width: auto;
+    height: auto;
 }
 
 .equipment-row {
@@ -439,14 +448,14 @@ body {
 
 .gear-modules {
     position: absolute;
-    left: 50%;
-    top: calc(var(--cell-size) + 8px);
-    width: var(--cell-size);
-    transform: translateX(-50%);
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-    height: 18px;
+    gap: 2px;
+    height: 22px;
 }
 
 .module-slot {
@@ -478,14 +487,14 @@ body {
 
 #quick-slots-title {
     position: absolute;
-    left: 15px;
-    right: 15px;
-    top: 529px;
+    left: 18px;
+    right: 18px;
+    top: 530px;
 
     height: 21px;
 
     text-align: center;
-    font-size: 14px;
+    font-size: 13px;
     color: #c4c7bb;
 
     border-top: 1px solid #454a3e;
@@ -497,15 +506,15 @@ body {
 }
 
 body.inventory-window-open #quick-slots {
-    left: 462px;
-    top: 601px;
+    left: 443px;
+    top: 614px;
     right: auto;
     bottom: auto;
 
-    width: 375px;
-    height: var(--cell-size);
+    width: 408px;
+    height: 60px;
 
-    gap: 3px;
+    gap: 4px;
 
     background: none;
     z-index: 5;
