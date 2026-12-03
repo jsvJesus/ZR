@@ -219,15 +219,19 @@ namespace Runtime.Viewport
             EquipmentSlot[] slots =
             [
                 EquipmentSlot.Helmet,
-                EquipmentSlot.Jacket,
-                EquipmentSlot.Pants,
                 EquipmentSlot.Gloves,
                 EquipmentSlot.Shoes,
                 EquipmentSlot.Armor,
                 EquipmentSlot.Backpack,
                 EquipmentSlot.PrimaryWeapon,
                 EquipmentSlot.SecondaryPrimaryWeapon,
-                EquipmentSlot.SecondaryWeapon
+                EquipmentSlot.SecondaryWeapon,
+
+                EquipmentSlot.CustomHat,
+                EquipmentSlot.CustomJacket,
+                EquipmentSlot.CustomPants,
+                EquipmentSlot.CustomGloves,
+                EquipmentSlot.CustomShoes
             ];
 
             var existing = inventory.Backpack

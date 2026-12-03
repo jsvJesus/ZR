@@ -51,6 +51,68 @@ const equipmentSlots = [
 let textures = {};
 let inventory = null;
 let activeFilter = "All";
+let activeCharacterTab = "equipment";
+
+const additionalClothingSlots = [
+    { id: 101, x: 89, y: 66, name: "Голова" },
+    { id: 102, x: 16, y: 510, name: "Тело" },
+    { id: 103, x: 85, y: 510, name: "Ноги" },
+    { id: 104, x: 154, y: 510, name: "Руки" },
+    { id: 128, x: 223, y: 510, name: "Ступни" },
+    { id: 129, x: 292, y: 510, name: "Предплечья" },
+    { id: 130, x: 361, y: 510, name: "Волосы" },
+    { id: 131, x: 430, y: 510, name: "Усы" },
+    { id: 132, x: 499, y: 510, name: "Борода" }
+];
+
+const defaultCombatSlots = new Set([
+    50, 51, 52,
+    105, 106, 107, 108,
+    121, 125, 126, 127
+]);
+
+function getCharacterSlotDefinitions() {
+    const definitions = [
+        ...equipmentSlots,
+        ...additionalClothingSlots
+    ];
+
+    if (activeCharacterTab === "customization") {
+        return definitions
+            .filter(definition =>
+                definition.id >= 101 &&
+                definition.id <= 133
+            )
+            .map(definition => ({
+                ...definition,
+                id: definition.id + 1000
+            }));
+    }
+
+    const availableSlots = new Set(
+        defaultCombatSlots
+    );
+
+    Object.keys(
+        inventory.combatEquipment || {}
+    ).forEach(id => {
+        availableSlots.add(Number(id));
+    });
+
+    inventory.backpack.forEach(item => {
+        if (item.wearableCategory !== "Equipment") {
+            return;
+        }
+
+        item.allowedSlots.forEach(id => {
+            availableSlots.add(id);
+        });
+    });
+
+    return definitions.filter(definition =>
+        availableSlots.has(definition.id)
+    );
+}
 
 function createElement(tag, className, text) {
     const node = document.createElement(tag);
@@ -176,7 +238,14 @@ function renderBackpack() {
 function renderEquipment() {
     elements.equipment.replaceChildren();
 
-    equipmentSlots.forEach(definition => {
+    const slots = getCharacterSlotDefinitions();
+
+    const equipped =
+        activeCharacterTab === "customization"
+            ? inventory.customization
+            : inventory.combatEquipment;
+
+    slots.forEach(definition => {
         const slot = createElement(
             "div",
             "slot equipment-slot"
@@ -188,8 +257,7 @@ function renderEquipment() {
         slot.dataset.container = "equipment";
         slot.dataset.slotId = definition.id;
 
-        const item =
-            inventory.equipment[definition.id];
+        const item = equipped?.[definition.id];
 
         if (item) {
             renderItem(slot, item);
@@ -199,8 +267,6 @@ function renderEquipment() {
 
         elements.equipment.appendChild(slot);
     });
-
-    renderGadgetSlots();
 }
 
 function renderGadgetSlots() {
@@ -523,3 +589,27 @@ document.addEventListener("dragstart", event => {
 });
 
 document.addEventListener("mouseleave", hideTooltip);
+
+document.querySelectorAll(
+    "[data-character-tab]"
+).forEach(button => {
+    button.addEventListener("click", () => {
+        activeCharacterTab =
+            button.dataset.characterTab;
+
+        document.querySelectorAll(
+            "[data-character-tab]"
+        ).forEach(other => {
+            other.classList.toggle(
+                "active",
+                other === button
+            );
+        });
+
+        hideTooltip();
+
+        if (inventory) {
+            renderEquipment();
+        }
+    });
+});

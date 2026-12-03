@@ -853,8 +853,13 @@
 
         if (source.container === "backpack") {
             if (item.allowedSlots.length > 0) {
+                const customization =
+                    item.wearableCategory === "Customization";
+
                 addMenuButton(
-                    "Экипировать",
+                    customization
+                        ? "Надеть"
+                        : "Экипировать",
                     () => sendCommand(
                         "autoEquip",
                         item.instanceId

@@ -446,3 +446,19 @@ button {
     line-height: 19px;
     white-space: pre-line;
 }
+
+.character-tabs [data-character-tab] {
+    cursor: pointer;
+    user-select: none;
+    flex: 1;
+}
+
+.character-tabs [data-character-tab]:hover {
+    color: var(--text);
+    background: rgba(78, 84, 65, 0.45);
+}
+
+.character-tabs [data-character-tab].active {
+    color: var(--text);
+    background: rgba(78, 84, 65, 0.9);
+}

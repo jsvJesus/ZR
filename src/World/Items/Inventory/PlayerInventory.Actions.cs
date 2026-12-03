@@ -341,10 +341,8 @@ namespace ZoneReborn.World.Items.Inventory
         public static bool IsVisibleEquipmentSlot(
             EquipmentSlot slot)
         {
-            int id = (int)slot;
-
-            return id is >= 105 and <= 127 ||
-                   id is 50 or 51 or 52 or 133;
+            return EquipmentRules.IsEquipmentSlot(slot) ||
+                   EquipmentRules.IsCustomizationSlot(slot);
         }
     }
 }

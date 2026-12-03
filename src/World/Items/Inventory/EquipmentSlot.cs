@@ -43,6 +43,45 @@ namespace ZoneReborn.World.Items.Inventory
         Hair = 130,
         Moustache = 131,
         Beard = 132,
-        Belt = 133
+        Belt = 133,
+
+        CustomHead = 1101,
+        CustomBody = 1102,
+        CustomLegs = 1103,
+        CustomHands = 1104,
+
+        CustomHelmet = 1105,
+        CustomEyes = 1106,
+        CustomMouth = 1107,
+        CustomEars = 1108,
+
+        CustomUnderwearLegs = 1109,
+        CustomUnderwearBody = 1110,
+        CustomUnderpants = 1111,
+        CustomUndershirt = 1112,
+        CustomUnderwearFoot = 1113,
+        CustomMiddleShirt = 1114,
+
+        CustomHat = 1115,
+        CustomCosmeticHat = 1116,
+        CustomJacket = 1117,
+        CustomCosmeticBody = 1118,
+        CustomPants = 1119,
+        CustomCosmeticPants = 1120,
+        CustomGloves = 1121,
+        CustomCosmeticGloves = 1122,
+        CustomShoes = 1123,
+        CustomCosmeticShoes = 1124,
+
+        CustomVest = 1125,
+        CustomArmor = 1126,
+        CustomBackpack = 1127,
+
+        CustomFeet = 1128,
+        CustomArms = 1129,
+        CustomHair = 1130,
+        CustomMoustache = 1131,
+        CustomBeard = 1132,
+        CustomBelt = 1133
     }
 }

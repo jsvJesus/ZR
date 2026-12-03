@@ -107,37 +107,55 @@ namespace Runtime.Viewport
             Guid? previousActiveWeapon,
             Guid? preferredWeapon)
         {
-            var equipment = inventory.Equipment;
+            var equipment = inventory.CombatEquipment;
+            var customization = inventory.Customization;
 
-            int[] clothing = equipment.Values
-                .DistinctBy(
-                    item => item.InstanceId)
+            var occupiedSlots = equipment
+                .Where(pair =>
+                    !EquipmentRules.IsWeaponSlot(pair.Key))
+                .Select(pair =>
+                    EquipmentRules.ToOriginalSlot(pair.Key))
+                .ToHashSet();
 
+            int[] equipmentClothing = equipment.Values
+                .DistinctBy(item => item.InstanceId)
                 .Where(item =>
-                    inventory.GetDefinition(
-                        item.TypeId).Class ==
+                    inventory.GetDefinition(item.TypeId).Class ==
                     ItemClass.Cloth)
+                .Select(item => item.TypeId)
+                .ToArray();
 
-                .Select(item =>
-                    item.TypeId)
+            int[] customizationClothing = customization.Values
+                .DistinctBy(item => item.InstanceId)
+                .Where(item =>
+                {
+                    ItemDefinition definition =
+                        inventory.GetDefinition(item.TypeId);
 
+                    EquipmentSlot[] slots =
+                        EquipmentRules.GetOriginalClothingSlots(
+                            definition);
+
+                    return !slots.Any(occupiedSlots.Contains);
+                })
+                .Select(item => item.TypeId)
+                .ToArray();
+
+            int[] clothing = equipmentClothing
+                .Concat(customizationClothing)
                 .Distinct()
                 .OrderBy(typeId => typeId)
                 .ToArray();
 
             EquippedWeapon[] weapons = equipment
                 .Where(pair =>
-                    EquipmentRules.IsWeaponSlot(
-                        pair.Key))
-
+                    EquipmentRules.IsWeaponSlot(pair.Key))
                 .OrderBy(pair => (int)pair.Key)
-
                 .Select(pair =>
                     new EquippedWeapon(
                         pair.Key,
                         pair.Value.InstanceId,
                         pair.Value.TypeId))
-
                 .ToArray();
 
             EquippedWeapon? active = null;
@@ -162,12 +180,12 @@ namespace Runtime.Viewport
             active ??= weapons.FirstOrDefault(
                 weapon =>
                     weapon.Slot ==
-                    EquipmentSlot.SecondaryPrimaryWeapon);
+                    EquipmentSlot.PrimaryWeapon);
 
             active ??= weapons.FirstOrDefault(
                 weapon =>
                     weapon.Slot ==
-                    EquipmentSlot.PrimaryWeapon);
+                    EquipmentSlot.SecondaryPrimaryWeapon);
 
             active ??= weapons.FirstOrDefault(
                 weapon =>

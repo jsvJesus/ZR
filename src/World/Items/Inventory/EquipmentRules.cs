@@ -4,32 +4,74 @@ namespace ZoneReborn.World.Items.Inventory
 {
     public static class EquipmentRules
     {
-        public static EquipmentSlot[] GetAllowedSlots(
+        public const int CustomizationSlotOffset = 1000;
+
+        public static WearableCategory GetWearableCategory(
             ItemDefinition definition)
         {
             ArgumentNullException.ThrowIfNull(definition);
 
             if (definition.Class == ItemClass.Weapon)
             {
-                int weaponSlot = definition.WeaponSlot ??
-                    (definition.GunType is 1 or 2 ? 2 : 1);
-
-                return weaponSlot switch
-                {
-                    1 =>
-                    [
-                        EquipmentSlot.PrimaryWeapon,
-                        EquipmentSlot.SecondaryPrimaryWeapon
-                    ],
-
-                    2 =>
-                    [
-                        EquipmentSlot.SecondaryWeapon
-                    ],
-
-                    _ => Array.Empty<EquipmentSlot>()
-                };
+                return WearableCategory.Equipment;
             }
+
+            if (definition.Class != ItemClass.Cloth)
+            {
+                return WearableCategory.None;
+            }
+
+            EquipmentSlot[] slots =
+                GetOriginalClothingSlots(definition);
+
+            if (slots.Length == 0)
+            {
+                return WearableCategory.None;
+            }
+
+            if (slots.Contains(EquipmentSlot.Backpack))
+            {
+                return WearableCategory.Equipment;
+            }
+
+            string category =
+                definition.ReadText("WearableCategory");
+
+            if (category.Equals(
+                    "Equipment",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return WearableCategory.Equipment;
+            }
+
+            if (category.Equals(
+                    "Customization",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return WearableCategory.Customization;
+            }
+
+            if (slots.Any(slot =>
+                    slot is
+                        EquipmentSlot.Helmet or
+                        EquipmentSlot.Armor or
+                        EquipmentSlot.Vest))
+            {
+                return WearableCategory.Equipment;
+            }
+
+            if (HasPositiveValue(definition.Defence))
+            {
+                return WearableCategory.Equipment;
+            }
+
+            return WearableCategory.Customization;
+        }
+
+        public static EquipmentSlot[] GetOriginalClothingSlots(
+            ItemDefinition definition)
+        {
+            ArgumentNullException.ThrowIfNull(definition);
 
             if (definition.Class != ItemClass.Cloth)
             {
@@ -63,7 +105,9 @@ namespace ZoneReborn.World.Items.Inventory
 
                 if (slotId < 101 ||
                     slotId > 133 ||
-                    !Enum.IsDefined(typeof(EquipmentSlot), slotId))
+                    !Enum.IsDefined(
+                        typeof(EquipmentSlot),
+                        slotId))
                 {
                     continue;
                 }
@@ -77,6 +121,54 @@ namespace ZoneReborn.World.Items.Inventory
             }
 
             return result.ToArray();
+        }
+
+        public static EquipmentSlot[] GetAllowedSlots(
+            ItemDefinition definition)
+        {
+            ArgumentNullException.ThrowIfNull(definition);
+
+            if (definition.Class == ItemClass.Weapon)
+            {
+                int weaponSlot = definition.WeaponSlot ??
+                    (definition.GunType is 1 or 2 ? 2 : 1);
+
+                return weaponSlot switch
+                {
+                    1 =>
+                    [
+                        EquipmentSlot.PrimaryWeapon,
+                        EquipmentSlot.SecondaryPrimaryWeapon
+                    ],
+
+                    2 =>
+                    [
+                        EquipmentSlot.SecondaryWeapon
+                    ],
+
+                    _ => Array.Empty<EquipmentSlot>()
+                };
+            }
+
+            WearableCategory category =
+                GetWearableCategory(definition);
+
+            if (category == WearableCategory.None)
+            {
+                return Array.Empty<EquipmentSlot>();
+            }
+
+            EquipmentSlot[] slots =
+                GetOriginalClothingSlots(definition);
+
+            if (category == WearableCategory.Customization)
+            {
+                return slots
+                    .Select(ToCustomizationSlot)
+                    .ToArray();
+            }
+
+            return slots;
         }
 
         public static EquipmentSlot[] GetRequiredSlots(
@@ -108,12 +200,99 @@ namespace ZoneReborn.World.Items.Inventory
                 EquipmentSlot.SecondaryWeapon;
         }
 
+        public static bool IsCustomizationSlot(
+            EquipmentSlot slot)
+        {
+            int id = (int)slot;
+
+            return id is >= 1101 and <= 1133;
+        }
+
+        public static bool IsEquipmentSlot(
+            EquipmentSlot slot)
+        {
+            int id = (int)slot;
+
+            return IsWeaponSlot(slot) ||
+                   id is >= 101 and <= 133;
+        }
+
+        public static EquipmentSlot ToCustomizationSlot(
+            EquipmentSlot slot)
+        {
+            if (IsCustomizationSlot(slot))
+            {
+                return slot;
+            }
+
+            int id = (int)slot;
+
+            if (id is < 101 or > 133)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(slot));
+            }
+
+            return (EquipmentSlot)(
+                id + CustomizationSlotOffset);
+        }
+
+        public static EquipmentSlot ToOriginalSlot(
+            EquipmentSlot slot)
+        {
+            return IsCustomizationSlot(slot)
+                ? (EquipmentSlot)(
+                    (int)slot - CustomizationSlotOffset)
+                : slot;
+        }
+
         public static bool CanEquip(
             ItemDefinition definition,
             EquipmentSlot slot)
         {
             return definition.IsEnabled &&
                    GetAllowedSlots(definition).Contains(slot);
+        }
+
+        private static bool HasPositiveValue(
+            JsonElement? element)
+        {
+            if (element is not JsonElement value)
+            {
+                return false;
+            }
+
+            switch (value.ValueKind)
+            {
+                case JsonValueKind.Number:
+                    return value.TryGetDouble(out double number) &&
+                           double.IsFinite(number) &&
+                           number > 0d;
+
+                case JsonValueKind.Array:
+                    foreach (JsonElement child in value.EnumerateArray())
+                    {
+                        if (HasPositiveValue(child))
+                        {
+                            return true;
+                        }
+                    }
+
+                    break;
+
+                case JsonValueKind.Object:
+                    foreach (JsonProperty property in value.EnumerateObject())
+                    {
+                        if (HasPositiveValue(property.Value))
+                        {
+                            return true;
+                        }
+                    }
+
+                    break;
+            }
+
+            return false;
         }
     }
 }

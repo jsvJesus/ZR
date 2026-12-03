@@ -446,6 +446,20 @@ namespace Runtime.UI.Inventory
                         inventory,
                         pair.Value));
 
+            var combatEquipment = inventory.CombatEquipment
+                .ToDictionary(
+                    pair => (int)pair.Key,
+                    pair => ReadItem(
+                        inventory,
+                        pair.Value));
+
+            var customization = inventory.Customization
+                .ToDictionary(
+                    pair => (int)pair.Key,
+                    pair => ReadItem(
+                        inventory,
+                        pair.Value));
+
             var quickSlots = Enumerable
                 .Range(0, PlayerInventory.QuickSlotCount)
                 .Select(index =>
@@ -474,6 +488,8 @@ namespace Runtime.UI.Inventory
 
                 Backpack = backpack,
                 Equipment = equipment,
+                CombatEquipment = combatEquipment,
+                Customization = customization,
                 QuickSlots = quickSlots
             };
 
@@ -523,7 +539,8 @@ namespace Runtime.UI.Inventory
                 definition.IsEnabled,
                 allowedSlots,
                 inventory.CanConsume(item),
-                definition.UseTime);
+                definition.UseTime,
+                definition.WearableCategory.ToString());
         }
 
         public void MouseMove(
@@ -660,7 +677,8 @@ namespace Runtime.UI.Inventory
             bool IsEnabled,
             int[] AllowedSlots,
             bool CanUse,
-            double? UseTime);
+            double? UseTime,
+            string WearableCategory);
     }
 
     internal static class InventoryItemViewExtensions

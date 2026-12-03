@@ -209,6 +209,11 @@ namespace ZoneReborn.World.Items
                         "Слоты устройств",
                         0L);
 
+                    AddScalar(
+                        "WearableCategory",
+                        "Назначение: Auto / Equipment / Customization",
+                        "Auto");
+
                     AddTree(
                         "Defence",
                         "Защита");
@@ -578,6 +583,36 @@ namespace ZoneReborn.World.Items
             ItemClass itemClass)
         {
             string path = binding.Field.Path;
+
+            if (path == "WearableCategory")
+            {
+                if (value is not string categoryName)
+                {
+                    throw new InvalidDataException(
+                        "Некорректная категория одежды.");
+                }
+
+                bool valid =
+                    string.IsNullOrWhiteSpace(categoryName) ||
+
+                    categoryName.Equals(
+                        "Auto",
+                        StringComparison.OrdinalIgnoreCase) ||
+
+                    categoryName.Equals(
+                        "Equipment",
+                        StringComparison.OrdinalIgnoreCase) ||
+
+                    categoryName.Equals(
+                        "Customization",
+                        StringComparison.OrdinalIgnoreCase);
+
+                if (!valid)
+                {
+                    throw new InvalidDataException(
+                        "Допустимые категории: Auto, Equipment, Customization.");
+                }
+            }
 
             if (path == "InconstantProperties/#0" &&
                 value is long uses &&

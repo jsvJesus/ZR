@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Scene;
+using ZoneReborn.World.Items.Inventory;
 
 namespace ZoneReborn.World.Items
 {
@@ -98,6 +99,9 @@ namespace ZoneReborn.World.Items
         public int? InitialUses { get; }
 
         public JsonElement? Defence => GetProperty("Defence");
+        public WearableCategory WearableCategory => EquipmentRules.GetWearableCategory(this);
+        public bool IsCombatEquipment => WearableCategory == WearableCategory.Equipment;
+        public bool IsCustomizationItem => WearableCategory == WearableCategory.Customization;
 
         public JsonElement? Effect => GetProperty("Effect");
 
