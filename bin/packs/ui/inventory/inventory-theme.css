@@ -1,0 +1,431 @@
+@font-face {
+    font-family: "Inventory Condensed";
+    src: url("../../system/fonts/RobotoCondensed-Light.ttf") format("truetype");
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: "Inventory Condensed";
+    src: url("../../system/fonts/RobotoCondensed-Regular.ttf") format("truetype");
+    font-weight: 400;
+}
+
+:root {
+    --text: #c9c4b4;
+    --muted: #8c897d;
+    --accent: #e6a63b;
+    --border: #575449;
+    --ui-metal: url("assets/blackened-steel.png");
+    --ui-frame: url("assets/worn-steel-frame.png");
+    --ui-surface: linear-gradient(#11131255, #080a09aa), var(--ui-metal) center / 420px repeat;
+    --ui-recess: linear-gradient(#060808a8, #0c0e0dc9), var(--ui-metal) center / 260px repeat;
+}
+
+body,
+button {
+    font-family: "Inventory Condensed", "Roboto Condensed", Arial, sans-serif;
+    font-weight: 300;
+    color: var(--text);
+}
+
+body.inventory-window-open #inventory-root {
+    isolation: isolate;
+    background: transparent;
+    box-shadow: inset 0 0 22px #000;
+}
+
+body.inventory-window-open #inventory-root::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #090b0af5;
+    pointer-events: none;
+}
+
+body.inventory-window-open.inventory-preview-ready #inventory-root::before {
+    clip-path: polygon(evenodd,
+        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+        550px 94px, 750px 94px, 750px 444px, 550px 444px, 550px 94px, 0 0);
+}
+
+body.inventory-window-open.inventory-preview-ready.customization-open #inventory-root::before {
+    clip-path: polygon(evenodd,
+        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+        440px 87px, 858px 87px, 858px 671px, 440px 671px, 440px 87px, 0 0);
+}
+
+#game-menu,
+#information-bar,
+.window {
+    border: 1px solid #242624;
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 3px #050706, inset 0 0 18px #0009, 0 2px 5px #000b;
+}
+
+.window::before,
+#game-menu::after,
+#information-bar::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 8px solid transparent;
+    border-image: var(--ui-frame) 5.5% stretch;
+    pointer-events: none;
+}
+
+.window-header,
+.stats-header {
+    color: #c7c0ab;
+    font-weight: 300;
+    text-shadow: 0 1px 2px #000;
+    background: linear-gradient(#51514930, #05070644), var(--ui-metal) center / 420px;
+    border-top: 1px solid #6c69574d;
+    border-bottom: 1px solid #555346;
+    box-shadow: 0 1px 0 #050706;
+}
+
+.window-header {
+    left: 7px;
+    right: 7px;
+    padding: 0 10px;
+}
+
+#game-menu {
+    top: 7px;
+    height: 42px;
+    padding: 5px;
+}
+
+.menu-navigation {
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.menu-navigation button,
+#inventory-filters button {
+    border: 1px solid #535348;
+    color: #b5b1a4;
+    background: linear-gradient(#36373230, #07090866), var(--ui-metal) center / 280px;
+    box-shadow: inset 0 0 0 1px #080a09, inset 0 2px 0 #8a86772b, 0 1px 1px #000;
+    text-shadow: 0 1px 2px #000;
+}
+
+.menu-navigation button {
+    border-width: 3px;
+    border-image: var(--ui-frame) 5.5% stretch;
+}
+
+.menu-navigation button.active,
+#inventory-filters button.active {
+    color: #ffc15d;
+    border-color: #9a7845;
+    background: radial-gradient(ellipse at bottom, #a16b244d, transparent 80%),
+        linear-gradient(#24231d44, #13140f66), var(--ui-metal) center / 280px;
+    box-shadow: inset 0 -2px 3px #edab3e38, inset 0 0 0 1px #090b09, 0 1px 2px #000;
+    text-shadow: 0 0 7px #d58e2940, 0 1px 2px #000;
+}
+
+.menu-navigation button.active {
+    border-image: none;
+}
+
+.menu-navigation button:not(:disabled):hover,
+#inventory-filters button:hover {
+    border-color: #a39a7c;
+    color: #e7ddbf;
+}
+
+.menu-navigation button:disabled {
+    opacity: 0.8;
+}
+
+.currency strong {
+    color: #d6ceba;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+}
+
+.currency + .currency {
+    border-left-color: #68604a;
+}
+
+.credit-icon,
+.gold-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 0;
+    transform: none;
+    box-shadow: none;
+    background: center / contain no-repeat;
+}
+
+.credit-icon {
+    background-image: url("assets/currency-credits.png");
+}
+
+.credit-icon::before {
+    content: none;
+}
+
+.currency-gold,
+.currency-gold strong {
+    color: #e3ad4c;
+}
+
+.gold-icon {
+    background-image: url("assets/currency-gold.png");
+}
+
+.slot {
+    background: var(--ui-recess);
+    outline-color: #545448;
+    box-shadow: inset 0 0 0 2px #040605, inset 0 0 0 3px #55564b2e, inset 0 0 12px #0008;
+}
+
+.slot::before {
+    border: 0;
+    border-image: none;
+    inset: 2px;
+    box-shadow: inset 1px 1px 0 #8985711c, inset -1px -1px 0 #000;
+}
+
+.slot:hover {
+    outline-color: #b9ac87;
+    background: linear-gradient(#9a916e15, #9a916e15), var(--ui-recess);
+}
+
+.empty-icon {
+    opacity: 0.22;
+    filter: grayscale(1);
+}
+
+.item-quantity {
+    color: #ddd4ba;
+    font-weight: 400;
+}
+
+.condition-track {
+    height: 2px;
+    bottom: 2px;
+}
+
+.weight-block,
+.capacity-block {
+    color: #c9c1aa;
+}
+
+.weight-icon,
+.capacity-icon {
+    opacity: 0.75;
+}
+
+.inventory-preview-ready #character-window {
+    background: transparent;
+    box-shadow: none;
+}
+
+.inventory-preview-ready #character-window::before {
+    inset: 0;
+    border: 8px solid transparent;
+    border-image: var(--ui-frame) 5.5% stretch;
+    background: var(--ui-surface);
+    background-origin: border-box;
+    clip-path: var(--preview-cutout);
+}
+
+#character-preview {
+    outline-color: #4e5048;
+}
+
+.gear-block {
+    border-color: #625f50;
+    background: var(--ui-recess);
+    box-shadow: inset 0 0 0 2px #040605, inset 0 0 0 3px #494b4133, 0 1px 3px #0008;
+}
+
+.gear-caption {
+    color: #c9c1ad;
+    border-bottom: 1px solid #57544966;
+}
+
+.gear-caption kbd {
+    border: 0;
+    background: transparent;
+}
+
+.module-slot {
+    border-color: #4c4c40;
+    background: var(--ui-recess);
+    box-shadow: inset 0 0 0 1px #050706;
+}
+
+.module-slot img {
+    filter: grayscale(1);
+}
+
+#extra-equipment summary {
+    color: #aaa48e;
+}
+
+#extra-equipment-slots {
+    border-color: #77715d;
+    background: var(--ui-surface);
+    box-shadow: 0 3px 12px #000c;
+}
+
+#quick-slots-title {
+    color: #c5bea9;
+    border-top-color: #575449;
+}
+
+body.inventory-window-open .quick-slot {
+    border-color: #625d4d;
+    background: var(--ui-recess);
+    box-shadow: inset 0 0 0 2px #040605, inset 0 0 0 3px #5a594930;
+}
+
+body.inventory-window-open .quick-slot-number {
+    color: #e3ad57;
+}
+
+#player-card {
+    border-color: #545246;
+    background: var(--ui-recess);
+    box-shadow: inset 0 0 0 1px #080a09;
+}
+
+#player-portrait,
+#player-portrait.has-image {
+    border-color: #555447;
+    background: radial-gradient(ellipse at top, #34393333, #080a09cc),
+        var(--ui-metal) center / 300px;
+}
+
+#player-name {
+    color: #d8d0bb;
+}
+
+.profile-row {
+    color: #aaa38e;
+}
+
+.profile-row span {
+    color: #d0c7af;
+}
+
+.experience-track {
+    background: #1e2423;
+    border-color: #424944;
+}
+
+#experience-progress {
+    background: linear-gradient(#56acb8, #327783);
+}
+
+#experience-value {
+    color: #a5a08e;
+}
+
+#faction-emblem {
+    background: transparent;
+    border: 0;
+}
+
+.stats-group {
+    margin-bottom: 9px;
+}
+
+.stats-group-title {
+    padding: 3px 4px;
+    margin-bottom: 3px;
+    color: #aaa28c;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #56524488;
+    font-size: 12px;
+}
+
+.stat-row {
+    min-height: 22px;
+}
+
+.stat-row:nth-child(even) {
+    background: #cec5a703;
+}
+
+.stat-name {
+    color: #c6beaa;
+}
+
+.stat-value,
+.stat-number {
+    color: #c8bea6;
+}
+
+.stat-track {
+    background: #242926;
+}
+
+.stat-progress {
+    background: repeating-linear-gradient(to right,
+        #ffffff08 0 7px, #080a0966 7px 8px), var(--stat-color, #71884c);
+    box-shadow: inset 0 1px 0 #e9e4ad29;
+}
+
+.wardrobe-card,
+.wardrobe-selection {
+    border-color: #5e594a;
+    background: var(--ui-recess);
+}
+
+.wardrobe-selector button {
+    border-color: #625c4b;
+    background: var(--ui-surface);
+    color: #d7c8a7;
+}
+
+.wardrobe-counter,
+.wardrobe-note {
+    color: #a29a85;
+}
+
+#information-bar {
+    color: #aaa18d;
+}
+
+#information-bar strong {
+    color: #dfa64c;
+    font-weight: 300;
+}
+
+#information-bar > span {
+    padding-left: 12px;
+    border-left: 1px solid #6c624b80;
+}
+
+#information-bar kbd {
+    border-color: #655f4e;
+    background: #0c0e0d;
+    box-shadow: inset 0 0 0 1px #060807;
+    color: #d6ccaf;
+}
+
+#item-tooltip,
+.inventory-dialog,
+.inventory-context {
+    background: var(--ui-surface);
+}
+
+::-webkit-scrollbar-track {
+    background: #101311;
+    border-left: 1px solid #34372e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #66634f;
+    border: 2px solid #171a15;
+}

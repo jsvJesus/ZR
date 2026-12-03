@@ -47,8 +47,8 @@ float4 PSPreview(VertexOutput input) : SV_TARGET
             position * float2(1.5f, 1.2f)));
 
     float3 background = lerp(
-        float3(0.045f, 0.050f, 0.040f),
-        float3(0.115f, 0.125f, 0.095f),
+        float3(0.035f, 0.043f, 0.040f),
+        float3(0.105f, 0.115f, 0.110f),
         vignette);
 
     float3 color =
