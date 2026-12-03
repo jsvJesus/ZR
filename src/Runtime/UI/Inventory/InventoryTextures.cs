@@ -77,6 +77,12 @@ namespace Runtime.UI.Inventory
                 ["backpack"] = EquipmentIcon("backpack"),
                 ["primary"] = EquipmentIcon("weapon_main"),
                 ["secondary"] = EquipmentIcon("weapon_pistol"),
+                ["headphones"] = Get(
+                    "soGUI/maps/Icons/clothing/headphones/gamma.dds"),
+                ["vest"] = Get(
+                    "soGUI/maps/Icons/clothing/vest/icon_chicom.dds"),
+                ["melee"] = Get(
+                    "soGUI/maps/Icons/gadjets/knifes/knife_m9.dds"),
                 ["gadget"] = EquipmentIcon("add_gadget")
             };
         }

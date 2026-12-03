@@ -308,18 +308,12 @@ function renderGadgetSlots() {
 
 function renderEmptySlot(slot, definition) {
     const source = textures[definition.icon];
+    slot.title = definition.name;
+    slot.setAttribute("aria-label", definition.name);
 
     if (source) {
         slot.appendChild(
             createImage(source, "empty-icon")
-        );
-    } else {
-        slot.appendChild(
-            createElement(
-                "span",
-                "slot-label",
-                definition.name
-            )
         );
     }
 }

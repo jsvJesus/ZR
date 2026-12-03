@@ -51,6 +51,7 @@ const mainEquipmentLayout = [
     {
         id: null,
         name: "Нож [B]",
+        icon: "melee",
         x: 326,
         y: 295,
         width: 100,
@@ -76,11 +77,13 @@ const lowerEquipmentLayout = [
     },
     {
         id: 108,
-        name: "Наушники"
+        name: "Наушники",
+        icon: "headphones"
     },
     {
         id: 125,
-        name: "Разгрузка"
+        name: "Разгрузка",
+        icon: "vest"
     }
 ];
 
@@ -120,18 +123,13 @@ function createEquipmentBlock(definition) {
         block.style.height = `${definition.height}px`;
     }
 
-    const caption = createElement("div", "gear-caption");
     const binding = definition.name.match(/ \[([123B])\]$/);
-    caption.textContent = definition.name.replace(/ \[[123B]\]$/, "");
-    if (binding) {
-        caption.appendChild(createElement("kbd", "", binding[1]));
-    }
-    block.appendChild(caption);
 
     const slot = createElement(
         "div",
         "slot equipment-slot"
     );
+    slot.setAttribute("aria-label", definition.name);
 
     if (definition.id !== null) {
         slot.dataset.container = "equipment";
@@ -147,13 +145,14 @@ function createEquipmentBlock(definition) {
         }
     } else {
         slot.classList.add("gear-locked");
+        slot.setAttribute("aria-disabled", "true");
+        renderEmptySlot(slot, definition);
+        slot.title = definition.name + " · Слот пока недоступен";
+    }
 
+    if (binding) {
         slot.appendChild(
-            createElement(
-                "span",
-                "slot-label",
-                "Недоступно"
-            )
+            createElement("span", "equipment-slot-key", binding[1])
         );
     }
 
