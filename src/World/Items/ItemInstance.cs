@@ -16,6 +16,10 @@ namespace ZoneReborn.World.Items
 
         public int? UsesRemaining { get; private init; }
 
+        public WeaponMagazineState? MagazineState { get; private init; }
+        public int LoadedAmmoCount => MagazineState?.Count ?? 0;
+        public int? LoadedAmmoTypeId => MagazineState?.AmmoTypeId;
+
         internal ItemInstance WithMagazineState(
             WeaponMagazineState? state)
         {
