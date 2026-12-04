@@ -7,7 +7,7 @@ const mainEquipmentLayout = [
         icon: "helmet",
         x: 10,
         y: 38,
-        width: 122,
+        width: 124,
         height: 146,
         modules: [
             {
@@ -34,9 +34,9 @@ const mainEquipmentLayout = [
         id: 126,
         name: "Бронежилет",
         icon: "armor",
-        x: 306,
+        x: 302,
         y: 38,
-        width: 122,
+        width: 124,
         height: 146,
         modules: [
             {
@@ -75,37 +75,37 @@ const mainEquipmentLayout = [
         id: 121,
         name: "Перчатки",
         icon: "hands",
-        x: 40,
-        y: 200,
-        width: 62,
-        height: 62
+        x: 25,
+        y: 194,
+        width: 94,
+        height: 86
     },
     {
         id: 127,
         name: "Рюкзак",
         icon: "backpack",
-        x: 336,
-        y: 200,
-        width: 62,
-        height: 62
+        x: 317,
+        y: 194,
+        width: 94,
+        height: 86
     },
     {
         id: 52,
         name: "Пистолет [3]",
         icon: "secondary",
-        x: 40,
-        y: 300,
-        width: 62,
-        height: 62
+        x: 25,
+        y: 290,
+        width: 94,
+        height: 86
     },
     {
         id: null,
         name: "Нож [B]",
         icon: "melee",
-        x: 336,
-        y: 300,
-        width: 62,
-        height: 62
+        x: 317,
+        y: 290,
+        width: 94,
+        height: 86
     }
 ];
 
@@ -265,26 +265,32 @@ function createEquipmentBlock(definition, primarySlots) {
         block.style.height = `${definition.height}px`;
     }
 
+    const hasModules = Boolean(definition.modules?.length);
+
+    block.classList.add(
+        hasModules
+            ? "gear-module-group"
+            : "gear-single-group"
+    );
+
+    const caption = createElement(
+        "div",
+        "gear-group-title",
+        definition.name.replace(/ \[[123B]\]$/, "")
+    );
+
+    block.appendChild(caption);
+
     const mainSlot = createGearSlot(
         definition,
         primarySlots
     );
 
-    if (definition.modules?.length) {
-        block.classList.add("gear-module-group");
+    mainSlot.classList.add("gear-main-slot");
 
-        const caption = createElement(
-            "div",
-            "gear-group-title",
-            definition.name
-        );
+    block.appendChild(mainSlot);
 
-        block.appendChild(caption);
-
-        mainSlot.classList.add("gear-main-slot");
-
-        block.appendChild(mainSlot);
-
+    if (hasModules) {
         definition.modules.forEach(module => {
             const slot = createGearSlot(
                 module,
@@ -296,8 +302,6 @@ function createEquipmentBlock(definition, primarySlots) {
 
             block.appendChild(slot);
         });
-    } else {
-        block.appendChild(mainSlot);
     }
 
     return block;

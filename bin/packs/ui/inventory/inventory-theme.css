@@ -44,9 +44,22 @@ body.inventory-window-open #inventory-root::before {
 }
 
 body.inventory-window-open.inventory-preview-ready #inventory-root::before {
-    clip-path: polygon(evenodd,
-        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-        550px 94px, 750px 94px, 750px 444px, 550px 444px, 550px 94px, 0 0);
+    clip-path: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+
+        440px 87px,
+        858px 87px,
+        858px 483px,
+        440px 483px,
+        440px 87px,
+
+        0 0
+    );
 }
 
 body.inventory-window-open.inventory-preview-ready.customization-open #inventory-root::before {
