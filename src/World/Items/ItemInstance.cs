@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Items.Weapons;
 
 namespace ZoneReborn.World.Items
 {
@@ -51,7 +52,8 @@ namespace ZoneReborn.World.Items
             int typeId,
             int quantity = 1)
         {
-            ItemDefinition definition = database.Get(typeId);
+            ItemDefinition definition =
+                database.Get(typeId);
 
             if (!definition.IsSpawnable)
             {
@@ -66,7 +68,15 @@ namespace ZoneReborn.World.Items
                     nameof(quantity));
             }
 
-            return new ItemInstance
+            if ((definition.Class == ItemClass.Weapon ||
+                 WeaponModuleRules.IsMagazine(definition)) &&
+                quantity != 1)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(quantity));
+            }
+
+            var instance = new ItemInstance
             {
                 InstanceId = Guid.NewGuid(),
                 TypeId = typeId,
@@ -74,6 +84,15 @@ namespace ZoneReborn.World.Items
                 Condition = definition.MaxCondition,
                 UsesRemaining = definition.InitialUses
             };
+
+            if (definition.Class == ItemClass.Weapon)
+            {
+                instance = WeaponDefaultComponents.Initialize(
+                    database,
+                    instance);
+            }
+
+            return instance;
         }
 
         public double? GetWeight(ItemDatabase database)

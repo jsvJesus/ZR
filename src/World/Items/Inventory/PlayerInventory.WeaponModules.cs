@@ -7,8 +7,14 @@ namespace ZoneReborn.World.Items.Inventory
         public bool IsEquippedModularWeapon(Guid weaponId)
         {
             return
-                GetEquipped(EquipmentSlot.PrimaryWeapon)?.InstanceId == weaponId ||
-                GetEquipped(EquipmentSlot.SecondaryPrimaryWeapon)?.InstanceId == weaponId;
+                GetEquipped(
+                    EquipmentSlot.PrimaryWeapon)?.InstanceId == weaponId ||
+
+                GetEquipped(
+                    EquipmentSlot.SecondaryPrimaryWeapon)?.InstanceId == weaponId ||
+
+                GetEquipped(
+                    EquipmentSlot.SecondaryWeapon)?.InstanceId == weaponId;
         }
 
         public WeaponEffectiveStats? GetWeaponStats(

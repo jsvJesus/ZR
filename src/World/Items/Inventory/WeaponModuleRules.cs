@@ -4,6 +4,8 @@ namespace ZoneReborn.World.Items.Inventory
 {
     public static class WeaponModuleRules
     {
+        private const int MagazineNodeId = 1;
+
         public static WeaponModuleKind? GetKind(
             ItemDefinition definition)
         {
@@ -38,6 +40,64 @@ namespace ZoneReborn.World.Items.Inventory
             };
         }
 
+        public static bool IsMagazine(
+            ItemDefinition definition)
+        {
+            return definition.Class == ItemClass.Part &&
+                   definition.ReadInt("PartType") == 2 &&
+                   definition.CategoryId == 9;
+        }
+
+        public static bool CanUseMagazine(
+            ItemDefinition weapon,
+            ItemDefinition magazine)
+        {
+            if (weapon.Class != ItemClass.Weapon ||
+                !IsMagazine(magazine) ||
+                !weapon.IsEnabled ||
+                !magazine.IsEnabled)
+            {
+                return false;
+            }
+
+            if (weapon.ReadInt("BuiltinMagazine") is > 0)
+            {
+                return false;
+            }
+
+            string magazineClass =
+                magazine.ReadText("MagazineClass");
+
+            if (string.IsNullOrWhiteSpace(magazineClass))
+            {
+                return false;
+            }
+
+            JsonElement? property =
+                weapon.GetProperty("MagazineClassList");
+
+            if (property is not JsonElement classes ||
+                classes.ValueKind != JsonValueKind.Array)
+            {
+                return false;
+            }
+
+            foreach (JsonElement value in
+                     classes.EnumerateArray())
+            {
+                if (value.ValueKind == JsonValueKind.String &&
+                    string.Equals(
+                        value.GetString(),
+                        magazineClass,
+                        StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public static bool CanFit(
             ItemDefinition weapon,
             IReadOnlyDictionary<WeaponModuleKind, ItemDefinition> modules)
@@ -49,7 +109,8 @@ namespace ZoneReborn.World.Items.Inventory
             ItemDefinition weapon,
             IReadOnlyDictionary<WeaponModuleKind, ItemDefinition> modules)
         {
-            if (weapon.Class != ItemClass.Weapon || !weapon.IsEnabled)
+            if (weapon.Class != ItemClass.Weapon ||
+                !weapon.IsEnabled)
             {
                 return null;
             }
@@ -57,6 +118,12 @@ namespace ZoneReborn.World.Items.Inventory
             foreach (var pair in modules)
             {
                 if (GetKind(pair.Value) != pair.Key)
+                {
+                    return null;
+                }
+
+                if (pair.Key == WeaponModuleKind.Magazine &&
+                    !CanUseMagazine(weapon, pair.Value))
                 {
                     return null;
                 }
@@ -68,13 +135,25 @@ namespace ZoneReborn.World.Items.Inventory
                     Node: node))
                 .ToList();
 
+            if (modules.ContainsKey(WeaponModuleKind.Magazine) &&
+                !availableNodes.Any(
+                    node => node.Node == MagazineNodeId))
+            {
+                availableNodes.Add(
+                    (null, MagazineNodeId));
+            }
+
             var remaining = modules
                 .OrderBy(pair => pair.Key)
                 .ToArray();
 
-            var placements = new List<WeaponModulePlacement>();
+            var placements =
+                new List<WeaponModulePlacement>();
 
-            return ResolveGraph(availableNodes, remaining, placements)
+            return ResolveGraph(
+                availableNodes,
+                remaining,
+                placements)
                 ? placements.ToArray()
                 : null;
         }
@@ -89,19 +168,33 @@ namespace ZoneReborn.World.Items.Inventory
                 return true;
             }
 
-            for (int index = 0; index < remaining.Length; index++)
+            for (int index = 0;
+                 index < remaining.Length;
+                 index++)
             {
                 var module = remaining[index];
 
-                int[] parentNodes = ReadParentNodes(module.Value);
+                bool isMagazine =
+                    module.Key == WeaponModuleKind.Magazine;
+
+                int[] parentNodes = isMagazine
+                    ? new[] { MagazineNodeId }
+                    : ReadParentNodes(module.Value);
 
                 for (int nodeIndex = 0;
                      nodeIndex < availableNodes.Count;
                      nodeIndex++)
                 {
-                    var target = availableNodes[nodeIndex];
+                    var target =
+                        availableNodes[nodeIndex];
 
                     if (!parentNodes.Contains(target.Node))
+                    {
+                        continue;
+                    }
+
+                    if (isMagazine &&
+                        target.Owner.HasValue)
                     {
                         continue;
                     }
@@ -112,9 +205,11 @@ namespace ZoneReborn.World.Items.Inventory
 
                     nextNodes.RemoveAt(nodeIndex);
 
-                    foreach (int child in ReadChildrenNodes(module.Value))
+                    foreach (int child in
+                             ReadChildrenNodes(module.Value))
                     {
-                        nextNodes.Add((module.Key, child));
+                        nextNodes.Add(
+                            (module.Key, child));
                     }
 
                     placements.Add(
@@ -128,12 +223,16 @@ namespace ZoneReborn.World.Items.Inventory
                         .Where((_, i) => i != index)
                         .ToArray();
 
-                    if (ResolveGraph(nextNodes, nextRemaining, placements))
+                    if (ResolveGraph(
+                            nextNodes,
+                            nextRemaining,
+                            placements))
                     {
                         return true;
                     }
 
-                    placements.RemoveAt(placements.Count - 1);
+                    placements.RemoveAt(
+                        placements.Count - 1);
                 }
             }
 
@@ -154,7 +253,8 @@ namespace ZoneReborn.World.Items.Inventory
 
             var result = new HashSet<int>();
 
-            foreach (JsonProperty node in value.EnumerateObject())
+            foreach (JsonProperty node in
+                     value.EnumerateObject())
             {
                 if (int.TryParse(node.Name, out int id))
                 {
@@ -179,7 +279,8 @@ namespace ZoneReborn.World.Items.Inventory
 
             var result = new HashSet<int>();
 
-            foreach (JsonElement node in value.EnumerateArray())
+            foreach (JsonElement node in
+                     value.EnumerateArray())
             {
                 if (node.ValueKind == JsonValueKind.Number &&
                     node.TryGetInt32(out int id))
