@@ -41,8 +41,24 @@ namespace ZoneReborn.World.Items.Inventory
             ItemInstance weapon,
             WeaponModuleKind kind)
         {
-            if (!IsEquippedModularWeapon(weapon.InstanceId) ||
-                weapon.WeaponModules.ContainsKey(kind))
+            if (!IsEquippedModularWeapon(weapon.InstanceId))
+            {
+                return Array.Empty<int>();
+            }
+
+            if (kind == WeaponModuleKind.Magazine)
+            {
+                return _database.AllItems
+                    .Where(definition =>
+                        definition.IsSpawnable &&
+                        CanReplaceWeaponMagazine(
+                            weapon,
+                            definition))
+                    .Select(definition => definition.TypeId)
+                    .ToArray();
+            }
+
+            if (weapon.WeaponModules.ContainsKey(kind))
             {
                 return Array.Empty<int>();
             }
@@ -51,7 +67,10 @@ namespace ZoneReborn.World.Items.Inventory
                 .Where(definition =>
                     definition.IsSpawnable &&
                     WeaponModuleRules.GetKind(definition) == kind &&
-                    CanAttachWeaponModule(weapon, definition, kind))
+                    CanAttachWeaponModule(
+                        weapon,
+                        definition,
+                        kind))
                 .Select(definition => definition.TypeId)
                 .ToArray();
         }

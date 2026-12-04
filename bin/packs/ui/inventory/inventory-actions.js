@@ -339,13 +339,25 @@
         if (target.container === "weapon-module") {
             if (source.container !== "backpack" ||
                 !target.weaponId ||
-                target.item ||
                 source.item.itemClass !== "Part" ||
                 !source.item.isEnabled ||
                 source.item.quantity !== 1 ||
                 !target.module?.compatibleTypeIds?.includes(
                     source.item.typeId
                 )) {
+                return null;
+            }
+
+            if (target.index === 3 &&
+                source.item.magazine != null) {
+                return {
+                    action: "replaceWeaponMagazine",
+                    targetId: target.weaponId,
+                    slot: target.index
+                };
+            }
+
+            if (target.item) {
                 return null;
             }
 

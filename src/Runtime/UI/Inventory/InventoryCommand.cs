@@ -90,6 +90,27 @@ namespace Runtime.UI.Inventory
 
             switch (command.Action)
             {
+                case "reloadWeapon":
+                    success = inventory.TryReloadWeapon(
+                        item.InstanceId);
+
+                    error =
+                        "Нет подходящего заряженного магазина.";
+
+                    break;
+
+                case "replaceWeaponMagazine":
+                    success =
+                        command.TargetId is Guid targetWeaponId &&
+                        inventory.TryReplaceWeaponMagazine(
+                            targetWeaponId,
+                            item.InstanceId);
+
+                    error =
+                        "Невозможно заменить магазин.";
+
+                    break;
+
                 case "loadMagazine":
                     success =
                         command.TargetId is Guid magazineOwnerId &&

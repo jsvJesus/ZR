@@ -295,7 +295,9 @@ namespace Runtime.Viewport
                 "selectWeapon" or
                 "customizeAppearance" or
                 "attachWeaponModule" or
-                "detachWeaponModule"))
+                "detachWeaponModule" or
+                "reloadWeapon" or
+                "replaceWeaponMagazine"))
             {
                 return Task.FromResult(
                     InventoryCommandHandler.Execute(

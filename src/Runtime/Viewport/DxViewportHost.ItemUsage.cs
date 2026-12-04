@@ -501,6 +501,11 @@ namespace Runtime.Viewport
 
             _quickWeaponToDraw = null;
 
+            bool wasReloading =
+                IsWeaponReloading;
+
+            IsWeaponReloading = false;
+
             try
             {
                 InventoryCommandResult result =
@@ -509,6 +514,14 @@ namespace Runtime.Viewport
                 if (!result.Ok)
                 {
                     ShowItemUseNotice(result.Message);
+
+                    return;
+                }
+
+                if (wasReloading)
+                {
+                    ShowItemUseNotice(
+                        "Оружие перезаряжено.");
 
                     return;
                 }
@@ -579,6 +592,14 @@ namespace Runtime.Viewport
 
             switch (key)
             {
+                case 0x52:
+                    if (pressed)
+                    {
+                        TryBeginWeaponReload();
+                    }
+
+                    return true;
+
                 case 0x31:
                     if (pressed)
                     {
