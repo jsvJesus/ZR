@@ -22,7 +22,10 @@ public sealed class LocomotionLibrary
                 action.Trigger != null &&
                 !action.Stop &&
                 !action.Turn &&
-                action.Track == 0)
+                action.Track == 0 &&
+                !action.Name.StartsWith(
+                    "reload_",
+                    StringComparison.OrdinalIgnoreCase))
             .OrderByDescending(action =>
                 action.Name.EndsWith(
                     "_aim",
@@ -83,9 +86,27 @@ public sealed class LocomotionLibrary
 
             compatible |= trigger != null && (Flag(match, "stopLeftAction") || Flag(match, "stopRightAction"))
                 && trigger.CapsOn.All(availableCaps.Contains) && track == 0;
-            compatible |= name.StartsWith("handgrip_", StringComparison.Ordinal) && (track is 10 or 11);
-            if (!compatible && !requiredActions.Contains(name)) continue;
+            compatible |= name.StartsWith(
+                              "handgrip_",
+                              StringComparison.Ordinal) &&
+                          (track is 10 or 11);
+
+            bool isReloadAction = name.StartsWith(
+                "reload_",
+                StringComparison.OrdinalIgnoreCase);
+
+            compatible |= isReloadAction;
+
+            if (!compatible && !requiredActions.Contains(name))
+            {
+                continue;
+            }
             string animationName = section.String("animation");
+            if (isReloadAction &&
+                !animationSections.ContainsKey(animationName))
+            {
+                continue;
+            }
             if (!clips.TryGetValue(animationName, out var clip))
             {
                 var a = animationSections[animationName];

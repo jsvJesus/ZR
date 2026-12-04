@@ -5,7 +5,7 @@ namespace ZoneReborn.World.Characters.Locomotion;
 public enum CharacterWeaponState { Holstered, EquippingIn, EquippingOut, Held, HolsteringIn, HolsteringOut }
 
 /// <summary>The original track-12 in/out sequence. Attachment transfer occurs at IN completion.</summary>
-public sealed class CharacterWeaponController
+public sealed partial class CharacterWeaponController
 {
     private readonly LocomotionLibrary _library;
     private readonly string _holsterNode;
@@ -25,7 +25,11 @@ public sealed class CharacterWeaponController
     public bool Armed => State is CharacterWeaponState.Held or CharacterWeaponState.EquippingIn or CharacterWeaponState.EquippingOut;
     public bool Relaxed { get; private set; } = true;
     public float RightCarryWeight { get; private set; }
-    public float LeftGripWeight => TrackingWeight * (1 - RightCarryWeight) * _leftHandWeight;
+    public float LeftGripWeight =>
+        TrackingWeight *
+        (1 - RightCarryWeight) *
+        _leftHandWeight *
+        (1f - ReloadAnimationWeight);
     public string TrackerState { get; private set; } = "idle";
     public string TrackerStatus { get; private set; } = "bored";
     public CharacterAction? Overlay { get; private set; }
@@ -125,8 +129,9 @@ public sealed class CharacterWeaponController
         bool combatActive = _combatStanceRemaining > 0f;
         bool sprintRelaxed = sprint && !crouch;
 
-        Relaxed = sprintRelaxed ||
-                  (!combatActive && !(aiming && weaponReady));
+        Relaxed = !HasReloadAnimation &&
+                  (sprintRelaxed ||
+                   (!combatActive && !(aiming && weaponReady)));
 
         if (!IsChanging &&
             canStart &&

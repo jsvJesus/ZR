@@ -247,6 +247,16 @@ namespace Runtime.Viewport
                         "Игровой инвентарь недоступен."));
             }
 
+            if (_pendingWeaponReload != null)
+            {
+                return Task.FromResult(
+                    EquipmentResult(
+                        inventory,
+                        command,
+                        false,
+                        "Выполняется перезарядка оружия."));
+            }
+
             if (IsEquipmentChanging)
             {
                 return Task.FromResult(

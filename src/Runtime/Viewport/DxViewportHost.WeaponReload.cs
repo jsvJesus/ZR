@@ -1,12 +1,25 @@
 using Runtime.UI.Inventory;
 using ZoneReborn.World.Characters.Locomotion;
 using ZoneReborn.World.Items;
+using ZoneReborn.World.Items.Inventory;
 
 namespace Runtime.Viewport
 {
     public sealed partial class DxViewportHost
     {
+        private sealed record PendingWeaponReload(
+            PlayerInventory Inventory,
+            CharacterWeaponController Controller,
+            Guid WeaponId,
+            InventoryCommand Command);
+
+        private PendingWeaponReload? _pendingWeaponReload;
+
         public bool IsWeaponReloading { get; private set; }
+
+        public float WeaponReloadProgress =>
+            _pendingWeaponReload?.Controller
+                .ReloadAnimationProgress ?? 0f;
 
         private void TryBeginWeaponReload()
         {
@@ -30,7 +43,10 @@ namespace Runtime.Viewport
                 return;
             }
 
-            if (_player.Weapon.State !=
+            CharacterWeaponController controller =
+                _player.Weapon;
+
+            if (controller.State !=
                 CharacterWeaponState.Held)
             {
                 ShowItemUseNotice(
@@ -74,8 +90,7 @@ namespace Runtime.Viewport
             if (definition.ReadInt("BuiltinMagazine") is > 0)
             {
                 ItemInstance? ammo =
-                    _inventory.FindBuiltinReloadAmmo(
-                        weaponId);
+                    _inventory.FindBuiltinReloadAmmo(weaponId);
 
                 if (ammo == null)
                 {
@@ -99,8 +114,7 @@ namespace Runtime.Viewport
             else
             {
                 ItemInstance? magazine =
-                    _inventory.FindReloadMagazine(
-                        weaponId);
+                    _inventory.FindReloadMagazine(weaponId);
 
                 if (magazine == null)
                 {
@@ -109,7 +123,8 @@ namespace Runtime.Viewport
 
                     if (currentMagazine != null &&
                         currentMagazine.Capacity > 0 &&
-                        currentMagazine.Count >= currentMagazine.Capacity)
+                        currentMagazine.Count >=
+                        currentMagazine.Capacity)
                     {
                         ShowItemUseNotice(
                             "Магазин уже полностью заряжен.");
@@ -131,24 +146,132 @@ namespace Runtime.Viewport
                 command = new InventoryCommand(
                     1,
                     _inventory.Revision,
-                    "reloadWeapon",
+                    "replaceWeaponMagazine",
+                    magazine.InstanceId,
                     weaponId,
-                    null,
-                    -1,
+                    (int)WeaponModuleKind.Magazine,
                     -1,
                     0,
                     false);
             }
 
-            _quickWeaponToDraw = null;
+            string animationName =
+                definition.ReadText(
+                    "reload_weapon_animation");
+
+            if (animationName.StartsWith(
+                    "script:",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                ShowItemUseNotice(
+                    "Сценарий перезарядки ещё не подключён.");
+
+                return;
+            }
+
+            float reloadSpeed = (float)Math.Clamp(
+                1d + (definition.ReadNumber(
+                    "reload_speed_mod") ?? 0d),
+                0.1d,
+                5d);
+
+            if (!controller.TryStartReloadAnimation(
+                    animationName,
+                    reloadSpeed))
+            {
+                ShowItemUseNotice(
+                    $"Анимация не найдена: {animationName}");
+
+                return;
+            }
+
+            _pendingWeaponReload =
+                new PendingWeaponReload(
+                    _inventory,
+                    controller,
+                    weaponId,
+                    command);
 
             IsWeaponReloading = true;
+        }
+
+        private void UpdateWeaponReload()
+        {
+            PendingWeaponReload? pending =
+                _pendingWeaponReload;
+
+            if (pending == null)
+            {
+                return;
+            }
+
+            if (!IsPlaying ||
+                IsStarting ||
+                IsInventoryOpen ||
+                IsCharacterEditing ||
+                IsPlayInspecting ||
+                _player == null ||
+                _playerStats?.IsAlive != true ||
+                !_player.Grounded ||
+                _jumpRequested ||
+                !ReferenceEquals(
+                    _inventory,
+                    pending.Inventory) ||
+                !ReferenceEquals(
+                    _player.Weapon,
+                    pending.Controller) ||
+                _activeInventoryWeaponId != pending.WeaponId ||
+                pending.Inventory.Revision !=
+                    pending.Command.Revision ||
+                pending.Controller.State !=
+                    CharacterWeaponState.Held ||
+                !pending.Controller.HasReloadAnimation)
+            {
+                CancelWeaponReload(
+                    "Перезарядка прервана.");
+
+                return;
+            }
+
+            if (!pending.Controller.IsReloadAnimationComplete)
+            {
+                return;
+            }
+
+            pending.Controller.StopReloadAnimation();
+
+            _pendingWeaponReload = null;
+
+            _quickWeaponToDraw = null;
 
             _quickEquipmentTask =
                 ExecuteInventoryCommand(
-                    _inventory,
-                    command,
+                    pending.Inventory,
+                    pending.Command,
                     fromQuickSlot: true);
+        }
+
+        private void CancelWeaponReload(
+            string message = "")
+        {
+            PendingWeaponReload? pending =
+                _pendingWeaponReload;
+
+            if (pending == null)
+            {
+                return;
+            }
+
+            pending.Controller.StopReloadAnimation();
+
+            _pendingWeaponReload = null;
+
+            IsWeaponReloading = false;
+
+            if (!string.IsNullOrWhiteSpace(message))
+            {
+                ShowItemUseNotice(message);
+            }
         }
     }
 }

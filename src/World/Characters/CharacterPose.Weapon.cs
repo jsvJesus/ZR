@@ -74,7 +74,27 @@ public sealed partial class CharacterPose
                     local = _rightGrip.Apply(rig, i, local, 1);
                 }
                 if (weapon.Overlay is { } overlay)
-                    local = Layer(rig, i, local, overlay, weapon.Frame, weapon.OverlayWeight);
+                {
+                    local = Layer(
+                        rig,
+                        i,
+                        local,
+                        overlay,
+                        weapon.Frame,
+                        weapon.OverlayWeight);
+                }
+
+                if (weapon.ReloadAction is { } reload &&
+                    node.Name != "Root")
+                {
+                    local = Layer(
+                        rig,
+                        i,
+                        local,
+                        reload,
+                        weapon.ReloadAnimationFrame,
+                        weapon.ReloadAnimationWeight);
+                }
                 if (node.Name == "Root") local *= Matrix4x4.CreateRotationY(feetYaw);
                 matrices[i] = node.Parent < 0 ? local : local * matrices[node.Parent];
 
@@ -105,7 +125,14 @@ public sealed partial class CharacterPose
         if (!weapon.InHands) { _weaponTransform = holster; return; }
 
         var carried = anchors.InverseHand * avatar[anchors.AvatarHand];
-        float rightCarry = anchors.Legacy ? 1 : weapon.RightCarryWeight;
+        float rightCarry = anchors.Legacy
+            ? 1f
+            : Math.Clamp(
+                weapon.RightCarryWeight +
+                (1f - weapon.RightCarryWeight) *
+                weapon.ReloadAnimationWeight,
+                0f,
+                1f);
         var tracked = carried;
         if (!anchors.Legacy)
         {

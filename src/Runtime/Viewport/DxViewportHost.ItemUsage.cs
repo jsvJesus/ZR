@@ -65,7 +65,9 @@ namespace Runtime.Viewport
                 return false;
             }
 
-            if (IsUsingItem || IsEquipmentChanging)
+            if (IsUsingItem ||
+                IsEquipmentChanging ||
+                IsWeaponReloading)
             {
                 error = "Другое действие уже выполняется.";
 
@@ -146,6 +148,7 @@ namespace Runtime.Viewport
                 _player == null ||
                 _playerStats?.IsAlive != true ||
                 IsInventoryOpen ||
+                IsWeaponReloading ||
                 IsUsingItem ||
                 IsEquipmentChanging ||
                 _quickEquipmentTask != null)
@@ -196,6 +199,7 @@ namespace Runtime.Viewport
                 }
             }
 
+            UpdateWeaponReload();
             UpdateQuickEquipment();
 
             PendingItemUse? pending =
@@ -362,7 +366,9 @@ namespace Runtime.Viewport
                 return;
             }
 
-            if (IsUsingItem || IsEquipmentChanging)
+            if (IsUsingItem ||
+                IsEquipmentChanging ||
+                IsWeaponReloading)
             {
                 ShowItemUseNotice(
                     "Другое действие уже выполняется.");
@@ -557,6 +563,9 @@ namespace Runtime.Viewport
 
             if (message == WmKillFocus)
             {
+                CancelWeaponReload(
+                    "Перезарядка отменена.");
+
                 CancelItemUse(
                     "Использование предмета отменено.");
 
@@ -570,6 +579,17 @@ namespace Runtime.Viewport
 
             bool firstPress =
                 (lParam.ToInt64() & (1L << 30)) == 0;
+
+            if (key == 0x58 && IsWeaponReloading)
+            {
+                if (message == WmKeyDown && firstPress)
+                {
+                    CancelWeaponReload(
+                        "Перезарядка отменена.");
+                }
+
+                return true;
+            }
 
             if (key == 0x58 && IsUsingItem)
             {
@@ -658,16 +678,34 @@ namespace Runtime.Viewport
 
         private InventoryUsageView ReadItemUsageView()
         {
+            bool reloading =
+                _pendingWeaponReload != null;
+
+            string actionName = reloading
+                ? "Перезарядка оружия"
+                : _pendingItemUse?.Name ?? string.Empty;
+
+            float progress = reloading
+                ? WeaponReloadProgress
+                : ItemUseProgress;
+
             return new InventoryUsageView(
                 IsInventoryOpen,
-                IsUsingItem,
-                _pendingItemUse?.Name ?? string.Empty,
-                (int)Math.Clamp(ItemUseProgress * 100f, 0f, 100f),
+                IsUsingItem || reloading,
+                actionName,
+                (int)Math.Clamp(
+                    progress * 100f,
+                    0f,
+                    100f),
                 _itemUseNotice);
         }
 
         private void ReleaseItemUsage()
         {
+            CancelWeaponReload();
+
+            IsWeaponReloading = false;
+
             _pendingItemUse = null;
 
             _quickEquipmentTask = null;

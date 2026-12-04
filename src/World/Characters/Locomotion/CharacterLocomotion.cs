@@ -31,8 +31,13 @@ public sealed partial class CharacterLocomotion
     public Vector3 CameraAnchor => Position with { Y = _cameraBaseY };
     public CharacterCameraProfile CameraProfile => _library.CameraProfiles.Resolve(Weapon.TrackerStatus, Weapon.TrackerState);
     public IReadOnlySet<int> MatchCaps => _caps;
-    public bool IsAiming => _caps.Contains((int)AnimationCap.Aiming) &&
-        Weapon.State == CharacterWeaponState.Held && Grounded && !IsLanding && !IsPostureTransition &&
+    public bool IsAiming =>
+        !Weapon.HasReloadAnimation &&
+        _caps.Contains((int)AnimationCap.Aiming) &&
+        Weapon.State == CharacterWeaponState.Held &&
+        Grounded &&
+        !IsLanding &&
+        !IsPostureTransition &&
         State != AnimState.JumpWaiting;
 
     public bool TryGetFirstPersonEye(float aimBlend, out Vector3 position)
@@ -106,6 +111,17 @@ public sealed partial class CharacterLocomotion
         bool wantsCrouch = input.Crouch || _crouchToggle;
         if (_crouched && !wantsCrouch && !_surface.CanOccupy(Position, StandingHeight)) wantsCrouch = true;
 
+        if (Weapon.HasReloadAnimation)
+        {
+            input = input with
+            {
+                AimPressed = false,
+                FirePressed = false,
+                JumpPressed = false,
+                Sprint = false
+            };
+        }
+
         Weapon.Advance(
             deltaTime,
             IsFreeGroundState &&
@@ -120,7 +136,11 @@ public sealed partial class CharacterLocomotion
             input.FirePressed
         );
 
-        UpdateWeaponCaps(input.AimPressed);
+        Weapon.AdvanceReloadAnimation(deltaTime);
+
+        UpdateWeaponCaps(
+            input.AimPressed &&
+            !Weapon.HasReloadAnimation);
 
         if (Weapon.IsChanging) wantsCrouch = _crouched;
 
