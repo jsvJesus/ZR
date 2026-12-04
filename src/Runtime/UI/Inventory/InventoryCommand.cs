@@ -35,6 +35,43 @@ namespace Runtime.UI.Inventory
                     "Инвентарь изменился. Повторите действие.");
             }
 
+            if (command.Action is
+                "attachWeaponModule" or
+                "detachWeaponModule")
+            {
+                if (command.TargetId is not Guid weaponId ||
+                    !Enum.IsDefined(
+                        typeof(WeaponModuleKind),
+                        command.Slot))
+                {
+                    return Result(
+                        inventory,
+                        command,
+                        false,
+                        "Некорректный слот оружейного модуля.");
+                }
+
+                var kind = (WeaponModuleKind)command.Slot;
+
+                bool changed = command.Action == "attachWeaponModule"
+                    ? inventory.TryAttachWeaponModule(
+                        weaponId,
+                        command.SourceId,
+                        kind)
+                    : inventory.TryDetachWeaponModule(
+                        weaponId,
+                        command.SourceId,
+                        kind);
+
+                return Result(
+                    inventory,
+                    command,
+                    changed,
+                    changed
+                        ? string.Empty
+                        : "Модуль несовместим, занят или недостаточно места.");
+            }
+
             ItemInstance? item =
                 inventory.Find(command.SourceId);
 

@@ -54,8 +54,8 @@ namespace ZoneReborn.World.Items.Inventory
                 item.GetWeight(_database) ?? 0d);
 
         public int UnknownWeightCount =>
-            _items.Values.Count(item =>
-                item.GetWeight(_database) == null);
+            _items.Values.Sum(item =>
+                item.GetUnknownWeightCount(_database));
 
         public IReadOnlyList<ItemInstance> Backpack =>
             _backpack

@@ -208,6 +208,8 @@
         );
 
         let item = null;
+        let module = null;
+        let weaponId = null;
 
         switch (container) {
             case "backpack":
@@ -226,6 +228,25 @@
                 item = inventory.quickSlots[index];
 
                 break;
+
+            case "weapon-module": {
+                const weaponSlot =
+                    Number(slot.dataset.weaponSlot);
+
+                const weapon =
+                    inventory.weaponModules?.[weaponSlot];
+
+                weaponId =
+                    weapon?.weaponId || null;
+
+                module = weapon?.slots.find(
+                    value => value.kind === index
+                );
+
+                item = module?.item || null;
+
+                break;
+            }
         }
 
         if (item?.instanceId !== id) {
@@ -237,7 +258,9 @@
             container,
             id,
             index,
-            item
+            item,
+            module,
+            weaponId
         };
     }
 
@@ -265,6 +288,41 @@
 
         if (source.node === target.node) {
             return null;
+        }
+
+        if (source.container === "weapon-module") {
+            if (target.container !== "backpack" ||
+                !source.weaponId ||
+                !source.module?.canDetach ||
+                !hasFreeSlots()) {
+                return null;
+            }
+
+            return {
+                action: "detachWeaponModule",
+                targetId: source.weaponId,
+                slot: source.index
+            };
+        }
+
+        if (target.container === "weapon-module") {
+            if (source.container !== "backpack" ||
+                !target.weaponId ||
+                target.item ||
+                source.item.itemClass !== "Part" ||
+                !source.item.isEnabled ||
+                source.item.quantity !== 1 ||
+                !target.module?.compatibleTypeIds?.includes(
+                    source.item.typeId
+                )) {
+                return null;
+            }
+
+            return {
+                action: "attachWeaponModule",
+                targetId: target.weaponId,
+                slot: target.index
+            };
         }
 
         if (source.container === "quick") {
@@ -526,6 +584,26 @@
     }
 
     function handleDefaultAction(source) {
+        if (source.container === "weapon-module") {
+            if (source.module?.canDetach &&
+                source.weaponId) {
+                sendCommand(
+                    "detachWeaponModule",
+                    source.id,
+                    {
+                        targetId: source.weaponId,
+                        slot: source.index
+                    }
+                );
+            } else {
+                showNotice(
+                    "Невозможно снять модуль."
+                );
+            }
+
+            return;
+        }
+
         if (source.item.canUse &&
             (source.container === "backpack" ||
                 source.container === "quick")) {
@@ -850,6 +928,31 @@
         const item = source.item;
 
         addMenuTitle(item.name);
+
+        if (source.container === "weapon-module") {
+            if (source.module?.canDetach &&
+                source.weaponId) {
+                addMenuButton(
+                    "Снять модуль",
+                    () => sendCommand(
+                        "detachWeaponModule",
+                        source.id,
+                        {
+                            targetId: source.weaponId,
+                            slot: source.index
+                        }
+                    )
+                );
+            } else {
+                addMenuTitle(
+                    "Снятие недоступно"
+                );
+            }
+
+            positionMenu(x, y);
+
+            return;
+        }
 
         if (item.canUse &&
             (source.container === "backpack" ||

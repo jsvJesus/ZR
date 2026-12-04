@@ -581,6 +581,54 @@ namespace Runtime.UI.Inventory
                 slot => (int)slot,
                 inventory.IsModuleSlotAvailable);
 
+            EquipmentSlot[] modularWeaponSlots =
+            [
+                EquipmentSlot.PrimaryWeapon,
+                EquipmentSlot.SecondaryPrimaryWeapon
+            ];
+
+            var weaponModules = modularWeaponSlots
+                .Where(slot => inventory.GetEquipped(slot) != null)
+                .ToDictionary(
+                    slot => (int)slot,
+                    slot =>
+                    {
+                        ItemInstance weapon = inventory.GetEquipped(slot)!;
+
+                        var slots = Enum.GetValues<WeaponModuleKind>()
+                            .Select(kind =>
+                            {
+                                ItemInstance? module =
+                                    weapon.GetWeaponModule(kind);
+
+                                return new
+                                {
+                                    Kind = (int)kind,
+
+                                    Item = module == null
+                                        ? null
+                                        : ReadItem(inventory, module),
+
+                                    CompatibleTypeIds =
+                                        inventory.GetCompatibleWeaponModuleTypes(
+                                            weapon,
+                                            kind),
+
+                                    CanDetach =
+                                        inventory.CanDetachWeaponModule(
+                                            weapon,
+                                            kind)
+                                };
+                            })
+                            .ToArray();
+
+                        return new
+                        {
+                            WeaponId = weapon.InstanceId,
+                            Slots = slots
+                        };
+                    });
+
             var snapshot = new
             {
                 PlayerName = playerName,
@@ -617,6 +665,7 @@ namespace Runtime.UI.Inventory
                 Backpack = backpack,
                 Equipment = equipment,
                 CombatEquipment = combatEquipment,
+                WeaponModules = weaponModules,
                 ModuleAvailability = moduleAvailability,
                 HelmetHasIntegratedVisor = inventory.HelmetHasIntegratedVisor,
                 Customization = customization,

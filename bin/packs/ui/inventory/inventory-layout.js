@@ -122,6 +122,39 @@ const lowerEquipmentLayout = [
     }
 ];
 
+const weaponModuleLayout = [
+    {
+        kind: 1,
+        name: "Прицел",
+        short: "ОП"
+    },
+    {
+        kind: 2,
+        name: "Дульное устройство",
+        short: "ДУ"
+    },
+    {
+        kind: 3,
+        name: "Магазин",
+        short: "МГ"
+    },
+    {
+        kind: 4,
+        name: "Подствольный модуль",
+        short: "ПМ"
+    },
+    {
+        kind: 5,
+        name: "Тактический модуль",
+        short: "ТМ"
+    },
+    {
+        kind: 6,
+        name: "Крепление",
+        short: "КР"
+    }
+];
+
 let activeGamePage = "inventory";
 
 function getPrimaryEquipmentSlots() {
@@ -307,6 +340,107 @@ function createEquipmentBlock(definition, primarySlots) {
     return block;
 }
 
+function createWeaponModuleSlot(
+    weaponSlot,
+    definition,
+    state
+) {
+    const slot = createElement(
+        "div",
+        "slot module-slot weapon-module-slot"
+    );
+
+    const module = state?.slots.find(
+        value => value.kind === definition.kind
+    );
+
+    const item = module?.item;
+
+    const available =
+        Boolean(state) &&
+        (
+            Boolean(item) ||
+            (module?.compatibleTypeIds?.length || 0) > 0
+        );
+
+    slot.title = definition.name;
+
+    if (!available) {
+        slot.classList.add("gear-locked");
+        slot.setAttribute("aria-disabled", "true");
+
+        slot.title += " · Недоступно";
+    } else {
+        slot.dataset.container = "weapon-module";
+        slot.dataset.slotIndex = definition.kind;
+        slot.dataset.weaponSlot = weaponSlot;
+        slot.dataset.weaponId = state.weaponId;
+    }
+
+    if (item) {
+        renderItem(slot, item);
+    } else {
+        slot.appendChild(
+            createElement(
+                "span",
+                "module-label",
+                definition.short
+            )
+        );
+    }
+
+    return slot;
+}
+
+function createWeaponEquipmentBlock(
+    definition,
+    primarySlots
+) {
+    const block = createElement(
+        "div",
+        "gear-block weapon-module-group"
+    );
+
+    const title = createElement(
+        "div",
+        "gear-group-title",
+        definition.name.replace(/ \[[12]\]$/, "")
+    );
+
+    block.appendChild(title);
+
+    const mainSlot = createGearSlot(
+        definition,
+        primarySlots
+    );
+
+    mainSlot.classList.add("gear-main-slot");
+
+    block.appendChild(mainSlot);
+
+    const modules = createElement(
+        "div",
+        "weapon-modules"
+    );
+
+    const state =
+        inventory.weaponModules?.[definition.id];
+
+    weaponModuleLayout.forEach(module => {
+        modules.appendChild(
+            createWeaponModuleSlot(
+                definition.id,
+                module,
+                state
+            )
+        );
+    });
+
+    block.appendChild(modules);
+
+    return block;
+}
+
 renderEquipment = function () {
     elements.equipment.replaceChildren();
 
@@ -328,7 +462,7 @@ renderEquipment = function () {
 
     lowerEquipmentLayout.forEach(definition => {
         row.appendChild(
-            createEquipmentBlock(
+            createWeaponEquipmentBlock(
                 definition,
                 primarySlots
             )

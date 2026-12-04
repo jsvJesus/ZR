@@ -1,3 +1,6 @@
+using System.Collections.ObjectModel;
+using ZoneReborn.World.Items.Inventory;
+
 namespace ZoneReborn.World.Items
 {
     public sealed record ItemInstance
@@ -12,8 +15,35 @@ namespace ZoneReborn.World.Items
 
         public int? UsesRemaining { get; private init; }
 
+        public IReadOnlyDictionary<WeaponModuleKind, ItemInstance> WeaponModules
+        {
+            get;
+            private init;
+        } = new ReadOnlyDictionary<WeaponModuleKind, ItemInstance>(
+            new Dictionary<WeaponModuleKind, ItemInstance>());
+
         private ItemInstance()
         {
+        }
+
+        internal ItemInstance WithWeaponModules(
+            IReadOnlyDictionary<WeaponModuleKind, ItemInstance> modules)
+        {
+            return this with
+            {
+                WeaponModules =
+                new ReadOnlyDictionary<WeaponModuleKind, ItemInstance>(
+                    modules.ToDictionary(
+                        pair => pair.Key,
+                        pair => pair.Value))
+            };
+        }
+
+        public ItemInstance? GetWeaponModule(WeaponModuleKind kind)
+        {
+            return WeaponModules.TryGetValue(kind, out ItemInstance? module)
+                ? module
+                : null;
         }
 
         public static ItemInstance Create(
@@ -48,12 +78,44 @@ namespace ZoneReborn.World.Items
 
         public double? GetWeight(ItemDatabase database)
         {
-            return database.Get(TypeId).Weight * Quantity;
+            double? total = database.Get(TypeId).Weight * Quantity;
+
+            foreach (ItemInstance module in WeaponModules.Values)
+            {
+                double? weight = module.GetWeight(database);
+
+                if (weight.HasValue)
+                {
+                    total = (total ?? 0d) + weight.Value;
+                }
+            }
+
+            return total;
+        }
+
+        public int GetUnknownWeightCount(ItemDatabase database)
+        {
+            int count = database.Get(TypeId).Weight.HasValue ? 0 : 1;
+
+            return count + WeaponModules.Values.Sum(
+                module => module.GetUnknownWeightCount(database));
         }
 
         public decimal? GetCost(ItemDatabase database)
         {
-            return database.Get(TypeId).Cost * Quantity;
+            decimal? total = database.Get(TypeId).Cost * Quantity;
+
+            foreach (ItemInstance module in WeaponModules.Values)
+            {
+                decimal? cost = module.GetCost(database);
+
+                if (cost.HasValue)
+                {
+                    total = (total ?? 0m) + cost.Value;
+                }
+            }
+
+            return total;
         }
 
         public bool ShouldDropOnDeath(ItemDatabase database)
@@ -174,6 +236,8 @@ namespace ZoneReborn.World.Items
             ArgumentNullException.ThrowIfNull(other);
 
             return InstanceId != other.InstanceId &&
+                   WeaponModules.Count == 0 &&
+                   other.WeaponModules.Count == 0 &&
                    TypeId == other.TypeId &&
                    Condition == other.Condition &&
                    UsesRemaining == other.UsesRemaining &&

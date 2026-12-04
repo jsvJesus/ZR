@@ -1418,22 +1418,119 @@ body.customization-open .wardrobe-hint {
     top: 438px;
 
     display: grid;
-    grid-template-columns: repeat(2, 94px);
+    grid-template-columns: repeat(2, 202px);
 
-    gap: 10px;
+    gap: 8px;
 
     transform: translateX(-50%);
 }
 
-#equipment-slots .equipment-row .gear-block {
+#equipment-slots .equipment-row .weapon-module-group {
     position: relative;
 
-    width: 94px;
+    width: 202px;
     height: 86px;
+
+    display: grid;
+
+    grid-template-columns: 62px 1fr;
+    grid-template-rows: 14px 62px;
+
+    column-gap: 8px;
+    row-gap: 2px;
+
+    padding: 3px 5px;
+
+    box-sizing: border-box;
+
+    align-items: center;
+    justify-items: center;
 }
 
-#equipment-slots .equipment-row .gear-group-title {
-    font-size: 11px;
+#equipment-slots .weapon-module-group > .gear-group-title {
+    grid-area: 1 / 1 / 2 / 3;
+
+    font-size: 12px;
+    line-height: 14px;
+
+    text-align: left;
+}
+
+#equipment-slots .weapon-module-group > .gear-main-slot {
+    position: relative;
+
+    grid-area: 2 / 1;
+
+    inset: auto;
+
+    width: 62px;
+    height: 62px;
+
+    transform: none;
+}
+
+#equipment-slots .weapon-modules {
+    grid-area: 2 / 2;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 30px);
+    grid-template-rows: repeat(2, 30px);
+
+    column-gap: 5px;
+    row-gap: 2px;
+
+    align-content: center;
+    justify-content: center;
+}
+
+#equipment-slots .weapon-module-slot {
+    position: relative;
+
+    inset: auto;
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    pointer-events: auto;
+}
+
+#equipment-slots .weapon-module-slot .item-icon {
+    width: 100%;
+    height: 100%;
+
+    padding: 3px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(1px 1px 2px #000);
+}
+
+#equipment-slots .weapon-module-slot .module-label {
+    font-size: 10px;
+    line-height: 12px;
+
+    color: #a6a28f;
+}
+
+#equipment-slots .weapon-module-slot.gear-locked .module-label {
+    color: #525449;
+}
+
+#equipment-slots .weapon-module-slot .condition-track {
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+
+    height: 2px;
 }
 
 /* Equipment keys */
