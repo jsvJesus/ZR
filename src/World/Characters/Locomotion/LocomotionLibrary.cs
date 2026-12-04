@@ -91,9 +91,13 @@ public sealed class LocomotionLibrary
                               StringComparison.Ordinal) &&
                           (track is 10 or 11);
 
-            bool isReloadAction = name.StartsWith(
-                "reload_",
-                StringComparison.OrdinalIgnoreCase);
+            bool isReloadAction =
+                name.StartsWith(
+                    "reload_",
+                    StringComparison.OrdinalIgnoreCase) &&
+                !name.Contains(
+                    "_klin",
+                    StringComparison.OrdinalIgnoreCase);
 
             compatible |= isReloadAction;
 
@@ -117,9 +121,38 @@ public sealed class LocomotionLibrary
                 // Track 12 exports held tails up to five frames past the source;
                 // one finger pose is authored at frame 2 in a one-frame file.
                 // Sampling holds the final key while keeping the authored timing/direction.
-                bool heldTail = (track is 10 or 11 or 12) && Math.Max(first, last) <= animation.Frames + 5;
-                if (first < 0 || last < 0 || (!heldTail && (first > animation.Frames || last > animation.Frames)) || fps <= 0)
-                    throw new InvalidDataException($"Invalid frame range for {animationName}.");
+                bool heldTail =
+                    ((track is 10 or 11 or 12) || isReloadAction) &&
+                    Math.Max(first, last) <= animation.Frames + 5;
+
+                bool invalidRange =
+                    !float.IsFinite(first) ||
+                    !float.IsFinite(last) ||
+                    !float.IsFinite(fps) ||
+                    first < 0f ||
+                    last < 0f ||
+                    fps <= 0f ||
+                    (!heldTail &&
+                     (first > animation.Frames ||
+                      last > animation.Frames));
+
+                if (invalidRange)
+                {
+                    string message =
+                        $"Invalid frame range for {animationName}. " +
+                        $"First: {first}, Last: {last}, " +
+                        $"Frames: {animation.Frames}, FPS: {fps}.";
+
+                    if (isReloadAction &&
+                        !requiredActions.Contains(name))
+                    {
+                        System.Diagnostics.Trace.TraceWarning(message);
+
+                        continue;
+                    }
+
+                    throw new InvalidDataException(message);
+                }
                 var cues = a.Find("cues")?.All("entry").Select(c => new AnimationCue(Number(c, "time", 0), c.String("name")))
                     .Where(c => c.Frame >= Math.Min(first, last) && c.Frame <= Math.Max(first, last))
                     .OrderBy(c => last >= first ? c.Frame : -c.Frame).ToArray() ?? [];
