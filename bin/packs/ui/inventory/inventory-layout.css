@@ -1162,3 +1162,238 @@ body.customization-open .wardrobe-hint {
 .stats-group:last-child {
     margin-bottom: 0;
 }
+
+/* Equipment module groups */
+
+#equipment-slots {
+    --gear-cell: 62px;
+    --module-cell: 36px;
+}
+
+#equipment-slots .gear-block {
+    position: absolute;
+    background: none;
+    border: none;
+    box-shadow: none;
+    pointer-events: auto;
+}
+
+#equipment-slots .gear-block > .equipment-slot {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform: none;
+}
+
+#equipment-slots .gear-module-group {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, var(--module-cell));
+
+    grid-template-rows:
+        18px repeat(3, var(--module-cell));
+
+    gap: 3px;
+    padding: 4px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #252720,
+            #10120f
+        );
+
+    border: 1px solid #4e5046;
+
+    box-shadow:
+        inset 0 0 0 2px #11130f,
+        inset 0 0 8px #090b09;
+
+    box-sizing: border-box;
+}
+
+#equipment-slots .gear-group-title {
+    grid-area: 1 / 1 / 2 / 4;
+
+    padding-left: 3px;
+
+    color: #c9c7b9;
+    font-size: 13px;
+    line-height: 18px;
+
+    border-bottom: 1px solid #3c4036;
+}
+
+#equipment-slots .gear-module-group > .gear-main-slot {
+    position: relative;
+    inset: auto;
+
+    grid-area: 2 / 1 / 4 / 3;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #111410;
+
+    transform: none;
+}
+
+#equipment-slots .gear-module-group > .module-slot {
+    position: relative;
+    inset: auto;
+
+    width: var(--module-cell);
+    height: var(--module-cell);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #20241d,
+            #10120f
+        );
+
+    border: 1px solid #4b5044;
+
+    box-sizing: border-box;
+}
+
+#equipment-slots .module-slot .item-icon,
+#equipment-slots .module-slot .empty-icon {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 3px;
+    object-fit: contain;
+}
+
+#equipment-slots .module-slot .item-icon {
+    opacity: 1;
+}
+
+#equipment-slots .module-slot .condition-track {
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+
+    height: 2px;
+}
+
+#equipment-slots .module-slot .item-quantity {
+    right: 2px;
+    bottom: 3px;
+
+    font-size: 10px;
+}
+
+#equipment-slots .module-slot .module-label {
+    position: relative;
+
+    color: #777d6c;
+    font-size: 10px;
+
+    pointer-events: none;
+}
+
+#equipment-slots .gear-locked {
+    opacity: 0.38;
+    cursor: default;
+}
+
+#equipment-slots .integrated-module {
+    opacity: 0.9;
+    border-color: #7a8956;
+}
+
+#equipment-slots .integrated-module .module-label {
+    color: #9fae7d;
+    font-size: 8px;
+}
+
+#equipment-slots .equipment-row {
+    position: absolute;
+
+    left: 50%;
+    top: 450px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, var(--gear-cell));
+
+    gap: 9px;
+
+    transform: translateX(-50%);
+}
+
+#equipment-slots .equipment-row .gear-block {
+    position: relative;
+
+    width: var(--gear-cell);
+    height: var(--gear-cell);
+}
+
+#equipment-slots .gear-block .item-icon {
+    padding: 4px;
+}
+
+#quick-slots-title {
+    left: 18px;
+    right: 18px;
+    top: 530px;
+}
+
+body.inventory-window-open #quick-slots {
+    left: 431px;
+    right: auto;
+    top: 604px;
+    bottom: auto;
+
+    width: 438px;
+    height: 60px;
+
+    justify-content: center;
+    gap: 5px;
+}
+
+body:not(.customization-open) #character-preview {
+    left: 119px;
+    top: 41px;
+
+    width: 200px;
+    height: 400px;
+
+    outline: none;
+    border: none;
+}
+
+body:not(.customization-open).inventory-preview-ready #character-window {
+    --preview-cutout: polygon(
+        evenodd,
+        0 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 0,
+
+        119px 41px,
+        319px 41px,
+        319px 441px,
+        119px 441px,
+        119px 41px,
+
+        0 0
+    );
+}

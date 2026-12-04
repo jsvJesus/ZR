@@ -45,6 +45,13 @@ namespace ZoneReborn.World.Items.Inventory
         Beard = 132,
         Belt = 133,
 
+        HelmetDevice = 201,
+        HelmetVisor = 202,
+        ArmorPlate = 203,
+        Artifact1 = 204,
+        Artifact2 = 205,
+        Artifact3 = 206,
+
         CustomHead = 1101,
         CustomBody = 1102,
         CustomLegs = 1103,

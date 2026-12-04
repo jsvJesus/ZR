@@ -567,6 +567,20 @@ namespace Runtime.UI.Inventory
                 })
                 .ToArray();
 
+            EquipmentSlot[] moduleSlots =
+            [
+                EquipmentSlot.HelmetDevice,
+                EquipmentSlot.HelmetVisor,
+                EquipmentSlot.ArmorPlate,
+                EquipmentSlot.Artifact1,
+                EquipmentSlot.Artifact2,
+                EquipmentSlot.Artifact3
+            ];
+
+            var moduleAvailability = moduleSlots.ToDictionary(
+                slot => (int)slot,
+                inventory.IsModuleSlotAvailable);
+
             var snapshot = new
             {
                 PlayerName = playerName,
@@ -603,6 +617,8 @@ namespace Runtime.UI.Inventory
                 Backpack = backpack,
                 Equipment = equipment,
                 CombatEquipment = combatEquipment,
+                ModuleAvailability = moduleAvailability,
+                HelmetHasIntegratedVisor = inventory.HelmetHasIntegratedVisor,
                 Customization = customization,
 
                 SelectedSkinIds = inventory.SelectedSkinIds,
@@ -635,8 +651,8 @@ namespace Runtime.UI.Inventory
 
                     ? EquipmentRules
                         .GetAllowedSlots(definition)
-                        .Where(
-                            PlayerInventory.IsVisibleEquipmentSlot)
+                        .Where(PlayerInventory.IsVisibleEquipmentSlot)
+                        .Where(inventory.IsModuleSlotAvailable)
                         .Select(slot => (int)slot)
                         .ToArray()
 

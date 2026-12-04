@@ -16,7 +16,7 @@ namespace Runtime.UI.Inventory
         public const int UiY = 94;
 
         public const int UiWidth = 200;
-        public const int UiHeight = 350;
+        public const int UiHeight = 400;
 
         public const int CustomizationUiX = 440;
         public const int CustomizationUiY = 87;

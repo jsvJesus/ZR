@@ -205,6 +205,26 @@ namespace ZoneReborn.World.Items
 
                 case ItemClass.Cloth:
                     AddScalar(
+                        "SupportsHeadDevice",
+                        "Поддержка ПНВ и налобного фонаря",
+                        false);
+
+                    AddScalar(
+                        "SupportsVisor",
+                        "Поддержка съёмного забрала",
+                        false);
+
+                    AddScalar(
+                        "SupportsArmorPlate",
+                        "Поддержка бронепластин",
+                        false);
+
+                    AddScalar(
+                        "EquipmentModule",
+                        "Тип модуля: None / HeadDevice / Visor",
+                        "None");
+
+                    AddScalar(
                         "GadjetSlots",
                         "Слоты устройств",
                         0L);
@@ -304,6 +324,14 @@ namespace ZoneReborn.World.Items
                         "Эффекты экипировки");
 
                     break;
+            }
+
+            if (itemClass == ItemClass.Loot)
+            {
+                AddScalar(
+                    "EquipmentModule",
+                    "Тип модуля: None / ArmorPlate",
+                    "None");
             }
 
             AddScalar(

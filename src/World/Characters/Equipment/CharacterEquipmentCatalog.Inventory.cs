@@ -1,4 +1,5 @@
 using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Items;
 
 namespace ZoneReborn.World.Characters
 {
@@ -12,10 +13,43 @@ namespace ZoneReborn.World.Characters
             ArgumentNullException.ThrowIfNull(clothing);
             ArgumentNullException.ThrowIfNull(weapons);
 
+            ItemDatabase database = ItemDatabase.Read(_assets);
+
+            int[] moduleTypes = clothing
+                .Where(typeId =>
+                {
+                    ItemDefinition definition = database.Get(typeId);
+
+                    return EquipmentModuleRules.IsHeadDevice(definition) ||
+                           EquipmentModuleRules.IsVisor(definition);
+                })
+                .ToArray();
+
             var outfit = new CharacterOutfit(
-                clothing.ToArray());
+                clothing.Except(moduleTypes).ToArray());
 
             var result = Compose(outfit).ToList();
+
+            foreach (int typeId in moduleTypes)
+            {
+                CharacterEquipmentItem module = Find(typeId);
+
+                foreach (string model in module.ModelNames)
+                {
+                    ValidateModel(
+                        _assets,
+                        model,
+                        $"Модуль экипировки {typeId}");
+
+                    result.Add(
+                        new CharacterPartSelection(
+                            model,
+                            module.Tints)
+                        {
+                            FirstPersonVisible = false
+                        });
+                }
+            }
 
             foreach (var pair in weapons.OrderBy(
                          pair => (int)pair.Key))

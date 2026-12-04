@@ -220,6 +220,15 @@ namespace ZoneReborn.World.Items.Inventory
                 .Distinct()
                 .ToArray();
 
+            if (!CanEquipWithModules(
+                    instanceId,
+                    target,
+                    required,
+                    conflicts))
+            {
+                return false;
+            }
+
             bool fromBackpack =
                 _backpack.Contains(instanceId);
 
@@ -270,6 +279,11 @@ namespace ZoneReborn.World.Items.Inventory
             if (!_equipment.TryGetValue(
                     slot,
                     out Guid instanceId))
+            {
+                return false;
+            }
+
+            if (!CanUnequipWithModules(instanceId))
             {
                 return false;
             }

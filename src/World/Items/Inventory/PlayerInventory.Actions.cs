@@ -177,6 +177,25 @@ namespace ZoneReborn.World.Items.Inventory
                 return false;
             }
 
+            if (EquipmentModuleRules.GetSlots(definition) != null)
+            {
+                foreach (EquipmentSlot slot in slots)
+                {
+                    if (GetEquipped(slot) != null ||
+                        !IsModuleSlotAvailable(slot))
+                    {
+                        continue;
+                    }
+
+                    if (TryEquip(instanceId, slot))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+
             if (definition.Class == ItemClass.Weapon &&
                 slots.Contains(EquipmentSlot.PrimaryWeapon))
             {

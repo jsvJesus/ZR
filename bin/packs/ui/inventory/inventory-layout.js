@@ -5,57 +5,107 @@ const mainEquipmentLayout = [
         id: 105,
         name: "Шлем",
         icon: "helmet",
-        x: 44,
-        y: 41,
-        width: 60,
-        height: 86,
-        modules: 3
+        x: 10,
+        y: 38,
+        width: 122,
+        height: 146,
+        modules: [
+            {
+                id: 107,
+                name: "Маска",
+                icon: "mask",
+                area: "2 / 3"
+            },
+            {
+                id: 201,
+                name: "ПНВ / Налобный фонарь",
+                short: "ПНВ",
+                area: "3 / 3"
+            },
+            {
+                id: 202,
+                name: "Забрало",
+                short: "ЗБ",
+                area: "4 / 3"
+            }
+        ]
     },
     {
         id: 126,
-        name: "Броня",
+        name: "Бронежилет",
         icon: "armor",
-        x: 334,
-        y: 41,
-        width: 60,
-        height: 86,
-        modules: 3
+        x: 306,
+        y: 38,
+        width: 122,
+        height: 146,
+        modules: [
+            {
+                id: 203,
+                name: "Бронепластина",
+                short: "БП",
+                area: "2 / 3"
+            },
+            {
+                id: 133,
+                name: "Пояс",
+                icon: "vest",
+                area: "3 / 3"
+            },
+            {
+                id: 204,
+                name: "Артефакт 1",
+                short: "А1",
+                area: "4 / 1"
+            },
+            {
+                id: 205,
+                name: "Артефакт 2",
+                short: "А2",
+                area: "4 / 2"
+            },
+            {
+                id: 206,
+                name: "Артефакт 3",
+                short: "А3",
+                area: "4 / 3"
+            }
+        ]
     },
     {
         id: 121,
         name: "Перчатки",
         icon: "hands",
-        x: 44,
-        y: 161,
-        width: 60,
-        height: 60
+        x: 40,
+        y: 200,
+        width: 62,
+        height: 62
     },
     {
         id: 127,
         name: "Рюкзак",
         icon: "backpack",
-        x: 334,
-        y: 161,
-        width: 60,
-        height: 60
+        x: 336,
+        y: 200,
+        width: 62,
+        height: 62
     },
     {
         id: 52,
         name: "Пистолет [3]",
         icon: "secondary",
-        x: 44,
-        y: 281,
-        width: 60,
-        height: 60
+        x: 40,
+        y: 300,
+        width: 62,
+        height: 62
     },
     {
         id: null,
         name: "Нож [B]",
         icon: "melee",
-        x: 334,
-        y: 281,
-        width: 60,
-        height: 60
+        x: 336,
+        y: 300,
+        width: 62,
+        height: 62
     }
 ];
 
@@ -67,12 +117,12 @@ const lowerEquipmentLayout = [
     },
     {
         id: 51,
-        name: "Доп. оружие [2]",
+        name: "Вторичное оружие [2]",
         icon: "primary"
     },
     {
-        id: 107,
-        name: "Маска",
+        id: 106,
+        name: "Защита глаз",
         icon: "mask"
     },
     {
@@ -89,28 +139,135 @@ const lowerEquipmentLayout = [
 
 let activeGamePage = "inventory";
 
-function createLockedModule() {
-    const module = createElement(
+function getPrimaryEquipmentSlots() {
+    const result = new Map();
+
+    const priorities = [
+        126, 127, 105, 121,
+        50, 51, 52,
+        133, 125, 107, 106, 108,
+        201, 202, 203,
+        204, 205, 206
+    ];
+
+    priorities.forEach(slotId => {
+        const item = inventory.combatEquipment?.[slotId];
+
+        if (item && !result.has(item.instanceId)) {
+            result.set(item.instanceId, slotId);
+        }
+    });
+
+    return result;
+}
+
+function createGearSlot(definition, primarySlots, isModule = false) {
+    const slot = createElement(
         "div",
-        "module-slot"
+        isModule
+            ? "slot module-slot"
+            : "slot equipment-slot"
     );
 
-    module.title = "Слот модуля пока недоступен";
+    slot.setAttribute("aria-label", definition.name);
 
-    if (textures.locked) {
-        module.appendChild(
-            createImage(textures.locked, "")
-        );
+    const item = definition.id !== null
+        ? inventory.combatEquipment?.[definition.id]
+        : null;
+
+    const duplicate = item &&
+        primarySlots.get(item.instanceId) !== definition.id;
+
+    const integrated =
+        definition.id === 202 &&
+        inventory.helmetHasIntegratedVisor;
+
+    const available =
+        inventory.moduleAvailability?.[definition.id] !== false;
+
+    const locked =
+        definition.id === null ||
+        duplicate ||
+        integrated ||
+        !available;
+
+    if (locked) {
+        slot.classList.add("gear-locked");
+        slot.setAttribute("aria-disabled", "true");
+
+        if (integrated) {
+            slot.classList.add("integrated-module");
+
+            slot.appendChild(
+                createElement(
+                    "span",
+                    "module-label",
+                    "Встроено"
+                )
+            );
+
+            slot.title = "Встроенное забрало шлема";
+        } else if (duplicate) {
+            renderEmptySlot(slot, {
+                name: definition.name,
+                icon: "locked"
+            });
+
+            slot.title = "Занято другим предметом";
+        } else {
+            renderEmptySlot(slot, definition);
+
+            if (!textures[definition.icon] && definition.short) {
+                slot.appendChild(
+                    createElement(
+                        "span",
+                        "module-label",
+                        definition.short
+                    )
+                );
+            }
+
+            slot.title = definition.name +
+                " · Модуль недоступен";
+        }
     } else {
-        module.appendChild(
-            createElement("span", "", "×")
+        slot.dataset.container = "equipment";
+        slot.dataset.slotId = definition.id;
+
+        if (item) {
+            renderItem(slot, item);
+        } else {
+            renderEmptySlot(slot, definition);
+
+            if (!textures[definition.icon] && definition.short) {
+                slot.appendChild(
+                    createElement(
+                        "span",
+                        "module-label",
+                        definition.short
+                    )
+                );
+            }
+        }
+    }
+
+    const binding =
+        definition.name.match(/ \[([123B])\]$/);
+
+    if (binding) {
+        slot.appendChild(
+            createElement(
+                "span",
+                "equipment-slot-key",
+                binding[1]
+            )
         );
     }
 
-    return module;
+    return slot;
 }
 
-function createEquipmentBlock(definition) {
+function createEquipmentBlock(definition, primarySlots) {
     const block = createElement(
         "div",
         "gear-block"
@@ -123,58 +280,39 @@ function createEquipmentBlock(definition) {
         block.style.height = `${definition.height}px`;
     }
 
-    const binding = definition.name.match(/ \[([123B])\]$/);
-
-    const slot = createElement(
-        "div",
-        "slot equipment-slot"
+    const mainSlot = createGearSlot(
+        definition,
+        primarySlots
     );
-    slot.setAttribute("aria-label", definition.name);
 
-    if (definition.id !== null) {
-        slot.dataset.container = "equipment";
-        slot.dataset.slotId = definition.id;
+    if (definition.modules?.length) {
+        block.classList.add("gear-module-group");
 
-        const item =
-            inventory.combatEquipment?.[definition.id];
-
-        if (item) {
-            renderItem(slot, item);
-        } else {
-            renderEmptySlot(slot, definition);
-        }
-    } else {
-        slot.classList.add("gear-locked");
-        slot.setAttribute("aria-disabled", "true");
-        renderEmptySlot(slot, definition);
-        slot.title = definition.name + " · Слот пока недоступен";
-    }
-
-    if (binding) {
-        slot.appendChild(
-            createElement("span", "equipment-slot-key", binding[1])
-        );
-    }
-
-    block.appendChild(slot);
-
-    if (definition.modules) {
-        block.classList.add("has-modules");
-
-        const modules = createElement(
+        const caption = createElement(
             "div",
-            "gear-modules"
+            "gear-group-title",
+            definition.name
         );
 
-        for (let index = 0;
-             index < definition.modules;
-             index++) {
-            modules.appendChild(
-                createLockedModule()
-            );
-        }
+        block.appendChild(caption);
 
-        block.appendChild(modules);
+        mainSlot.classList.add("gear-main-slot");
+
+        block.appendChild(mainSlot);
+
+        definition.modules.forEach(module => {
+            const slot = createGearSlot(
+                module,
+                primarySlots,
+                true
+            );
+
+            slot.style.gridArea = module.area;
+
+            block.appendChild(slot);
+        });
+    } else {
+        block.appendChild(mainSlot);
     }
 
     return block;
@@ -183,16 +321,31 @@ function createEquipmentBlock(definition) {
 renderEquipment = function () {
     elements.equipment.replaceChildren();
 
+    const primarySlots = getPrimaryEquipmentSlots();
+
     mainEquipmentLayout.forEach(definition => {
         elements.equipment.appendChild(
-            createEquipmentBlock(definition)
+            createEquipmentBlock(
+                definition,
+                primarySlots
+            )
         );
     });
 
-    const row = createElement("div", "equipment-row");
+    const row = createElement(
+        "div",
+        "equipment-row"
+    );
+
     lowerEquipmentLayout.forEach(definition => {
-        row.appendChild(createEquipmentBlock(definition));
+        row.appendChild(
+            createEquipmentBlock(
+                definition,
+                primarySlots
+            )
+        );
     });
+
     elements.equipment.appendChild(row);
 };
 

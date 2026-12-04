@@ -11,6 +11,11 @@ namespace ZoneReborn.World.Items.Inventory
         {
             ArgumentNullException.ThrowIfNull(definition);
 
+            if (EquipmentModuleRules.GetSlots(definition) != null)
+            {
+                return WearableCategory.Equipment;
+            }
+
             if (definition.Class == ItemClass.Weapon)
             {
                 return WearableCategory.Equipment;
@@ -153,8 +158,20 @@ namespace ZoneReborn.World.Items.Inventory
                 };
             }
 
-            WearableCategory category =
-                GetWearableCategory(definition);
+            if (PlayerInventory.IsAppearanceOnly(definition))
+            {
+                return Array.Empty<EquipmentSlot>();
+            }
+
+            EquipmentSlot[]? moduleSlots =
+                EquipmentModuleRules.GetSlots(definition);
+
+            if (moduleSlots != null)
+            {
+                return moduleSlots;
+            }
+
+            WearableCategory category = GetWearableCategory(definition);
 
             if (category == WearableCategory.None)
             {
@@ -177,20 +194,20 @@ namespace ZoneReborn.World.Items.Inventory
             ItemDefinition definition,
             EquipmentSlot target)
         {
-            EquipmentSlot[] allowed =
-                GetAllowedSlots(definition);
+            EquipmentSlot[] allowed = GetAllowedSlots(definition);
 
             if (!allowed.Contains(target))
             {
                 return Array.Empty<EquipmentSlot>();
             }
 
-            if (definition.Class == ItemClass.Weapon)
+            if (definition.Class == ItemClass.Weapon ||
+                EquipmentModuleRules.UsesIndependentSlot(definition))
             {
                 return [target];
             }
 
-            return allowed;
+            return GetOriginalClothingSlots(definition);
         }
 
         public static bool IsWeaponSlot(
@@ -210,13 +227,13 @@ namespace ZoneReborn.World.Items.Inventory
             return id is >= 1101 and <= 1133;
         }
 
-        public static bool IsEquipmentSlot(
-            EquipmentSlot slot)
+        public static bool IsEquipmentSlot(EquipmentSlot slot)
         {
             int id = (int)slot;
 
             return IsWeaponSlot(slot) ||
-                   id is >= 101 and <= 133;
+                   id is >= 101 and <= 133 ||
+                   id is >= 201 and <= 206;
         }
 
         public static EquipmentSlot ToCustomizationSlot(
