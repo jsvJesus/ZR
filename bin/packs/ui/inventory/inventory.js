@@ -490,10 +490,14 @@ function showTooltip(item, event) {
         );
     }
 
-    if (item.unitWeight !== null &&
-        item.unitWeight !== undefined) {
+    const totalWeight = item.weaponStats?.totalWeight ??
+        (item.unitWeight != null
+            ? item.unitWeight * item.quantity
+            : null);
+
+    if (totalWeight != null) {
         properties.push(
-            `Вес: ${(item.unitWeight * item.quantity).toFixed(2)} кг`
+            `Вес: ${Number(totalWeight).toFixed(2)} кг`
         );
     }
 
@@ -509,6 +513,36 @@ function showTooltip(item, event) {
         properties.push(
             `Использований: ${item.usesRemaining}`
         );
+    }
+
+    const stats = item.weaponStats;
+
+    if (stats) {
+        properties.push("");
+
+        properties.push(
+            `Установлено модулей: ${stats.moduleCount} / 6`
+        );
+
+        properties.push(
+            `Отдача: ${(stats.recoilMultiplier * 100).toFixed(1)}%`
+        );
+
+        properties.push(
+            `Разброс: ${(stats.spreadMultiplier * 100).toFixed(1)}%`
+        );
+
+        if (stats.effectiveSpread != null) {
+            properties.push(
+                `Угол разброса: ${stats.effectiveSpread.toFixed(3)}°`
+            );
+        }
+
+        if (stats.magazineCapacity != null) {
+            properties.push(
+                `Вместимость магазина: ${stats.magazineCapacity}`
+            );
+        }
     }
 
     elements.tooltipProperties.textContent =

@@ -9,7 +9,14 @@ public sealed record CharacterPartSelection(
     string? OriginNode = null)
 {
     public CharacterWeaponDefinition? Weapon { get; init; }
+
     public bool FirstPersonVisible { get; init; } = true;
+
+    public string? VisualId { get; init; }
+
+    public string? ParentVisualId { get; init; }
+
+    public string? ParentVisualNode { get; init; }
 }
 
 public sealed record CharacterOutfit(int[] ItemTypes, int? WeaponType = null);

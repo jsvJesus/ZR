@@ -16,9 +16,15 @@ public sealed record CharacterRig(SkeletonNode[] Nodes)
     public bool Animate { get; init; } = true;
 }
 
-public sealed record CharacterAttachment(CharacterRig AvatarRig, int AvatarNode, Matrix4x4 InverseOrigin)
+public sealed record CharacterAttachment(
+    CharacterRig AvatarRig,
+    int AvatarNode,
+    Matrix4x4 InverseOrigin)
 {
     public CharacterWeaponAnchors? Weapon { get; init; }
+
+    public Matrix4x4 LocalTransform { get; init; } =
+        Matrix4x4.Identity;
 }
 
 public sealed record CharacterWeaponAnchors(int AvatarHand, int AvatarGun,
@@ -303,9 +309,14 @@ public sealed partial class CharacterPose
             var matrices = _rigs[mesh.Rig];
             var target = Vertices[meshIndex];
             var attachment = mesh.Attachment;
-            var attachmentTransform = attachment == null ? Matrix4x4.Identity
-                : attachment.Weapon != null ? _weaponTransform
-                : attachment.InverseOrigin * _rigs[attachment.AvatarRig][attachment.AvatarNode];
+
+            Matrix4x4 attachmentTransform = attachment == null
+                ? Matrix4x4.Identity
+                : attachment.LocalTransform *
+                  (attachment.Weapon != null
+                      ? _weaponTransform
+                      : attachment.InverseOrigin *
+                        _rigs[attachment.AvatarRig][attachment.AvatarNode]);
 
             for (int i = 0; i < target.Length; i++)
             {

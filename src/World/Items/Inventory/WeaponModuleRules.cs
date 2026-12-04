@@ -42,36 +42,47 @@ namespace ZoneReborn.World.Items.Inventory
             ItemDefinition weapon,
             IReadOnlyDictionary<WeaponModuleKind, ItemDefinition> modules)
         {
-            if (weapon.Class != ItemClass.Weapon ||
-                !weapon.IsEnabled)
+            return ResolvePlacements(weapon, modules) != null;
+        }
+
+        public static WeaponModulePlacement[]? ResolvePlacements(
+            ItemDefinition weapon,
+            IReadOnlyDictionary<WeaponModuleKind, ItemDefinition> modules)
+        {
+            if (weapon.Class != ItemClass.Weapon || !weapon.IsEnabled)
             {
-                return false;
+                return null;
             }
 
             foreach (var pair in modules)
             {
                 if (GetKind(pair.Value) != pair.Key)
                 {
-                    return false;
+                    return null;
                 }
             }
 
             var availableNodes = ReadChildrenNodes(weapon)
-                .Select(node => (Owner: 0, Node: node))
+                .Select(node => (
+                    Owner: (WeaponModuleKind?)null,
+                    Node: node))
                 .ToList();
 
-            ItemDefinition[] remaining = modules.Values.ToArray();
+            var remaining = modules
+                .OrderBy(pair => pair.Key)
+                .ToArray();
 
-            return ValidateGraph(
-                availableNodes,
-                remaining,
-                1);
+            var placements = new List<WeaponModulePlacement>();
+
+            return ResolveGraph(availableNodes, remaining, placements)
+                ? placements.ToArray()
+                : null;
         }
 
-        private static bool ValidateGraph(
-            List<(int Owner, int Node)> availableNodes,
-            ItemDefinition[] remaining,
-            int nextOwner)
+        private static bool ResolveGraph(
+            List<(WeaponModuleKind? Owner, int Node)> availableNodes,
+            KeyValuePair<WeaponModuleKind, ItemDefinition>[] remaining,
+            List<WeaponModulePlacement> placements)
         {
             if (remaining.Length == 0)
             {
@@ -80,9 +91,9 @@ namespace ZoneReborn.World.Items.Inventory
 
             for (int index = 0; index < remaining.Length; index++)
             {
-                ItemDefinition module = remaining[index];
+                var module = remaining[index];
 
-                int[] parentNodes = ReadParentNodes(module);
+                int[] parentNodes = ReadParentNodes(module.Value);
 
                 for (int nodeIndex = 0;
                      nodeIndex < availableNodes.Count;
@@ -96,26 +107,33 @@ namespace ZoneReborn.World.Items.Inventory
                     }
 
                     var nextNodes =
-                        new List<(int Owner, int Node)>(availableNodes);
+                        new List<(WeaponModuleKind? Owner, int Node)>(
+                            availableNodes);
 
                     nextNodes.RemoveAt(nodeIndex);
 
-                    foreach (int child in ReadChildrenNodes(module))
+                    foreach (int child in ReadChildrenNodes(module.Value))
                     {
-                        nextNodes.Add((nextOwner, child));
+                        nextNodes.Add((module.Key, child));
                     }
 
-                    ItemDefinition[] nextRemaining = remaining
+                    placements.Add(
+                        new WeaponModulePlacement(
+                            module.Key,
+                            target.Owner,
+                            target.Node,
+                            module.Value));
+
+                    var nextRemaining = remaining
                         .Where((_, i) => i != index)
                         .ToArray();
 
-                    if (ValidateGraph(
-                            nextNodes,
-                            nextRemaining,
-                            nextOwner + 1))
+                    if (ResolveGraph(nextNodes, nextRemaining, placements))
                     {
                         return true;
                     }
+
+                    placements.RemoveAt(placements.Count - 1);
                 }
             }
 

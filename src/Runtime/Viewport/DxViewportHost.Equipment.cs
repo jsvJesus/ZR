@@ -4,6 +4,7 @@ using ZoneReborn.World.Characters;
 using ZoneReborn.World.Characters.Locomotion;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Items.Weapons;
 
 namespace Runtime.Viewport
 {
@@ -20,10 +21,16 @@ namespace Runtime.Viewport
         public Guid? ActiveInventoryWeaponId =>
             _activeInventoryWeaponId;
 
+        public WeaponEffectiveStats? ActiveWeaponStats =>
+            _activeInventoryWeaponId is Guid weaponId
+                ? _inventory?.GetWeaponStats(weaponId)
+                : null;
+
         private sealed record EquippedWeapon(
             EquipmentSlot Slot,
             Guid InstanceId,
-            int TypeId);
+            int TypeId,
+            string ModuleSignature);
 
         private sealed record InventoryAppearance(
             int[] Clothing,
@@ -152,7 +159,13 @@ namespace Runtime.Viewport
                     new EquippedWeapon(
                         pair.Key,
                         pair.Value.InstanceId,
-                        pair.Value.TypeId))
+                        pair.Value.TypeId,
+                        string.Join(
+                            ",",
+                            pair.Value.WeaponModules
+                                .OrderBy(module => module.Key)
+                                .Select(module =>
+                                    $"{(int)module.Key}:{module.Value.TypeId}"))))
                 .ToArray();
 
             EquippedWeapon? active = null;
@@ -280,7 +293,9 @@ namespace Runtime.Viewport
                 "autoEquip" or
                 "unequip" or
                 "selectWeapon" or
-                "customizeAppearance"))
+                "customizeAppearance" or
+                "attachWeaponModule" or
+                "detachWeaponModule"))
             {
                 return Task.FromResult(
                     InventoryCommandHandler.Execute(
@@ -411,8 +426,14 @@ namespace Runtime.Viewport
             }
 
             bool preserveWeapon =
-                previous.ActiveWeapon ==
-                next.ActiveWeapon;
+                previous.ActiveWeapon?.InstanceId ==
+                next.ActiveWeapon?.InstanceId &&
+
+                previous.ActiveWeapon?.TypeId ==
+                next.ActiveWeapon?.TypeId &&
+
+                previous.ActiveWeapon?.Slot ==
+                next.ActiveWeapon?.Slot;
 
             var cancellation =
                 new CancellationTokenSource();
@@ -429,11 +450,18 @@ namespace Runtime.Viewport
                         weapon => weapon.Slot,
                         weapon => weapon.TypeId);
 
+                var weaponInstances = next.Weapons.ToDictionary(
+                    weapon => weapon.Slot,
+                    weapon => preview.Find(weapon.InstanceId)
+                              ?? throw new InvalidDataException(
+                                  "Экземпляр оружия не найден."));
+
                 CharacterPartSelection[] parts =
                     catalog.ComposeInventory(
                         next.Clothing,
                         weapons,
-                        next.ActiveWeapon?.Slot);
+                        next.ActiveWeapon?.Slot,
+                        weaponInstances);
 
                 token.ThrowIfCancellationRequested();
 

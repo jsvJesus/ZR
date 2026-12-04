@@ -7,6 +7,7 @@ using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
 using ZoneReborn.World.Characters.Stats;
+using ZoneReborn.World.Items.Weapons;
 
 namespace Runtime.UI.Inventory
 {
@@ -724,7 +725,8 @@ namespace Runtime.UI.Inventory
                 allowedSlots,
                 inventory.CanConsume(item),
                 definition.UseTime,
-                definition.WearableCategory.ToString());
+                definition.WearableCategory.ToString(),
+                inventory.GetWeaponStats(item));
         }
 
         public void MouseMove(
@@ -862,7 +864,8 @@ namespace Runtime.UI.Inventory
             int[] AllowedSlots,
             bool CanUse,
             double? UseTime,
-            string WearableCategory);
+            string WearableCategory,
+            WeaponEffectiveStats? WeaponStats);
     }
 
     internal static class InventoryItemViewExtensions

@@ -50,6 +50,11 @@ namespace Runtime.Viewport
                     database,
                     _assets);
 
+                SeedWeaponModuleTest(
+                    inventory,
+                    database,
+                    _assets);
+
                 if (_characterCatalog != null)
                 {
                     SeedAdditionalEquipment(
@@ -287,6 +292,51 @@ namespace Runtime.Viewport
                 {
                     existing.Add(
                         definition.TypeId);
+                }
+            }
+        }
+
+        private static void SeedWeaponModuleTest(
+            PlayerInventory inventory,
+            ItemDatabase database,
+            AssetPaths assets)
+        {
+            string marker = Path.Combine(
+                assets.Root,
+                "config",
+                "inventory-test.enabled");
+
+            if (!File.Exists(marker))
+            {
+                return;
+            }
+
+            int[] testItems =
+            [
+                5190,
+                502,
+                506,
+                531
+            ];
+
+            foreach (int typeId in testItems)
+            {
+                if (!database.TryGet(
+                        typeId,
+                        out ItemDefinition? definition) ||
+                    definition == null ||
+                    !definition.IsSpawnable)
+                {
+                    continue;
+                }
+
+                bool exists = inventory.Backpack
+                    .Concat(inventory.Equipment.Values)
+                    .Any(item => item.TypeId == typeId);
+
+                if (!exists)
+                {
+                    inventory.TryCreate(typeId);
                 }
             }
         }

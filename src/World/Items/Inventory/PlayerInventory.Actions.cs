@@ -294,18 +294,43 @@ namespace ZoneReborn.World.Items.Inventory
             if (!ReferenceEquals(
                     preview._equipmentPreviewOwner,
                     this) ||
-
                 !ReferenceEquals(
                     preview._database,
                     _database) ||
-
                 Revision != expectedRevision ||
-
                 preview.Revision < expectedRevision ||
+                preview.BaseSlots != BaseSlots)
+            {
+                return false;
+            }
 
-                preview.BaseSlots != BaseSlots ||
+            if (preview._modulePreviewChanged)
+            {
+                if (preview.Revision != expectedRevision + 1 ||
+                    !HasSamePhysicalItems(preview))
+                {
+                    return false;
+                }
 
-                preview._items.Count != _items.Count)
+                for (int i = 0; i < _quickSlots.Length; i++)
+                {
+                    if (_quickSlots[i] == preview._quickSlots[i])
+                    {
+                        continue;
+                    }
+
+                    if (preview._quickSlots[i] != null ||
+                        _quickSlots[i] is not Guid previousId ||
+                        preview._items.ContainsKey(previousId))
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            if (preview._items.Count != _items.Count)
             {
                 return false;
             }
@@ -339,6 +364,21 @@ namespace ZoneReborn.World.Items.Inventory
             if (preview.Revision == expectedRevision)
             {
                 return true;
+            }
+
+            if (preview._modulePreviewChanged)
+            {
+                _items.Clear();
+
+                foreach (var pair in preview._items)
+                {
+                    _items.Add(pair.Key, pair.Value);
+                }
+
+                Array.Copy(
+                    preview._quickSlots,
+                    _quickSlots,
+                    _quickSlots.Length);
             }
 
             _backpack.Clear();

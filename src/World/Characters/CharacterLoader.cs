@@ -99,6 +99,13 @@ public static class CharacterLoader
         var avatarRig = ReadRig(PackedSection.Read(Resolve(BaseModel + ".visual")), true, cancellationToken);
         var avatarNodes = NodeIndices(avatarRig);
         var meshes = new List<CharacterMesh>();
+
+        var visualParts =
+            new Dictionary<string, (
+                CharacterRig Rig,
+                CharacterAttachment Attachment)>(
+                StringComparer.Ordinal);
+
         var validatedTextures = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var selection in selections)
         {
@@ -135,8 +142,56 @@ public static class CharacterLoader
             if (!attached && selection.OriginNode != null) throw new InvalidDataException($"Attachment node is missing for {modelPath}.");
             var rig = ReadRig(visual, !attached, cancellationToken);
             var nodeIndices = NodeIndices(rig);
+
             CharacterAttachment? attachment = null;
-            if (attached)
+
+            if (selection.ParentVisualId is string parentId)
+            {
+                if (!visualParts.TryGetValue(parentId, out var parent))
+                {
+                    throw new InvalidDataException(
+                        $"Не найдена родительская модель {parentId}.");
+                }
+
+                string parentNode = selection.ParentVisualNode ??
+                                    throw new InvalidDataException(
+                                        $"Не указан узел крепления {modelPath}.");
+
+                var parentNodes = NodeIndices(parent.Rig);
+
+                if (!parentNodes.TryGetValue(parentNode, out int socket))
+                {
+                    throw new InvalidDataException(
+                        $"Узел {parentNode} отсутствует в модели {parentId}.");
+                }
+
+                Matrix4x4 inverseModuleOrigin = Matrix4x4.Identity;
+
+                if (!string.IsNullOrWhiteSpace(selection.OriginNode))
+                {
+                    if (!nodeIndices.TryGetValue(
+                            selection.OriginNode,
+                            out int moduleOrigin) ||
+                        !Matrix4x4.Invert(
+                            BindGlobals(rig)[moduleOrigin],
+                            out inverseModuleOrigin))
+                    {
+                        throw new InvalidDataException(
+                            $"Некорректный узел модели {modelPath}.");
+                    }
+                }
+
+                Matrix4x4 localTransform =
+                    inverseModuleOrigin *
+                    BindGlobals(parent.Rig)[socket] *
+                    parent.Attachment.LocalTransform;
+
+                attachment = parent.Attachment with
+                {
+                    LocalTransform = localTransform
+                };
+            }
+            else if (attached)
             {
                 if (!avatarNodes.TryGetValue(selection.AttachmentNode!, out int anchor))
                     throw new InvalidDataException($"Unknown avatar attachment node '{selection.AttachmentNode}' for {modelPath}.");
@@ -176,6 +231,15 @@ public static class CharacterLoader
                     } };
                 }
             }
+
+            if (selection.VisualId is string visualId &&
+                attachment != null)
+            {
+                visualParts.Add(
+                    visualId,
+                    (rig, attachment));
+            }
+
             // Parent normally names the next LOD; never append its geometry.
             string primitivesPath = Path.ChangeExtension(WithExtension(visualPath, ".visual"), ".primitives");
             var primitives = PrimitiveReader.Read(Resolve(primitivesPath));

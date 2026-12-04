@@ -1,3 +1,5 @@
+using ZoneReborn.World.Items.Weapons;
+
 namespace ZoneReborn.World.Items.Inventory
 {
     public sealed partial class PlayerInventory
@@ -8,6 +10,26 @@ namespace ZoneReborn.World.Items.Inventory
                 GetEquipped(EquipmentSlot.PrimaryWeapon)?.InstanceId == weaponId ||
                 GetEquipped(EquipmentSlot.SecondaryPrimaryWeapon)?.InstanceId == weaponId;
         }
+
+        public WeaponEffectiveStats? GetWeaponStats(
+            ItemInstance weapon)
+        {
+            return WeaponStatsCalculator.Calculate(
+                _database,
+                weapon);
+        }
+
+        public WeaponEffectiveStats? GetWeaponStats(
+            Guid weaponId)
+        {
+            ItemInstance? weapon = Find(weaponId);
+
+            return weapon == null
+                ? null
+                : GetWeaponStats(weapon);
+        }
+
+        private bool _modulePreviewChanged;
 
         public IReadOnlyList<int> GetCompatibleWeaponModuleTypes(
             ItemInstance weapon,
@@ -97,6 +119,11 @@ namespace ZoneReborn.World.Items.Inventory
 
             _items[weaponId] = updatedWeapon;
 
+            if (_equipmentPreviewOwner != null)
+            {
+                _modulePreviewChanged = true;
+            }
+
             NotifyChanged();
 
             return true;
@@ -164,7 +191,63 @@ namespace ZoneReborn.World.Items.Inventory
 
             _items[weaponId] = updatedWeapon;
 
+            if (_equipmentPreviewOwner != null)
+            {
+                _modulePreviewChanged = true;
+            }
+
             NotifyChanged();
+
+            return true;
+        }
+
+        private static IEnumerable<ItemInstance> EnumeratePhysicalItems(
+            ItemInstance item)
+        {
+            yield return item;
+
+            foreach (ItemInstance module in item.WeaponModules.Values)
+            {
+                foreach (ItemInstance nested in EnumeratePhysicalItems(module))
+                {
+                    yield return nested;
+                }
+            }
+        }
+
+        private bool HasSamePhysicalItems(PlayerInventory other)
+        {
+            var current = _items.Values
+                .SelectMany(EnumeratePhysicalItems)
+                .ToArray();
+
+            var next = other._items.Values
+                .SelectMany(EnumeratePhysicalItems)
+                .ToArray();
+
+            if (current.Length != next.Length ||
+                current.Select(item => item.InstanceId).Distinct().Count() != current.Length ||
+                next.Select(item => item.InstanceId).Distinct().Count() != next.Length)
+            {
+                return false;
+            }
+
+            var nextById = next.ToDictionary(
+                item => item.InstanceId);
+
+            foreach (ItemInstance item in current)
+            {
+                if (!nextById.TryGetValue(
+                        item.InstanceId,
+                        out ItemInstance? candidate) ||
+                    candidate.TypeId != item.TypeId ||
+                    candidate.Quantity != item.Quantity ||
+                    candidate.Condition != item.Condition ||
+                    candidate.UsesRemaining != item.UsesRemaining)
+                {
+                    return false;
+                }
+            }
 
             return true;
         }

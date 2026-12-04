@@ -1,3 +1,4 @@
+using System.Text.Json;
 using ZoneReborn.World.Items.Inventory;
 using ZoneReborn.World.Items;
 
@@ -8,7 +9,8 @@ namespace ZoneReborn.World.Characters
         public CharacterPartSelection[] ComposeInventory(
             IReadOnlyList<int> clothing,
             IReadOnlyDictionary<EquipmentSlot, int> weapons,
-            EquipmentSlot? activeWeapon)
+            EquipmentSlot? activeWeapon,
+            IReadOnlyDictionary<EquipmentSlot, ItemInstance>? weaponInstances = null)
         {
             ArgumentNullException.ThrowIfNull(clothing);
             ArgumentNullException.ThrowIfNull(weapons);
@@ -51,11 +53,13 @@ namespace ZoneReborn.World.Characters
                 }
             }
 
-            foreach (var pair in weapons.OrderBy(
-                         pair => (int)pair.Key))
+            Dictionary<int, string>? attachmentNodes = null;
+
+            var defaultTints = new Dictionary<string, string>();
+
+            foreach (var pair in weapons.OrderBy(pair => (int)pair.Key))
             {
-                CharacterEquipmentItem item =
-                    Find(pair.Value);
+                CharacterEquipmentItem item = Find(pair.Value);
 
                 if (!item.IsWeapon ||
                     item.Weapon == null ||
@@ -67,14 +71,11 @@ namespace ZoneReborn.World.Characters
 
                 string attachment = pair.Key switch
                 {
-                    EquipmentSlot.PrimaryWeapon =>
-                        "HP_weaponback",
+                    EquipmentSlot.PrimaryWeapon => "HP_weaponback",
 
-                    EquipmentSlot.SecondaryPrimaryWeapon =>
-                        "HP_weaponback2",
+                    EquipmentSlot.SecondaryPrimaryWeapon => "HP_weaponback2",
 
-                    EquipmentSlot.SecondaryWeapon =>
-                        "HP_Pistol",
+                    EquipmentSlot.SecondaryWeapon => "HP_Pistol",
 
                     _ => throw new InvalidDataException(
                         $"Некорректный оружейный слот {pair.Key}.")
@@ -86,6 +87,10 @@ namespace ZoneReborn.World.Characters
                         : "HP_weaponback";
 
                 bool active = pair.Key == activeWeapon;
+
+                string rootId = $"weapon:{(int)pair.Key}";
+
+                bool firstModel = true;
 
                 foreach (string model in item.ModelNames)
                 {
@@ -101,9 +106,99 @@ namespace ZoneReborn.World.Characters
                             attachment,
                             origin)
                         {
+                            VisualId = firstModel ? rootId : null,
+
                             Weapon = active
                                 ? item.Weapon
                                 : null,
+
+                            FirstPersonVisible = active
+                        });
+
+                    firstModel = false;
+                }
+
+                if (weaponInstances == null ||
+                    !weaponInstances.TryGetValue(
+                        pair.Key,
+                        out ItemInstance? weapon) ||
+                    weapon.WeaponModules.Count == 0)
+                {
+                    continue;
+                }
+
+                var definitions = weapon.WeaponModules.ToDictionary(
+                    module => module.Key,
+                    module => database.Get(module.Value.TypeId));
+
+                WeaponModulePlacement[] placements =
+                    WeaponModuleRules.ResolvePlacements(
+                        database.Get(weapon.TypeId),
+                        definitions)
+                    ?? throw new InvalidDataException(
+                        $"Некорректная конфигурация оружия {weapon.TypeId}.");
+
+                if (attachmentNodes == null)
+                {
+                    string nodesPath = Path.Combine(
+                        _assets.Root,
+                        "config",
+                        "weapon-attachment-nodes.json");
+
+                    attachmentNodes =
+                        JsonSerializer.Deserialize<Dictionary<int, string>>(
+                            File.ReadAllText(nodesPath))
+                        ?? throw new InvalidDataException(
+                            "Не удалось прочитать точки крепления оружия.");
+                }
+
+                foreach (WeaponModulePlacement placement in placements)
+                {
+                    ItemDefinition module = placement.Definition;
+
+                    if (!attachmentNodes.TryGetValue(
+                            placement.NodeId,
+                            out string? parentNode))
+                    {
+                        throw new InvalidDataException(
+                            $"Неизвестный оружейный узел {placement.NodeId}.");
+                    }
+
+                    string parentId = placement.ParentKind.HasValue
+                        ? $"{rootId}:{(int)placement.ParentKind.Value}"
+                        : rootId;
+
+                    string visualId =
+                        $"{rootId}:{(int)placement.Kind}";
+
+                    if (string.IsNullOrWhiteSpace(module.ModelPath))
+                    {
+                        throw new InvalidDataException(
+                            $"У модуля {module.TypeId} отсутствует модель.");
+                    }
+
+                    ValidateModel(
+                        _assets,
+                        module.ModelPath,
+                        $"Оружейный модуль {module.TypeId}");
+
+                    string moduleOrigin =
+                        module.ReadText("ModelOrigin");
+
+                    result.Add(
+                        new CharacterPartSelection(
+                            module.ModelPath,
+                            defaultTints,
+                            attachment,
+                            string.IsNullOrWhiteSpace(moduleOrigin)
+                                ? null
+                                : moduleOrigin)
+                        {
+                            VisualId = visualId,
+
+                            ParentVisualId = parentId,
+
+                            ParentVisualNode = parentNode,
 
                             FirstPersonVisible = active
                         });
