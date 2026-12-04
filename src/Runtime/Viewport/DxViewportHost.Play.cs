@@ -133,10 +133,9 @@ public sealed partial class DxViewportHost
                                 itemDatabase.Get(typeId);
 
                             return definition.IsCombatEquipment &&
-                                   !PlayerInventory.IsAppearanceOnly(
-                                       definition) &&
-                                   !accountSkins.SelectedModelTypes.Contains(
-                                       typeId);
+                                   !EquipmentModuleRules.UsesIndependentSlot(definition) &&
+                                   !PlayerInventory.IsAppearanceOnly(definition) &&
+                                   !accountSkins.SelectedModelTypes.Contains(typeId);
                         })
                         .ToArray();
 
