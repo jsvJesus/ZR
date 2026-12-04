@@ -104,8 +104,26 @@ namespace Runtime.Viewport
 
                 if (magazine == null)
                 {
-                    ShowItemUseNotice(
-                        "Нет подходящего заряженного магазина.");
+                    var currentMagazine =
+                        _inventory.GetMagazineView(weapon);
+
+                    if (currentMagazine != null &&
+                        currentMagazine.Capacity > 0 &&
+                        currentMagazine.Count >= currentMagazine.Capacity)
+                    {
+                        ShowItemUseNotice(
+                            "Магазин уже полностью заряжен.");
+                    }
+                    else if (currentMagazine?.Count is > 0)
+                    {
+                        ShowItemUseNotice(
+                            "Нет более заряженного магазина.");
+                    }
+                    else
+                    {
+                        ShowItemUseNotice(
+                            "Нет подходящего заряженного магазина.");
+                    }
 
                     return;
                 }
