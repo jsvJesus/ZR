@@ -316,7 +316,8 @@ namespace Runtime.Viewport
                 5190,
                 502,
                 506,
-                531
+                531,
+                510099
             ];
 
             foreach (int typeId in testItems)
@@ -337,6 +338,37 @@ namespace Runtime.Viewport
                 if (!exists)
                 {
                     inventory.TryCreate(typeId);
+                }
+            }
+
+            int[] testAmmoTypes =
+            [
+                632,
+                633
+            ];
+
+            foreach (int typeId in testAmmoTypes)
+            {
+                if (!database.TryGet(
+                        typeId,
+                        out ItemDefinition? definition) ||
+                    definition == null ||
+                    !definition.IsSpawnable ||
+                    definition.Class != ItemClass.Ammo)
+                {
+                    continue;
+                }
+
+                bool exists = inventory.Backpack.Any(
+                    item => item.TypeId == typeId);
+
+                if (!exists)
+                {
+                    inventory.TryCreate(
+                        typeId,
+                        Math.Min(
+                            120,
+                            definition.MaxStack));
                 }
             }
         }

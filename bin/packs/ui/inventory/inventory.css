@@ -462,3 +462,31 @@ button {
     color: var(--text);
     background: rgba(78, 84, 65, 0.9);
 }
+
+.item-magazine-counter {
+    position: absolute;
+    right: 3px;
+    bottom: 7px;
+    z-index: 3;
+
+    padding: 1px 4px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+
+    color: #d5d5d5;
+    background: rgba(0, 0, 0, 0.75);
+
+    text-shadow: 0 1px 2px #000;
+
+    pointer-events: none;
+}
+
+.item-magazine-counter.magazine-empty {
+    color: #cf6868;
+}
+
+.item-magazine-counter.magazine-full {
+    color: #a1c477;
+}

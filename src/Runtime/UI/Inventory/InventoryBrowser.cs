@@ -718,15 +718,21 @@ namespace Runtime.UI.Inventory
                 item.GetConditionPercentForView(definition),
                 item.UsesRemaining,
                 definition.Weight,
-                _textures.Get(definition.IconPath, trimTransparent: true) ??
-                    _textures.Get(definition.ShopIconPath, trimTransparent: true),
+                _textures.Get(
+                    definition.IconPath,
+                    trimTransparent: true) ??
+                _textures.Get(
+                    definition.ShopIconPath,
+                    trimTransparent: true),
                 definition.MaxStack,
                 definition.IsEnabled,
                 allowedSlots,
                 inventory.CanConsume(item),
                 definition.UseTime,
                 definition.WearableCategory.ToString(),
-                inventory.GetWeaponStats(item));
+                inventory.GetWeaponStats(item),
+                inventory.GetMagazineView(item),
+                inventory.GetItemWeight(item));
         }
 
         public void MouseMove(
@@ -865,7 +871,9 @@ namespace Runtime.UI.Inventory
             bool CanUse,
             double? UseTime,
             string WearableCategory,
-            WeaponEffectiveStats? WeaponStats);
+            WeaponEffectiveStats? WeaponStats,
+            WeaponMagazineView? Magazine,
+            double? TotalWeight);
     }
 
     internal static class InventoryItemViewExtensions

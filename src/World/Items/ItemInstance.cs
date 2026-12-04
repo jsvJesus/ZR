@@ -16,6 +16,28 @@ namespace ZoneReborn.World.Items
 
         public int? UsesRemaining { get; private init; }
 
+        internal ItemInstance WithMagazineState(
+            WeaponMagazineState? state)
+        {
+            if (Quantity != 1)
+            {
+                throw new InvalidOperationException(
+                    "Magazine state requires a single item.");
+            }
+
+            if (state != null &&
+                (state.AmmoTypeId <= 0 || state.Count <= 0))
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(state));
+            }
+
+            return this with
+            {
+                MagazineState = state
+            };
+        }
+
         public IReadOnlyDictionary<WeaponModuleKind, ItemInstance> WeaponModules
         {
             get;
@@ -97,7 +119,20 @@ namespace ZoneReborn.World.Items
 
         public double? GetWeight(ItemDatabase database)
         {
-            double? total = database.Get(TypeId).Weight * Quantity;
+            double? total =
+                database.Get(TypeId).Weight * Quantity;
+
+            if (MagazineState is { } magazine)
+            {
+                double? ammoWeight =
+                    database.Get(magazine.AmmoTypeId).Weight;
+
+                if (ammoWeight.HasValue)
+                {
+                    total = (total ?? 0d) +
+                            ammoWeight.Value * magazine.Count;
+                }
+            }
 
             foreach (ItemInstance module in WeaponModules.Values)
             {
@@ -112,9 +147,17 @@ namespace ZoneReborn.World.Items
             return total;
         }
 
-        public int GetUnknownWeightCount(ItemDatabase database)
+        public int GetUnknownWeightCount(
+            ItemDatabase database)
         {
-            int count = database.Get(TypeId).Weight.HasValue ? 0 : 1;
+            int count =
+                database.Get(TypeId).Weight.HasValue ? 0 : 1;
+
+            if (MagazineState is { } magazine &&
+                !database.Get(magazine.AmmoTypeId).Weight.HasValue)
+            {
+                count++;
+            }
 
             return count + WeaponModules.Values.Sum(
                 module => module.GetUnknownWeightCount(database));
@@ -122,7 +165,20 @@ namespace ZoneReborn.World.Items
 
         public decimal? GetCost(ItemDatabase database)
         {
-            decimal? total = database.Get(TypeId).Cost * Quantity;
+            decimal? total =
+                database.Get(TypeId).Cost * Quantity;
+
+            if (MagazineState is { } magazine)
+            {
+                decimal? ammoCost =
+                    database.Get(magazine.AmmoTypeId).Cost;
+
+                if (ammoCost.HasValue)
+                {
+                    total = (total ?? 0m) +
+                            ammoCost.Value * magazine.Count;
+                }
+            }
 
             foreach (ItemInstance module in WeaponModules.Values)
             {
@@ -254,13 +310,20 @@ namespace ZoneReborn.World.Items
         {
             ArgumentNullException.ThrowIfNull(other);
 
+            ItemDefinition definition =
+                database.Get(TypeId);
+
             return InstanceId != other.InstanceId &&
+                   TypeId == other.TypeId &&
+                   definition.Class != ItemClass.Weapon &&
+                   !WeaponModuleRules.IsMagazine(definition) &&
+                   MagazineState == null &&
+                   other.MagazineState == null &&
                    WeaponModules.Count == 0 &&
                    other.WeaponModules.Count == 0 &&
-                   TypeId == other.TypeId &&
                    Condition == other.Condition &&
                    UsesRemaining == other.UsesRemaining &&
-                   database.Get(TypeId).IsStackable;
+                   definition.IsStackable;
         }
 
         public (

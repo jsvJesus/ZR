@@ -367,7 +367,23 @@ function renderItem(slot, item) {
         );
     }
 
-    if (item.quantity > 1) {
+    if (item.magazine != null) {
+        const magazine = item.magazine;
+
+        const counter = createElement(
+            "span",
+            "item-magazine-counter",
+            `${magazine.count}/${magazine.capacity}`
+        );
+
+        if (magazine.count === 0) {
+            counter.classList.add("magazine-empty");
+        } else if (magazine.count >= magazine.capacity) {
+            counter.classList.add("magazine-full");
+        }
+
+        slot.appendChild(counter);
+    } else if (item.quantity > 1) {
         slot.appendChild(
             createElement(
                 "span",
@@ -490,7 +506,8 @@ function showTooltip(item, event) {
         );
     }
 
-    const totalWeight = item.weaponStats?.totalWeight ??
+    const totalWeight = item.totalWeight ??
+        item.weaponStats?.totalWeight ??
         (item.unitWeight != null
             ? item.unitWeight * item.quantity
             : null);
@@ -513,6 +530,24 @@ function showTooltip(item, event) {
         properties.push(
             `Использований: ${item.usesRemaining}`
         );
+    }
+
+    if (item.magazine != null) {
+        const magazine = item.magazine;
+
+        properties.push(
+            `Патроны: ${magazine.count} / ${magazine.capacity}`
+        );
+
+        if (magazine.ammoName) {
+            properties.push(
+                `Боеприпасы: ${magazine.ammoName}`
+            );
+        } else {
+            properties.push(
+                "Магазин пуст"
+            );
+        }
     }
 
     const stats = item.weaponStats;

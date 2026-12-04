@@ -90,6 +90,28 @@ namespace Runtime.UI.Inventory
 
             switch (command.Action)
             {
+                case "loadMagazine":
+                    success =
+                        command.TargetId is Guid magazineOwnerId &&
+                        inventory.TryLoadMagazine(
+                            item.InstanceId,
+                            magazineOwnerId,
+                            command.Quantity);
+
+                    error =
+                        "Несовместимые патроны или магазин заполнен.";
+
+                    break;
+
+                case "unloadMagazine":
+                    success = inventory.TryUnloadMagazine(
+                        item.InstanceId);
+
+                    error =
+                        "Магазин пуст или недостаточно места.";
+
+                    break;
+
                 case "move":
                     success = inventory.TryMoveBackpack(
                         item.InstanceId,

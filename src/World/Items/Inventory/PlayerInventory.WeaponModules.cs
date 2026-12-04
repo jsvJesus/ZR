@@ -249,7 +249,8 @@ namespace ZoneReborn.World.Items.Inventory
                     candidate.TypeId != item.TypeId ||
                     candidate.Quantity != item.Quantity ||
                     candidate.Condition != item.Condition ||
-                    candidate.UsesRemaining != item.UsesRemaining)
+                    candidate.UsesRemaining != item.UsesRemaining ||
+                    candidate.MagazineState != item.MagazineState)
                 {
                     return false;
                 }

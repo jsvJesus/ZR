@@ -290,6 +290,37 @@
             return null;
         }
 
+        if (source.container === "backpack" &&
+            source.item.itemClass === "Ammo" &&
+            target.item?.magazine != null &&
+            (
+                target.container === "backpack" ||
+                target.container === "weapon-module" ||
+                target.container === "equipment"
+            )) {
+            const magazine = target.item.magazine;
+
+            if (magazine.ammoTypeId != null &&
+                magazine.ammoTypeId !== source.item.typeId) {
+                return null;
+            }
+
+            const ownerId =
+                target.container === "weapon-module"
+                    ? target.weaponId
+                    : target.item.instanceId;
+
+            if (!ownerId) {
+                return null;
+            }
+
+            return {
+                action: "loadMagazine",
+                targetId: ownerId,
+                quantity: source.item.quantity
+            };
+        }
+
         if (source.container === "weapon-module") {
             if (target.container !== "backpack" ||
                 !source.weaponId ||
@@ -928,6 +959,29 @@
         const item = source.item;
 
         addMenuTitle(item.name);
+
+        if (item.magazine != null &&
+            item.magazine.count > 0 &&
+            (
+                source.container === "backpack" ||
+                source.container === "weapon-module" ||
+                source.container === "equipment"
+            )) {
+            const ownerId =
+                source.container === "weapon-module"
+                    ? source.weaponId
+                    : source.id;
+
+            if (ownerId) {
+                addMenuButton(
+                    "Извлечь патроны",
+                    () => sendCommand(
+                        "unloadMagazine",
+                        ownerId
+                    )
+                );
+            }
+        }
 
         if (source.container === "weapon-module") {
             if (source.module?.canDetach &&
