@@ -119,21 +119,6 @@ const lowerEquipmentLayout = [
         id: 51,
         name: "Вторичное оружие [2]",
         icon: "primary"
-    },
-    {
-        id: 106,
-        name: "Защита глаз",
-        icon: "mask"
-    },
-    {
-        id: 108,
-        name: "Наушники",
-        icon: "headphones"
-    },
-    {
-        id: 125,
-        name: "Разгрузка",
-        icon: "vest"
     }
 ];
 
@@ -145,7 +130,7 @@ function getPrimaryEquipmentSlots() {
     const priorities = [
         126, 127, 105, 121,
         50, 51, 52,
-        133, 125, 107, 106, 108,
+        133, 107,
         201, 202, 203,
         204, 205, 206
     ];

@@ -1397,3 +1397,245 @@ body:not(.customization-open).inventory-preview-ready #character-window {
         0 0
     );
 }
+
+/* Central equipment styling */
+
+#equipment-slots {
+    --gear-cell: 62px;
+    --module-cell: 36px;
+    --panel-border: #4e5046;
+    --panel-inner: #11130f;
+    --panel-bg-a: #252720;
+    --panel-bg-b: #10120f;
+    --slot-border: #4b5044;
+    --slot-bg-a: #20241d;
+    --slot-bg-b: #10120f;
+    --title-color: #c9c7b9;
+}
+
+#equipment-slots .gear-block {
+    position: absolute;
+    background: none;
+    border: none;
+    box-shadow: none;
+    pointer-events: auto;
+}
+
+#equipment-slots .gear-module-group {
+    display: grid;
+    grid-template-columns: repeat(3, var(--module-cell));
+    grid-template-rows: 18px repeat(3, var(--module-cell));
+    gap: 3px;
+    padding: 4px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--panel-bg-a),
+            var(--panel-bg-b)
+        );
+
+    border: 1px solid var(--panel-border);
+
+    box-shadow:
+        inset 0 0 0 2px var(--panel-inner),
+        inset 0 0 8px #090b09;
+}
+
+#equipment-slots .gear-group-title {
+    grid-area: 1 / 1 / 2 / 4;
+
+    padding-left: 3px;
+
+    color: var(--title-color);
+    font-size: 13px;
+    line-height: 18px;
+
+    border-bottom: 1px solid #3c4036;
+}
+
+#equipment-slots .gear-module-group > .gear-main-slot {
+    position: relative;
+    inset: auto;
+
+    grid-area: 2 / 1 / 4 / 3;
+
+    width: 100%;
+    height: 100%;
+
+    transform: none;
+
+    background:
+        linear-gradient(
+            145deg,
+            #181b17,
+            #0d0f0d
+        );
+
+    border: 1px solid var(--slot-border);
+    box-sizing: border-box;
+}
+
+#equipment-slots .gear-module-group > .module-slot {
+    position: relative;
+    inset: auto;
+
+    width: var(--module-cell);
+    height: var(--module-cell);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    box-sizing: border-box;
+    transform: none;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--slot-bg-a),
+            var(--slot-bg-b)
+        );
+
+    border: 1px solid var(--slot-border);
+}
+
+#equipment-slots .gear-block > .equipment-slot {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform: none;
+}
+
+#equipment-slots .item-icon,
+#equipment-slots .empty-icon {
+    object-fit: contain;
+}
+
+#equipment-slots .gear-main-slot .item-icon,
+#equipment-slots .gear-main-slot .empty-icon {
+    padding: 6px;
+}
+
+#equipment-slots .module-slot .item-icon,
+#equipment-slots .module-slot .empty-icon {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 3px;
+}
+
+#equipment-slots .module-slot .condition-track {
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    height: 2px;
+}
+
+#equipment-slots .module-slot .item-quantity {
+    right: 2px;
+    bottom: 2px;
+    font-size: 10px;
+}
+
+#equipment-slots .module-slot .module-label {
+    position: relative;
+    color: #777d6c;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+#equipment-slots .gear-locked {
+    opacity: 0.38;
+    cursor: default;
+}
+
+#equipment-slots .integrated-module {
+    opacity: 0.9;
+    border-color: #7a8956;
+}
+
+#equipment-slots .integrated-module .module-label {
+    color: #9fae7d;
+    font-size: 8px;
+}
+
+#equipment-slots .equipment-row {
+    position: absolute;
+    left: 50%;
+    top: 450px;
+
+    display: grid;
+    grid-template-columns: repeat(2, var(--gear-cell));
+    gap: 10px;
+
+    transform: translateX(-50%);
+}
+
+#equipment-slots .equipment-row .gear-block {
+    position: relative;
+    width: var(--gear-cell);
+    height: var(--gear-cell);
+
+    background:
+        linear-gradient(
+            145deg,
+            #181b17,
+            #0d0f0d
+        );
+
+    border: 1px solid var(--slot-border);
+    box-sizing: border-box;
+}
+
+#equipment-slots .equipment-row .gear-block > .equipment-slot {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+#equipment-slots .equipment-row .item-icon,
+#equipment-slots .equipment-row .empty-icon {
+    padding: 4px;
+}
+
+#equipment-slots .equipment-slot-key {
+    position: absolute;
+    left: 4px;
+    top: 3px;
+
+    color: #d0a642;
+    font-size: 11px;
+    line-height: 11px;
+    font-weight: 700;
+    text-shadow: 0 0 2px #000;
+}
+
+#quick-slots-title {
+    left: 18px;
+    right: 18px;
+    top: 530px;
+}
+
+body.inventory-window-open #quick-slots {
+    left: 431px;
+    right: auto;
+    top: 604px;
+    bottom: auto;
+
+    width: 438px;
+    height: 60px;
+
+    justify-content: center;
+    gap: 5px;
+}
