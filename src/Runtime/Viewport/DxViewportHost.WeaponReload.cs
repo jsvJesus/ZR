@@ -11,11 +11,17 @@ namespace Runtime.Viewport
             PlayerInventory Inventory,
             CharacterWeaponController Controller,
             Guid WeaponId,
-            InventoryCommand Command);
+            InventoryCommand Command,
+            bool Scripted,
+            int AppliedRounds);
 
         private PendingWeaponReload? _pendingWeaponReload;
 
-        public bool IsWeaponReloading { get; private set; }
+        public bool IsWeaponReloading
+        {
+            get;
+            private set;
+        }
 
         public float WeaponReloadProgress =>
             _pendingWeaponReload?.Controller
@@ -77,7 +83,8 @@ namespace Runtime.Viewport
             }
 
             ItemDefinition definition =
-                _inventory.GetDefinition(weapon.TypeId);
+                _inventory.GetDefinition(
+                    weapon.TypeId);
 
             if (definition.Class != ItemClass.Weapon ||
                 !definition.IsEnabled)
@@ -85,17 +92,44 @@ namespace Runtime.Viewport
                 return;
             }
 
+            string animationName =
+                definition.ReadText(
+                    "reload_weapon_animation");
+
+            bool scripted =
+                animationName.StartsWith(
+                    "script:",
+                    StringComparison.Ordinal);
+
+            bool builtin =
+                definition.ReadInt(
+                    "BuiltinMagazine") is > 0;
+
             InventoryCommand command;
 
-            if (definition.ReadInt("BuiltinMagazine") is > 0)
+            int rounds = 0;
+
+            if (builtin)
             {
                 ItemInstance? ammo =
-                    _inventory.FindBuiltinReloadAmmo(weaponId);
+                    _inventory.FindBuiltinReloadAmmo(
+                        weaponId);
 
                 if (ammo == null)
                 {
-                    ShowItemUseNotice(
-                        "Магазин заполнен или нет подходящих патронов.");
+                    ShowReloadUnavailable(weapon);
+
+                    return;
+                }
+
+                rounds =
+                    _inventory.GetBuiltinReloadCount(
+                        weaponId,
+                        ammo.InstanceId);
+
+                if (rounds <= 0)
+                {
+                    ShowReloadUnavailable(weapon);
 
                     return;
                 }
@@ -108,37 +142,18 @@ namespace Runtime.Viewport
                     weaponId,
                     -1,
                     -1,
-                    ammo.Quantity,
+                    rounds,
                     false);
             }
             else
             {
                 ItemInstance? magazine =
-                    _inventory.FindReloadMagazine(weaponId);
+                    _inventory.FindReloadMagazine(
+                        weaponId);
 
                 if (magazine == null)
                 {
-                    var currentMagazine =
-                        _inventory.GetMagazineView(weapon);
-
-                    if (currentMagazine != null &&
-                        currentMagazine.Capacity > 0 &&
-                        currentMagazine.Count >=
-                        currentMagazine.Capacity)
-                    {
-                        ShowItemUseNotice(
-                            "Магазин уже полностью заряжен.");
-                    }
-                    else if (currentMagazine?.Count is > 0)
-                    {
-                        ShowItemUseNotice(
-                            "Нет более заряженного магазина.");
-                    }
-                    else
-                    {
-                        ShowItemUseNotice(
-                            "Нет подходящего заряженного магазина.");
-                    }
+                    ShowReloadUnavailable(weapon);
 
                     return;
                 }
@@ -155,32 +170,42 @@ namespace Runtime.Viewport
                     false);
             }
 
-            string animationName =
-                definition.ReadText(
-                    "reload_weapon_animation");
-
-            if (animationName.StartsWith(
-                    "script:",
-                    StringComparison.OrdinalIgnoreCase))
-            {
-                ShowItemUseNotice(
-                    "Сценарий перезарядки ещё не подключён.");
-
-                return;
-            }
-
             float reloadSpeed = (float)Math.Clamp(
                 1d + (definition.ReadNumber(
                     "reload_speed_mod") ?? 0d),
                 0.1d,
                 5d);
 
-            if (!controller.TryStartReloadAnimation(
-                    animationName,
-                    reloadSpeed))
+            bool started;
+
+            if (scripted)
+            {
+                if (!builtin)
+                {
+                    ShowItemUseNotice(
+                        "Этот сценарий магазина ещё не поддерживается.");
+
+                    return;
+                }
+
+                started =
+                    controller.TryStartScriptedReload(
+                        animationName,
+                        rounds,
+                        reloadSpeed);
+            }
+            else
+            {
+                started =
+                    controller.TryStartReloadAnimation(
+                        animationName,
+                        reloadSpeed);
+            }
+
+            if (!started)
             {
                 ShowItemUseNotice(
-                    $"Анимация не найдена: {animationName}");
+                    $"Анимация недоступна: {animationName}");
 
                 return;
             }
@@ -190,7 +215,9 @@ namespace Runtime.Viewport
                     _inventory,
                     controller,
                     weaponId,
-                    command);
+                    command,
+                    scripted,
+                    0);
 
             IsWeaponReloading = true;
         }
@@ -220,7 +247,8 @@ namespace Runtime.Viewport
                 !ReferenceEquals(
                     _player.Weapon,
                     pending.Controller) ||
-                _activeInventoryWeaponId != pending.WeaponId ||
+                _activeInventoryWeaponId !=
+                    pending.WeaponId ||
                 pending.Inventory.Revision !=
                     pending.Command.Revision ||
                 pending.Controller.State !=
@@ -233,6 +261,49 @@ namespace Runtime.Viewport
                 return;
             }
 
+            if (pending.Scripted)
+            {
+                int completedRounds =
+                    pending.Controller.ReloadInsertedRounds;
+
+                int roundsToApply =
+                    completedRounds -
+                    pending.AppliedRounds;
+
+                while (roundsToApply > 0)
+                {
+                    bool loaded =
+                        pending.Inventory.TryLoadMagazine(
+                            pending.Command.SourceId,
+                            pending.WeaponId,
+                            1);
+
+                    if (!loaded)
+                    {
+                        CancelWeaponReload(
+                            "Загрузка патронов прервана.");
+
+                        return;
+                    }
+
+                    pending = pending with
+                    {
+                        AppliedRounds =
+                            pending.AppliedRounds + 1,
+
+                        Command = pending.Command with
+                        {
+                            Revision =
+                                pending.Inventory.Revision
+                        }
+                    };
+
+                    _pendingWeaponReload = pending;
+
+                    roundsToApply--;
+                }
+            }
+
             if (!pending.Controller.IsReloadAnimationComplete)
             {
                 return;
@@ -242,6 +313,16 @@ namespace Runtime.Viewport
 
             _pendingWeaponReload = null;
 
+            if (pending.Scripted)
+            {
+                IsWeaponReloading = false;
+
+                ShowItemUseNotice(
+                    "Оружие перезаряжено.");
+
+                return;
+            }
+
             _quickWeaponToDraw = null;
 
             _quickEquipmentTask =
@@ -249,6 +330,45 @@ namespace Runtime.Viewport
                     pending.Inventory,
                     pending.Command,
                     fromQuickSlot: true);
+        }
+
+        private void ShowReloadUnavailable(
+            ItemInstance weapon)
+        {
+            var magazine =
+                _inventory?.GetMagazineView(
+                    weapon);
+
+            if (magazine != null &&
+                magazine.Capacity > 0 &&
+                magazine.Count >= magazine.Capacity)
+            {
+                ShowItemUseNotice(
+                    "Магазин уже полностью заряжен.");
+
+                return;
+            }
+
+            if (_inventory?.GetDefinition(
+                    weapon.TypeId)
+                    .ReadInt("BuiltinMagazine") is > 0)
+            {
+                ShowItemUseNotice(
+                    "Нет подходящих патронов.");
+
+                return;
+            }
+
+            if (magazine?.Count is > 0)
+            {
+                ShowItemUseNotice(
+                    "Нет более заряженного магазина.");
+
+                return;
+            }
+
+            ShowItemUseNotice(
+                "Нет подходящего заряженного магазина.");
         }
 
         private void CancelWeaponReload(

@@ -391,12 +391,18 @@ namespace Runtime.Viewport
 
             int[] testItems =
             [
-                400,
-                476,
-                475,
-                410017,
-                810201,
-                410076
+                5190,
+                502,
+                506,
+                531,
+                510099,
+
+                2050,
+                4030,
+                4031,
+                4651,
+                5070,
+                5100
             ];
 
             for (int index = 0;
@@ -448,6 +454,68 @@ namespace Runtime.Viewport
             _playerStats.SetBleedingStacks(4);
 
             _playerStats.SetRadiationStacks(20);
+
+            int[] scriptedWeaponTypes =
+            [
+                2050,
+                4030,
+                4031,
+                4651,
+                5070,
+                5100
+            ];
+
+            foreach (int typeId in scriptedWeaponTypes)
+            {
+                if (!database.TryGet(
+                        typeId,
+                        out ItemDefinition? weaponDefinition) ||
+                    weaponDefinition == null)
+                {
+                    continue;
+                }
+
+                int? magazineId =
+                    weaponDefinition.ReadInt(
+                        "BuiltinMagazine");
+
+                if (magazineId is not > 0 ||
+                    !database.TryGet(
+                        magazineId.Value,
+                        out ItemDefinition? magazine) ||
+                    magazine == null)
+                {
+                    continue;
+                }
+
+                ItemDefinition? ammo =
+                    database.FindClass(ItemClass.Ammo)
+                        .Where(definition =>
+                            definition.IsSpawnable &&
+                            magazine.ReadInt("AmmoClass") != null &&
+                            magazine.ReadInt("AmmoClass") ==
+                            definition.ReadInt("AmmoClass"))
+                        .OrderBy(definition =>
+                            definition.TypeId)
+                        .FirstOrDefault();
+
+                if (ammo == null)
+                {
+                    continue;
+                }
+
+                if (inventory.Backpack.Any(
+                        item => item.TypeId == ammo.TypeId))
+                {
+                    continue;
+                }
+
+                inventory.TryCreate(
+                    ammo.TypeId,
+                    Math.Min(
+                        30,
+                        ammo.MaxStack));
+            }
         }
 
         private void OnInventoryChanged()

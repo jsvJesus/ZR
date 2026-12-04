@@ -40,6 +40,74 @@ namespace ZoneReborn.World.Items.Inventory
                 definitions);
         }
 
+        public int GetBuiltinReloadCount(
+            Guid weaponId,
+            Guid ammoId)
+        {
+            ItemInstance? weapon =
+                Find(weaponId);
+
+            ItemInstance? ammo =
+                Find(ammoId);
+
+            if (weapon == null ||
+                ammo == null ||
+                !IsEquippedModularWeapon(weaponId) ||
+                !_backpack.Contains(ammoId))
+            {
+                return 0;
+            }
+
+            ItemDefinition weaponDefinition =
+                _database.Get(weapon.TypeId);
+
+            if (weaponDefinition.ReadInt(
+                    "BuiltinMagazine") is not > 0)
+            {
+                return 0;
+            }
+
+            ItemDefinition? magazineDefinition =
+                WeaponMagazineRules.GetMagazineDefinition(
+                    _database,
+                    weapon);
+
+            if (magazineDefinition == null ||
+                !magazineDefinition.IsEnabled)
+            {
+                return 0;
+            }
+
+            ItemDefinition ammoDefinition =
+                _database.Get(ammo.TypeId);
+
+            if (!WeaponMagazineRules.CanLoadAmmo(
+                    magazineDefinition,
+                    ammoDefinition))
+            {
+                return 0;
+            }
+
+            if (weapon.MagazineState is { } state &&
+                state.AmmoTypeId != ammo.TypeId)
+            {
+                return 0;
+            }
+
+            int capacity =
+                WeaponMagazineRules.GetCapacity(
+                    magazineDefinition,
+                    ammoDefinition);
+
+            int available = Math.Max(
+                0,
+                capacity - weapon.LoadedAmmoCount);
+
+            return Math.Min(
+                available,
+                ammo.Quantity);
+        }
+
         public ItemInstance? FindReloadMagazine(Guid weaponId)
         {
             ItemInstance? weapon = Find(weaponId);
