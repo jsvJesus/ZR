@@ -1,6 +1,7 @@
 using System.Numerics;
 using Runtime.Gameplay.Loot;
 using Runtime.UI.Inventory;
+using Runtime.Audio;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
 
@@ -24,6 +25,7 @@ namespace Runtime.Viewport
 
         private string _lootNotice = "";
 
+        private FmodInteractionAudio? _interactionAudio;
         private LootInteractionView? _interactionView;
 
         public event Action<string>? InteractionSoundRequested;
@@ -49,6 +51,8 @@ namespace Runtime.Viewport
             _interactionView = null;
             _lootNotice = "";
             _lootNoticeTime = 0f;
+            _interactionAudio?.Dispose();
+            _interactionAudio = null;
 
             CancelLootSearch();
 
@@ -57,6 +61,8 @@ namespace Runtime.Viewport
 
         private void PlayInteractionSound(string name)
         {
+            _interactionAudio?.Play(name);
+
             InteractionSoundRequested?.Invoke(name);
         }
 
@@ -131,7 +137,7 @@ namespace Runtime.Viewport
         private void UpdateWorldLoot(float deltaTime)
         {
             _lootWorld?.Update(deltaTime);
-
+            _interactionAudio?.Update();
             _renderer?.SetWorldLootVisuals(
                 _lootWorld?.GetVisuals() ?? []);
 

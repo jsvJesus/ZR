@@ -9,6 +9,7 @@ using ZoneReborn.World.Characters.Customization;
 using ZoneReborn.World.Items.Inventory;
 using Runtime.Gameplay.Loot;
 using Runtime.Gameplay.Player;
+using Runtime.Audio;
 
 namespace Runtime.Viewport;
 
@@ -291,6 +292,10 @@ public sealed partial class DxViewportHost
                     level.Actors,
                     itemDatabase,
                     assets);
+
+                _interactionAudio =
+                    new FmodInteractionAudio(
+                        assets.Root);
             }
 
             _sprintExhausted = false;
