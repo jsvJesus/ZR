@@ -1,0 +1,471 @@
+using System.Diagnostics;
+using System.Numerics;
+using ZoneReborn.World.Actors;
+using ZoneReborn.World.Assets;
+using ZoneReborn.World.Items;
+using ZoneReborn.World.Items.Inventory;
+
+namespace Runtime.Gameplay.Loot
+{
+    internal sealed class LootWorld
+    {
+        public const float InteractionDistance = 2.5f;
+
+        private const int DroppedLifetimeSeconds = 1800;
+
+        private readonly ItemDatabase _database;
+
+        private readonly AssetPaths _assets;
+
+        private readonly List<LootNode> _nodes = [];
+
+        private readonly Dictionary<int, string> _models = new();
+
+        private double _time;
+
+        public LootWorld(
+            ActorDocument document,
+            ItemDatabase database,
+            AssetPaths assets)
+        {
+            _database = database;
+            _assets = assets;
+
+            foreach (LevelActor actor in document.Actors)
+            {
+                if (!actor.Enabled || !actor.IsLootSource)
+                {
+                    continue;
+                }
+
+                if (actor.Kind == ActorKind.LootSpawn)
+                {
+                    foreach (LootSpawnLocation location
+                             in actor.LootLocations)
+                    {
+                        if (location.Loot is not { Count: > 0 })
+                        {
+                            continue;
+                        }
+
+                        AddSource(
+                            actor,
+                            location.GetWorldPosition(actor),
+                            location.Loot);
+                    }
+
+                    continue;
+                }
+
+                AddSource(
+                    actor,
+                    actor.Position,
+                    actor.Loot);
+            }
+        }
+
+        private void AddSource(
+            LevelActor actor,
+            Vector3 position,
+            IReadOnlyList<LootSpawnEntry> entries)
+        {
+            var node = new LootNode
+            {
+                Kind = actor.Kind,
+                Name = actor.Name,
+                Position = position,
+                Yaw = actor.Yaw,
+
+                ModelPath = actor.InteractionModel,
+
+                Radius = actor.Kind == ActorKind.LootSpawn
+                    ? 0.28f
+                    : Math.Clamp(actor.Radius, 0.1f, 2f),
+
+                SearchSeconds = actor.SearchSeconds,
+
+                RespawnSeconds = actor.RespawnSeconds,
+
+                Entries = entries.ToArray()
+            };
+
+            _nodes.Add(node);
+
+            GenerateLoot(node);
+        }
+
+        private void GenerateLoot(LootNode node)
+        {
+            node.Items.Clear();
+
+            node.IsSearched = false;
+
+            node.RespawnAt = double.PositiveInfinity;
+
+            foreach (LootSpawnEntry entry in node.Entries)
+            {
+                if (entry.Chance <= 0m ||
+                    Random.Shared.NextDouble() * 100d >=
+                    (double)entry.Chance)
+                {
+                    continue;
+                }
+
+                if (!_database.TryGet(
+                        entry.TypeId,
+                        out ItemDefinition? definition) ||
+                    definition == null ||
+                    !definition.IsSpawnable)
+                {
+                    continue;
+                }
+
+                int minimum = Math.Clamp(
+                    entry.MinCount,
+                    1,
+                    10000);
+
+                int maximum = Math.Clamp(
+                    entry.MaxCount,
+                    minimum,
+                    10000);
+
+                int count = Random.Shared.Next(
+                    minimum,
+                    maximum + 1);
+
+                int stackSize =
+                    definition.Class == ItemClass.Weapon ||
+                    WeaponModuleRules.IsMagazine(definition)
+                        ? 1
+                        : Math.Max(1, definition.MaxStack);
+
+                while (count > 0)
+                {
+                    int quantity = Math.Min(
+                        count,
+                        stackSize);
+
+                    try
+                    {
+                        node.Items.Add(
+                            ItemInstance.Create(
+                                _database,
+                                definition.TypeId,
+                                quantity));
+                    }
+                    catch (Exception exception)
+                        when (exception is InvalidOperationException
+                            or ArgumentException)
+                    {
+                        Trace.TraceWarning(
+                            $"Loot {entry.TypeId}: " +
+                            exception.Message);
+
+                        break;
+                    }
+
+                    count -= quantity;
+                }
+            }
+
+            node.Touch();
+
+            if (node.Items.Count == 0)
+            {
+                ScheduleRespawn(node);
+            }
+        }
+
+        private void ScheduleRespawn(LootNode node)
+        {
+            if (node.IsDropped ||
+                node.RespawnSeconds <= 0 ||
+                !double.IsPositiveInfinity(node.RespawnAt))
+            {
+                return;
+            }
+
+            node.RespawnAt =
+                _time + node.RespawnSeconds;
+        }
+
+        public void Update(float deltaTime)
+        {
+            if (!float.IsFinite(deltaTime) ||
+                deltaTime <= 0f)
+            {
+                return;
+            }
+
+            _time += deltaTime;
+
+            for (int index = _nodes.Count - 1;
+                 index >= 0;
+                 index--)
+            {
+                LootNode node = _nodes[index];
+
+                if (node.IsDropped)
+                {
+                    if (node.Items.Count == 0 ||
+                        _time >= node.ExpiresAt)
+                    {
+                        _nodes.RemoveAt(index);
+                    }
+
+                    continue;
+                }
+
+                if (node.Items.Count == 0 &&
+                    _time >= node.RespawnAt)
+                {
+                    GenerateLoot(node);
+                }
+            }
+        }
+
+        public bool Contains(LootNode node)
+        {
+            return _nodes.Contains(node);
+        }
+
+        public bool IsInRange(
+            LootNode node,
+            Vector3 playerPosition)
+        {
+            Vector3 playerCenter =
+                playerPosition + Vector3.UnitY * 0.8f;
+
+            return Vector3.DistanceSquared(
+                playerCenter,
+                node.InteractionCenter) <=
+                InteractionDistance * InteractionDistance;
+        }
+
+        public LootNode? Pick(
+            Vector3 origin,
+            Vector3 direction,
+            Vector3 playerPosition,
+            float maximumDistance)
+        {
+            if (direction.LengthSquared() < 0.00001f)
+            {
+                return null;
+            }
+
+            direction = Vector3.Normalize(direction);
+
+            LootNode? selected = null;
+
+            float nearest = maximumDistance;
+
+            foreach (LootNode node in _nodes)
+            {
+                if (!node.CanInteract ||
+                    !IsInRange(node, playerPosition))
+                {
+                    continue;
+                }
+
+                if (!IntersectSphere(
+                        origin,
+                        direction,
+                        node.InteractionCenter,
+                        node.Radius,
+                        out float distance))
+                {
+                    continue;
+                }
+
+                if (distance < 0f || distance > nearest)
+                {
+                    continue;
+                }
+
+                selected = node;
+                nearest = distance;
+            }
+
+            return selected;
+        }
+
+        private static bool IntersectSphere(
+            Vector3 origin,
+            Vector3 direction,
+            Vector3 center,
+            float radius,
+            out float distance)
+        {
+            Vector3 offset = origin - center;
+
+            float b = Vector3.Dot(offset, direction);
+
+            float c =
+                Vector3.Dot(offset, offset) -
+                radius * radius;
+
+            float discriminant = b * b - c;
+
+            distance = 0f;
+
+            if (discriminant < 0f)
+            {
+                return false;
+            }
+
+            float root = MathF.Sqrt(discriminant);
+
+            float near = -b - root;
+            float far = -b + root;
+
+            if (far < 0f)
+            {
+                return false;
+            }
+
+            distance = Math.Max(0f, near);
+
+            return true;
+        }
+
+        public bool TryTake(
+            LootNode node,
+            Guid instanceId,
+            PlayerInventory inventory)
+        {
+            if (!Contains(node))
+            {
+                return false;
+            }
+
+            if ((node.IsContainer || node.IsGatherable) &&
+                !node.IsSearched)
+            {
+                return false;
+            }
+
+            ItemInstance? item = node.Items.FirstOrDefault(
+                value => value.InstanceId == instanceId);
+
+            if (item == null ||
+                !inventory.TryAdd(item))
+            {
+                return false;
+            }
+
+            node.Items.Remove(item);
+
+            node.Touch();
+
+            if (node.Items.Count == 0)
+            {
+                ScheduleRespawn(node);
+            }
+
+            return true;
+        }
+
+        public int TakeAll(
+            LootNode node,
+            PlayerInventory inventory)
+        {
+            int count = 0;
+
+            foreach (ItemInstance item in node.Items.ToArray())
+            {
+                if (TryTake(
+                        node,
+                        item.InstanceId,
+                        inventory))
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        public void Drop(
+            ItemInstance item,
+            Vector3 position,
+            float yaw)
+        {
+            var node = new LootNode
+            {
+                Kind = ActorKind.LootSpawn,
+
+                Name = _database.Get(item.TypeId).Name,
+
+                Position = position,
+                Yaw = yaw,
+                Radius = 0.28f,
+
+                IsDropped = true,
+
+                ExpiresAt =
+                    _time + DroppedLifetimeSeconds
+            };
+
+            node.Items.Add(item);
+
+            _nodes.Add(node);
+        }
+
+        private string GetModelPath(int typeId)
+        {
+            if (_models.TryGetValue(
+                    typeId,
+                    out string? cached))
+            {
+                return cached;
+            }
+
+            string path = _database
+                .Get(typeId)
+                .ResolveWorldModel(_assets);
+
+            _models[typeId] = path;
+
+            return path;
+        }
+
+        public IReadOnlyList<LootVisual> GetVisuals()
+        {
+            var result = new List<LootVisual>();
+
+            foreach (LootNode node in _nodes)
+            {
+                if (!node.IsContainer &&
+                    node.Items.Count == 0)
+                {
+                    continue;
+                }
+
+                string path = node.ModelPath;
+
+                if (node.IsGroundItem ||
+                    (node.IsGatherable &&
+                     string.IsNullOrWhiteSpace(path)))
+                {
+                    path = node.Items.Count > 0
+                        ? GetModelPath(node.Items[0].TypeId)
+                        : "";
+                }
+
+                if (string.IsNullOrWhiteSpace(path))
+                {
+                    continue;
+                }
+
+                result.Add(new LootVisual(
+                    node.Id,
+                    path,
+                    node.Position,
+                    node.Yaw));
+            }
+
+            return result;
+        }
+    }
+}

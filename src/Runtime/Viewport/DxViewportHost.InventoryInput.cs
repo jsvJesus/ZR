@@ -57,10 +57,10 @@ namespace Runtime.Viewport
             else
             {
                 CancelEquipmentChange();
-
                 ReleaseInventoryPointer();
 
                 _renderer?.CloseInventoryWindow();
+                _openedLoot = null;
 
                 if (_windowHandle != nint.Zero)
                 {
@@ -101,6 +101,11 @@ namespace Runtime.Viewport
             _renderer.InventoryUsage =
                 ReadItemUsageView();
 
+            _renderer.LootContainer =
+                available && IsInventoryOpen
+                    ? _openedLoot
+                    : null;
+
             _renderer.SetInventorySnapshot(
                 available ? _inventory : null,
                 PlayerName,
@@ -125,6 +130,7 @@ namespace Runtime.Viewport
 
             _inventoryOpen = false;
             _inventoryEscapeHeld = false;
+            _openedLoot = null;
 
             CancelEquipmentChange();
             ReleaseInventoryPointer();

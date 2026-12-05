@@ -9,7 +9,11 @@ namespace ZoneReborn.World.Actors
         PlayerSpawn,
         NpcSpawn,
         MobSpawn,
-        LootSpawn
+        LootSpawn,
+        LootContainer,
+        LootCrate,
+        LootCorpse,
+        Gatherable
     }
 
     [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -77,6 +81,26 @@ namespace ZoneReborn.World.Actors
         public int Count { get; set; } = 1;
         public int RespawnSeconds { get; set; } = 60;
 
+        public float SearchSeconds { get; set; } = 3f;
+
+        public string InteractionModel { get; set; } = "";
+
+        [JsonIgnore]
+        public bool IsSearchable =>
+            Kind is ActorKind.LootContainer
+                or ActorKind.LootCrate
+                or ActorKind.LootCorpse;
+
+        [JsonIgnore]
+        public bool IsGatherable =>
+            Kind == ActorKind.Gatherable;
+
+        [JsonIgnore]
+        public bool IsLootSource =>
+            Kind == ActorKind.LootSpawn ||
+            IsSearchable ||
+            IsGatherable;
+
         public string LootCategory { get; set; } = "LOOT";
 
         public List<LootSpawnLocation> LootLocations { get; set; } = [];
@@ -113,18 +137,38 @@ namespace ZoneReborn.World.Actors
                     ActorKind.NpcSpawn => "NPC Spawn",
                     ActorKind.MobSpawn => "Mob Spawn",
                     ActorKind.LootSpawn => "Loot Spawn",
+                    ActorKind.LootContainer => "Loot Container",
+                    ActorKind.LootCrate => "Loot Crate",
+                    ActorKind.LootCorpse => "Loot Corpse",
+                    ActorKind.Gatherable => "Gatherable",
                     _ => "Actor"
                 },
 
-                Radius = kind == ActorKind.MobSpawn
-                    ? 5f
-                    : 0.65f,
+                Radius = kind switch
+                {
+                    ActorKind.MobSpawn => 5f,
+                    ActorKind.Gatherable => 0.35f,
+                    _ => 0.65f
+                },
 
                 RespawnSeconds = kind switch
                 {
                     ActorKind.MobSpawn => 300,
                     ActorKind.LootSpawn => 600,
+                    ActorKind.LootContainer => 600,
+                    ActorKind.LootCrate => 600,
+                    ActorKind.LootCorpse => 0,
+                    ActorKind.Gatherable => 900,
                     _ => 60
+                },
+
+                SearchSeconds = kind switch
+                {
+                    ActorKind.LootContainer => 5f,
+                    ActorKind.LootCrate => 3f,
+                    ActorKind.LootCorpse => 4f,
+                    ActorKind.Gatherable => 2f,
+                    _ => 0f
                 }
             };
         }

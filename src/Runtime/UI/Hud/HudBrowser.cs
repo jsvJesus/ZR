@@ -4,13 +4,14 @@ using System.Text.Json;
 using CefSharp;
 using CefSharp.OffScreen;
 using ZoneReborn.World.Characters.Stats;
+using Runtime.Gameplay.Loot;
 
 namespace Runtime.UI.Hud
 {
     internal sealed class HudBrowser : IDisposable
     {
         public const int Width = 450;
-        public const int Height = 224;
+        public const int Height = 288;
 
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
@@ -70,7 +71,8 @@ namespace Runtime.UI.Hud
         public void Publish(
             PlayerStatsSnapshot snapshot,
             string playerName,
-            float cameraYaw)
+            float cameraYaw,
+            LootInteractionView? interaction)
         {
             if (_disposed ||
                 !_browser.IsBrowserInitialized ||
@@ -102,9 +104,14 @@ namespace Runtime.UI.Hud
             string yaw = JsonSerializer.Serialize(
                 cameraYaw);
 
+            string interactionJson = JsonSerializer.Serialize(
+                interaction,
+                JsonOptions);
+
             _browser.ExecuteScriptAsync(
                 $"window.updateHud?.({json}, {name});" +
-                $"window.updateCompass?.({yaw});");
+                $"window.updateCompass?.({yaw});" +
+                $"window.updateInteraction?.({interactionJson});");
         }
 
         private void OnPaint(

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Numerics;
+using Runtime.Gameplay.Loot;
 using Runtime.Viewport.Scene;
 using ZoneReborn.World.Actors;
 using ZoneReborn.World.Assets;
@@ -21,11 +22,95 @@ namespace Runtime.Viewport
 
         private bool _lootPreviewVisible;
 
+        private IReadOnlyList<LootVisual>? _worldLootVisuals;
+
+        internal void SetWorldLootVisuals(
+            IReadOnlyList<LootVisual>? visuals)
+        {
+            _worldLootVisuals = visuals;
+        }
+
         private void SetLootPreviewLevel(AssetPaths? assets)
         {
             DisposeLootPreview();
 
             _lootPreviewAssets = assets;
+        }
+
+        private IEnumerable<LootVisual> ReadEditorLootVisuals()
+        {
+            if (_actorDocument == null)
+            {
+                yield break;
+            }
+
+            foreach (LevelActor actor in _actorDocument.Actors)
+            {
+                if (!actor.Enabled ||
+                    !actor.IsLootSource)
+                {
+                    continue;
+                }
+
+                if (actor.Kind != ActorKind.LootSpawn)
+                {
+                    string model = actor.InteractionModel;
+
+                    if (actor.IsGatherable &&
+                        string.IsNullOrWhiteSpace(model) &&
+                        actor.Loot.FirstOrDefault() is { } resource)
+                    {
+                        model = _lootItemCatalog?.Items
+                            .FirstOrDefault(
+                                item => item.TypeId ==
+                                        resource.TypeId)
+                            ?.ModelPath ?? "";
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(model))
+                    {
+                        yield return new LootVisual(
+                            actor.Id,
+                            model,
+                            actor.Position,
+                            actor.Yaw);
+                    }
+
+                    continue;
+                }
+
+                foreach (LootSpawnLocation location
+                         in actor.LootLocations)
+                {
+                    LootSpawnEntry? entry =
+                        location.Loot?.FirstOrDefault();
+
+                    if (entry == null)
+                    {
+                        continue;
+                    }
+
+                    ActorItemDefinition? item =
+                        _lootItemCatalog?.Items.FirstOrDefault(
+                            definition =>
+                                definition.TypeId ==
+                                entry.TypeId &&
+                                definition.Category ==
+                                entry.Category);
+
+                    if (item == null ||
+                        string.IsNullOrWhiteSpace(item.ModelPath))
+                    {
+                        continue;
+                    }
+
+                    yield return new LootVisual(
+                        location.Id,
+                        item.ModelPath,
+                        location.GetWorldPosition(actor),
+                        actor.Yaw);
+                }
+            }
         }
 
         private void RenderLootPreview(
@@ -36,9 +121,7 @@ namespace Runtime.Viewport
             _lootPreviewVisible = false;
 
             if (!_lootPreviewEnabled ||
-                _lootPreviewAssets == null ||
-                _lootItemCatalog == null ||
-                _actorDocument == null)
+                _lootPreviewAssets == null)
             {
                 return;
             }
@@ -51,7 +134,7 @@ namespace Runtime.Viewport
                        out string? warning))
             {
                 Trace.TraceWarning(
-                    $"LootSpawn preview: {warning}");
+                    $"Loot preview: {warning}");
             }
 
             float distance = Math.Min(
@@ -61,80 +144,52 @@ namespace Runtime.Viewport
             float distanceSquared =
                 distance * distance;
 
-            var candidates = _actorDocument.Actors
-                .Where(actor =>
-                    actor.Kind == ActorKind.LootSpawn &&
-                    actor.Enabled)
-                .SelectMany(actor => actor.LootLocations
-                    .Where(location =>
-                        location.Loot?.Count > 0)
-                    .Select(location => new
-                    {
-                        Actor = actor,
-                        Location = location,
-                        Position = location.GetWorldPosition(actor)
-                    }))
+            IEnumerable<LootVisual> source =
+                _worldLootVisuals ??
+                ReadEditorLootVisuals();
+
+            var candidates = source
                 .Where(candidate =>
                     Vector3.DistanceSquared(
                         candidate.Position,
                         camera.Position) <= distanceSquared)
+
                 .OrderBy(candidate =>
-                    candidate.Actor.Id != _actorSelection)
-                .ThenBy(candidate =>
                     Vector3.DistanceSquared(
                         candidate.Position,
                         camera.Position))
+
                 .Take(MaximumLootPreviews);
 
             var instances = new List<SceneInstance>();
 
-            foreach (var candidate in candidates)
+            foreach (LootVisual candidate in candidates)
             {
-                LevelActor actor =
-                    candidate.Actor;
+                string modelPath = candidate.ModelPath;
 
-                LootSpawnLocation location =
-                    candidate.Location;
-
-                LootSpawnEntry? entry =
-                    location.Loot?.FirstOrDefault();
-
-                if (entry == null)
+                if (string.IsNullOrWhiteSpace(modelPath))
                 {
                     continue;
                 }
-
-                ActorItemDefinition? item =
-                    _lootItemCatalog.Items.FirstOrDefault(
-                        definition =>
-                            definition.TypeId == entry.TypeId &&
-                            definition.Category == entry.Category);
-
-                if (item == null ||
-                    string.IsNullOrWhiteSpace(item.ModelPath))
-                {
-                    continue;
-                }
-
-                string modelPath = item.ModelPath;
 
                 if (!_lootPreviewScene.Models.TryGet(
                         modelPath,
                         out SceneModel geometry))
                 {
-                    _lootPreviewScene.Models.Request(modelPath);
+                    _lootPreviewScene.Models.Request(
+                        modelPath);
 
                     continue;
                 }
 
                 Matrix4x4 rotation =
-                    Matrix4x4.CreateRotationY(actor.Yaw);
+                    Matrix4x4.CreateRotationY(
+                        candidate.Yaw);
 
                 SceneBounds rotatedBounds =
                     geometry.Bounds.Transform(rotation);
 
-                Vector3 position =
-                    candidate.Position;
+                Vector3 position = candidate.Position;
 
                 position.Y -= rotatedBounds.Minimum.Y;
 
@@ -156,9 +211,12 @@ namespace Runtime.Viewport
                     geometry.Bounds.Transform(world),
                     false)
                 {
-                    Id = $"loot-preview/{actor.Id:N}/{location.Id:N}",
+                    Id = $"world-loot/{candidate.Id:N}",
+
                     LocalBounds = geometry.Bounds,
+
                     VisualLocalBounds = geometry.Bounds,
+
                     FollowTerrain = false
                 };
 
@@ -209,6 +267,7 @@ namespace Runtime.Viewport
             _lootPreviewScene = null;
             _lootPreviewAssets = null;
             _lootPreviewVisible = false;
+            _worldLootVisuals = null;
         }
     }
 }

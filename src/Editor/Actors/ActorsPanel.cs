@@ -448,6 +448,11 @@ namespace Editor.Actors
                 BuildLootProperties(actor);
             }
 
+            if (actor.IsSearchable || actor.IsGatherable)
+            {
+                BuildInteractionProperties(actor);
+            }
+
             _properties.Children.Add(new Separator());
 
             _properties.Children.Add(new TextBlock

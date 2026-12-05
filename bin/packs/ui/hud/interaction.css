@@ -1,0 +1,87 @@
+#interaction-frame {
+    position: absolute;
+    top: 224px;
+    left: 0;
+    width: 450px;
+    height: 64px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Roboto Condensed", sans-serif;
+
+    color: #dfdfd5;
+    text-shadow: 1px 1px 3px #000;
+}
+
+#interaction-name {
+    max-width: 430px;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#interaction-action {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+    margin-top: 4px;
+
+    font-size: 14px;
+    color: #b9bdb0;
+}
+
+#interaction-key {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 22px;
+    height: 22px;
+
+    border: 1px solid #888d79;
+    background: rgba(25, 27, 22, 0.85);
+
+    font-size: 15px;
+    color: #ededdf;
+}
+
+#interaction-progress {
+    position: relative;
+
+    width: 200px;
+    height: 15px;
+
+    margin-top: 6px;
+
+    background: url("assets/hpbar_back.png")
+    center / 100% 100% no-repeat;
+}
+
+#interaction-progress-fill {
+    position: absolute;
+    inset: 2px;
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    background: #969e78;
+}
+
+#interaction-progress-value {
+    position: absolute;
+    inset: 0;
+
+    text-align: center;
+    line-height: 15px;
+
+    font-size: 11px;
+    color: #eeeeea;
+}

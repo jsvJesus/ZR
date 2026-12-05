@@ -1,4 +1,5 @@
 using Runtime.UI.Inventory;
+using Runtime.Gameplay.Loot;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items.Inventory;
 
@@ -13,6 +14,8 @@ namespace Runtime.Viewport
         private string _inventoryPlayerName = string.Empty;
 
         private float _inventoryMaxWeight;
+
+        internal LootNode? LootContainer { get; set; }
 
         internal InventoryUsageView InventoryUsage { get; set; } =
             new(false, false, string.Empty, 0, string.Empty);
@@ -61,7 +64,8 @@ namespace Runtime.Viewport
                     ? _character?.Asset
                     : null,
                 InventoryUsage,
-                _hudSnapshot);
+                _hudSnapshot,
+                LootContainer);
         }
 
         public void SendInventoryMouse(

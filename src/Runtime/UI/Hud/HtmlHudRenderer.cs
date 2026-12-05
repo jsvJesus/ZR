@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Runtime.Rendering.Shaders;
+using Runtime.Gameplay.Loot;
 using SharpDX.Direct3D;
 using SharpDX.Direct3D11;
 using SharpDX.DXGI;
@@ -20,6 +21,7 @@ namespace Runtime.UI.Hud
         private PixelShader _pixelShader = null!;
         private PixelShader _effectsPixelShader = null!;
         private PixelShader _compassPixelShader = null!;
+        private PixelShader? _interactionPixelShader;
 
         private BlendState _blend = null!;
         private DepthStencilState _depth = null!;
@@ -93,6 +95,15 @@ namespace Runtime.UI.Hud
             _compassPixelShader = new PixelShader(
                 device,
                 compassPixel.Bytecode);
+
+            using var interactionPixel = compiler.Compile(
+                "UI/Hud.hlsl",
+                "PSInteraction",
+                "ps_4_0");
+
+            _interactionPixelShader = new PixelShader(
+                device,
+                interactionPixel.Bytecode);
 
             _texture = new Texture2D(
                 device,
@@ -219,7 +230,8 @@ namespace Runtime.UI.Hud
             int screenHeight,
             PlayerStatsSnapshot snapshot,
             string playerName,
-            float cameraYaw)
+            float cameraYaw,
+            LootInteractionView? interaction)
         {
             if (_disposed ||
                 screenWidth <= 24 ||
@@ -231,7 +243,8 @@ namespace Runtime.UI.Hud
             _browser.Publish(
                 snapshot,
                 playerName,
-                cameraYaw);
+                cameraYaw,
+                interaction);
 
             byte[]? pixels = _browser.TakeFrame();
 
@@ -365,6 +378,33 @@ namespace Runtime.UI.Hud
                     compassY,
                     compassWidth,
                     compassHeight);
+
+                if (_interactionPixelShader != null)
+                {
+                    int interactionWidth = Math.Max(
+                        1,
+                        (int)(450f * scale));
+
+                    int interactionHeight = Math.Max(
+                        1,
+                        (int)(64f * scale));
+
+                    int interactionX =
+                        (screenWidth - interactionWidth) / 2;
+
+                    int interactionY = Math.Clamp(
+                        screenHeight / 2 + (int)(28f * scale),
+                        0,
+                        screenHeight - interactionHeight);
+
+                    DrawRegion(
+                        context,
+                        _interactionPixelShader,
+                        interactionX,
+                        interactionY,
+                        interactionWidth,
+                        interactionHeight);
+                }
             }
             finally
             {
@@ -411,6 +451,7 @@ namespace Runtime.UI.Hud
             _effectsPixelShader?.Dispose();
             _pixelShader?.Dispose();
             _vertexShader?.Dispose();
+            _interactionPixelShader?.Dispose();
 
             _textureView?.Dispose();
             _texture?.Dispose();

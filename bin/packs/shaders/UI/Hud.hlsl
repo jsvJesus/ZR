@@ -3,7 +3,7 @@ SamplerState HudSampler : register(s0);
 
 static const float2 AtlasSize = float2(
     450.0f,
-    224.0f);
+    288.0f);
 
 struct VertexOutput
 {
@@ -70,4 +70,12 @@ float4 PSCompass(VertexOutput input) : SV_TARGET
         input.TexCoord,
         float2(0.0f, 128.0f),
         float2(450.0f, 96.0f));
+}
+
+float4 PSInteraction(VertexOutput input) : SV_TARGET
+{
+    return SampleRegion(
+        input.TexCoord,
+        float2(0.0f, 224.0f),
+        float2(450.0f, 64.0f));
 }

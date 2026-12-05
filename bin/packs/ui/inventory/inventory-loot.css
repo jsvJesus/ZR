@@ -1,0 +1,191 @@
+#loot-panel {
+    position: absolute;
+
+    top: 170px;
+    left: 16px;
+
+    z-index: 500;
+
+    width: 324px;
+
+    padding: 12px;
+
+    color: #d4d6c9;
+
+    background: rgba(19, 22, 17, 0.97);
+    border: 1px solid #656b59;
+
+    font-family: "Roboto Condensed", sans-serif;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+#loot-panel[hidden],
+#loot-empty[hidden] {
+    display: none !important;
+}
+
+#loot-title {
+    height: 26px;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#loot-divider {
+    height: 2px;
+
+    margin-bottom: 10px;
+
+    background-color: #515747;
+    background-image: var(--loot-divider);
+
+    background-size: 100% 100%;
+}
+
+#loot-items {
+    display: grid;
+
+    grid-template-columns: repeat(5, 56px);
+    grid-auto-rows: 56px;
+
+    gap: 4px;
+
+    min-height: 116px;
+    max-height: 244px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.loot-item {
+    position: relative;
+
+    width: 56px;
+    height: 56px;
+
+    padding: 0;
+
+    border: 1px solid #454a3e;
+
+    background-color: rgba(40, 44, 35, 0.75);
+    background-image: var(--loot-cell);
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    cursor: pointer;
+}
+
+.loot-item:hover {
+    border-color: #b4bea0;
+
+    background-color: rgba(76, 83, 61, 0.8);
+}
+
+.loot-item-icon {
+    position: absolute;
+
+    inset: 4px;
+
+    width: 46px;
+    height: 46px;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+.loot-item-quantity {
+    position: absolute;
+
+    right: 3px;
+    bottom: 4px;
+
+    padding: 1px 3px;
+
+    color: #e2e2d6;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    font-size: 11px;
+    text-align: right;
+
+    pointer-events: none;
+}
+
+.loot-item-condition {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background: #30332b;
+}
+
+.loot-item-condition-fill {
+    height: 100%;
+
+    background: #969e76;
+}
+
+#loot-empty {
+    padding: 12px 0;
+
+    color: #8d9383;
+
+    text-align: center;
+}
+
+#loot-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 6px;
+
+    margin-top: 12px;
+}
+
+#loot-count {
+    font-size: 13px;
+
+    color: #a7ac9a;
+}
+
+#loot-take-all {
+    min-width: 130px;
+    height: 30px;
+
+    padding: 0 8px;
+
+    color: #dedfd6;
+
+    border: 1px solid #727a63;
+
+    background-color: #373e30;
+    background-image: var(--loot-button);
+
+    background-size: 100% 100%;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+#loot-take-all:hover {
+    background-image: var(--loot-button-hover);
+}
+
+#loot-take-all:disabled {
+    opacity: 0.35;
+    cursor: default;
+}

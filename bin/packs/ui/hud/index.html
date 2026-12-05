@@ -1,77 +1,93 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
+    <head>
+        <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
 
-    <meta http-equiv="Content-Security-Policy"
-          content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; font-src 'self' data:">
+        <meta http-equiv="Content-Security-Policy"
+              content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; font-src 'self' data:">
 
-    <link rel="stylesheet" href="assets/font.css">
-    <link rel="stylesheet" href="hud.css">
-	<link rel="stylesheet" href="compass.css">
+        <link rel="stylesheet" href="assets/font.css">
+        <link rel="stylesheet" href="hud.css">
+        <link rel="stylesheet" href="compass.css">
+        <link rel="stylesheet" href="interaction.css">
 
-    <title>HUD</title>
-</head>
+        <title>HUD</title>
+    </head>
 
-<body>
-    <div id="player-frame">
-        <div id="player-name"></div>
+    <body>
+        <div id="player-frame">
+            <div id="player-name"></div>
 
-        <div id="health-background">
-            <div id="health-damage"></div>
-            <div id="health-fill"></div>
-            <div id="health-value"></div>
+            <div id="health-background">
+                <div id="health-damage"></div>
+                <div id="health-fill"></div>
+                <div id="health-value"></div>
+            </div>
+
+            <div id="stamina-background">
+                <div id="stamina-fill"></div>
+            </div>
         </div>
 
-        <div id="stamina-background">
-            <div id="stamina-fill"></div>
+        <div id="effects-frame">
+            <div class="effect" id="effect-bleeding" hidden>
+                <div class="effect-icon"></div>
+                <div class="effect-stacks"></div>
+            </div>
+
+            <div class="effect" id="effect-radiation" hidden>
+                <div class="effect-icon"></div>
+                <div class="effect-stacks"></div>
+            </div>
+
+            <div class="effect" id="effect-intoxication" hidden>
+                <div class="effect-icon"></div>
+                <div class="effect-stacks"></div>
+            </div>
+
+            <div class="effect" id="effect-hunger" hidden>
+                <div class="effect-icon"></div>
+                <div class="effect-stacks"></div>
+            </div>
+
+            <div class="effect" id="effect-thirst" hidden>
+                <div class="effect-icon"></div>
+                <div class="effect-stacks"></div>
+            </div>
+
+            <div class="effect" id="effect-overload" hidden>
+                <div class="effect-icon"></div>
+                <div class="effect-stacks"></div>
+            </div>
         </div>
-    </div>
 
-    <div id="effects-frame">
-        <div class="effect" id="effect-bleeding" hidden>
-            <div class="effect-icon"></div>
-            <div class="effect-stacks"></div>
-        </div>
+        <div id="compass-frame">
+			<div id="compass-mask">
+				<div id="compass-strip"></div>
+			</div>
 
-        <div class="effect" id="effect-radiation" hidden>
-            <div class="effect-icon"></div>
-            <div class="effect-stacks"></div>
-        </div>
+			<div id="compass-pointer"></div>
 
-        <div class="effect" id="effect-intoxication" hidden>
-            <div class="effect-icon"></div>
-            <div class="effect-stacks"></div>
-        </div>
+			<div id="interaction-frame" hidden>
+				<div id="interaction-name"></div>
 
-        <div class="effect" id="effect-hunger" hidden>
-            <div class="effect-icon"></div>
-            <div class="effect-stacks"></div>
-        </div>
+				<div id="interaction-action">
+					<span id="interaction-key">F</span>
+					<span id="interaction-label"></span>
+				</div>
 
-        <div class="effect" id="effect-thirst" hidden>
-            <div class="effect-icon"></div>
-            <div class="effect-stacks"></div>
-        </div>
+				<div id="interaction-progress" hidden>
+					<div id="interaction-progress-fill"></div>
+					<div id="interaction-progress-value"></div>
+				</div>
+			</div>
+		</div>
 
-        <div class="effect" id="effect-overload" hidden>
-            <div class="effect-icon"></div>
-            <div class="effect-stacks"></div>
-        </div>
-    </div>
-
-    <div id="compass-frame">
-    <div id="compass-mask">
-        <div id="compass-strip"></div>
-    </div>
-
-    <div id="compass-pointer"></div>
-</div>
-
-<script src="hud.js"></script>
-<script src="compass.js"></script>
-</body>
+        <script src="interaction.js"></script>
+        <script src="hud.js"></script>
+        <script src="compass.js"></script>
+    </body>
 </html>

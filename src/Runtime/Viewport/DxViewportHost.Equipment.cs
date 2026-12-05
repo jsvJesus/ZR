@@ -277,6 +277,17 @@ namespace Runtime.Viewport
                         "Сначала завершите использование предмета."));
             }
 
+            if (command.Action is
+                "dropItem" or
+                "takeLoot" or
+                "takeAllLoot")
+            {
+                return Task.FromResult(
+                    ExecuteLootCommand(
+                        inventory,
+                        command));
+            }
+
             if (command.Action == "use")
             {
                 bool success = false;

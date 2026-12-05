@@ -8,6 +8,7 @@ using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
 using ZoneReborn.World.Characters.Stats;
 using ZoneReborn.World.Items.Weapons;
+using Runtime.Gameplay.Loot;
 
 namespace Runtime.UI.Inventory
 {
@@ -65,6 +66,112 @@ namespace Runtime.UI.Inventory
         private PlayerStatsSnapshot? _lastStats;
         private int _statsPageVersion = -1;
         private long _lastStatsPublish;
+
+        private Guid? _publishedLootId;
+
+        private long _publishedLootRevision = -1;
+
+        private int _lootPageVersion = -1;
+
+        public void PublishLoot(
+            PlayerInventory inventory,
+            LootNode? node)
+        {
+            int version = Volatile.Read(
+                ref _pageVersion);
+
+            if (_disposed ||
+                version == 0 ||
+                !_browser.IsBrowserInitialized ||
+                !_browser.CanExecuteJavascriptInMainFrame)
+            {
+                return;
+            }
+
+            Guid? id = node?.Id;
+
+            long revision = node?.Revision ?? -1;
+
+            if (_lootPageVersion == version &&
+                _publishedLootId == id &&
+                _publishedLootRevision == revision)
+            {
+                return;
+            }
+
+            object? snapshot = null;
+
+            if (node != null)
+            {
+                snapshot = new
+                {
+                    Id = node.Id,
+
+                    Name = node.Name,
+
+                    Textures = new
+                    {
+                        Cell = _textures.Get(
+                            "soGUI/items/cell.dds",
+                            true),
+
+                        Frame = _textures.Get(
+                            "soGUI/frame/tt_frame_2.dds",
+                            true),
+
+                        Button = _textures.Get(
+                            "soGUI/elements/button_1_norm.dds"),
+
+                        ButtonHover = _textures.Get(
+                            "soGUI/elements/button_1_hover.dds"),
+
+                        Divider = _textures.Get(
+                            "soGUI/elements/divider_green.dds")
+                    },
+
+                    Items = node.Items.Select(item =>
+                    {
+                        ItemDefinition definition =
+                            inventory.GetDefinition(
+                                item.TypeId);
+
+                        return new
+                        {
+                            Id = item.InstanceId,
+
+                            Name = definition.Name,
+
+                            Quantity = item.Quantity,
+
+                            Icon = _textures.Get(
+                                definition.IconPath,
+                                trimTransparent: true),
+
+                            Condition =
+                                definition.MaxCondition is > 0 &&
+                                item.Condition.HasValue
+                                    ? (double?)Math.Clamp(
+                                        item.Condition.Value /
+                                        definition.MaxCondition.Value * 100d,
+                                        0d,
+                                        100d)
+                                    : null
+                        };
+                    }).ToArray()
+                };
+            }
+
+            string json = JsonSerializer.Serialize(
+                snapshot,
+                JsonOptions);
+
+            _browser.ExecuteScriptAsync(
+                $"window.updateLoot?.({json});");
+
+            _publishedLootId = id;
+            _publishedLootRevision = revision;
+            _lootPageVersion = version;
+        }
 
         public void PublishStats(PlayerStatsSnapshot? stats)
         {

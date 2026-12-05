@@ -1,4 +1,5 @@
 using Runtime.UI.Hud;
+using Runtime.Gameplay.Loot;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters.Stats;
 
@@ -11,6 +12,14 @@ namespace Runtime.Viewport
         private PlayerStatsSnapshot? _hudSnapshot;
 
         private string _hudPlayerName = string.Empty;
+
+        private LootInteractionView? _hudInteraction;
+
+        internal void SetInteractionSnapshot(
+            LootInteractionView? interaction)
+        {
+            _hudInteraction = interaction;
+        }
 
         public void SetHudSnapshot(
             PlayerStatsSnapshot? snapshot,
@@ -46,7 +55,8 @@ namespace Runtime.Viewport
                 _height,
                 snapshot,
                 _hudPlayerName,
-                camera.Yaw);
+                camera.Yaw,
+                _hudInteraction);
         }
 
         private void DisposeHud()

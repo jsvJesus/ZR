@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="inventory-usage.css">
     <link rel="stylesheet" href="inventory-layout.css">
     <link rel="stylesheet" href="inventory-theme.css">
+    <link rel="stylesheet" href="inventory-loot.css">
 </head>
 
 <body>
@@ -106,6 +107,26 @@
         <div id="wardrobe" hidden></div>
     </section>
 
+    <aside id="loot-panel" hidden>
+        <div id="loot-title"></div>
+
+        <div id="loot-divider"></div>
+
+        <div id="loot-items"></div>
+
+        <div id="loot-empty" hidden>
+            Пусто
+        </div>
+
+        <div id="loot-footer">
+            <span id="loot-count"></span>
+
+            <button id="loot-take-all" type="button">
+                Забрать всё
+            </button>
+        </div>
+    </aside>
+
     <section id="character-window" class="window">
         <header class="window-header">
                 <span id="character-title">
@@ -197,6 +218,7 @@
 
 </div>
 
+<script src="inventory-loot.js"></script>
 <script src="inventory.js"></script>
 <script src="inventory-actions.js"></script>
 <script src="inventory-preview.js"></script>

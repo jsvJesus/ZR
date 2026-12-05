@@ -138,6 +138,8 @@ namespace ZoneReborn.World.Actors
                     !float.IsFinite(actor.Z) ||
                     !float.IsFinite(actor.Yaw) ||
                     !float.IsFinite(actor.Radius) ||
+                    !float.IsFinite(actor.SearchSeconds) ||
+                    actor.SearchSeconds is < 0f or > 300f ||
                     MathF.Abs(actor.X) > 10000000f ||
                     MathF.Abs(actor.Y) > 10000000f ||
                     MathF.Abs(actor.Z) > 10000000f ||

@@ -95,6 +95,27 @@
         }
     }
 
+    window.requestLootAction = function (
+        action,
+        sourceId,
+        containerId
+    ) {
+        if (
+            action !== "takeLoot" &&
+            action !== "takeAllLoot"
+        ) {
+            return;
+        }
+
+        sendCommand(
+            action,
+            sourceId,
+            {
+                targetId: containerId
+            }
+        );
+    };
+
     window.requestAppearance = function (typeId) {
         sendCommand(
             "customizeAppearance",
@@ -1036,6 +1057,14 @@
             if (item.allowedSlots.length > 0) {
                 const customization =
                     item.wearableCategory === "Customization";
+
+                addMenuButton(
+                    "Выбросить",
+                    () => sendCommand(
+                        "dropItem",
+                        source.id
+                    )
+                );
 
                 addMenuButton(
                     customization

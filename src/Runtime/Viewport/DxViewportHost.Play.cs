@@ -7,6 +7,7 @@ using ZoneReborn.World.Characters.Stats;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Characters.Customization;
 using ZoneReborn.World.Items.Inventory;
+using Runtime.Gameplay.Loot;
 using Runtime.Gameplay.Player;
 
 namespace Runtime.Viewport;
@@ -285,6 +286,11 @@ public sealed partial class DxViewportHost
                     itemDatabase,
                     initialOutfit,
                     accountSkins);
+
+                _lootWorld = new LootWorld(
+                    level.Actors,
+                    itemDatabase,
+                    assets);
             }
 
             _sprintExhausted = false;
@@ -366,6 +372,7 @@ public sealed partial class DxViewportHost
         _surface = null;
         _player = null;
 
+        ReleaseWorldLoot();
         ReleaseInventory();
 
         _playerStats = null;

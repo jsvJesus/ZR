@@ -244,6 +244,7 @@ namespace Runtime.Viewport
                 {
                     UpdateItemUsage(deltaTime);
                     UpdatePlayer(deltaTime);
+                    UpdateWorldLoot(deltaTime);
                 }
 
                 if (IsPlayInspecting) _inspectionCamera.Move(
@@ -321,6 +322,7 @@ namespace Runtime.Viewport
                                 : null,
                             PlayerName);
 
+                        _renderer.SetInteractionSnapshot(_interactionView);
                         PublishInventoryUi();
 
                         _renderer.Render(
@@ -412,6 +414,14 @@ namespace Runtime.Viewport
                 return message == WmSetCursor
                     ? (nint)1
                     : nint.Zero;
+            }
+
+            if (HandleWorldInteractionInput(
+                    message,
+                    wParam,
+                    lParam))
+            {
+                return nint.Zero;
             }
 
             switch (message)

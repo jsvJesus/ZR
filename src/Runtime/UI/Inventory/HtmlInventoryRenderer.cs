@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using System.Diagnostics;
 using CefSharp;
 using Runtime.Rendering.Shaders;
+using Runtime.Gameplay.Loot;
 using SharpDX.Direct3D;
 using SharpDX.Direct3D11;
 using SharpDX.DXGI;
@@ -318,7 +319,8 @@ namespace Runtime.UI.Inventory
                 Task<InventoryCommandResult>> execute,
             CharacterAsset? characterAsset,
             InventoryUsageView usage,
-            PlayerStatsSnapshot? stats = null)
+            PlayerStatsSnapshot? stats = null,
+            LootNode? lootContainer = null)
         {
             if (_disposed ||
                 screenWidth < 1 ||
@@ -337,6 +339,10 @@ namespace Runtime.UI.Inventory
                 inventory,
                 playerName,
                 maxWeight);
+
+            _browser.PublishLoot(
+                inventory,
+                usage.Open ? lootContainer : null);
 
             if (usage.Open)
             {
