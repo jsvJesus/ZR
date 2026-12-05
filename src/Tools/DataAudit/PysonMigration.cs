@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Buffers;
 using ZoneReborn.World.Characters;
 
 namespace DataAudit
@@ -55,7 +56,7 @@ namespace DataAudit
                 projectRoot,
                 "artifacts",
                 "audit",
-                "pyson-json");
+                "pyson-json-v2");
 
             string objectsDirectory = Path.Combine(
                 outputDirectory,
@@ -324,10 +325,72 @@ namespace DataAudit
                         "fallback encoding for this source.");
                 }
 
+                if (fallbackEncoding.CodePage == 1251)
+                {
+                    return (
+                        DecodeMixedUtf8(data, fallbackEncoding),
+                        "utf-8+windows-1251");
+                }
+
                 return (
                     fallbackEncoding.GetString(data),
                     fallbackEncoding.WebName);
             }
+        }
+
+        private static string DecodeMixedUtf8(
+            ReadOnlySpan<byte> data,
+            Encoding fallbackEncoding)
+        {
+            StringBuilder result = new(data.Length);
+
+            Span<char> characters = stackalloc char[2];
+
+            int position = 0;
+            int fallbackBytes = 0;
+
+            while (position < data.Length)
+            {
+                if (data[position] < 0x80)
+                {
+                    result.Append((char)data[position]);
+
+                    position++;
+
+                    continue;
+                }
+
+                OperationStatus status = Rune.DecodeFromUtf8(
+                    data[position..],
+                    out Rune rune,
+                    out int consumed);
+
+                if (status == OperationStatus.Done)
+                {
+                    int written = rune.EncodeToUtf16(characters);
+
+                    result.Append(characters[..written]);
+
+                    position += consumed;
+
+                    continue;
+                }
+
+                string fallback = fallbackEncoding.GetString(
+                    data.Slice(position, 1));
+
+                result.Append(fallback);
+
+                position++;
+                fallbackBytes++;
+            }
+
+            Console.WriteLine(
+                $"[Encoding] Mixed UTF-8 and " +
+                $"{fallbackEncoding.WebName}. " +
+                $"Fallback bytes: {fallbackBytes}");
+
+            return result.ToString();
         }
 
         private static void ValidateRoundTrip(

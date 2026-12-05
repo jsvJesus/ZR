@@ -25,6 +25,11 @@ namespace ZoneReborn.World.Characters
             @"\G[+-]?(?:0[xX][0-9a-fA-F]+[lL]?|0[bB][01]+[lL]?|0[oO][0-7]+[lL]?|(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+|[0-9]+[lL]?)",
             RegexOptions.CultureInvariant);
 
+        private static readonly Regex ResourcePathPattern = new(
+            """\G(?<quote>["'])(?<path>soGUI[\\/][^"'\r\n]*?\.dds)\k<quote>""",
+            RegexOptions.CultureInvariant |
+            RegexOptions.IgnoreCase);
+
         private readonly string _text;
         private readonly string _source;
         private readonly bool _migration;
@@ -340,10 +345,27 @@ namespace ZoneReborn.World.Characters
                 _text[_position + 1] == quote &&
                 _text[_position + 2] == quote;
 
-            string text = ReadString(
-                quote,
-                raw,
-                triple);
+            string text;
+
+            Match resourcePath = _migration && !triple && !raw
+                ? ResourcePathPattern.Match(_text, _position)
+                : Match.Empty;
+
+            if (resourcePath.Success &&
+                resourcePath.Index == _position)
+            {
+                text = resourcePath.Groups["path"].Value
+                    .Replace(@"\\", @"\");
+
+                _position += resourcePath.Length;
+            }
+            else
+            {
+                text = ReadString(
+                    quote,
+                    raw,
+                    triple);
+            }
 
             value = _migration
                 ? new PysonNode(
