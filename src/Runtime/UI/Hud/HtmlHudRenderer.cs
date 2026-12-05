@@ -263,8 +263,8 @@ namespace Runtime.UI.Hud
             float scale = Math.Min(
                 1f,
                 Math.Min(
-                    (screenWidth - 6f) / 450f,
-                    (screenHeight - 6f) / 224f));
+                    (screenWidth - 6f) / HudBrowser.Width,
+                    (screenHeight - 6f) / HudBrowser.Height));
 
             int mainWidth = Math.Max(
                 1,
