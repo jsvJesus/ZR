@@ -21,13 +21,20 @@ public sealed partial class ItemDatabase
     public ItemCategoryCatalog Categories { get; }
     public int Count => Items.Count;
 
-    private ItemDatabase(AssetPaths assets, ItemCatalogStorage storage, CancellationToken cancellationToken)
+    private ItemDatabase(
+        AssetPaths assets,
+        ItemCatalogStorage storage,
+        CancellationToken cancellationToken,
+        AssetPaths? localizationAssets = null)
     {
         _assets = assets;
         SourceDirectory = storage.Directory;
         Categories = storage.Categories;
         var warnings = new List<string>();
-        _localization = ItemLocalization.Read(assets, warnings, cancellationToken);
+        _localization = ItemLocalization.Read(
+            localizationAssets ?? assets,
+            warnings,
+            cancellationToken);
         _bonuses = CarryWeightEffects.Read(storage.Effects);
         _byId = new();
         foreach (var pair in storage.Records)
@@ -78,6 +85,30 @@ public sealed partial class ItemDatabase
 
     private static ItemDatabase Load(AssetPaths assets, CancellationToken cancellationToken = default) =>
         new(assets, ItemCatalogStorage.Read(Path.Combine(assets.Root, "items"), cancellationToken), cancellationToken);
+
+    public static ItemDatabase ReadForServer(
+        AssetPaths assets,
+        AssetPaths localizationAssets,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(assets);
+        ArgumentNullException.ThrowIfNull(localizationAssets);
+
+        lock (SyncRoot)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            ItemCatalogStorage storage = ItemCatalogStorage.Read(
+                Path.Combine(assets.Root, "items"),
+                cancellationToken);
+
+            return new ItemDatabase(
+                assets,
+                storage,
+                cancellationToken,
+                localizationAssets);
+        }
+    }
 
     public static ItemDatabase ReadForEditor(AssetPaths assets, CancellationToken cancellationToken = default)
     {

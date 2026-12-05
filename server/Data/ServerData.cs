@@ -102,8 +102,16 @@ internal sealed class ServerData
 
         AssetPaths assets = new(packsRoot);
 
-        ItemDatabase database = ItemDatabase.Read(
+        AssetPaths localizationAssets =
+            AssetPaths.FromApplication();
+
+        Log.Information(
+            "Loading item localization from {Path}",
+            Path.Combine(localizationAssets.Root, "local"));
+
+        ItemDatabase database = ItemDatabase.ReadForServer(
             assets,
+            localizationAssets,
             cancellationToken);
 
         if (database.AllItems.Count == 0)
