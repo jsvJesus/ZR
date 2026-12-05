@@ -574,6 +574,7 @@ namespace Runtime.Viewport
 
             if (playing &&
                 _showPlayCrosshair &&
+                _activeScopeProfile == null &&
                 _playFirstPersonBlend < 0.8f)
             {
                 RenderPlayCrosshair();
@@ -629,6 +630,7 @@ namespace Runtime.Viewport
 
             if (playing)
             {
+                RenderScope();
                 RenderHud(camera);
                 RenderInventory();
             }
@@ -692,6 +694,7 @@ namespace Runtime.Viewport
         {
             _context?.ClearState();
             DisposeHud();
+            DisposeScope();
             ClearInventory();
             DisposeEnvironment();
 

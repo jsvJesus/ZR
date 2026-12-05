@@ -634,9 +634,21 @@ namespace Runtime.Viewport
                     int wheelDelta = unchecked(
                         (short)((wParam.ToInt64() >> 16) & 0xFFFF));
 
-                    if (IsPlayInspecting) _inspectionCamera.ChangeSpeed(wheelDelta);
-                    else if (IsPlaying) _orbit!.Zoom(wheelDelta);
-                    else if (!IsStarting) _camera.ChangeSpeed(wheelDelta);
+                    if (IsPlayInspecting)
+                    {
+                        _inspectionCamera.ChangeSpeed(wheelDelta);
+                    }
+                    else if (IsPlaying)
+                    {
+                        if (!TryChangeScopeZoom(wheelDelta))
+                        {
+                            _orbit?.Zoom(wheelDelta);
+                        }
+                    }
+                    else if (!IsStarting)
+                    {
+                        _camera.ChangeSpeed(wheelDelta);
+                    }
                     CameraChanged?.Invoke(IsPlaying ? ActivePlayCamera.Pose : _camera.Pose);
 
                     return nint.Zero;

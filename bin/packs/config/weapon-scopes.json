@@ -1,0 +1,82 @@
+{
+  "SCOPE_PSO_1_CONFIG": {
+    "texture": "characters2/weapons/scope/pso_po_posp/reticle_pso_1.dds",
+    "reticleScale": 57,
+    "radius": 0.0153,
+    "color": [0, 0, 0, 1],
+    "zoom": [1, 2],
+    "blackEdge": true
+  },
+  "SCOPE_POSP_8X42_CONFIG": {
+    "texture": "characters2/weapons/scope/pso_po_posp/reticle_posp_8x42.dds",
+    "reticleScale": 58,
+    "radius": 0.0153,
+    "color": [0, 0, 0, 1],
+    "zoom": [1, 2, 4],
+    "blackEdge": true
+  },
+  "SCOPE_COBRA_CONFIG": {
+    "texture": "characters2/weapons/scope/cobra/reticle_1.dds",
+    "reticleScale": 270,
+    "radius": 0.0127,
+    "color": [1, 0, 0, 1],
+    "zoom": [1],
+    "blackEdge": false
+  },
+  "SCOPE_BUSHNELL_HOLO_CONFIG": {
+    "texture": "characters2/weapons/scope/bushnell_holo/reticle_1.dds",
+    "reticleScale": 170,
+    "radius": 0.02,
+    "color": [0.9, 0, 0, 1],
+    "zoom": [1],
+    "blackEdge": false
+  },
+  "SCOPE_USSR_1PN58_CONFIG": {
+    "texture": "characters2/weapons/scope/1pn58/reticle_1pn58.dds",
+    "reticleScale": 140,
+    "radius": 0.0164,
+    "color": [0, 0, 0, 1],
+    "zoom": [1.4, 2, 3.5],
+    "blackEdge": true
+  },
+  "SCOPE_TRIJICON_ACOG_TA01_CONFIG": {
+    "texture": "characters2/weapons/scope/trijicon/acog_ta01_reticle.dds",
+    "reticleScale": 70,
+    "radius": 0.0142,
+    "color": [0, 0, 0, 1],
+    "zoom": [1, 2],
+    "blackEdge": true
+  },
+  "SCOPE_AIMPOINT_COMP_M1_CONFIG": {
+    "texture": "characters2/weapons/scope/aimpoint/comp_m1_reticle_1.dds",
+    "reticleScale": 300,
+    "radius": 0.0115,
+    "color": [1, 0, 0, 1],
+    "zoom": [1],
+    "blackEdge": true
+  },
+  "SCOPE_LEUPOLD_MARK_4_LRT": {
+    "texture": "characters2/weapons/scope/leupold/mark_4_lrt_reticle.dds",
+    "reticleScale": 60,
+    "radius": 0.0173,
+    "color": [0, 0, 0, 1],
+    "zoom": [1, 2, 4, 6],
+    "blackEdge": true
+  },
+  "SCOPE_PO4x34": {
+    "texture": "characters2/weapons/scope/pso_po_posp/reticle_po4x34.dds",
+    "reticleScale": 60,
+    "radius": 0.0153,
+    "color": [0, 0, 0, 1],
+    "zoom": [1.5, 2.7, 4],
+    "blackEdge": true
+  },
+  "SCOPE_RPG": {
+    "texture": "characters2/weapons/scope/pgo_7/scope_reticle_rpg7.dds",
+    "reticleScale": 50,
+    "radius": 0.0173,
+    "color": [0, 0, 0, 1],
+    "zoom": [1, 2],
+    "blackEdge": true
+  }
+}

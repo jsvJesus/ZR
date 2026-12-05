@@ -59,6 +59,7 @@ namespace Runtime.Viewport
             float farPlane)
         {
             if (_character == null ||
+                HideFirstPersonForScope ||
                 _playFirstPersonBlend <= 0.01f ||
                 _depthTarget == null ||
                 _depthShaderResource == null ||

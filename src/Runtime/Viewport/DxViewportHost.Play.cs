@@ -408,34 +408,40 @@ public sealed partial class DxViewportHost
             _surface == null ||
             _player == null)
         {
+            _renderer?.SetScopeView(null, 0f);
+
             _renderer?.SetPlayCameraState(
                 0f,
                 0f,
                 0.78f,
-                false
-            );
+                false);
 
             return;
         }
 
-        Vector3 position = _orbit.CameraPosition;
+        Vector3 position =
+            _orbit.CameraPosition;
 
-        _playCamera.Restore(new CameraPose(
-            position.X,
-            position.Y,
-            position.Z,
-            _orbit.Yaw,
-            _orbit.Pitch,
-            _camera.Speed,
-            _orbit.Roll
-        ));
+        _playCamera.Restore(
+            new CameraPose(
+                position.X,
+                position.Y,
+                position.Z,
+                _orbit.Yaw,
+                _orbit.Pitch,
+                _camera.Speed,
+                _orbit.Roll));
+
+        float fieldOfView =
+            UpdateScopeCamera(
+                _orbit.FieldOfView);
 
         _renderer?.SetPlayCameraState(
             _orbit.FirstPersonBlend,
             _orbit.AimBlend,
-            _orbit.FieldOfView,
-            !IsCharacterEditing && !_orbit.IsFirstPerson
-        );
+            fieldOfView,
+            !IsCharacterEditing &&
+            !_orbit.IsFirstPerson);
     }
 
     private void UpdatePlayer(float deltaTime)
@@ -602,6 +608,7 @@ public sealed partial class DxViewportHost
             _player.State == AnimState.Sprint
         );
 
+        UpdateScopeZoom(deltaTime);
         var aimDirection = _orbit.LookDirection;
         var aimOrigin = _player.ViewRayOrigin(_orbit.CameraPosition, aimDirection);
         float aimDistance = 200f;
