@@ -345,15 +345,66 @@ public static class CharacterLoader
                         var group = groups[groupIndex];
                         if ((long)group.StartVertex + group.VertexCount > vertices.Length)
                             throw new InvalidDataException($"Primitive vertex range exceeds geometry in {modelPath}.");
+
                         var surface = ReadSurface(material);
+
+                        string materialIdentifier =
+                            material.String("identifier");
+
+                        string materialShader =
+                            material.String("fx");
+
+                        bool isScopeModel = selection.Model
+                            .Replace('\\', '/')
+                            .StartsWith(
+                                "characters2/weapons/scope/",
+                                StringComparison.OrdinalIgnoreCase);
+
+                        bool isScopeLens =
+                            isScopeModel &&
+                            (
+                                materialIdentifier.Contains(
+                                    "lens",
+                                    StringComparison.OrdinalIgnoreCase) ||
+
+                                materialIdentifier.Contains(
+                                    "glass",
+                                    StringComparison.OrdinalIgnoreCase) ||
+
+                                materialShader.Contains(
+                                    "lens",
+                                    StringComparison.OrdinalIgnoreCase) ||
+
+                                materialShader.Contains(
+                                    "glass",
+                                    StringComparison.OrdinalIgnoreCase)
+                            );
+
+                        if (isScopeLens)
+                        {
+                            surface = surface with
+                            {
+                                UsesAlpha = true,
+                                AlphaCutoff = 0f,
+                                DoubleSided = true
+                            };
+                        }
+
                         foreach (string texture in new[] { surface.ColourMaskPath, surface.DiffuseMaskPath, surface.OpacityMaskPath }.OfType<string>())
                             if (validatedTextures.Add(texture)) DdsReader.Read(texture);
-                        bool alpha = surface.UsesAlpha && !Boolean(material, "alphaTestEnable", false);
+
+                        bool alpha =
+                            isScopeLens ||
+                            (surface.UsesAlpha &&
+                             !Boolean(material, "alphaTestEnable", false));
+
                         meshes.Add(new(vertices, indices.AsSpan(group.StartIndex, checked(group.TriangleCount * 3)).ToArray(), diffusePath, rig, palette, alpha)
                         {
                             Attachment = attachment,
                             FirstPersonVisible = firstPersonVisible,
-                            DiffuseColor = BaseColour(material),
+                            DiffuseColor = isScopeLens
+                                ? new Vector4(0.85f, 0.95f, 1f, 0.12f)
+                                : BaseColour(material),
                             Surface = surface
                         });
                     }
