@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "4028ff775c7dfcfece52348a08a359e9fc9dd2b4b1ebb1a0631a9af8a7b4bf51",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022RightFoot\u0022",
+          "text": "RightFoot"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "0.2"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022RightLeg\u0022",
+          "text": "RightLeg"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022RightUpLeg\u0022",
+          "text": "RightUpLeg"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022LeftFoot\u0022",
+          "text": "LeftFoot"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "0.2"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022LeftLeg\u0022",
+          "text": "LeftLeg"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022LeftUpLeg\u0022",
+          "text": "LeftUpLeg"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Head\u0022",
+          "text": "Head"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "0.2"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Spine3\u0022",
+          "text": "Spine3"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "0.2"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022RightForeArm\u0022",
+          "text": "RightForeArm"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "-0.2"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022RightArm\u0022",
+          "text": "RightArm"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022RightShoulder\u0022",
+          "text": "RightShoulder"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022LeftHand\u0022",
+          "text": "LeftHand"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022LeftForeArm\u0022",
+          "text": "LeftForeArm"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022LeftArm\u0022",
+          "text": "LeftArm"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomFront\u0022",
+          "text": "MushroomFront"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "3.0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "1.5"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomFront2\u0022",
+          "text": "MushroomFront2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "-0.2"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "1"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomFront2_lvl2\u0022",
+          "text": "MushroomFront2_lvl2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "-0.7"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "1.5"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomFront_lvl2\u0022",
+          "text": "MushroomFront_lvl2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "2.8"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "2"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomFront_lvl3\u0022",
+          "text": "MushroomFront_lvl3"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "2.5"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "2.2"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Spine2\u0022",
+          "text": "Spine2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "0.6"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Stomach\u0022",
+          "text": "Stomach"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "-0.2"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomBack\u0022",
+          "text": "MushroomBack"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "-2"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "0.8"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomBack2\u0022",
+          "text": "MushroomBack2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "1"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "1"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomBack_lvl2\u0022",
+          "text": "MushroomBack_lvl2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "-2"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "1.2"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomBack2_lvl2\u0022",
+          "text": "MushroomBack2_lvl2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "1.2"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "1.5"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022MushroomBack_lvl3\u0022",
+          "text": "MushroomBack_lvl3"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "-2"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "1.8"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Spine1\u0022",
+          "text": "Spine1"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Heart\u0022",
+          "text": "Heart"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "-1"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "float",
+              "literal": "-0.5"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Hips\u0022",
+          "text": "Hips"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            },
+            {
+              "kind": "integer",
+              "literal": "0"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

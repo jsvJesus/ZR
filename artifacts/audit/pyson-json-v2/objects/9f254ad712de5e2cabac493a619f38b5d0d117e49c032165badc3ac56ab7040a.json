@@ -1,0 +1,1252 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "9f254ad712de5e2cabac493a619f38b5d0d117e49c032165badc3ac56ab7040a",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/polar_dungeon/threat_detected\u0022",
+          "text": "environment/events/polar_dungeon/threat_detected"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.pd_threat_detected\u0022",
+                "text": "Subtitles.pd_threat_detected"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "7.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/polar_dungeon/threat_resolved\u0022",
+          "text": "environment/events/polar_dungeon/threat_resolved"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.pd_threat_resolved\u0022",
+                "text": "Subtitles.pd_threat_resolved"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "5.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/laboratory/attention_voice\u0022",
+          "text": "environment/events/laboratory/attention_voice"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.lab_attention\u0022",
+                "text": "Subtitles.lab_attention"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "9.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/vesuvius_dungeon/voice_alarm1\u0022",
+          "text": "environment/events/vesuvius_dungeon/voice_alarm1"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.vesuv_dung_attention1\u0022",
+                "text": "Subtitles.vesuv_dung_attention1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "13.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "55.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/vesuvius_dungeon/voice_alarm2\u0022",
+          "text": "environment/events/vesuvius_dungeon/voice_alarm2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.vesuv_dung_attention2\u0022",
+                "text": "Subtitles.vesuv_dung_attention2"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "8.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "55.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/vesuvius_dungeon/voice_alarm3\u0022",
+          "text": "environment/events/vesuvius_dungeon/voice_alarm3"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.vesuv_dung_attention3\u0022",
+                "text": "Subtitles.vesuv_dung_attention3"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "5.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "55.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/vesuvius_dungeon/voice_alarm4\u0022",
+          "text": "environment/events/vesuvius_dungeon/voice_alarm4"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.vesuv_dung_attention4\u0022",
+                "text": "Subtitles.vesuv_dung_attention4"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "5.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "55.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/vesuvius_dungeon/voice_alarm5\u0022",
+          "text": "environment/events/vesuvius_dungeon/voice_alarm5"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.vesuv_dung_attention5\u0022",
+                "text": "Subtitles.vesuv_dung_attention5"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "7.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "55.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022environment/events/vesuvius_dungeon/voice_alarm6\u0022",
+          "text": "environment/events/vesuvius_dungeon/voice_alarm6"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.vesuv_dung_attention6\u0022",
+                "text": "Subtitles.vesuv_dung_attention6"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase1\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase1"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase1\u0022",
+                "text": "Subtitles.solo_lub_phrase1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase2\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase2\u0022",
+                "text": "Subtitles.solo_lub_phrase2"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase3\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase3"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase3\u0022",
+                "text": "Subtitles.solo_lub_phrase3"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase4\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase4"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase4\u0022",
+                "text": "Subtitles.solo_lub_phrase4"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase5\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase5"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase5\u0022",
+                "text": "Subtitles.solo_lub_phrase5"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase6\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase6"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase6\u0022",
+                "text": "Subtitles.solo_lub_phrase6"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase7\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase7"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase7\u0022",
+                "text": "Subtitles.solo_lub_phrase7"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase8\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase8"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase8\u0022",
+                "text": "Subtitles.solo_lub_phrase8"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase9\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase9"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase9\u0022",
+                "text": "Subtitles.solo_lub_phrase9"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase10\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase10"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase10\u0022",
+                "text": "Subtitles.solo_lub_phrase10"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase11\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase11"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase11\u0022",
+                "text": "Subtitles.solo_lub_phrase11"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase12\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase12"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase12\u0022",
+                "text": "Subtitles.solo_lub_phrase12"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase13\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase13"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase13\u0022",
+                "text": "Subtitles.solo_lub_phrase13"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase14\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase14"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase14\u0022",
+                "text": "Subtitles.solo_lub_phrase14"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase15\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase15"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase15\u0022",
+                "text": "Subtitles.solo_lub_phrase15"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase16\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase16"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase16\u0022",
+                "text": "Subtitles.solo_lub_phrase16"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase17\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase17"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase17\u0022",
+                "text": "Subtitles.solo_lub_phrase17"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022npc/ally_bots/lubech_tech/phrase18\u0022",
+          "text": "npc/ally_bots/lubech_tech/phrase18"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022text\u0022",
+                "text": "text"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Subtitles.solo_lub_phrase18\u0022",
+                "text": "Subtitles.solo_lub_phrase18"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022duration\u0022",
+                "text": "duration"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.0"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

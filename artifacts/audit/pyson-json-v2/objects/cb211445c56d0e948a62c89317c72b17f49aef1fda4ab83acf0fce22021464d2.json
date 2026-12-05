@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "cb211445c56d0e948a62c89317c72b17f49aef1fda4ab83acf0fce22021464d2",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022sets\u0022",
+          "text": "sets"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022name\u0022",
+                    "text": "name"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022SetTrenoga\u0022",
+                    "text": "SetTrenoga"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022abil\u0022",
+                    "text": "abil"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Trenoga\u0022",
+                    "text": "Trenoga"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022name\u0022",
+                    "text": "name"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022SetAdrenalin\u0022",
+                    "text": "SetAdrenalin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022abil\u0022",
+                    "text": "abil"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Adrenalin\u0022",
+                    "text": "Adrenalin"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022abils\u0022",
+          "text": "abils"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022name\u0022",
+                    "text": "name"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Trenoga\u0022",
+                    "text": "Trenoga"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022class\u0022",
+                    "text": "class"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022TrenogaAbil\u0022",
+                    "text": "TrenogaAbil"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022cooldown\u0022",
+                    "text": "cooldown"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "60"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022abil_type\u0022",
+                    "text": "abil_type"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022charge\u0022",
+                    "text": "charge"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022max\u0022",
+                          "text": "max"
+                        },
+                        "value": {
+                          "kind": "integer",
+                          "literal": "5"
+                        }
+                      },
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022cost\u0022",
+                          "text": "cost"
+                        },
+                        "value": {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022money\u0022",
+                                "text": "money"
+                              },
+                              "value": {
+                                "kind": "integer",
+                                "literal": "200000"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022item\u0022",
+                                "text": "item"
+                              },
+                              "value": {
+                                "kind": "list",
+                                "items": [
+                                  {
+                                    "kind": "integer",
+                                    "literal": "402516"
+                                  },
+                                  {
+                                    "kind": "integer",
+                                    "literal": "0"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022sound\u0022",
+                    "text": "sound"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022tren_ef_radius\u0022",
+                    "text": "tren_ef_radius"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "7"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022tren_mob_effect_id\u0022",
+                    "text": "tren_mob_effect_id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "332"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022tren_avatar_effect_id\u0022",
+                    "text": "tren_avatar_effect_id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "358"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022tren_lifetime\u0022",
+                    "text": "tren_lifetime"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "300"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022tren_target_count\u0022",
+                    "text": "tren_target_count"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022tren_max_health\u0022",
+                    "text": "tren_max_health"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10000"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022info_effects\u0022",
+                    "text": "info_effects"
+                  },
+                  "value": {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "integer",
+                        "literal": "363"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022name\u0022",
+                    "text": "name"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Adrenalin\u0022",
+                    "text": "Adrenalin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022class\u0022",
+                    "text": "class"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022AdrenalinAbil\u0022",
+                    "text": "AdrenalinAbil"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022cooldown\u0022",
+                    "text": "cooldown"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "300"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022abil_type\u0022",
+                    "text": "abil_type"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022start_action\u0022",
+                    "text": "start_action"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022use_adrenalin\u0022",
+                    "text": "use_adrenalin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022sound\u0022",
+                    "text": "sound"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022players/adrenaline/impact\u0022",
+                    "text": "players/adrenaline/impact"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022effects\u0022",
+                    "text": "effects"
+                  },
+                  "value": {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "list",
+                        "items": [
+                          {
+                            "kind": "integer",
+                            "literal": "335"
+                          },
+                          {
+                            "kind": "integer",
+                            "literal": "1"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022low_hp\u0022",
+                    "text": "low_hp"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022effects_by_low_hp\u0022",
+                    "text": "effects_by_low_hp"
+                  },
+                  "value": {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "list",
+                        "items": [
+                          {
+                            "kind": "integer",
+                            "literal": "336"
+                          },
+                          {
+                            "kind": "integer",
+                            "literal": "1"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022charge\u0022",
+                    "text": "charge"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022max\u0022",
+                          "text": "max"
+                        },
+                        "value": {
+                          "kind": "integer",
+                          "literal": "30"
+                        }
+                      },
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022cost\u0022",
+                          "text": "cost"
+                        },
+                        "value": {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022money\u0022",
+                                "text": "money"
+                              },
+                              "value": {
+                                "kind": "integer",
+                                "literal": "10"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022info_effects\u0022",
+                    "text": "info_effects"
+                  },
+                  "value": {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "integer",
+                        "literal": "325"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "88dcc8ac96102e5eab748a8768208cf505fedbb9e42f419402f844aa71b6f1d9",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "u\u0022frames\u0022",
+          "text": "frames"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\flora\\wheat.dds\u0022",
+                    "text": "textures\flora\\wheat.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\event\\new_year\\salat_cucum_01.dds\u0022",
+                    "text": "textures\\event\new_year\\salat_cucum_01.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\entities\\flag_green.dds\u0022",
+                    "text": "textures\\entities\flag_green.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "4"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022characters\\creatures\\brutor_musroom\\brutor_mushroom.dds\u0022",
+                    "text": "characters\\creatures\brutor_musroom\brutor_mushroom.dds"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

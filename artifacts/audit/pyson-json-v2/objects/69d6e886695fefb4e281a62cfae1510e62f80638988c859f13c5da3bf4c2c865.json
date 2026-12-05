@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "69d6e886695fefb4e281a62cfae1510e62f80638988c859f13c5da3bf4c2c865",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022manual_mode\u0022",
+          "text": "manual_mode"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022nav_params\u0022",
+                "text": "nav_params"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022move_acceleration\u0022",
+                      "text": "move_acceleration"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "4"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022max_speed\u0022",
+                      "text": "max_speed"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "6"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022auto_mode\u0022",
+          "text": "auto_mode"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022stage1\u0022",
+                "text": "stage1"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022wander_nav_params\u0022",
+                      "text": "wander_nav_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022move_acceleration\u0022",
+                            "text": "move_acceleration"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "4"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022max_speed\u0022",
+                            "text": "max_speed"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "4"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022battle_nav_params\u0022",
+                      "text": "battle_nav_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022move_acceleration\u0022",
+                            "text": "move_acceleration"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "5.5"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022max_speed\u0022",
+                            "text": "max_speed"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "5.5"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022body_params\u0022",
+                      "text": "body_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022active_regen\u0022",
+                            "text": "active_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "40"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022passive_regen\u0022",
+                            "text": "passive_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "20"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022stage2\u0022",
+                "text": "stage2"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022wander_nav_params\u0022",
+                      "text": "wander_nav_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022move_acceleration\u0022",
+                            "text": "move_acceleration"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "4"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022max_speed\u0022",
+                            "text": "max_speed"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "5"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022battle_nav_params\u0022",
+                      "text": "battle_nav_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022move_acceleration\u0022",
+                            "text": "move_acceleration"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "5.7"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022max_speed\u0022",
+                            "text": "max_speed"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "6.0"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022body_params\u0022",
+                      "text": "body_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022active_regen\u0022",
+                            "text": "active_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "70"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022passive_regen\u0022",
+                            "text": "passive_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "40"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022stage_flowers\u0022",
+                "text": "stage_flowers"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022body_params\u0022",
+                      "text": "body_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022active_regen\u0022",
+                            "text": "active_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "0"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022passive_regen\u0022",
+                            "text": "passive_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "0"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022stage4\u0022",
+                "text": "stage4"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022wander_nav_params\u0022",
+                      "text": "wander_nav_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022move_acceleration\u0022",
+                            "text": "move_acceleration"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "4"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022max_speed\u0022",
+                            "text": "max_speed"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "6"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022battle_nav_params\u0022",
+                      "text": "battle_nav_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022move_acceleration\u0022",
+                            "text": "move_acceleration"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "20"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022max_speed\u0022",
+                            "text": "max_speed"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "30"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022body_params\u0022",
+                      "text": "body_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022active_regen\u0022",
+                            "text": "active_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "0"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022passive_regen\u0022",
+                            "text": "passive_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "0"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022stage5\u0022",
+                "text": "stage5"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022wander_nav_params\u0022",
+                      "text": "wander_nav_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022move_acceleration\u0022",
+                            "text": "move_acceleration"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "4"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022max_speed\u0022",
+                            "text": "max_speed"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "6"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022battle_nav_params\u0022",
+                      "text": "battle_nav_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022move_acceleration\u0022",
+                            "text": "move_acceleration"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "20"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022max_speed\u0022",
+                            "text": "max_speed"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "30"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022body_params\u0022",
+                      "text": "body_params"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022active_regen\u0022",
+                            "text": "active_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "10"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022passive_regen\u0022",
+                            "text": "passive_regen"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "20"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022strike_params\u0022",
+          "text": "strike_params"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Fast\u0022",
+                "text": "Fast"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022apply_delay\u0022",
+                      "text": "apply_delay"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.35"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022duration\u0022",
+                      "text": "duration"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022damage\u0022",
+                      "text": "damage"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "70.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022radius\u0022",
+                      "text": "radius"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "4"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022height\u0022",
+                      "text": "height"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022displace\u0022",
+                      "text": "displace"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "2"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022penetration\u0022",
+                      "text": "penetration"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "200"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Attack1\u0022",
+                "text": "Attack1"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022apply_delay\u0022",
+                      "text": "apply_delay"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022duration\u0022",
+                      "text": "duration"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.7"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022damage\u0022",
+                      "text": "damage"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "100.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022radius\u0022",
+                      "text": "radius"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "4"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022height\u0022",
+                      "text": "height"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022displace\u0022",
+                      "text": "displace"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "2"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022penetration\u0022",
+                      "text": "penetration"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "200"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Attack2\u0022",
+                "text": "Attack2"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022apply_delay\u0022",
+                      "text": "apply_delay"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.7"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022duration\u0022",
+                      "text": "duration"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "3.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "4.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022damage\u0022",
+                      "text": "damage"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "150.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022radius\u0022",
+                      "text": "radius"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "20"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022height\u0022",
+                      "text": "height"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022displace\u0022",
+                      "text": "displace"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "2"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022penetration\u0022",
+                      "text": "penetration"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "300"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Attack3\u0022",
+                "text": "Attack3"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022apply_delay\u0022",
+                      "text": "apply_delay"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.6"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022duration\u0022",
+                      "text": "duration"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "3.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "4.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022damage\u0022",
+                      "text": "damage"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "180.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022radius\u0022",
+                      "text": "radius"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "30"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022height\u0022",
+                      "text": "height"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022displace\u0022",
+                      "text": "displace"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "2"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022penetration\u0022",
+                      "text": "penetration"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "350"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Throw\u0022",
+                "text": "Throw"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022apply_delay\u0022",
+                      "text": "apply_delay"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022duration\u0022",
+                      "text": "duration"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "2.5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "20.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022premodel\u0022",
+                      "text": "premodel"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022characters/creatures/brutor_musroom/brutor_grenade.model\u0022",
+                      "text": "characters/creatures/brutor_musroom/brutor_grenade.model"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022grenade_id\u0022",
+                      "text": "grenade_id"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "710005"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Fart\u0022",
+                "text": "Fart"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022apply_delay\u0022",
+                      "text": "apply_delay"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.7"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022duration\u0022",
+                      "text": "duration"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "3.5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "30.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022damage\u0022",
+                      "text": "damage"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "40.0"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022radius\u0022",
+                      "text": "radius"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "4"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022height\u0022",
+                      "text": "height"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022displace\u0022",
+                      "text": "displace"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "2"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022damage_type\u0022",
+                      "text": "damage_type"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022BIO\u0022",
+                      "text": "BIO"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022penetration\u0022",
+                      "text": "penetration"
+                    },
+                    "value": {
+                      "kind": "integer",
+                      "literal": "300"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022tremble\u0022",
+          "text": "tremble"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022low\u0022",
+                "text": "low"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022x\u0022",
+                      "text": "x"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.08"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022y\u0022",
+                      "text": "y"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.08"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022time\u0022",
+                      "text": "time"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022radius\u0022",
+                      "text": "radius"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "30.0"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022mid\u0022",
+                "text": "mid"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022x\u0022",
+                      "text": "x"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.09"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022y\u0022",
+                      "text": "y"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.09"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022time\u0022",
+                      "text": "time"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022radius\u0022",
+                      "text": "radius"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "40.0"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022high\u0022",
+                "text": "high"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022x\u0022",
+                      "text": "x"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.1"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022y\u0022",
+                      "text": "y"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.1"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022time\u0022",
+                      "text": "time"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.5"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022radius\u0022",
+                      "text": "radius"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "40.0"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "c6807f5c4cd858300529ec17155953a3293d0426db51111a85e8984647101f4f",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "0"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022name\u0022",
+                "text": "name"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022TriggerNames.TriggerObject.box_food\u0022",
+                "text": "TriggerNames.TriggerObject.box_food"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022anim\u0022",
+                "text": "anim"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022carry_mid_box\u0022",
+                "text": "carry_mid_box"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022normal\u0022",
+                "text": "normal"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/cardboard_box/cardboard_box_1.model\u0022",
+                "text": "models/entities/cardboard_box/cardboard_box_1.model"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022low_damaged\u0022",
+                "text": "low_damaged"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/cardboard_box/cardboard_box_2.model\u0022",
+                "text": "models/entities/cardboard_box/cardboard_box_2.model"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022damaged\u0022",
+                "text": "damaged"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/cardboard_box/cardboard_box_3.model\u0022",
+                "text": "models/entities/cardboard_box/cardboard_box_3.model"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022dead\u0022",
+                "text": "dead"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/cardboard_box/cardboard_box_4.model\u0022",
+                "text": "models/entities/cardboard_box/cardboard_box_4.model"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "1"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022name\u0022",
+                "text": "name"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022TriggerNames.TriggerObject.box_equipment\u0022",
+                "text": "TriggerNames.TriggerObject.box_equipment"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022anim\u0022",
+                "text": "anim"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022carry_mid_box\u0022",
+                "text": "carry_mid_box"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022normal\u0022",
+                "text": "normal"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/wood_box/wood_box_1.model\u0022",
+                "text": "models/entities/wood_box/wood_box_1.model"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022low_damaged\u0022",
+                "text": "low_damaged"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/wood_box/wood_box_2.model\u0022",
+                "text": "models/entities/wood_box/wood_box_2.model"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022damaged\u0022",
+                "text": "damaged"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/wood_box/wood_box_3.model\u0022",
+                "text": "models/entities/wood_box/wood_box_3.model"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022dead\u0022",
+                "text": "dead"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/wood_box/wood_box_4.model\u0022",
+                "text": "models/entities/wood_box/wood_box_4.model"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022name\u0022",
+                "text": "name"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022TriggerNames.event.dynamite_box\u0022",
+                "text": "TriggerNames.event.dynamite_box"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022anim\u0022",
+                "text": "anim"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022carry_big_box\u0022",
+                "text": "carry_big_box"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022normal\u0022",
+                "text": "normal"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/entities/dynamite_movable_box.model\u0022",
+                "text": "models/entities/dynamite_movable_box.model"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "3"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022name\u0022",
+                "text": "name"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022TriggerNames.event.ny_gift\u0022",
+                "text": "TriggerNames.event.ny_gift"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022anim\u0022",
+                "text": "anim"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022carry_big_box\u0022",
+                "text": "carry_big_box"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022normal\u0022",
+                "text": "normal"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022models/events/new_year/giftbox_movable.model\u0022",
+                "text": "models/events/new_year/giftbox_movable.model"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "-1"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022name\u0022",
+                "text": "name"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022DroppedItem.client.Box\u0022",
+                "text": "DroppedItem.client.Box"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022anim\u0022",
+                "text": "anim"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022carry_big_box\u0022",
+                "text": "carry_big_box"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

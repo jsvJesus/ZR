@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "2824c6593a60a21380bd485aa47af55d274afd82de3141ff9ef383df091b76bb",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "1"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022item\u0022",
+                "text": "item"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "402482"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022count\u0022",
+                "text": "count"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "5"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost\u0022",
+                "text": "cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "250"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022image\u0022",
+                "text": "image"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022soGUI/maps/Icons/clan_rewards/clan_reward_lvl1.dds\u0022",
+                "text": "soGUI/maps/Icons/clan_rewards/clan_reward_lvl1.dds"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022item\u0022",
+                "text": "item"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "402483"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022count\u0022",
+                "text": "count"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "4"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost\u0022",
+                "text": "cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022image\u0022",
+                "text": "image"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022soGUI/maps/Icons/clan_rewards/clan_reward_lvl2.dds\u0022",
+                "text": "soGUI/maps/Icons/clan_rewards/clan_reward_lvl2.dds"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "3"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022item\u0022",
+                "text": "item"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "402484"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022count\u0022",
+                "text": "count"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "3"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost\u0022",
+                "text": "cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "3000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022image\u0022",
+                "text": "image"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022soGUI/maps/Icons/clan_rewards/clan_reward_lvl3.dds\u0022",
+                "text": "soGUI/maps/Icons/clan_rewards/clan_reward_lvl3.dds"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "4"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022item\u0022",
+                "text": "item"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "402485"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022count\u0022",
+                "text": "count"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "2"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost\u0022",
+                "text": "cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "5000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022image\u0022",
+                "text": "image"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022soGUI/maps/Icons/clan_rewards/clan_reward_lvl4.dds\u0022",
+                "text": "soGUI/maps/Icons/clan_rewards/clan_reward_lvl4.dds"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "5"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022item\u0022",
+                "text": "item"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "402486"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022count\u0022",
+                "text": "count"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost\u0022",
+                "text": "cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "7000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022image\u0022",
+                "text": "image"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022soGUI/maps/Icons/clan_rewards/clan_reward_lvl5.dds\u0022",
+                "text": "soGUI/maps/Icons/clan_rewards/clan_reward_lvl5.dds"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

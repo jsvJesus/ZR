@@ -1,0 +1,4186 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "5d6d65c125303f64db3445d094a74c6e4d115087b0faef21b2e46c4071735b8b",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022SAND_PIT\u0022",
+          "text": "SAND_PIT"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-769.09612072035134"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1550.4661263925341"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1525.6950351495971"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "439.0390321167838"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-409.83063560962592"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1349.7878627644391"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1048.5506539416201"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "643.45583485524276"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_1.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_1.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022DPU_7\u0022",
+          "text": "DPU_7"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-298.29678519156141"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-249.20008500371364"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1721.1194579250932"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1227.2559041089421"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_2.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_2.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "29.299436823953783"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-415.53832661089791"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1312.6749331979327"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1037.1104610657849"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_3.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_3.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022FIRE_STATION\u0022",
+          "text": "FIRE_STATION"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "1860.8710571661359"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1234.8398575621968"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "4000.9168328978067"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "198.35998393093405"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_4.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_4.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "2212.9266121140181"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1045.1173005838032"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "3572.9643528704883"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "386.4156152702185"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_5.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_5.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022AGRICULTURAL_SUPPLY\u0022",
+          "text": "AGRICULTURAL_SUPPLY"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "1932.1190206489809"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "24.016059377607007"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "4200.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1074.3776774217345"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_6.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_6.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "2758.7207026842661"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-171.89028622922024"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "4200.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-869.9393633314495"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_7.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_7.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022SUBSTATION\u0022",
+          "text": "SUBSTATION"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1706.8829557084932"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-150.93688046442935"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "203.87218756447965"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1076.3653165086066"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_8.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_8.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1379.9954892211654"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-348.16820938762316"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-165.67605581125463"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-936.29471261361937"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_9.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_9.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022PSYCHOCLINIC\u0022",
+          "text": "PSYCHOCLINIC"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1427.3447915631066"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1102.4799698422521"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "211.79153519433657"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "308.60359841897616"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_00.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_00.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1198.4414519028473"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "792.1636148223447"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-14.690504323814139"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "218.84223112027348"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_1.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_1.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022ABANDONED_MINE\u0022",
+          "text": "ABANDONED_MINE"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-269.70736321164827"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1462.5877984190856"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "363.30946733382007"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_04.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_04.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "406.53555971256765"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1356.7539014722333"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1780.9124762634483"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "691.10740113646216"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_3.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_3.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022HILLVILLAGE\u0022",
+          "text": "HILLVILLAGE"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-273.26489826370403"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-163.20572037044917"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1996.4424649479442"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1262.4840514557145"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_02.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_02.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-119.16450766219464"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-453.78845756155306"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1239.0955304010809"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1111.6291343037976"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_5.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_5.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022FISH_FARMING\u0022",
+          "text": "FISH_FARMING"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1925.2718254217548"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-344.10097570236235"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-126.15577331154805"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1215.4596905958635"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1570.0743109553121"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-466.1714517166929"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-426.70350949366025"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1019.9356800108158"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_1.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_1.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022AUTOSTATION_NOVIKOVO\u0022",
+          "text": "AUTOSTATION_NOVIKOVO"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-293.18881824530536"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1345.0928283787221"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1433.9916413522642"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "508.57439261751642"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_2.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_2.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-163.75303495844923"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1225.7342878141176"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1083.5815653995583"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "621.61768670028596"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_3.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_3.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022TUNGUSKA\u0022",
+          "text": "TUNGUSKA"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-504.13973300456058"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "613.81610888408659"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-114.67789973410959"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_tunguska_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_tunguska_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-216.61020456595213"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "527.19928388357448"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-62.036692935985457"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_tunguska_1.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_tunguska_1.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022TREATMENT_PLANT\u0022",
+          "text": "TREATMENT_PLANT"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-26.524360720061395"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-816.4549716430804"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1797.9534472896307"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_18.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_18.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "516.66631097671689"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1109.7148019309343"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1666.5707037182656"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1666.6434184781735"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_19.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_19.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_out_radio_station\u0022",
+          "text": "uk_out_radio_station"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1913.2440142349901"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "25.396409640046159"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-159.29241850360768"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-824.08798390383663"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_6.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_6.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1770.747530355686"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "15.013463065306723"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-372.50799192891577"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-662.19032592195367"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_7.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_7.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022SAWMILL\u0022",
+          "text": "SAWMILL"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-916.94265821598628"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1950.1601020161843"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "888.63532625616926"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1075.6717051480086"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_8.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_8.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-692.07686685657632"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1850.9510982239726"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "593.09780877734511"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1228.5075641003336"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_9.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_9.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_out_abandoned_parking\u0022",
+          "text": "uk_out_abandoned_parking"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "308.12371537158106"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1317.9800797721978"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "498.56037452113014"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_10.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_10.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "775.9368036896235"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1194.9025630615774"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1980.1809351406955"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "611.65579720204551"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_11.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_11.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_out_boat_production\u0022",
+          "text": "uk_out_boat_production"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "408.61089539093427"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "447.74954170468527"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1986.39838372129"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-316.41399104465677"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_12.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_12.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "737.58144722480984"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "328.75932124339533"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1995.3839227499557"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-280.42714417552361"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_13.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_13.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_out_zadorozhye\u0022",
+          "text": "uk_out_zadorozhye"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-657.82993060316835"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "338.38407386767403"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1368.6944301168933"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-643.11440177887607"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_14.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_14.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-371.48022025068508"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "210.51310295625944"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1070.9598830095038"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-488.09816962586979"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_15.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_15.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_out_V5_2\u0022",
+          "text": "uk_out_V5_2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-2000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1466.5618015205569"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-88.769266479395355"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "540.90302932954273"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_16.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_16.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1827.9969751407652"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1238.9580150630227"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-771.0766187460988"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "727.06398665243933"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_17.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_17.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_air_A2_2\u0022",
+          "text": "uk_air_A2_2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "804.05466079887583"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "271.0361785957366"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "188.45876865768037"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_airport_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_airport_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-961.65687419844596"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "714.13374002238857"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-56.958480084762869"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "275.96476857861421"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_outlands_airport_1.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_outlands_airport_1.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_ves_bunker\u0022",
+          "text": "uk_ves_bunker"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1403.597133322467"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1144.0433516216931"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "395.51891878773904"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-2015.4020665151941"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_4.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_4.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1148.7800376626378"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1413.8327531660202"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "131.79522075422892"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-2034.0486698600832"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_5.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_5.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_ves_rest_base\u0022",
+          "text": "uk_ves_rest_base"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-727.6053496949753"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1026.1813468113874"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1470.6240785062714"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-2090.8410542003921"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_6.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_6.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-359.441963578696"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1163.3589931758336"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1037.572542101917"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1839.9694669302371"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_7.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_7.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_ves_railway_station\u0022",
+          "text": "uk_ves_railway_station"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "169.64704085999529"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-117.18664746601075"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1003.6742091811543"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_8.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_8.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "496.49738154249826"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-183.31356829364404"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1799.3064309435895"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-814.29788845812232"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_9.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_9.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_ves_anomaly_way\u0022",
+          "text": "uk_ves_anomaly_way"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "88.242674304191496"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "968.66840778822689"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2000.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "42.75459330546073"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_10.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_10.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "387.95310697134528"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "813.11475079055526"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1748.7041254688124"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "154.06762741168814"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_11.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_11.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_ves_traffic_police_post\u0022",
+          "text": "uk_ves_traffic_police_post"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1797.7703440835407"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "587.07262804035008"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "119.17257982790579"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-341.352706581338"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_12.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_12.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1581.8316692557539"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "531.74401099804072"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-217.38960744163865"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-129.09078069562952"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_13.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_13.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_ves_snt\u0022",
+          "text": "uk_ves_snt"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1772.585755756445"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1090.8039066007641"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "94.597284856916303"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "186.47857815322732"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_14.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_14.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-1491.5715592172719"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "990.15182681680426"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-304.94299910182599"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "415.43674049129868"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_vesuvius_2_15.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_vesuvius_2_15.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_bf_Hunting_bath\u0022",
+          "text": "uk_bf_Hunting_bath"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "493.6727763164954"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1570.7150293434534"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2513.0890194331496"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "592.65921023822511"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_10.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_10.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "923.03654406580154"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1301.8160602576345"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2068.9075572846377"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "746.84090776216544"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_11.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_11.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_bf_country_cooperative\u0022",
+          "text": "uk_bf_country_cooperative"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "864.15204872266986"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "773.65437629665075"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2802.8241844278791"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-165.29501164055318"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_12.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_12.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "1283.4068512474014"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "584.79235086158542"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2383.4616264825891"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "52.007191983369694"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_13.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_13.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_bf_fishing_hut\u0022",
+          "text": "uk_bf_fishing_hut"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-3173.5550124109632"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1116.5793066965052"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1312.3983691997237"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "215.17271061155066"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_14.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_14.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-2868.9004808802147"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "1019.790713925438"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1668.8205973945123"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "438.56079085399051"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_15.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_15.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_bf_outskirts_red\u0022",
+          "text": "uk_bf_outskirts_red"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "2122.6850065391882"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-460.13004796018231"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "3764.9454927114775"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1255.5195581672137"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_16.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_16.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "2570.8110409147257"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-664.22965933900355"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "3502.673650819992"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1115.5549770845237"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_17.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_17.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_bf_red\u0022",
+          "text": "uk_bf_red"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "796.70146304491936"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-740.22800106541069"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2453.9528720497901"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1542.877998845805"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_018.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_018.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "1173.6678423413241"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-817.56658838593239"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "2094.6029738603638"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-1263.599419306398"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_black_forest_19.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_black_forest_19.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_nz_V4_1\u0022",
+          "text": "uk_nz_V4_1"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-513.1428115007925"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "244.46327076930152"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "483.34954524812952"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-238.16390514827992"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_novaya_south_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_novaya_south_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-513.1428115007925"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "244.46327076930152"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "483.34954524812952"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-238.16390514827992"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_novaya_south_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_novaya_south_0.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_nz_B4_2\u0022",
+          "text": "uk_nz_B4_2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-513.1428115007925"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "244.46327076930152"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "483.34954524812952"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-238.16390514827992"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_novaya_south_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_novaya_south_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-513.1428115007925"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "244.46327076930152"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "483.34954524812952"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-238.16390514827992"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_novaya_south_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_novaya_south_0.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_nz_V3_2\u0022",
+          "text": "uk_nz_V3_2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-513.1428115007925"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "244.46327076930152"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "483.34954524812952"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-238.16390514827992"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_novaya_south_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_novaya_south_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-513.1428115007925"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "244.46327076930152"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "483.34954524812952"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-238.16390514827992"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_novaya_south_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_novaya_south_0.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uk_nz_V4_3\u0022",
+          "text": "uk_nz_V4_3"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-513.1428115007925"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "244.46327076930152"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "483.34954524812952"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-238.16390514827992"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_novaya_south_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_novaya_south_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-513.1428115007925"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "244.46327076930152"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "483.34954524812952"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-238.16390514827992"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_novaya_south_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_novaya_south_0.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022test_base_simple\u0022",
+          "text": "test_base_simple"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-200.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-7.4035093325464061"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-31.469801946635698"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-88.322662755348546"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_testers_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_testers_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-200.0"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-7.4035093325464061"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-31.469801946635698"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-88.322662755348546"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_testers_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_testers_0.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022CITY_N\u0022",
+          "text": "CITY_N"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022attack\u0022",
+                "text": "attack"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-676.91148840196672"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "886.93020324242912"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "287.71414096298372"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "412.17715054557266"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_event_new_year_main_2024_0.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_event_new_year_main_2024_0.dds"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022defence\u0022",
+                "text": "defence"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022coords\u0022",
+                      "text": "coords"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-736.82692241515429"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "980.66104090691738"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "124.44593089087175"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "556.77440150551888"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022picture\u0022",
+                      "text": "picture"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022soGUI/b2cspawner/out_event_new_year_main_2024_1.dds\u0022",
+                      "text": "soGUI/b2cspawner/out_event_new_year_main_2024_1.dds"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

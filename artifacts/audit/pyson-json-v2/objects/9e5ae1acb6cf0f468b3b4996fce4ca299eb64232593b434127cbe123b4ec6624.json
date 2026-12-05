@@ -1,0 +1,4393 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "9e5ae1acb6cf0f468b3b4996fce4ca299eb64232593b434127cbe123b4ec6624",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022spawner_0\u0022",
+          "text": "spawner_0"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "0"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022id_1\u0022",
+                    "text": "id_1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "60"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022id_1\u0022",
+                    "text": "id_1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "40"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022vamp_1\u0022",
+          "text": "vamp_1"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022vamp_2\u0022",
+          "text": "vamp_2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "75"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022spider_SV\u0022",
+          "text": "spider_SV"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "0"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_cave_quest\u0022",
+                    "text": "2_cave_quest"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022SV\u0022",
+                    "text": "SV"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022AN_out_forest\u0022",
+          "text": "AN_out_forest"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_forest\u0022",
+                    "text": "out_forest"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "15"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223\u0022",
+                    "text": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_forest\u0022",
+                    "text": "out_forest"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "25"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_forest\u0022",
+                    "text": "out_forest"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "25"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223\u0022",
+                    "text": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_forest\u0022",
+                    "text": "out_forest"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "0"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223\u0022",
+                    "text": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_forest\u0022",
+                    "text": "out_forest"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Q_lab_Silvan\u0022",
+                    "text": "Q_lab_Silvan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_forest\u0022",
+                    "text": "out_forest"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022AN_out_planes\u0022",
+          "text": "AN_out_planes"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_planes\u0022",
+                    "text": "out_planes"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223\u0022",
+                    "text": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_planes\u0022",
+                    "text": "out_planes"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_planes\u0022",
+                    "text": "out_planes"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "25"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "8"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_planes\u0022",
+                    "text": "out_planes"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "0"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223_web\u0022",
+                    "text": "3_web"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_planes\u0022",
+                    "text": "out_planes"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "25"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022AN_out_swamp\u0022",
+          "text": "AN_out_swamp"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_swamp\u0022",
+                    "text": "out_swamp"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "25"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_red_soldier\u0022",
+                    "text": "2_red_soldier"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_swamp\u0022",
+                    "text": "out_swamp"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "12"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_swamp\u0022",
+                    "text": "out_swamp"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_swamp\u0022",
+                    "text": "out_swamp"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "0"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223\u0022",
+                    "text": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_swamp\u0022",
+                    "text": "out_swamp"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022q_lab_verlioka\u0022",
+                    "text": "q_lab_verlioka"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_swamp\u0022",
+                    "text": "out_swamp"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022AN_out_indastry\u0022",
+          "text": "AN_out_indastry"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_burn\u0022",
+                    "text": "2_burn"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_ind\u0022",
+                    "text": "out_ind"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "25"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223_burn\u0022",
+                    "text": "3_burn"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_ind\u0022",
+                    "text": "out_ind"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223_doberman\u0022",
+                    "text": "3_doberman"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_ind\u0022",
+                    "text": "out_ind"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_goblin\u0022",
+                    "text": "2_goblin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_ind\u0022",
+                    "text": "out_ind"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_ind\u0022",
+                    "text": "out_ind"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Q_lab_Bogie\u0022",
+                    "text": "Q_lab_Bogie"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022out_ind\u0022",
+                    "text": "out_ind"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022vedun_laba_2\u0022",
+          "text": "vedun_laba_2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "80"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022maxim_10\u0022",
+          "text": "maxim_10"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_wild\u0022",
+                    "text": "2_wild"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "90"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223_maks\u0022",
+                    "text": "3_maks"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022maxim_100\u0022",
+          "text": "maxim_100"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223_maks\u0022",
+                    "text": "3_maks"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022graver_10\u0022",
+          "text": "graver_10"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "90"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223_under\u0022",
+                    "text": "3_under"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022graver_100\u0022",
+          "text": "graver_100"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223_under\u0022",
+                    "text": "3_under"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022medbrat_10\u0022",
+          "text": "medbrat_10"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "6"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "95"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "6"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_med\u0022",
+                    "text": "2_med"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022medbrat_100\u0022",
+          "text": "medbrat_100"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "6"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_med\u0022",
+                    "text": "2_med"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022kuzma_10\u0022",
+          "text": "kuzma_10"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_goblin\u0022",
+                    "text": "2_goblin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "90"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_kuzma\u0022",
+                    "text": "2_kuzma"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022kuzma_100\u0022",
+          "text": "kuzma_100"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_kuzma\u0022",
+                    "text": "2_kuzma"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022trehgorb_100\u0022",
+          "text": "trehgorb_100"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "8"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221_hump\u0022",
+                    "text": "1_hump"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022out_swamp_100\u0022",
+          "text": "out_swamp_100"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_deadhead\u0022",
+                    "text": "2_deadhead"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022out_swamp_verka\u0022",
+          "text": "out_swamp_verka"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "90"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_deadhead\u0022",
+                    "text": "2_deadhead"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022swamp_boss\u0022",
+                    "text": "swamp_boss"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022out_lab_spawn_1\u0022",
+          "text": "out_lab_spawn_1"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "8"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Q_lab_Brutor\u0022",
+                    "text": "Q_lab_Brutor"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "15"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Q_lab_Silvan\u0022",
+                    "text": "Q_lab_Silvan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "15"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Q_lab_Bogie\u0022",
+                    "text": "Q_lab_Bogie"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "15"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "6"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022q_lab_blyak\u0022",
+                    "text": "q_lab_blyak"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Q_lab_Forsaken\u0022",
+                    "text": "Q_lab_Forsaken"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "15"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022q_lab_verlioka\u0022",
+                    "text": "q_lab_verlioka"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "15"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022dog_lab\u0022",
+                    "text": "dog_lab"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "15"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022red_verka\u0022",
+          "text": "red_verka"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_red_soldier\u0022",
+                    "text": "2_red_soldier"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022out_field_buyan\u0022",
+          "text": "out_field_buyan"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_red_soldier\u0022",
+                    "text": "2_red_soldier"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022field_buyan\u0022",
+                    "text": "field_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "40"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "12"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022field_buyan\u0022",
+                    "text": "field_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "6"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022field_buyan\u0022",
+                    "text": "field_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022out_swamp_buyan\u0022",
+          "text": "out_swamp_buyan"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "8"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022swamp_buyan\u0022",
+                    "text": "swamp_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "40"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "20"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222\u0022",
+                    "text": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022swamp_buyan\u0022",
+                    "text": "swamp_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_wolf\u0022",
+                    "text": "2_wolf"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022swamp_buyan\u0022",
+                    "text": "swamp_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022out_forest_buyan\u0022",
+          "text": "out_forest_buyan"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "7"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022forest_buyan\u0022",
+                    "text": "forest_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "40"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_goblin\u0022",
+                    "text": "2_goblin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022forest_buyan\u0022",
+                    "text": "forest_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_burn\u0022",
+                    "text": "2_burn"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022forest_buyan\u0022",
+                    "text": "forest_buyan"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Vod_Studen\u0022",
+          "text": "Vod_Studen"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "12"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00225\u0022",
+                    "text": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Vod_Studen\u0022",
+                    "text": "Vod_Studen"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "35"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Out_Gor\u0022",
+          "text": "Out_Gor"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00223_wild\u0022",
+                    "text": "3_wild"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Out_Gor\u0022",
+                    "text": "Out_Gor"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Aero_Karl_Zombie\u0022",
+          "text": "Aero_Karl_Zombie"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_wild\u0022",
+                    "text": "2_wild"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Out_Gor\u0022",
+                    "text": "Out_Gor"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "80"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Medved_Shatun\u0022",
+          "text": "Medved_Shatun"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022ny\u0022",
+                    "text": "ny"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Medved_Shatun\u0022",
+                    "text": "Medved_Shatun"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Silvan_Drunk\u0022",
+          "text": "Silvan_Drunk"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022drunk\u0022",
+                    "text": "drunk"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Silvan_Drunk\u0022",
+                    "text": "Silvan_Drunk"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Vedun_Phantom\u0022",
+          "text": "Vedun_Phantom"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022phantom\u0022",
+                    "text": "phantom"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Vedun_Phantom\u0022",
+                    "text": "Vedun_Phantom"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Mirulo_goblin\u0022",
+          "text": "Mirulo_goblin"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221_goblin\u0022",
+                    "text": "1_goblin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Mikulo_goblin\u0022",
+                    "text": "Mikulo_goblin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Gaz_Outcast\u0022",
+          "text": "Gaz_Outcast"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221_lub\u0022",
+                    "text": "1_lub"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Gazovy_Zombie\u0022",
+                    "text": "Gazovy_Zombie"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Gaz_Dog\u0022",
+          "text": "Gaz_Dog"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221_dvor\u0022",
+                    "text": "1_dvor"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Gazovy_Dogy\u0022",
+                    "text": "Gazovy_Dogy"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Silvan_Smolin\u0022",
+          "text": "Silvan_Smolin"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Rat_King\u0022",
+          "text": "Rat_King"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "4"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00225\u0022",
+                    "text": "5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Lub_Dom\u0022",
+          "text": "Lub_Dom"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00222_goblin\u0022",
+                    "text": "2_goblin"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022Lub_Silvan\u0022",
+          "text": "Lub_Silvan"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobsType\u0022",
+                    "text": "mobsType"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mobs_subtype\u0022",
+                    "text": "mobs_subtype"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u00221\u0022",
+                    "text": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022mob_uniq_id\u0022",
+                    "text": "mob_uniq_id"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022\u0022",
+                    "text": ""
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022spawn_chance\u0022",
+                    "text": "spawn_chance"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "100"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

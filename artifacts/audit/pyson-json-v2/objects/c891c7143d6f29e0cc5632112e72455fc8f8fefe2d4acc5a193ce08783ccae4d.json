@@ -1,0 +1,1011 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "c891c7143d6f29e0cc5632112e72455fc8f8fefe2d4acc5a193ce08783ccae4d",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "u\u0022frames\u0022",
+          "text": "frames"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide1\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/cutscenes/1_start_game/environment/1_street\u0022",
+                          "text": "event:/cutscenes/1_start_game/environment/1_street"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022font\u0022",
+                    "text": "font"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "26"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "33"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_1.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_1.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide2\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/cutscenes/1_start_game/environment/2_bar\u0022",
+                          "text": "event:/cutscenes/1_start_game/environment/2_bar"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022font\u0022",
+                    "text": "font"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "26"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "245"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_2.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_2.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide3\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022font\u0022",
+                    "text": "font"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "26"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "35"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_3.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_3.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide4\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide4"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/cutscenes/1_start_game/environment/empty\u0022",
+                          "text": "event:/cutscenes/1_start_game/environment/empty"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "246"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_4.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_4.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide5\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide5"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "247"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_6.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_6.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide6\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide6"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "242"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_5.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_5.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide7\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide7"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "39"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_7.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_7.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide8\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide8"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "40"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_8.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_8.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide9\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide9"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/cutscenes/1_start_game/environment/3_street_soft\u0022",
+                          "text": "event:/cutscenes/1_start_game/environment/3_street_soft"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "41"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_9.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_9.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide10\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide10"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "42"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_10.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_10.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide11\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide11"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/cutscenes/1_start_game/environment/empty\u0022",
+                          "text": "event:/cutscenes/1_start_game/environment/empty"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "43"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_11.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_11.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide12\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide12"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/cutscenes/1_start_game/environment/4_train_station\u0022",
+                          "text": "event:/cutscenes/1_start_game/environment/4_train_station"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "44"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_12.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_12.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide13\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide13"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/cutscenes/1_start_game/environment/5_el_train\u0022",
+                          "text": "event:/cutscenes/1_start_game/environment/5_el_train"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "45"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_13.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_13.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/cutscenes/1_start_game/voice_over/slide14\u0022",
+                    "text": "event:/cutscenes/1_start_game/voice_over/slide14"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/cutscenes/1_start_game/environment/6_boat\u0022",
+                          "text": "event:/cutscenes/1_start_game/environment/6_boat"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "234"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\art_scenes\\Scene_Start_14.dds\u0022",
+                    "text": "textures\u0007rt_scenes\\Scene_Start_14.dds"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022substrate\u0022",
+                    "text": "substrate"
+                  },
+                  "value": {
+                    "kind": "boolean",
+                    "literal": "True"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "u\u0022settings\u0022",
+          "text": "settings"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022ambient\u0022",
+                "text": "ambient"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "u\u0022event:/music/spaces/house_charon\u0022",
+                "text": "event:/music/spaces/house_charon"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022color\u0022",
+                "text": "color"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "u\u0022#aa007f\u0022",
+                "text": "#aa007f"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022font\u0022",
+                "text": "font"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "26"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022time\u0022",
+                "text": "time"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "3"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

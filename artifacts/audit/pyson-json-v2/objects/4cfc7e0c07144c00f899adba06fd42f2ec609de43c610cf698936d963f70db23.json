@@ -1,0 +1,4915 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "4cfc7e0c07144c00f899adba06fd42f2ec609de43c610cf698936d963f70db23",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022IdleSoundRadius\u0022",
+          "text": "IdleSoundRadius"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "65.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022actions\u0022",
+          "text": "actions"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Angry\u0022",
+                "text": "Angry"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/angry\u0022",
+                          "text": "mob/dog/angry"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022AttackPaws\u0022",
+                "text": "AttackPaws"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_AttackPaws\u0022",
+                                "text": "Dog_AttackPaws"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/attack\u0022",
+                          "text": "mob/dog/attack"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022AttackSpecial\u0022",
+                "text": "AttackSpecial"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_AttackSpecial\u0022",
+                                "text": "Dog_AttackSpecial"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/attack\u0022",
+                          "text": "mob/dog/attack"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022AttackTooth\u0022",
+                "text": "AttackTooth"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_AttackTooth\u0022",
+                                "text": "Dog_AttackTooth"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/attack\u0022",
+                          "text": "mob/dog/attack"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Bark\u0022",
+                "text": "Bark"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_Bark\u0022",
+                                "text": "Dog_Bark"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/idle_barking\u0022",
+                          "text": "mob/dog/idle_barking"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Dead\u0022",
+                "text": "Dead"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_Dead\u0022",
+                                "text": "Dog_Dead"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Die\u0022",
+                "text": "Die"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_Die\u0022",
+                                "text": "Dog_Die"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/death\u0022",
+                          "text": "mob/dog/death"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Eat\u0022",
+                "text": "Eat"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_Eat\u0022",
+                                "text": "Dog_Eat"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/idle\u0022",
+                          "text": "mob/dog/idle"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Howl\u0022",
+                "text": "Howl"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_Howl\u0022",
+                                "text": "Dog_Howl"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/howl\u0022",
+                          "text": "mob/dog/howl"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Idle\u0022",
+                "text": "Idle"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/idle\u0022",
+                          "text": "mob/dog/idle"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022IdleLookAround\u0022",
+                "text": "IdleLookAround"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_IdleLookAround\u0022",
+                                "text": "Dog_IdleLookAround"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022IdleSit_end\u0022",
+                "text": "IdleSit_end"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_IdleSit_end\u0022",
+                                "text": "Dog_IdleSit_end"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022IdleSit_loop\u0022",
+                "text": "IdleSit_loop"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_IdleSit_loop\u0022",
+                                "text": "Dog_IdleSit_loop"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022IdleSit_start\u0022",
+                "text": "IdleSit_start"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_IdleSit_start\u0022",
+                                "text": "Dog_IdleSit_start"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Pain\u0022",
+                "text": "Pain"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_Pain\u0022",
+                                "text": "Dog_Pain"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/pain\u0022",
+                          "text": "mob/dog/pain"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022Snuff\u0022",
+                "text": "Snuff"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_Snuff\u0022",
+                                "text": "Dog_Snuff"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022sounds\u0022",
+                      "text": "sounds"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022mob/dog/sniff\u0022",
+                          "text": "mob/dog/sniff"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022WalkForwardSnuff\u0022",
+                "text": "WalkForwardSnuff"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022model_actions\u0022",
+                      "text": "model_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Dog_WalkForwardSnuff\u0022",
+                                "text": "Dog_WalkForwardSnuff"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022random\u0022",
+                            "text": "random"
+                          },
+                          "value": {
+                            "kind": "boolean",
+                            "literal": "True"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022test_static\u0022",
+                "text": "test_static"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022agro_range\u0022",
+          "text": "agro_range"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "15.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022alltypes\u0022",
+          "text": "alltypes"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "string",
+              "literal": "\u00221_dvor\u0022",
+              "text": "1_dvor"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00222_doberman\u0022",
+              "text": "2_doberman"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00222_dvor\u0022",
+              "text": "2_dvor"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00222_retriver\u0022",
+              "text": "2_retriver"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00222_shepherd\u0022",
+              "text": "2_shepherd"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00222_wolf\u0022",
+              "text": "2_wolf"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00223_doberman\u0022",
+              "text": "3_doberman"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00223_retriver\u0022",
+              "text": "3_retriver"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00223_shepherd\u0022",
+              "text": "3_shepherd"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00223_wolf\u0022",
+              "text": "3_wolf"
+            },
+            {
+              "kind": "string",
+              "literal": "\u00223_wolf_polar\u0022",
+              "text": "3_wolf_polar"
+            },
+            {
+              "kind": "string",
+              "literal": "\u0022alfa\u0022",
+              "text": "alfa"
+            },
+            {
+              "kind": "string",
+              "literal": "\u0022big_event\u0022",
+              "text": "big_event"
+            },
+            {
+              "kind": "string",
+              "literal": "\u0022dog_event\u0022",
+              "text": "dog_event"
+            },
+            {
+              "kind": "string",
+              "literal": "\u0022dog_lab\u0022",
+              "text": "dog_lab"
+            },
+            {
+              "kind": "string",
+              "literal": "\u0022so_origins_big\u0022",
+              "text": "so_origins_big"
+            },
+            {
+              "kind": "string",
+              "literal": "\u0022test_static\u0022",
+              "text": "test_static"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022assist\u0022",
+          "text": "assist"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022friends\u0022",
+                "text": "friends"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "string",
+                    "literal": "\u0022dogs\u0022",
+                    "text": "dogs"
+                  },
+                  {
+                    "kind": "string",
+                    "literal": "\u0022monkeys\u0022",
+                    "text": "monkeys"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "16.00000000000000000000"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022bleed_effect_sfx\u0022",
+          "text": "bleed_effect_sfx"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022sfx/hits/mobs_bleeding/bleed_red_decal_dog.xml\u0022",
+          "text": "sfx/hits/mobs_bleeding/bleed_red_decal_dog.xml"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022bleed_sfx\u0022",
+          "text": "bleed_sfx"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022default\u0022",
+                "text": "default"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Flesh\u0022",
+                "text": "Flesh"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022buchering_time\u0022",
+          "text": "buchering_time"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "16.50000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022butch_dye\u0022",
+          "text": "butch_dye"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "string",
+              "literal": "\u0022puppy_skinned\u0022",
+              "text": "puppy_skinned"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022clan\u0022",
+          "text": "clan"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022dogs\u0022",
+          "text": "dogs"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022coefLevel\u0022",
+          "text": "coefLevel"
+        },
+        "value": {
+          "kind": "integer",
+          "literal": "34"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022collide_distance\u0022",
+          "text": "collide_distance"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "4.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022common_conditions\u0022",
+          "text": "common_conditions"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022criteria\u0022",
+                    "text": "criteria"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022is_dead == 1\u0022",
+                    "text": "is_dead == 1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022to_state\u0022",
+                    "text": "to_state"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022dead\u0022",
+                    "text": "dead"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022cue_fall_node\u0022",
+          "text": "cue_fall_node"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022fall\u0022",
+                "text": "fall"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022\u0022",
+                "text": ""
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022cue_footstep_node\u0022",
+          "text": "cue_footstep_node"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022footprint_sound\u0022",
+                "text": "footprint_sound"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022\u0022",
+                "text": ""
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022cues_sounds\u0022",
+          "text": "cues_sounds"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hit\u0022",
+                "text": "hit"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022mob/dog/hit\u0022",
+                "text": "mob/dog/hit"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022death_bleed\u0022",
+          "text": "death_bleed"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022dispersion\u0022",
+                    "text": "dispersion"
+                  },
+                  "value": {
+                    "kind": "float",
+                    "literal": "0.80000000000000004441"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022frequency\u0022",
+                    "text": "frequency"
+                  },
+                  "value": {
+                    "kind": "float",
+                    "literal": "0.50000000000000000000"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022sfx\u0022",
+                    "text": "sfx"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022sfx/hits/bleed_red_decal.xml\u0022",
+                    "text": "sfx/hits/bleed_red_decal.xml"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022time\u0022",
+                    "text": "time"
+                  },
+                  "value": {
+                    "kind": "float",
+                    "literal": "5.00000000000000000000"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022decompose_time\u0022",
+          "text": "decompose_time"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "119.00000000000000000000"
+            },
+            {
+              "kind": "float",
+              "literal": "120.00000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022default_state\u0022",
+          "text": "default_state"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022walk_around\u0022",
+          "text": "walk_around"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022depth_idle\u0022",
+          "text": "depth_idle"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "1.50000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022distance_use_target_filter\u0022",
+          "text": "distance_use_target_filter"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "2.50000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022effect_hips\u0022",
+          "text": "effect_hips"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022Bip01 Spine2\u0022",
+          "text": "Bip01 Spine2"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022events\u0022",
+          "text": "events"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022onTakeDamage\u0022",
+                "text": "onTakeDamage"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "string",
+                    "literal": "\u0022Pain\u0022",
+                    "text": "Pain"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022experience\u0022",
+          "text": "experience"
+        },
+        "value": {
+          "kind": "integer",
+          "literal": "45"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022fall_sound\u0022",
+          "text": "fall_sound"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022mob/dog/fall\u0022",
+          "text": "mob/dog/fall"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022fly_corps_sfx\u0022",
+          "text": "fly_corps_sfx"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022sfx/Mob/fly_corps.xml\u0022",
+          "text": "sfx/Mob/fly_corps.xml"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022fly_corps_time\u0022",
+          "text": "fly_corps_time"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "25.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022footsteps_sound\u0022",
+          "text": "footsteps_sound"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022mob/dog/footsteps\u0022",
+          "text": "mob/dog/footsteps"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022health\u0022",
+          "text": "health"
+        },
+        "value": {
+          "kind": "integer",
+          "literal": "2000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022height\u0022",
+          "text": "height"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "1.83000000000000007105"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022height_idle\u0022",
+          "text": "height_idle"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "0.80000000000000004441"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022hips_offset\u0022",
+          "text": "hips_offset"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "0.00000000000000000000"
+            },
+            {
+              "kind": "float",
+              "literal": "0.10000000000000000555"
+            },
+            {
+              "kind": "float",
+              "literal": "0.00000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022hitbox_path\u0022",
+          "text": "hitbox_path"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022dog/puppy/hitbox_general.xml\u0022",
+          "text": "dog/puppy/hitbox_general.xml"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022interaction_distance\u0022",
+          "text": "interaction_distance"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "1.39999999999999991118"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022karma\u0022",
+          "text": "karma"
+        },
+        "value": {
+          "kind": "integer",
+          "literal": "99"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022loot\u0022",
+          "text": "loot"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022Dog_1\u0022",
+          "text": "Dog_1"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022looting_time\u0022",
+          "text": "looting_time"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "10.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022looting_types\u0022",
+          "text": "looting_types"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "string",
+              "literal": "\u0022Butchering\u0022",
+              "text": "Butchering"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022lose_agro_range\u0022",
+          "text": "lose_agro_range"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "30.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022melee_distance\u0022",
+          "text": "melee_distance"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "1.50000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022melee_height\u0022",
+          "text": "melee_height"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "1.19999999999999995559"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022model\u0022",
+          "text": "model"
+        },
+        "value": {
+          "kind": "string",
+          "literal": "\u0022dog/puppy/dog_puppy.model\u0022",
+          "text": "dog/puppy/dog_puppy.model"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022model_scale\u0022",
+          "text": "model_scale"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "1.30000000000000004441"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022multiplier\u0022",
+          "text": "multiplier"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022HEAD\u0022",
+                "text": "HEAD"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "2.00000000000000000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022LEG_LOWER\u0022",
+                "text": "LEG_LOWER"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "0.50000000000000000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022TORSO\u0022",
+                "text": "TORSO"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "1.00000000000000000000"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022navmesh_girth\u0022",
+          "text": "navmesh_girth"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "0.50000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022pitch_param\u0022",
+          "text": "pitch_param"
+        },
+        "value": {
+          "kind": "tuple",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "-60.00000000000000000000"
+            },
+            {
+              "kind": "float",
+              "literal": "60.00000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022promenade_time\u0022",
+          "text": "promenade_time"
+        },
+        "value": {
+          "kind": "tuple",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "10.00000000000000000000"
+            },
+            {
+              "kind": "float",
+              "literal": "60.00000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022radius_model\u0022",
+          "text": "radius_model"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "0.40000000000000002220"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022random_spots\u0022",
+          "text": "random_spots"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022horizontal_shift\u0022",
+                "text": "horizontal_shift"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-1"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "1"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022rotation\u0022",
+                "text": "rotation"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-90"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "90"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022scale\u0022",
+                "text": "scale"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "float",
+                    "literal": "2.50000000000000000000"
+                  },
+                  {
+                    "kind": "float",
+                    "literal": "3.50000000000000000000"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022vertical_shift\u0022",
+                "text": "vertical_shift"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-1"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022return_distance\u0022",
+          "text": "return_distance"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "100.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022return_move_speed\u0022",
+          "text": "return_move_speed"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "5.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022roll_param\u0022",
+          "text": "roll_param"
+        },
+        "value": {
+          "kind": "tuple",
+          "items": [
+            {
+              "kind": "float",
+              "literal": "-20.00000000000000000000"
+            },
+            {
+              "kind": "float",
+              "literal": "20.00000000000000000000"
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022self_effects\u0022",
+          "text": "self_effects"
+        },
+        "value": {
+          "kind": "integer",
+          "literal": "10512"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022skills\u0022",
+          "text": "skills"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022DOG_MELEE\u0022",
+                "text": "DOG_MELEE"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022actions\u0022",
+                      "text": "actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022AttackTooth\u0022",
+                          "text": "AttackTooth"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022aoe_radius\u0022",
+                      "text": "aoe_radius"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.50000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022global_cooldown\u0022",
+                      "text": "global_cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.94999999999999995559"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022ignore_tracking\u0022",
+                      "text": "ignore_tracking"
+                    },
+                    "value": {
+                      "kind": "boolean",
+                      "literal": "True"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022stop_movement\u0022",
+                      "text": "stop_movement"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.84999999999999997780"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022type\u0022",
+                      "text": "type"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022MELEE\u0022",
+                      "text": "MELEE"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022waves_damage\u0022",
+                      "text": "waves_damage"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022body_zones\u0022",
+                                "text": "body_zones"
+                              },
+                              "value": {
+                                "kind": "list",
+                                "items": [
+                                  {
+                                    "kind": "string",
+                                    "literal": "\u0022LEG_UPPER\u0022",
+                                    "text": "LEG_UPPER"
+                                  },
+                                  {
+                                    "kind": "string",
+                                    "literal": "\u0022TORSO\u0022",
+                                    "text": "TORSO"
+                                  },
+                                  {
+                                    "kind": "string",
+                                    "literal": "\u0022LEG_LOWER\u0022",
+                                    "text": "LEG_LOWER"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022delay\u0022",
+                                "text": "delay"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "0.29999999999999998890"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022effect_chance\u0022",
+                                "text": "effect_chance"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "0.08000000000000000167"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022effect_id\u0022",
+                                "text": "effect_id"
+                              },
+                              "value": {
+                                "kind": "integer",
+                                "literal": "402"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022effect_stack\u0022",
+                                "text": "effect_stack"
+                              },
+                              "value": {
+                                "kind": "integer",
+                                "literal": "1"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022penetration\u0022",
+                                "text": "penetration"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "200.00000000000000000000"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022type\u0022",
+                                "text": "type"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022MELEE\u0022",
+                                "text": "MELEE"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022value_damage\u0022",
+                                "text": "value_damage"
+                              },
+                              "value": {
+                                "kind": "tuple",
+                                "items": [
+                                  {
+                                    "kind": "float",
+                                    "literal": "18.00000000000000000000"
+                                  },
+                                  {
+                                    "kind": "float",
+                                    "literal": "26.00000000000000000000"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022DOG_MELEE_PAWS\u0022",
+                "text": "DOG_MELEE_PAWS"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022actions\u0022",
+                      "text": "actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022AttackPaws\u0022",
+                          "text": "AttackPaws"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022aoe_radius\u0022",
+                      "text": "aoe_radius"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "5.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022global_cooldown\u0022",
+                      "text": "global_cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.30000000000000004441"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022ignore_tracking\u0022",
+                      "text": "ignore_tracking"
+                    },
+                    "value": {
+                      "kind": "boolean",
+                      "literal": "True"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022stop_movement\u0022",
+                      "text": "stop_movement"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022type\u0022",
+                      "text": "type"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022MELEE\u0022",
+                      "text": "MELEE"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022waves_damage\u0022",
+                      "text": "waves_damage"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022body_zones\u0022",
+                                "text": "body_zones"
+                              },
+                              "value": {
+                                "kind": "list",
+                                "items": [
+                                  {
+                                    "kind": "string",
+                                    "literal": "\u0022TORSO\u0022",
+                                    "text": "TORSO"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022delay\u0022",
+                                "text": "delay"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "0.14999999999999999445"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022penetration\u0022",
+                                "text": "penetration"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "0.00000000000000000000"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022type\u0022",
+                                "text": "type"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022MELEE\u0022",
+                                "text": "MELEE"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022value_damage\u0022",
+                                "text": "value_damage"
+                              },
+                              "value": {
+                                "kind": "tuple",
+                                "items": [
+                                  {
+                                    "kind": "float",
+                                    "literal": "41.00000000000000000000"
+                                  },
+                                  {
+                                    "kind": "float",
+                                    "literal": "49.00000000000000000000"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022body_zones\u0022",
+                                "text": "body_zones"
+                              },
+                              "value": {
+                                "kind": "list",
+                                "items": [
+                                  {
+                                    "kind": "string",
+                                    "literal": "\u0022TORSO\u0022",
+                                    "text": "TORSO"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022delay\u0022",
+                                "text": "delay"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "0.40000000000000002220"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022penetration\u0022",
+                                "text": "penetration"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "270.00000000000000000000"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022type\u0022",
+                                "text": "type"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022MELEE\u0022",
+                                "text": "MELEE"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022value_damage\u0022",
+                                "text": "value_damage"
+                              },
+                              "value": {
+                                "kind": "tuple",
+                                "items": [
+                                  {
+                                    "kind": "float",
+                                    "literal": "50.00000000000000000000"
+                                  },
+                                  {
+                                    "kind": "float",
+                                    "literal": "65.00000000000000000000"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022DOG_MELEE_SPECIAL\u0022",
+                "text": "DOG_MELEE_SPECIAL"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022actions\u0022",
+                      "text": "actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022AttackSpecial\u0022",
+                          "text": "AttackSpecial"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022aoe_radius\u0022",
+                      "text": "aoe_radius"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022cooldown\u0022",
+                      "text": "cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "3.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022global_cooldown\u0022",
+                      "text": "global_cooldown"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "1.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022stop_movement\u0022",
+                      "text": "stop_movement"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.90000000000000002220"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022type\u0022",
+                      "text": "type"
+                    },
+                    "value": {
+                      "kind": "string",
+                      "literal": "\u0022MELEE\u0022",
+                      "text": "MELEE"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022waves_damage\u0022",
+                      "text": "waves_damage"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022body_zones\u0022",
+                                "text": "body_zones"
+                              },
+                              "value": {
+                                "kind": "list",
+                                "items": [
+                                  {
+                                    "kind": "string",
+                                    "literal": "\u0022LEG_UPPER\u0022",
+                                    "text": "LEG_UPPER"
+                                  },
+                                  {
+                                    "kind": "string",
+                                    "literal": "\u0022TORSO\u0022",
+                                    "text": "TORSO"
+                                  },
+                                  {
+                                    "kind": "string",
+                                    "literal": "\u0022LEG_LOWER\u0022",
+                                    "text": "LEG_LOWER"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022delay\u0022",
+                                "text": "delay"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "0.29999999999999998890"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022effect_chance\u0022",
+                                "text": "effect_chance"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "0.20000000000000001110"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022effect_id\u0022",
+                                "text": "effect_id"
+                              },
+                              "value": {
+                                "kind": "integer",
+                                "literal": "402"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022effect_stack\u0022",
+                                "text": "effect_stack"
+                              },
+                              "value": {
+                                "kind": "integer",
+                                "literal": "1"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022penetration\u0022",
+                                "text": "penetration"
+                              },
+                              "value": {
+                                "kind": "float",
+                                "literal": "225.00000000000000000000"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022type\u0022",
+                                "text": "type"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022MELEE\u0022",
+                                "text": "MELEE"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022value_damage\u0022",
+                                "text": "value_damage"
+                              },
+                              "value": {
+                                "kind": "tuple",
+                                "items": [
+                                  {
+                                    "kind": "float",
+                                    "literal": "25.00000000000000000000"
+                                  },
+                                  {
+                                    "kind": "float",
+                                    "literal": "30.00000000000000000000"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022skins_stiffness\u0022",
+          "text": "skins_stiffness"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "10.00000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022states\u0022",
+          "text": "states"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022angry\u0022",
+                "text": "angry"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022conditions\u0022",
+                      "text": "conditions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count == 0 and health_percent == 100\u0022",
+                                "text": "targets_count == 0 and health_percent == 100"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022walk_around\u0022",
+                                "text": "walk_around"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count \u003E 0 and health_percent \u003C= 25\u0022",
+                                "text": "targets_count \u003E 0 and health_percent \u003C= 25"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022escape\u0022",
+                                "text": "escape"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022editor_pos\u0022",
+                      "text": "editor_pos"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-405.63088115601908612007"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-58.40238650960714039684"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022movement_types\u0022",
+                      "text": "movement_types"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022follow_target\u0022",
+                          "text": "follow_target"
+                        },
+                        {
+                          "kind": "string",
+                          "literal": "\u0022walk_around\u0022",
+                          "text": "walk_around"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_actions\u0022",
+                      "text": "persistent_actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Angry\u0022",
+                          "text": "Angry"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022skills\u0022",
+                      "text": "skills"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022DOG_MELEE\u0022",
+                            "text": "DOG_MELEE"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "4"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022DOG_MELEE_PAWS\u0022",
+                            "text": "DOG_MELEE_PAWS"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "1"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022DOG_MELEE_SPECIAL\u0022",
+                            "text": "DOG_MELEE_SPECIAL"
+                          },
+                          "value": {
+                            "kind": "integer",
+                            "literal": "2"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022speed\u0022",
+                      "text": "speed"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022follow_target\u0022",
+                            "text": "follow_target"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "5.50000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022walk_around\u0022",
+                            "text": "walk_around"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "float",
+                                "literal": "1.19999999999999995559"
+                              },
+                              {
+                                "kind": "float",
+                                "literal": "1.80000000000000004441"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022before_recover\u0022",
+                "text": "before_recover"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022editor_pos\u0022",
+                      "text": "editor_pos"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "122.75877714797445605655"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-286.02833439427013217937"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022movement_types\u0022",
+                      "text": "movement_types"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022walk_around\u0022",
+                          "text": "walk_around"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_actions\u0022",
+                      "text": "persistent_actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Idle\u0022",
+                          "text": "Idle"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022speed\u0022",
+                      "text": "speed"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022walk_around\u0022",
+                            "text": "walk_around"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "float",
+                                "literal": "1.19999999999999995559"
+                              },
+                              {
+                                "kind": "float",
+                                "literal": "1.80000000000000004441"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022dead\u0022",
+                "text": "dead"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022caps\u0022",
+                      "text": "caps"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Dead\u0022",
+                          "text": "Dead"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022conditions\u0022",
+                      "text": "conditions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022is_dead == 0\u0022",
+                                "text": "is_dead == 0"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022walk_around\u0022",
+                                "text": "walk_around"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022editor_pos\u0022",
+                      "text": "editor_pos"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "116.42147765722666008514"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "49.87201675240851272974"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022entering_actions\u0022",
+                      "text": "entering_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Die\u0022",
+                                "text": "Die"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022time\u0022",
+                            "text": "time"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "0.72999999999999998224"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_actions\u0022",
+                      "text": "persistent_actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Dead\u0022",
+                          "text": "Dead"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022pitch_param\u0022",
+                      "text": "pitch_param"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "integer",
+                          "literal": "-60"
+                        },
+                        {
+                          "kind": "integer",
+                          "literal": "60"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022roll_param\u0022",
+                      "text": "roll_param"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "integer",
+                          "literal": "-60"
+                        },
+                        {
+                          "kind": "integer",
+                          "literal": "60"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022escape\u0022",
+                "text": "escape"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022conditions\u0022",
+                      "text": "conditions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count == 0 and health_percent == 100 and  state_time \u003E 10.0\u0022",
+                                "text": "targets_count == 0 and health_percent == 100 and  state_time \u003E 10.0"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022walk_around\u0022",
+                                "text": "walk_around"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count \u003E 0 and health_percent \u003E 90\u0022",
+                                "text": "targets_count \u003E 0 and health_percent \u003E 90"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022angry\u0022",
+                                "text": "angry"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022editor_pos\u0022",
+                      "text": "editor_pos"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "89.61231930676188994767"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-166.64836247156409854142"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_actions\u0022",
+                      "text": "persistent_actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Idle\u0022",
+                          "text": "Idle"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022speed\u0022",
+                      "text": "speed"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022escape\u0022",
+                            "text": "escape"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "5.00000000000000000000"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022follow_target\u0022",
+                            "text": "follow_target"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "6.90000000000000035527"
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022walk_around\u0022",
+                            "text": "walk_around"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "float",
+                                "literal": "1.19999999999999995559"
+                              },
+                              {
+                                "kind": "float",
+                                "literal": "1.80000000000000004441"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022random_action\u0022",
+                "text": "random_action"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022actions_random\u0022",
+                      "text": "actions_random"
+                    },
+                    "value": {
+                      "kind": "boolean",
+                      "literal": "True"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022change_state_timer\u0022",
+                      "text": "change_state_timer"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "integer",
+                          "literal": "6"
+                        },
+                        {
+                          "kind": "string",
+                          "literal": "\u0022walk_around\u0022",
+                          "text": "walk_around"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022conditions\u0022",
+                      "text": "conditions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022is_dead == 1\u0022",
+                                "text": "is_dead == 1"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022dead\u0022",
+                                "text": "dead"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count \u003E 0 and health_percent \u003C= 25\u0022",
+                                "text": "targets_count \u003E 0 and health_percent \u003C= 25"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022escape\u0022",
+                                "text": "escape"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count \u003E 0 and health_percent \u003E 25\u0022",
+                                "text": "targets_count \u003E 0 and health_percent \u003E 25"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022angry\u0022",
+                                "text": "angry"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count == 0 and state_time \u003E 6.0 and is_dead == 0\u0022",
+                                "text": "targets_count == 0 and state_time \u003E 6.0 and is_dead == 0"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022walk_around\u0022",
+                                "text": "walk_around"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022editor_pos\u0022",
+                      "text": "editor_pos"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-398.66478904232701552246"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "-266.73633563971361581935"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022movement_types\u0022",
+                      "text": "movement_types"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": []
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_actions\u0022",
+                      "text": "persistent_actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Snuff\u0022",
+                          "text": "Snuff"
+                        },
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Bark\u0022",
+                          "text": "Bark"
+                        },
+                        {
+                          "kind": "string",
+                          "literal": "\u0022IdleLookAround\u0022",
+                          "text": "IdleLookAround"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022speed\u0022",
+                      "text": "speed"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022walk_around\u0022",
+                            "text": "walk_around"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "float",
+                                "literal": "0.00000000000000000000"
+                              },
+                              {
+                                "kind": "float",
+                                "literal": "0.00000000000000000000"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022recover\u0022",
+                "text": "recover"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022conditions\u0022",
+                      "text": "conditions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": []
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022editor_pos\u0022",
+                      "text": "editor_pos"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-478.65316999848835166631"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "92.43041405965016110713"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022entering_actions\u0022",
+                      "text": "entering_actions"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022actions\u0022",
+                            "text": "actions"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "string",
+                                "literal": "\u0022Eat\u0022",
+                                "text": "Eat"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022time\u0022",
+                            "text": "time"
+                          },
+                          "value": {
+                            "kind": "float",
+                            "literal": "1.80000000000000004441"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022movement_types\u0022",
+                      "text": "movement_types"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022walk_around\u0022",
+                          "text": "walk_around"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_actions\u0022",
+                      "text": "persistent_actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Idle\u0022",
+                          "text": "Idle"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_effects\u0022",
+                      "text": "persistent_effects"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022418\u0022",
+                            "text": "418"
+                          },
+                          "value": {
+                            "kind": "dictionary",
+                            "entries": [
+                              {
+                                "key": {
+                                  "kind": "string",
+                                  "literal": "\u0022stacks\u0022",
+                                  "text": "stacks"
+                                },
+                                "value": {
+                                  "kind": "integer",
+                                  "literal": "10"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022speed\u0022",
+                      "text": "speed"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022walk_around\u0022",
+                            "text": "walk_around"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "float",
+                                "literal": "0.00000000000000000000"
+                              },
+                              {
+                                "kind": "float",
+                                "literal": "0.00000000000000000000"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022test_static\u0022",
+                "text": "test_static"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022agro_range\u0022",
+                      "text": "agro_range"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022conditions\u0022",
+                      "text": "conditions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": []
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022editor_pos\u0022",
+                      "text": "editor_pos"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-480.35462949788120567973"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "170.14072849410661092406"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022movement_types\u0022",
+                      "text": "movement_types"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": []
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_actions\u0022",
+                      "text": "persistent_actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022test_static\u0022",
+                          "text": "test_static"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022speed\u0022",
+                      "text": "speed"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022walk_around\u0022",
+                            "text": "walk_around"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "float",
+                                "literal": "0.00000000000000000000"
+                              },
+                              {
+                                "kind": "float",
+                                "literal": "0.00000000000000000000"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022walk_around\u0022",
+                "text": "walk_around"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022change_state_timer\u0022",
+                      "text": "change_state_timer"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "integer",
+                          "literal": "9"
+                        },
+                        {
+                          "kind": "string",
+                          "literal": "\u0022random_action\u0022",
+                          "text": "random_action"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022conditions\u0022",
+                      "text": "conditions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022is_dead == 1\u0022",
+                                "text": "is_dead == 1"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022dead\u0022",
+                                "text": "dead"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count \u003E 0 and health_percent \u003C= 25\u0022",
+                                "text": "targets_count \u003E 0 and health_percent \u003C= 25"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022escape\u0022",
+                                "text": "escape"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count \u003E 0 and health_percent \u003E 25\u0022",
+                                "text": "targets_count \u003E 0 and health_percent \u003E 25"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022angry\u0022",
+                                "text": "angry"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "dictionary",
+                          "entries": [
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022criteria\u0022",
+                                "text": "criteria"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022targets_count == 0 and state_time \u003E 9.0 and is_dead == 0\u0022",
+                                "text": "targets_count == 0 and state_time \u003E 9.0 and is_dead == 0"
+                              }
+                            },
+                            {
+                              "key": {
+                                "kind": "string",
+                                "literal": "\u0022to_state\u0022",
+                                "text": "to_state"
+                              },
+                              "value": {
+                                "kind": "string",
+                                "literal": "\u0022random_action\u0022",
+                                "text": "random_action"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022editor_pos\u0022",
+                      "text": "editor_pos"
+                    },
+                    "value": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "float",
+                          "literal": "-202.93566044461238107033"
+                        },
+                        {
+                          "kind": "float",
+                          "literal": "137.10319562244171720522"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022movement_types\u0022",
+                      "text": "movement_types"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022walk_around\u0022",
+                          "text": "walk_around"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022persistent_actions\u0022",
+                      "text": "persistent_actions"
+                    },
+                    "value": {
+                      "kind": "list",
+                      "items": [
+                        {
+                          "kind": "string",
+                          "literal": "\u0022Idle\u0022",
+                          "text": "Idle"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022speed\u0022",
+                      "text": "speed"
+                    },
+                    "value": {
+                      "kind": "dictionary",
+                      "entries": [
+                        {
+                          "key": {
+                            "kind": "string",
+                            "literal": "\u0022walk_around\u0022",
+                            "text": "walk_around"
+                          },
+                          "value": {
+                            "kind": "list",
+                            "items": [
+                              {
+                                "kind": "float",
+                                "literal": "1.19999999999999995559"
+                              },
+                              {
+                                "kind": "float",
+                                "literal": "1.80000000000000004441"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022sturdiness\u0022",
+          "text": "sturdiness"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022HEAD\u0022",
+                "text": "HEAD"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022BIO\u0022",
+                      "text": "BIO"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "700.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022BULLET\u0022",
+                      "text": "BULLET"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "50.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022COLD\u0022",
+                      "text": "COLD"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022ELECTROSTATIC\u0022",
+                      "text": "ELECTROSTATIC"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022EXPLOSION\u0022",
+                      "text": "EXPLOSION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022GRAVITATION\u0022",
+                      "text": "GRAVITATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022INFRARED\u0022",
+                      "text": "INFRARED"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022MELEE\u0022",
+                      "text": "MELEE"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022PSY\u0022",
+                      "text": "PSY"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022RADIATION\u0022",
+                      "text": "RADIATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022SUFFOCATION\u0022",
+                      "text": "SUFFOCATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022LEG_LOWER\u0022",
+                "text": "LEG_LOWER"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022BIO\u0022",
+                      "text": "BIO"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "700.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022BULLET\u0022",
+                      "text": "BULLET"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022COLD\u0022",
+                      "text": "COLD"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022ELECTROSTATIC\u0022",
+                      "text": "ELECTROSTATIC"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022EXPLOSION\u0022",
+                      "text": "EXPLOSION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022GRAVITATION\u0022",
+                      "text": "GRAVITATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022INFRARED\u0022",
+                      "text": "INFRARED"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022MELEE\u0022",
+                      "text": "MELEE"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022PSY\u0022",
+                      "text": "PSY"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022RADIATION\u0022",
+                      "text": "RADIATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022SUFFOCATION\u0022",
+                      "text": "SUFFOCATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022TORSO\u0022",
+                "text": "TORSO"
+              },
+              "value": {
+                "kind": "dictionary",
+                "entries": [
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022BIO\u0022",
+                      "text": "BIO"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "700.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022BULLET\u0022",
+                      "text": "BULLET"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022COLD\u0022",
+                      "text": "COLD"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022ELECTROSTATIC\u0022",
+                      "text": "ELECTROSTATIC"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022EXPLOSION\u0022",
+                      "text": "EXPLOSION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022GRAVITATION\u0022",
+                      "text": "GRAVITATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022INFRARED\u0022",
+                      "text": "INFRARED"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022MELEE\u0022",
+                      "text": "MELEE"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022PSY\u0022",
+                      "text": "PSY"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022RADIATION\u0022",
+                      "text": "RADIATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "string",
+                      "literal": "\u0022SUFFOCATION\u0022",
+                      "text": "SUFFOCATION"
+                    },
+                    "value": {
+                      "kind": "float",
+                      "literal": "0.00000000000000000000"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022tints\u0022",
+          "text": "tints"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022puppy_skinned\u0022",
+                    "text": "puppy_skinned"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Black\u0022",
+                    "text": "Black"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022puppy_skinned\u0022",
+                    "text": "puppy_skinned"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Brown\u0022",
+                    "text": "Brown"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022puppy_skinned\u0022",
+                    "text": "puppy_skinned"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022Stains\u0022",
+                    "text": "Stains"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "\u0022puppy_skinned\u0022",
+                    "text": "puppy_skinned"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "\u0022StainsLight\u0022",
+                    "text": "StainsLight"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022tracker\u0022",
+          "text": "tracker"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022angularVelocity\u0022",
+                "text": "angularVelocity"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "150.00000000000000000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022maxPitch\u0022",
+                "text": "maxPitch"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "45.00000000000000000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022maxYaw\u0022",
+                "text": "maxYaw"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "40.00000000000000000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022minPitch\u0022",
+                "text": "minPitch"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "-40.00000000000000000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022minYaw\u0022",
+                "text": "minYaw"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "-40.00000000000000000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022pointing_node_name\u0022",
+                "text": "pointing_node_name"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Headtracker_point\u0022",
+                "text": "Headtracker_point"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022primary_node_name\u0022",
+                "text": "primary_node_name"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022Headtracker_primary\u0022",
+                "text": "Headtracker_primary"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022secondary_nodes\u0022",
+                "text": "secondary_nodes"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "string",
+                        "literal": "\u0022Head\u0022",
+                        "text": "Head"
+                      },
+                      {
+                        "kind": "integer",
+                        "literal": "99"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022width\u0022",
+          "text": "width"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "1.25000000000000000000"
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022width_idle\u0022",
+          "text": "width_idle"
+        },
+        "value": {
+          "kind": "float",
+          "literal": "0.34999999999999997780"
+        }
+      }
+    ]
+  }
+}

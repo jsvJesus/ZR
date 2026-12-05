@@ -1,0 +1,2408 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "c57883abbf7d28caed6acc48eb98a6c7cef1e84ef07063615da440fe7246565f",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022WINTER_city_lubech_underground\u0022",
+          "text": "WINTER_city_lubech_underground"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_city_lubech_underground.dds\u0022",
+                "text": "minimap_city_lubech_underground.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "50"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022anomaly\u0022",
+          "text": "anomaly"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022map_mainspace.dds\u0022",
+                "text": "map_mainspace.dds"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022black_forest\u0022",
+          "text": "black_forest"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_black_forest.dds\u0022",
+                "text": "minimap_black_forest.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "800"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "5000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022city_lubech\u0022",
+          "text": "city_lubech"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_city_lubech.dds\u0022",
+                "text": "minimap_city_lubech.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "3000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022city_lubech_2\u0022",
+          "text": "city_lubech_2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_city_lubech2.dds\u0022",
+                "text": "minimap_city_lubech2.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "3000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022city_lubech_underground\u0022",
+          "text": "city_lubech_underground"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_city_lubech_underground.dds\u0022",
+                "text": "minimap_city_lubech_underground.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "50"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "400"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022dm_new_year_gungame\u0022",
+          "text": "dm_new_year_gungame"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_dm_new_year_gungame.dds\u0022",
+                "text": "minimap_dm_new_year_gungame.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "50"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022dm_outlands_village\u0022",
+          "text": "dm_outlands_village"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_dm_outlands_village.dds\u0022",
+                "text": "minimap_dm_outlands_village.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022dm_rocks\u0022",
+          "text": "dm_rocks"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_dm_rocks.dds\u0022",
+                "text": "minimap_dm_rocks.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022dm_ryabinushka\u0022",
+          "text": "dm_ryabinushka"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-400"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "400"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_dm_ryabinushka.dds\u0022",
+                "text": "minimap_dm_ryabinushka.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022dm_snowland\u0022",
+          "text": "dm_snowland"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_dm_snowland.dds\u0022",
+                "text": "minimap_dm_snowland.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022event_black_forest\u0022",
+          "text": "event_black_forest"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_event_black_forest.dds\u0022",
+                "text": "minimap_event_black_forest.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022event_new_year_builder_2\u0022",
+          "text": "event_new_year_builder_2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_event_new_year_builder_2.dds\u0022",
+                "text": "minimap_event_new_year_builder_2.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "130"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022event_new_year_main_2024\u0022",
+          "text": "event_new_year_main_2024"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_event_new_year_main_2024.dds\u0022",
+                "text": "minimap_event_new_year_main_2024.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "100"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "350"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "1800"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022inst_polary_expedition\u0022",
+          "text": "inst_polary_expedition"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_inst_polary_expedition.dds\u0022",
+                "text": "minimap_inst_polary_expedition.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022main\u0022",
+          "text": "main"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022map_mainspace.dds\u0022",
+                "text": "map_mainspace.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022novaya\u0022",
+          "text": "novaya"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-700"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-700"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "700"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "700"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_novaya.dds\u0022",
+                "text": "minimap_novaya.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022novaya_north\u0022",
+          "text": "novaya_north"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_novaya_north.dds\u0022",
+                "text": "minimap_novaya_north.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "800"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "8000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022novaya_south\u0022",
+          "text": "novaya_south"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_novaya_south.dds\u0022",
+                "text": "minimap_novaya_south.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "550"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022outlands\u0022",
+          "text": "outlands"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_outlands.dds\u0022",
+                "text": "minimap_outlands.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "1000"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "4000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022outlands_airport\u0022",
+          "text": "outlands_airport"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_outlands_airport.dds\u0022",
+                "text": "minimap_outlands_airport.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2500"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022pk_prison01\u0022",
+          "text": "pk_prison01"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_pk_prison01.dds\u0022",
+                "text": "minimap_pk_prison01.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022pvp_flag_garages\u0022",
+          "text": "pvp_flag_garages"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_pvp_flag_garages.dds\u0022",
+                "text": "minimap_pvp_flag_garages.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "70"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022pvp_flag_polar_station\u0022",
+          "text": "pvp_flag_polar_station"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_pvp_flag_polar_station.dds\u0022",
+                "text": "minimap_pvp_flag_polar_station.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "70"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022pvp_teamdm_hold_shop\u0022",
+          "text": "pvp_teamdm_hold_shop"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_pvp_teamdm_hold_shop.dds\u0022",
+                "text": "minimap_pvp_teamdm_hold_shop.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "50"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022pvp_teamdm_military_city\u0022",
+          "text": "pvp_teamdm_military_city"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_pvp_teamdm_military_city.dds\u0022",
+                "text": "minimap_pvp_teamdm_military_city.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "70"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022so_origins\u0022",
+          "text": "so_origins"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_so_origins.dds\u0022",
+                "text": "minimap_so_origins.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022start_station\u0022",
+          "text": "start_station"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_start_station.dds\u0022",
+                "text": "minimap_start_station.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "140"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022start_tutorial\u0022",
+          "text": "start_tutorial"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_start_tutorial.dds\u0022",
+                "text": "minimap_start_tutorial.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "130"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022swamps\u0022",
+          "text": "swamps"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_swamps.dds\u0022",
+                "text": "minimap_swamps.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022test_pripyat_MINE\u0022",
+          "text": "test_pripyat_MINE"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_prip.dds\u0022",
+                "text": "minimap_prip.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022testers\u0022",
+          "text": "testers"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_testers.dds\u0022",
+                "text": "minimap_testers.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "75"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "100"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022tunguska\u0022",
+          "text": "tunguska"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_tunguska.dds\u0022",
+                "text": "minimap_tunguska.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "400"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022tunguska_caravan\u0022",
+          "text": "tunguska_caravan"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_tunguska_caravan.dds\u0022",
+                "text": "minimap_tunguska_caravan.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "7000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022usov_topi\u0022",
+          "text": "usov_topi"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_usov_topi.dds\u0022",
+                "text": "minimap_usov_topi.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "4000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022vesuvius\u0022",
+          "text": "vesuvius"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-1200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-1200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "1300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "1300"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_vesuvius.dds\u0022",
+                "text": "minimap_vesuvius.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "800"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022vesuvius_2\u0022",
+          "text": "vesuvius_2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_vesuvius_new2.dds\u0022",
+                "text": "minimap_vesuvius_new2.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "150"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "900"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "3500"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022volcano\u0022",
+          "text": "volcano"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-200"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_volkano.dds\u0022",
+                "text": "minimap_volkano.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022zoo\u0022",
+          "text": "zoo"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022map_mainspace.dds\u0022",
+                "text": "map_mainspace.dds"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022zoo2\u0022",
+          "text": "zoo2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022bounds\u0022",
+                "text": "bounds"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "-500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "-500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "500"
+                  }
+                ]
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022map_mainspace.dds\u0022",
+                "text": "map_mainspace.dds"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022inst_solo_shop\u0022",
+          "text": "inst_solo_shop"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_inst_solo_shop.dds\u0022",
+                "text": "minimap_inst_solo_shop.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "40"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022inst_solo_origins\u0022",
+          "text": "inst_solo_origins"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_inst_solo_origins.dds\u0022",
+                "text": "minimap_inst_solo_origins.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "40"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022start_tutorial_warehouse\u0022",
+          "text": "start_tutorial_warehouse"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_start_tutorial3.dds\u0022",
+                "text": "minimap_start_tutorial3.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "40"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "800"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022start_station_lesnaya\u0022",
+          "text": "start_station_lesnaya"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_start_station2.dds\u0022",
+                "text": "minimap_start_station2.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "40"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022event_new_year_delivery\u0022",
+          "text": "event_new_year_delivery"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022path\u0022",
+                "text": "path"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022minimap_event_new_year_delivery.dds\u0022",
+                "text": "minimap_event_new_year_delivery.dds"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022view_range\u0022",
+                "text": "view_range"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "40"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022zoom_limits\u0022",
+                "text": "zoom_limits"
+              },
+              "value": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "integer",
+                    "literal": "300"
+                  },
+                  {
+                    "kind": "integer",
+                    "literal": "2000"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

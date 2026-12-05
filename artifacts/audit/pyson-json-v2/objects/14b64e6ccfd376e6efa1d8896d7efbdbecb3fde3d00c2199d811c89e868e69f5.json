@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "14b64e6ccfd376e6efa1d8896d7efbdbecb3fde3d00c2199d811c89e868e69f5",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022uganda\u0022",
+          "text": "uganda"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022model\u0022",
+                "text": "model"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022characters/creatures/ugandan/static_lod1.model\u0022",
+                "text": "characters/creatures/ugandan/static_lod1.model"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022scale\u0022",
+                "text": "scale"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "1.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022horizontal_only\u0022",
+                "text": "horizontal_only"
+              },
+              "value": {
+                "kind": "boolean",
+                "literal": "False"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022squashable\u0022",
+                "text": "squashable"
+              },
+              "value": {
+                "kind": "boolean",
+                "literal": "True"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "0.5"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022killable\u0022",
+                "text": "killable"
+              },
+              "value": {
+                "kind": "boolean",
+                "literal": "True"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diesfx\u0022",
+                "text": "diesfx"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022sfx\\hits\\body_hit_green_max.xml\u0022",
+                "text": "sfx\\hits\body_hit_green_max.xml"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022nearDistance\u0022",
+                "text": "nearDistance"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "10.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022farDistance\u0022",
+                "text": "farDistance"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "100.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022states\u0022",
+                "text": "states"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022speed\u0022",
+                          "text": "speed"
+                        },
+                        "value": {
+                          "kind": "integer",
+                          "literal": "1"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "\u0022cockroach\u0022",
+          "text": "cockroach"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022model\u0022",
+                "text": "model"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022characters/creatures/pill-bug/pill-bug.model\u0022",
+                "text": "characters/creatures/pill-bug/pill-bug.model"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022scale\u0022",
+                "text": "scale"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "0.08"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022horizontal_only\u0022",
+                "text": "horizontal_only"
+              },
+              "value": {
+                "kind": "boolean",
+                "literal": "False"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022squashable\u0022",
+                "text": "squashable"
+              },
+              "value": {
+                "kind": "boolean",
+                "literal": "True"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022radius\u0022",
+                "text": "radius"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "0.1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022killable\u0022",
+                "text": "killable"
+              },
+              "value": {
+                "kind": "boolean",
+                "literal": "True"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diesfx\u0022",
+                "text": "diesfx"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "\u0022sfx\\hits\\hit_bug.xml\u0022",
+                "text": "sfx\\hits\\hit_bug.xml"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022nearDistance\u0022",
+                "text": "nearDistance"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "2.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022farDistance\u0022",
+                "text": "farDistance"
+              },
+              "value": {
+                "kind": "float",
+                "literal": "5.0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022states\u0022",
+                "text": "states"
+              },
+              "value": {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022action\u0022",
+                          "text": "action"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "\u0022WalkForward\u0022",
+                          "text": "WalkForward"
+                        }
+                      },
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022time\u0022",
+                          "text": "time"
+                        },
+                        "value": {
+                          "kind": "list",
+                          "items": [
+                            {
+                              "kind": "integer",
+                              "literal": "3"
+                            },
+                            {
+                              "kind": "integer",
+                              "literal": "6"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022speed\u0022",
+                          "text": "speed"
+                        },
+                        "value": {
+                          "kind": "float",
+                          "literal": "0.5"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022action\u0022",
+                          "text": "action"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "\u0022Idle\u0022",
+                          "text": "Idle"
+                        }
+                      },
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022time\u0022",
+                          "text": "time"
+                        },
+                        "value": {
+                          "kind": "list",
+                          "items": [
+                            {
+                              "kind": "integer",
+                              "literal": "1"
+                            },
+                            {
+                              "kind": "integer",
+                              "literal": "2"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "key": {
+                          "kind": "string",
+                          "literal": "\u0022speed\u0022",
+                          "text": "speed"
+                        },
+                        "value": {
+                          "kind": "integer",
+                          "literal": "0"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "65e8eed2a5a6ea0401840faede0163e2912aec8f03aa8b6be6a5ebbe4e6b2864",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "u\u0022frames\u0022",
+          "text": "frames"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "28"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\event\\new_year\\poster_01.dds\u0022",
+                    "text": "textures\\event\new_year\\poster_01.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "29"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\entities\\man_dog02.dds\u0022",
+                    "text": "textures\\entities\\man_dog02.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/environment/events/solo_shop/countdown/1min\u0022",
+                    "text": "event:/environment/events/solo_shop/countdown/1min"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "30"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\misc\\clans\\clan_storm.dds\u0022",
+                    "text": "textures\\misc\\clans\\clan_storm.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "31"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\props\\memorials\\mex_reading_hall_head_10.dds\u0022",
+                    "text": "textures\\props\\memorials\\mex_reading_hall_head_10.dds"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "u\u0022settings\u0022",
+          "text": "settings"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022ambient\u0022",
+                "text": "ambient"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "u\u0022event:/ambient/spaces/outlands\u0022",
+                "text": "event:/ambient/spaces/outlands"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022color\u0022",
+                "text": "color"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "u\u0022#3c56ff\u0022",
+                "text": "#3c56ff"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

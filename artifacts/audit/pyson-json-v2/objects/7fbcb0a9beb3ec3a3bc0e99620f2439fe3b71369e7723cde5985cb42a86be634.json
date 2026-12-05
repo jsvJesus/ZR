@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "7fbcb0a9beb3ec3a3bc0e99620f2439fe3b71369e7723cde5985cb42a86be634",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "0"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "2"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "4"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "6"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "1"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "2"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "3"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "6"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "7"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "2"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "6"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "3"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "3"
+        },
+        "value": {
+          "kind": "list",
+          "items": []
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "4"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "2"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "3"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "6"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "7"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "5"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "4"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "6"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "0"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "integer",
+                  "literal": "4"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "1"
+                },
+                {
+                  "kind": "integer",
+                  "literal": "5"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

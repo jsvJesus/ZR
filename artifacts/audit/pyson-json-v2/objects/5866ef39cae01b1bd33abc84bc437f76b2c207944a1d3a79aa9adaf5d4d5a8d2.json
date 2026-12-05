@@ -1,0 +1,1561 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "5866ef39cae01b1bd33abc84bc437f76b2c207944a1d3a79aa9adaf5d4d5a8d2",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "0"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_money\u0022",
+                "text": "cost_upgrade_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_CP\u0022",
+                "text": "cost_upgrade_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_players\u0022",
+                "text": "cost_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_money\u0022",
+                "text": "cost_invite_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "100000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_CP\u0022",
+                "text": "cost_invite_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022mounthly_cost\u0022",
+                "text": "mounthly_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_war\u0022",
+                "text": "diplomacy_cost_war"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_peace\u0022",
+                "text": "diplomacy_cost_peace"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_players\u0022",
+                "text": "max_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_tag\u0022",
+                "text": "hide_clan_tag"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_icon\u0022",
+                "text": "hide_clan_icon"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022block_clanwar\u0022",
+                "text": "block_clanwar"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022alliances\u0022",
+                "text": "alliances"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022clan_union\u0022",
+                "text": "clan_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022emblem\u0022",
+                "text": "emblem"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022buy_base_entities\u0022",
+                "text": "buy_base_entities"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022have_donat_base\u0022",
+                "text": "have_donat_base"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_ranks\u0022",
+                "text": "max_ranks"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "6"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "1"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_money\u0022",
+                "text": "cost_upgrade_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "25000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_CP\u0022",
+                "text": "cost_upgrade_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "2000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_players\u0022",
+                "text": "cost_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "5"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_money\u0022",
+                "text": "cost_invite_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "50000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_CP\u0022",
+                "text": "cost_invite_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_cp_cost\u0022",
+                "text": "perk_buy_cp_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "600"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_money_cost\u0022",
+                "text": "perk_buy_money_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022mounthly_cost\u0022",
+                "text": "mounthly_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "500"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_war\u0022",
+                "text": "diplomacy_cost_war"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_peace\u0022",
+                "text": "diplomacy_cost_peace"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_union\u0022",
+                "text": "diplomacy_cost_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_cost_weekly\u0022",
+                "text": "war_cost_weekly"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_slots_free\u0022",
+                "text": "war_slots_free"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_players\u0022",
+                "text": "max_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_tag\u0022",
+                "text": "hide_clan_tag"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_icon\u0022",
+                "text": "hide_clan_icon"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022block_clanwar\u0022",
+                "text": "block_clanwar"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022block_alliances\u0022",
+                "text": "block_alliances"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022alliances\u0022",
+                "text": "alliances"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022clan_union\u0022",
+                "text": "clan_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022emblem\u0022",
+                "text": "emblem"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022have_donat_base\u0022",
+                "text": "have_donat_base"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_ranks\u0022",
+                "text": "max_ranks"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "6"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "2"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_money\u0022",
+                "text": "cost_upgrade_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "45000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_CP\u0022",
+                "text": "cost_upgrade_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "25000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_players\u0022",
+                "text": "cost_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_money\u0022",
+                "text": "cost_invite_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "100000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_CP\u0022",
+                "text": "cost_invite_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "100"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_cp_cost\u0022",
+                "text": "perk_buy_cp_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "2000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_money_cost\u0022",
+                "text": "perk_buy_money_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "20000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022mounthly_cost\u0022",
+                "text": "mounthly_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "5000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_war\u0022",
+                "text": "diplomacy_cost_war"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_peace\u0022",
+                "text": "diplomacy_cost_peace"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_union\u0022",
+                "text": "diplomacy_cost_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_alliance\u0022",
+                "text": "diplomacy_cost_alliance"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_cost_weekly\u0022",
+                "text": "war_cost_weekly"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_slots_free\u0022",
+                "text": "war_slots_free"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_players\u0022",
+                "text": "max_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "25"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_tag\u0022",
+                "text": "hide_clan_tag"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_icon\u0022",
+                "text": "hide_clan_icon"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022block_clanwar\u0022",
+                "text": "block_clanwar"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022block_alliances\u0022",
+                "text": "block_alliances"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022alliances\u0022",
+                "text": "alliances"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022clan_union\u0022",
+                "text": "clan_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022buy_base_entities\u0022",
+                "text": "buy_base_entities"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022emblem\u0022",
+                "text": "emblem"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022have_donat_base\u0022",
+                "text": "have_donat_base"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_ranks\u0022",
+                "text": "max_ranks"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "3"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_money\u0022",
+                "text": "cost_upgrade_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "60000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_CP\u0022",
+                "text": "cost_upgrade_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "70000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_players\u0022",
+                "text": "cost_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "20"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_money\u0022",
+                "text": "cost_invite_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "150000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_CP\u0022",
+                "text": "cost_invite_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "150"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_cp_cost\u0022",
+                "text": "perk_buy_cp_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "6000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_money_cost\u0022",
+                "text": "perk_buy_money_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "40000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022mounthly_cost\u0022",
+                "text": "mounthly_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_war\u0022",
+                "text": "diplomacy_cost_war"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_peace\u0022",
+                "text": "diplomacy_cost_peace"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_union\u0022",
+                "text": "diplomacy_cost_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_alliance\u0022",
+                "text": "diplomacy_cost_alliance"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_cost_weekly\u0022",
+                "text": "war_cost_weekly"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_slots_free\u0022",
+                "text": "war_slots_free"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_players\u0022",
+                "text": "max_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "50"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_tag\u0022",
+                "text": "hide_clan_tag"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_icon\u0022",
+                "text": "hide_clan_icon"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022alliances\u0022",
+                "text": "alliances"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022clan_union\u0022",
+                "text": "clan_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022buy_base_entities\u0022",
+                "text": "buy_base_entities"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022emblem\u0022",
+                "text": "emblem"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022have_donat_base\u0022",
+                "text": "have_donat_base"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_ranks\u0022",
+                "text": "max_ranks"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "4"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_money\u0022",
+                "text": "cost_upgrade_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "100000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_CP\u0022",
+                "text": "cost_upgrade_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "150000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_players\u0022",
+                "text": "cost_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "40"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_money\u0022",
+                "text": "cost_invite_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_CP\u0022",
+                "text": "cost_invite_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_cp_cost\u0022",
+                "text": "perk_buy_cp_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "23500"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_money_cost\u0022",
+                "text": "perk_buy_money_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "80000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022mounthly_cost\u0022",
+                "text": "mounthly_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "25000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_war\u0022",
+                "text": "diplomacy_cost_war"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_peace\u0022",
+                "text": "diplomacy_cost_peace"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_union\u0022",
+                "text": "diplomacy_cost_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_alliance\u0022",
+                "text": "diplomacy_cost_alliance"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_cost_weekly\u0022",
+                "text": "war_cost_weekly"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_slots_free\u0022",
+                "text": "war_slots_free"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "2"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_players\u0022",
+                "text": "max_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "75"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_tag\u0022",
+                "text": "hide_clan_tag"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_icon\u0022",
+                "text": "hide_clan_icon"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022alliances\u0022",
+                "text": "alliances"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "6"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022clan_union\u0022",
+                "text": "clan_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022buy_base_entities\u0022",
+                "text": "buy_base_entities"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022emblem\u0022",
+                "text": "emblem"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022have_donat_base\u0022",
+                "text": "have_donat_base"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_ranks\u0022",
+                "text": "max_ranks"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "integer",
+          "literal": "5"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_money\u0022",
+                "text": "cost_upgrade_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "100000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_upgrade_CP\u0022",
+                "text": "cost_upgrade_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "500000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_players\u0022",
+                "text": "cost_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "100"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_money\u0022",
+                "text": "cost_invite_money"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "250000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022cost_invite_CP\u0022",
+                "text": "cost_invite_CP"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "250"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_cp_cost\u0022",
+                "text": "perk_buy_cp_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "183600"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022perk_buy_money_cost\u0022",
+                "text": "perk_buy_money_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "160000000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022mounthly_cost\u0022",
+                "text": "mounthly_cost"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "50000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_war\u0022",
+                "text": "diplomacy_cost_war"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_peace\u0022",
+                "text": "diplomacy_cost_peace"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "200"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_union\u0022",
+                "text": "diplomacy_cost_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022diplomacy_cost_alliance\u0022",
+                "text": "diplomacy_cost_alliance"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "400"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_cost_weekly\u0022",
+                "text": "war_cost_weekly"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1000"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022war_slots_free\u0022",
+                "text": "war_slots_free"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "3"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_players\u0022",
+                "text": "max_players"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "100"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_tag\u0022",
+                "text": "hide_clan_tag"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022hide_clan_icon\u0022",
+                "text": "hide_clan_icon"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "0"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022alliances\u0022",
+                "text": "alliances"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022clan_union\u0022",
+                "text": "clan_union"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022buy_base_entities\u0022",
+                "text": "buy_base_entities"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022emblem\u0022",
+                "text": "emblem"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022have_donat_base\u0022",
+                "text": "have_donat_base"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "\u0022max_ranks\u0022",
+                "text": "max_ranks"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "10"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

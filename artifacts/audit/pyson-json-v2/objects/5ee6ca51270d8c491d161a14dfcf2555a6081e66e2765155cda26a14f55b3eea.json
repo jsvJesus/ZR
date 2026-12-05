@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "5ee6ca51270d8c491d161a14dfcf2555a6081e66e2765155cda26a14f55b3eea",
+  "sourceEncoding": "utf-8",
+  "data": {
+    "kind": "dictionary",
+    "entries": [
+      {
+        "key": {
+          "kind": "string",
+          "literal": "u\u0022frames\u0022",
+          "text": "frames"
+        },
+        "value": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/ui/grades/process\u0022",
+                    "text": "event:/ui/grades/process"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/ambient/pads/breathing\u0022",
+                          "text": "event:/ambient/pads/breathing"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "1"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\flora\\wheat.dds\u0022",
+                    "text": "textures\flora\\wheat.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/ui/grades/luck\u0022",
+                    "text": "event:/ui/grades/luck"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "2"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\event\\new_year\\salat_cucum_01.dds\u0022",
+                    "text": "textures\\event\new_year\\salat_cucum_01.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022audio\u0022",
+                    "text": "audio"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022event:/ui/grades/fail\u0022",
+                    "text": "event:/ui/grades/fail"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "25"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022characters\\creatures\\brutor_musroom\\brutor_mushroom.dds\u0022",
+                    "text": "characters\\creatures\brutor_musroom\brutor_mushroom.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022aux_audio\u0022",
+                    "text": "aux_audio"
+                  },
+                  "value": {
+                    "kind": "dictionary",
+                    "entries": [
+                      {
+                        "key": {
+                          "kind": "integer",
+                          "literal": "0"
+                        },
+                        "value": {
+                          "kind": "string",
+                          "literal": "u\u0022event:/ambient/pads/dark\u0022",
+                          "text": "event:/ambient/pads/dark"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "3"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\entities\\flag_green.dds\u0022",
+                    "text": "textures\\entities\flag_green.dds"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "dictionary",
+              "entries": [
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022id\u0022",
+                    "text": "id"
+                  },
+                  "value": {
+                    "kind": "integer",
+                    "literal": "24"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "string",
+                    "literal": "u\u0022image\u0022",
+                    "text": "image"
+                  },
+                  "value": {
+                    "kind": "string",
+                    "literal": "u\u0022textures\\buildings\\caravan_event\\foundation_1_diff.dds\u0022",
+                    "text": "textures\buildings\\caravan_event\foundation_1_diff.dds"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": {
+          "kind": "string",
+          "literal": "u\u0022settings\u0022",
+          "text": "settings"
+        },
+        "value": {
+          "kind": "dictionary",
+          "entries": [
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022ambient\u0022",
+                "text": "ambient"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "u\u0022event:/music/radio/classical\u0022",
+                "text": "event:/music/radio/classical"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022color\u0022",
+                "text": "color"
+              },
+              "value": {
+                "kind": "string",
+                "literal": "u\u0022#d4cfc1\u0022",
+                "text": "#d4cfc1"
+              }
+            },
+            {
+              "key": {
+                "kind": "string",
+                "literal": "u\u0022time\u0022",
+                "text": "time"
+              },
+              "value": {
+                "kind": "integer",
+                "literal": "1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
