@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "catalogFormat": "typed-json-v1",
+  "originalItems": 2227,
+  "effects": 484,
+  "files": [
+    {
+      "class": "AMMO",
+      "path": "definitions/ammo.json",
+      "sourcePath": "bin/packs/items/AMMO.pyson",
+      "sourceSha256": "853de723720b571445192b32a4115cfb00262610c31c95e0663dafb5166ef601",
+      "sha256": "84c2b614bf6a9f0a1762595415b7b1366230d97bbe3ea32a9ac6ef90b4f524ac",
+      "count": 105
+    },
+    {
+      "class": "ARTIFACT",
+      "path": "definitions/artifacts.json",
+      "sourcePath": "bin/packs/items/ARTIFACT.pyson",
+      "sourceSha256": "6d4a18c5aa8c3db6aa86c27928cc2d0f2f07fbf78c653ca4b9d56e929af978ab",
+      "sha256": "953fd3f624e07268e6675a832347f51e10138eb44ea139dddd047ef17c3e0489",
+      "count": 70
+    },
+    {
+      "class": "BUFF",
+      "path": "definitions/consumables.json",
+      "sourcePath": "bin/packs/items/BUFF.pyson",
+      "sourceSha256": "a1d6a93b67744b3a20584edc7e6e74b0bdf082976b67705ecc88b0a475bcd4e8",
+      "sha256": "1eb67fce752bf73b8d7c5c26ffa4a250631f68c80b14b92cac465b2669890dcb",
+      "count": 820
+    },
+    {
+      "class": "CLOTH",
+      "path": "definitions/clothing.json",
+      "sourcePath": "bin/packs/items/CLOTH.pyson",
+      "sourceSha256": "5298de7ab7d009442d5bc16911f4fc7dde5e4e383eff66589fab8a0a1ba876bf",
+      "sha256": "1b0d0df2965f102d644238c31a245b67c7e104dc05c2b217cba2277dd8e45e7d",
+      "count": 210
+    },
+    {
+      "class": "EXPLOSION",
+      "path": "definitions/explosives.json",
+      "sourcePath": "bin/packs/items/EXPLOSION.pyson",
+      "sourceSha256": "ac6ac0280a38e7c85e96c0fe5ace874145c30f863d669f0c4c9f3d7895a77039",
+      "sha256": "7d7c666531dce9c154499fee8c30ed6841556b6fad79af3af58d4e51c558bcc9",
+      "count": 35
+    },
+    {
+      "class": "GADGET",
+      "path": "definitions/gadgets.json",
+      "sourcePath": "bin/packs/items/GADGET.pyson",
+      "sourceSha256": "3890ec84e5958d68070d36d8fec65efdf262e369661ec0f8ad0ac53d83b49473",
+      "sha256": "f37e2e3b12aae8eb51f3c8db56b790ffb7afce6ac19d0699cac6a86f3b091fcd",
+      "count": 37
+    },
+    {
+      "class": "LOOT",
+      "path": "definitions/loot.json",
+      "sourcePath": "bin/packs/items/LOOT.pyson",
+      "sourceSha256": "91214374caddf224c4814f2ae0ed0f0fb729e50d2e5c38131b419c5995a4ab41",
+      "sha256": "fc2cefe81953050e5d9b4ae1dcb2a6d46b6750b0af2e370c22c5637b446a9061",
+      "count": 671
+    },
+    {
+      "class": "PART",
+      "path": "definitions/parts.json",
+      "sourcePath": "bin/packs/items/PART.pyson",
+      "sourceSha256": "7e1973c398bb2098c1db8807e5b9536edd1d85c883ce7fb59ed1e60ae8a000a8",
+      "sha256": "58c783ced326a46d4600c60c940d7ee7f28b96d24fe0b994f93093821e8048a4",
+      "count": 201
+    },
+    {
+      "class": "WEAPON",
+      "path": "definitions/weapons.json",
+      "sourcePath": "bin/packs/items/WEAPON.pyson",
+      "sourceSha256": "05a9f9f0b01d3ef436e860f5f9165de79a7162717dc175875a3c98f0b3387dd1",
+      "sha256": "00c3ba6bd39f6e24adba5a4511ffa27583f5b38d0dae739b758d7a7dc9be5464",
+      "count": 78
+    },
+    {
+      "class": "EFFECTS",
+      "path": "effects.json",
+      "sourcePath": "bin/packs/items/effects.pyson",
+      "sourceSha256": "23e41e6a4ddccefb6e0f14d64b0414dcb00e240bd26cb3e9a45a635ec046253f",
+      "sha256": "917ddbeb17ed30fb21af5804333d896274d6454df0c28994787d1f3ba44a3588",
+      "count": 484
+    }
+  ]
+}
