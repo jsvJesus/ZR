@@ -20,6 +20,8 @@
       "radius": 0.65,
       "count": 1,
       "respawnSeconds": 600,
+      "searchSeconds": 3,
+      "interactionModel": "",
       "lootCategory": "AMMO",
       "lootLocations": [
         {
@@ -101,6 +103,8 @@
       "radius": 0.65,
       "count": 1,
       "respawnSeconds": 600,
+      "searchSeconds": 3,
+      "interactionModel": "",
       "lootCategory": "WEAPON",
       "lootLocations": [
         {
@@ -198,9 +202,45 @@
       "radius": 0.65,
       "count": 1,
       "respawnSeconds": 60,
+      "searchSeconds": 3,
+      "interactionModel": "",
       "lootCategory": "LOOT",
       "lootLocations": [],
       "loot": []
+    },
+    {
+      "id": "b1ed9b46-8a75-497c-86f9-34a00314fc30",
+      "kind": "LootContainer",
+      "name": "Loot Container",
+      "enabled": true,
+      "x": 541.0776,
+      "y": -31.70877,
+      "z": 246.52312,
+      "yaw": 0.7129612,
+      "templateId": "",
+      "npcId": 0,
+      "npcFlags": 1,
+      "npcHeadPreset": "",
+      "npcAppearance": "Civilian",
+      "npcBarterList": "",
+      "npcFactionId": 0,
+      "radius": 0.65,
+      "count": 1,
+      "respawnSeconds": 600,
+      "searchSeconds": 5,
+      "interactionModel": "",
+      "lootCategory": "CLOTH",
+      "lootLocations": [],
+      "loot": [
+        {
+          "category": "CLOTH",
+          "typeId": 10903,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
     }
   ]
 }
