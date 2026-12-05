@@ -162,14 +162,36 @@ namespace Runtime.Viewport
             ScopeProfile? profile =
                 ResolveScopeProfile();
 
-            float weight = Math.Clamp(
+            if (profile == null)
+            {
+                _renderer.SetScopeView(null, 0f);
+
+                return baseFov;
+            }
+
+            float aimWeight = Math.Clamp(
                 _orbit.AimBlend *
                 _orbit.FirstPersonBlend,
                 0f,
                 1f);
 
-            if (profile == null ||
-                weight <= 0.01f ||
+            float start = profile.UseScreenScope
+                ? 0.75f
+                : 0.90f;
+
+            float end = 0.99f;
+
+            float weight = Math.Clamp(
+                (aimWeight - start) /
+                (end - start),
+                0f,
+                1f);
+
+            weight =
+                weight * weight *
+                (3f - 2f * weight);
+
+            if (weight <= 0.01f ||
                 !_renderer.SetScopeView(
                     profile,
                     weight))
@@ -180,7 +202,9 @@ namespace Runtime.Viewport
             }
 
             float zoom =
-                1f + (_scopeWorldZoom - 1f) * weight;
+                1f +
+                (_scopeWorldZoom - 1f) *
+                weight;
 
             return 2f * MathF.Atan(
                 MathF.Tan(baseFov * 0.5f) /

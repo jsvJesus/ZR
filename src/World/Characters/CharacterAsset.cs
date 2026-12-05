@@ -57,9 +57,14 @@ public sealed record CharacterAsset(
     float FrameRate)
 {
     public LocomotionLibrary? Locomotion { get; init; }
+
     public CharacterRig? AvatarRig { get; init; }
+
     public CharacterWeaponDefinition? Weapon { get; init; }
+
     public string? WeaponHolsterNode { get; init; }
+
+    public Matrix4x4? ActiveScopeSight { get; init; }
 }
 
 [StructLayout(LayoutKind.Sequential)]

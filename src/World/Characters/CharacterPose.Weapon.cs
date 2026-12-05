@@ -15,8 +15,28 @@ public sealed partial class CharacterPose
 
     private void InitializeWeaponPose()
     {
-        _weaponAttachment = _asset.Meshes.Select(mesh => mesh.Attachment).FirstOrDefault(a => a?.Weapon != null);
-        if (_weaponAttachment == null) return;
+        _weaponAttachment = _asset.Meshes
+            .Select(mesh => mesh.Attachment)
+            .FirstOrDefault(
+                attachment => attachment?.Weapon != null);
+
+        if (_weaponAttachment == null)
+        {
+            return;
+        }
+
+        if (_asset.ActiveScopeSight is { } scopeSight &&
+            _weaponAttachment.Weapon is { } anchors)
+        {
+            _weaponAttachment = _weaponAttachment with
+            {
+                Weapon = anchors with
+                {
+                    Sight = scopeSight
+                }
+            };
+        }
+
         var avatar = _weaponAttachment.AvatarRig;
         _handChains.Add(avatar, (FindHandChain(avatar, "Left", "HP_Lhand"), FindHandChain(avatar, "Right", "HP_Rhand")));
         _avatarBeforeHandIk = new Matrix4x4[avatar.Nodes.Length];

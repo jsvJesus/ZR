@@ -185,6 +185,17 @@ namespace ZoneReborn.World.Characters
                     string moduleOrigin =
                         module.ReadText("ModelOrigin");
 
+                    bool activeSight =
+                        active &&
+                        placement.Kind == WeaponModuleKind.Sight &&
+                        !string.IsNullOrWhiteSpace(
+                            module.ReadText("ScopeType"));
+
+                    float scopeSightOffset = activeSight
+                        ? (float)(database.Get(weapon.TypeId)
+                            .ReadNumber("sight_offset_scope_add") ?? 0d)
+                        : 0f;
+
                     result.Add(
                         new CharacterPartSelection(
                             module.ModelPath,
@@ -195,12 +206,12 @@ namespace ZoneReborn.World.Characters
                                 : moduleOrigin)
                         {
                             VisualId = visualId,
-
                             ParentVisualId = parentId,
-
                             ParentVisualNode = parentNode,
+                            FirstPersonVisible = active,
 
-                            FirstPersonVisible = active
+                            UseAsActiveSight = activeSight,
+                            ScopeSightOffset = scopeSightOffset
                         });
                 }
             }

@@ -95,10 +95,12 @@ public static class CharacterLoader
         ArgumentNullException.ThrowIfNull(selections);
         cancellationToken.ThrowIfCancellationRequested();
         string Resolve(string path) => AssetPathResolver.Resolve(assets.Root, path);
+
         // Anchors belong to the avatar, even if no garment exports their skeleton branch.
         var avatarRig = ReadRig(PackedSection.Read(Resolve(BaseModel + ".visual")), true, cancellationToken);
         var avatarNodes = NodeIndices(avatarRig);
         var meshes = new List<CharacterMesh>();
+        Matrix4x4? activeScopeSight = null;
 
         var visualParts =
             new Dictionary<string, (
@@ -190,6 +192,70 @@ public static class CharacterLoader
                 {
                     LocalTransform = localTransform
                 };
+
+                if (selection.UseAsActiveSight &&
+                    attachment.Weapon is { } weaponAnchors)
+                {
+                    var moduleGlobals = BindGlobals(rig);
+
+                    int sightIndex = -1;
+
+                    if (nodeIndices.TryGetValue(
+                            "HP_SIGHT",
+                            out int scopeSight))
+                    {
+                        sightIndex = scopeSight;
+                    }
+                    else if (nodeIndices.TryGetValue(
+                                 "HP_LENS_BACK",
+                                 out int lensBack))
+                    {
+                        sightIndex = lensBack;
+                    }
+
+                    if (sightIndex >= 0)
+                    {
+                        Matrix4x4 moduleSight =
+                            moduleGlobals[sightIndex] *
+                            localTransform;
+
+                        if (weaponAnchors.Sight is { } standardSight &&
+                            Matrix4x4.Invert(
+                                weaponAnchors.InverseGun,
+                                out Matrix4x4 gunOrigin))
+                        {
+                            Vector3 primaryPoint = Vector3.Transform(
+                                standardSight.Translation,
+                                weaponAnchors.InverseGun);
+
+                            Vector3 scopePoint = Vector3.Transform(
+                                moduleSight.Translation,
+                                weaponAnchors.InverseGun);
+
+                            float scopeOffset =
+                                float.IsFinite(selection.ScopeSightOffset)
+                                    ? selection.ScopeSightOffset
+                                    : 0f;
+
+                            scopePoint.Z =
+                                primaryPoint.Z +
+                                (scopePoint.Z - primaryPoint.Z) * 0.05f +
+                                scopeOffset;
+
+                            moduleSight.Translation =
+                                Vector3.Transform(
+                                    scopePoint,
+                                    gunOrigin);
+                        }
+
+                        activeScopeSight = moduleSight;
+                    }
+                    else
+                    {
+                        System.Diagnostics.Trace.TraceWarning(
+                            $"Scope sight node not found: {modelPath}");
+                    }
+                }
             }
             else if (attached)
             {
@@ -322,7 +388,9 @@ public static class CharacterLoader
 
             Weapon = activeWeapon?.Weapon,
 
-            WeaponHolsterNode = holsterNode
+            WeaponHolsterNode = holsterNode,
+
+            ActiveScopeSight = activeScopeSight
         };
 
         CharacterSurfaceMaterial ReadSurface(PackedSection material)

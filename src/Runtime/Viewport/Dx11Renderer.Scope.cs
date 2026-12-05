@@ -16,7 +16,7 @@ namespace Runtime.Viewport
 
         private bool HideFirstPersonForScope =>
             _activeScopeProfile?.UseScreenScope == true &&
-            _scopeViewWeight >= 0.95f;
+            _scopeViewWeight > 0.01f;
 
         internal bool SetScopeView(
             ScopeProfile? profile,

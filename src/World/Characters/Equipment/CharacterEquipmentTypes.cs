@@ -17,6 +17,10 @@ public sealed record CharacterPartSelection(
     public string? ParentVisualId { get; init; }
 
     public string? ParentVisualNode { get; init; }
+
+    public bool UseAsActiveSight { get; init; }
+
+    public float ScopeSightOffset { get; init; }
 }
 
 public sealed record CharacterOutfit(int[] ItemTypes, int? WeaponType = null);
