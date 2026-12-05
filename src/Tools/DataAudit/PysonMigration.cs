@@ -255,7 +255,7 @@ namespace DataAudit
                 null);
         }
 
-        private static (string Text, string EncodingName) Decode(
+        internal static (string Text, string EncodingName) Decode(
             byte[] bytes,
             Encoding? fallbackEncoding)
         {
@@ -433,7 +433,7 @@ namespace DataAudit
             }
         }
 
-        private static bool AreEqual(
+        internal static bool AreEqual(
             PysonNode original,
             PysonNode restored)
         {

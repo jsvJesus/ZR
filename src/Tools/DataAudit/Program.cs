@@ -14,6 +14,16 @@ namespace DataAudit
                 if (args.Length > 0 &&
                     string.Equals(
                         args[0],
+                        "--export-items",
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    return ItemCatalogExporter.Run(
+                        args.Skip(1).ToArray());
+                }
+
+                if (args.Length > 0 &&
+                    string.Equals(
+                        args[0],
                         "--convert",
                         StringComparison.OrdinalIgnoreCase))
                 {

@@ -108,7 +108,11 @@ appsettings.*.local.json
 !/bin/packs/config/
 !/bin/packs/config/**/*.json
 
-# Item Database configuration
-!/bin/packs/items/
+# Runtime item catalogs
+!/bin/packs/items/definitions/
+!/bin/packs/items/definitions/**/*.json
+!/bin/packs/items/manifest.json
+!/bin/packs/items/effects.json
+!/bin/packs/items/categories.json
 !/bin/packs/items/overrides.json
 !/artifacts/audit/
