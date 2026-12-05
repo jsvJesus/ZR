@@ -111,4 +111,4 @@ appsettings.*.local.json
 # Item Database configuration
 !/bin/packs/items/
 !/bin/packs/items/overrides.json
-!/artifacts/audit/**/
+!/artifacts/audit/
