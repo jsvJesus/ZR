@@ -210,20 +210,27 @@
     preview.addEventListener(
         "wheel",
         event => {
+            event.preventDefault();
+            event.stopPropagation();
+
             if (!available ||
                 document.body.classList.contains(
                     "inventory-dragging")) {
                 return;
             }
 
-            const delta =
-                Math.max(
-                    -240,
-                    Math.min(
-                        240,
-                        event.deltaY
-                    )
-                );
+            if (!document.body.classList.contains(
+                "customization-open")) {
+                return;
+            }
+
+            const delta = Math.max(
+                -240,
+                Math.min(
+                    240,
+                    event.deltaY
+                )
+            );
 
             zoom = clampZoom(
                 zoom *
@@ -231,9 +238,6 @@
             );
 
             scheduleViewUpdate();
-
-            event.preventDefault();
-            event.stopPropagation();
         },
         {
             passive: false

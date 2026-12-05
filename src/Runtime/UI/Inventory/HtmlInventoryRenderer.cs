@@ -282,7 +282,7 @@ namespace Runtime.UI.Inventory
                         context,
                         asset,
                         view.Yaw,
-                        view.Zoom,
+                        customization ? view.Zoom : 1f,
                         aspectRatio);
 
                 _failedPreviewAsset = null;
@@ -420,29 +420,43 @@ namespace Runtime.UI.Inventory
 
                 if (preview != null)
                 {
-                    float x =
+                    const float previewOverscan = 2f;
+
+                    float paddingX = Math.Max(
+                        2f,
+                        previewOverscan * scaleX);
+
+                    float paddingY = Math.Max(
+                        2f,
+                        previewOverscan * scaleY);
+
+                    float left = MathF.Floor(
                         bounds.X +
-                        previewBounds.X *
-                        scaleX;
+                        previewBounds.X * scaleX -
+                        paddingX);
 
-                    float y =
+                    float top = MathF.Floor(
                         bounds.Y +
-                        previewBounds.Y *
-                        scaleY;
+                        previewBounds.Y * scaleY -
+                        paddingY);
 
-                    float width =
-                        previewBounds.Width *
-                        scaleX;
+                    float right = MathF.Ceiling(
+                        bounds.X +
+                        (previewBounds.X + previewBounds.Width) *
+                        scaleX +
+                        paddingX);
 
-                    float height =
-                        previewBounds.Height *
-                        scaleY;
+                    float bottom = MathF.Ceiling(
+                        bounds.Y +
+                        (previewBounds.Y + previewBounds.Height) *
+                        scaleY +
+                        paddingY);
 
                     context.Rasterizer.SetViewport(
-                        x,
-                        y,
-                        width,
-                        height);
+                        left,
+                        top,
+                        right - left,
+                        bottom - top);
 
                     context.PixelShader.Set(
                         _previewPixelShader);
@@ -451,9 +465,7 @@ namespace Runtime.UI.Inventory
                         0,
                         preview);
 
-                    context.Draw(
-                        3,
-                        0);
+                    context.Draw(3, 0);
 
                     context.PixelShader.SetShaderResource(
                         0,
