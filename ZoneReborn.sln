@@ -15,6 +15,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Runtime", "src\Runtime\Runtime.csproj", "{24F7D356-8CB6-4C31-8D03-7C2D580886C1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAudit", "src\Tools\DataAudit\DataAudit.csproj", "{3527A0B0-9A30-4D6B-8085-5EA9725C499B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tools", "Tools", "{DCB6FCB8-FF92-AC57-0842-1F72A354D6B1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -85,11 +89,25 @@ Global
 		{24F7D356-8CB6-4C31-8D03-7C2D580886C1}.Release|x64.Build.0 = Release|Any CPU
 		{24F7D356-8CB6-4C31-8D03-7C2D580886C1}.Release|x86.ActiveCfg = Release|Any CPU
 		{24F7D356-8CB6-4C31-8D03-7C2D580886C1}.Release|x86.Build.0 = Release|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Debug|x64.Build.0 = Debug|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Debug|x86.Build.0 = Debug|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Release|x64.ActiveCfg = Release|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Release|x64.Build.0 = Release|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Release|x86.ActiveCfg = Release|Any CPU
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{24F7D356-8CB6-4C31-8D03-7C2D580886C1} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{3527A0B0-9A30-4D6B-8085-5EA9725C499B} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{DCB6FCB8-FF92-AC57-0842-1F72A354D6B1} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
