@@ -21,10 +21,6 @@ namespace DataAudit
                     .Skip(1)
                     .ToArray();
 
-                PysonScanner scanner = new(projectRoot);
-
-                AuditReport report = scanner.Scan(additionalRoots);
-
                 string outputDirectory = Path.Combine(
                     projectRoot,
                     "artifacts",
@@ -32,15 +28,40 @@ namespace DataAudit
 
                 Directory.CreateDirectory(outputDirectory);
 
-                string outputPath = Path.Combine(
+                PysonScanner pysonScanner = new(projectRoot);
+
+                AuditReport pysonReport =
+                    pysonScanner.Scan(additionalRoots);
+
+                string pysonOutputPath = Path.Combine(
                     outputDirectory,
                     "pyson-inventory.json");
 
-                WriteReport(outputPath, report);
+                WriteReport(pysonOutputPath, pysonReport);
 
-                PrintSummary(report, outputPath);
+                SourceAudit sourceAudit = new(projectRoot);
 
-                return report.IsComplete ? 0 : 2;
+                SourceAuditReport sourceReport =
+                    sourceAudit.Scan(additionalRoots);
+
+                string sourceOutputPath = Path.Combine(
+                    outputDirectory,
+                    "source-inventory.json");
+
+                WriteReport(sourceOutputPath, sourceReport);
+
+                PrintPysonSummary(
+                    pysonReport,
+                    pysonOutputPath);
+
+                PrintSourceSummary(
+                    sourceReport,
+                    sourceOutputPath);
+
+                return pysonReport.IsComplete &&
+                       sourceReport.IsComplete
+                    ? 0
+                    : 2;
             }
             catch (Exception exception)
             {
@@ -52,9 +73,7 @@ namespace DataAudit
 
         private static void ValidateProjectRoot(string projectRoot)
         {
-            string sdkPath = Path.Combine(
-                projectRoot,
-                "sdk");
+            string sdkPath = Path.Combine(projectRoot, "sdk");
 
             string packsPath = Path.Combine(
                 projectRoot,
@@ -74,9 +93,9 @@ namespace DataAudit
             }
         }
 
-        private static void WriteReport(
+        private static void WriteReport<T>(
             string outputPath,
-            AuditReport report)
+            T report)
         {
             JsonSerializerOptions options = new()
             {
@@ -111,25 +130,24 @@ namespace DataAudit
             }
         }
 
-        private static void PrintSummary(
+        private static void PrintPysonSummary(
             AuditReport report,
             string outputPath)
         {
             Console.WriteLine();
-            Console.WriteLine("========== AUDIT SUMMARY ==========");
-            Console.WriteLine($"Total files:        {report.TotalFiles}");
-            Console.WriteLine($"Unique contents:    {report.UniqueContents}");
-            Console.WriteLine($"Duplicate copies:   {report.DuplicateCopies}");
-            Console.WriteLine($"Conflicting names:  {report.ConflictingNames}");
-            Console.WriteLine($"Issues:             {report.Issues.Count}");
-            Console.WriteLine($"Scan complete:      {report.IsComplete}");
-            Console.WriteLine("===================================");
+            Console.WriteLine("========== PYSON AUDIT ==========");
+            Console.WriteLine($"Total files:       {report.TotalFiles}");
+            Console.WriteLine($"Unique contents:   {report.UniqueContents}");
+            Console.WriteLine($"Duplicate copies:  {report.DuplicateCopies}");
+            Console.WriteLine($"Conflicting names: {report.ConflictingNames}");
+            Console.WriteLine($"Issues:            {report.Issues.Count}");
+            Console.WriteLine($"Scan complete:     {report.IsComplete}");
+            Console.WriteLine($"Report: {outputPath}");
 
             foreach (ConflictGroup conflict in report.Conflicts)
             {
                 Console.WriteLine();
-                Console.WriteLine(
-                    $"[Conflict] {conflict.FileName}");
+                Console.WriteLine($"[Conflict] {conflict.FileName}");
 
                 foreach (PysonFileEntry version in conflict.Versions)
                 {
@@ -137,20 +155,36 @@ namespace DataAudit
                     Console.WriteLine($"    SHA256: {version.Sha256}");
                 }
             }
+        }
+
+        private static void PrintSourceSummary(
+            SourceAuditReport report,
+            string outputPath)
+        {
+            Console.WriteLine();
+            Console.WriteLine("========== SOURCE AUDIT ==========");
+            Console.WriteLine($"Total files:       {report.TotalFiles}");
+            Console.WriteLine($"Issues:            {report.Issues.Count}");
+            Console.WriteLine($"Scan complete:     {report.IsComplete}");
+
+            foreach (KeyValuePair<string, int> entry in report.Counts)
+            {
+                Console.WriteLine($"{entry.Key,-20} {entry.Value}");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine(
+                $"Unresolved bytecode: {report.UnresolvedBytecode.Count}");
+
+            foreach (SourceFileEntry file in report.UnresolvedBytecode)
+            {
+                Console.WriteLine(
+                    $"[{file.RecoveryStatus}] {file.Path}");
+            }
 
             Console.WriteLine();
             Console.WriteLine($"Report: {outputPath}");
-
-            if (!report.IsComplete)
-            {
-                Console.WriteLine(
-                    "Audit completed with unresolved issues.");
-            }
-            else
-            {
-                Console.WriteLine(
-                    "File inventory completed successfully.");
-            }
+            Console.WriteLine("==================================");
         }
     }
 }

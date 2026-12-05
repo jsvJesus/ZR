@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T21:22:00.883534+00:00",
+  "generatedAt": "2026-12-05T21:28:40.7572693+00:00",
   "scanRoots": [
     "Z:\\ZoneReborn"
   ],
   "totalFiles": 308,
-  "uniqueContents": 296,
-  "duplicateCopies": 12,
-  "conflictingNames": 26,
+  "uniqueContents": 304,
+  "duplicateCopies": 4,
+  "conflictingNames": 34,
   "isComplete": true,
   "files": [
     {
@@ -30,8 +30,8 @@
       "fileName": "AMMO.pyson",
       "source": "GamePacks",
       "fileType": "pyson",
-      "sizeBytes": 243550,
-      "sha256": "bf3afc45a51f3733954d9db8839799c70addf15f5d2bfac9a7649b1f3bb87e49",
+      "sizeBytes": 256537,
+      "sha256": "853de723720b571445192b32a4115cfb00262610c31c95e0663dafb5166ef601",
       "purpose": null,
       "targetJson": null,
       "targetSchemaVersion": null,
@@ -45,8 +45,8 @@
       "fileName": "ARTIFACT.pyson",
       "source": "GamePacks",
       "fileType": "pyson",
-      "sizeBytes": 80215,
-      "sha256": "fce4a3e3211b1bb50fa6fd58479aed91cefbf37ce21d89ba87aa953b01181236",
+      "sizeBytes": 84584,
+      "sha256": "6d4a18c5aa8c3db6aa86c27928cc2d0f2f07fbf78c653ca4b9d56e929af978ab",
       "purpose": null,
       "targetJson": null,
       "targetSchemaVersion": null,
@@ -60,8 +60,8 @@
       "fileName": "BUFF.pyson",
       "source": "GamePacks",
       "fileType": "pyson",
-      "sizeBytes": 953168,
-      "sha256": "49ca8d10cbd3a6feeaeda90fff4a043a33196121e11267974aea597b4bd4b477",
+      "sizeBytes": 1000062,
+      "sha256": "a1d6a93b67744b3a20584edc7e6e74b0bdf082976b67705ecc88b0a475bcd4e8",
       "purpose": null,
       "targetJson": null,
       "targetSchemaVersion": null,
@@ -75,8 +75,8 @@
       "fileName": "CLOTH.pyson",
       "source": "GamePacks",
       "fileType": "pyson",
-      "sizeBytes": 360359,
-      "sha256": "ab0fc45e53f69496879a2b7337949b24f0d39793626c308c8351683a562b0802",
+      "sizeBytes": 381567,
+      "sha256": "5298de7ab7d009442d5bc16911f4fc7dde5e4e383eff66589fab8a0a1ba876bf",
       "purpose": null,
       "targetJson": null,
       "targetSchemaVersion": null,
@@ -105,8 +105,8 @@
       "fileName": "GADGET.pyson",
       "source": "GamePacks",
       "fileType": "pyson",
-      "sizeBytes": 33137,
-      "sha256": "10515c95bd3e8e106a300c69256de3449cbf793ed1bd6799a0b0468fd62734cc",
+      "sizeBytes": 34670,
+      "sha256": "3890ec84e5958d68070d36d8fec65efdf262e369661ec0f8ad0ac53d83b49473",
       "purpose": null,
       "targetJson": null,
       "targetSchemaVersion": null,
@@ -120,8 +120,8 @@
       "fileName": "LOOT.pyson",
       "source": "GamePacks",
       "fileType": "pyson",
-      "sizeBytes": 583910,
-      "sha256": "e0f503050b6e79a61206eaa9689d9b721b541d91953694c5f72fd19e82515cbf",
+      "sizeBytes": 616404,
+      "sha256": "91214374caddf224c4814f2ae0ed0f0fb729e50d2e5c38131b419c5995a4ab41",
       "purpose": null,
       "targetJson": null,
       "targetSchemaVersion": null,
@@ -150,8 +150,8 @@
       "fileName": "WEAPON.pyson",
       "source": "GamePacks",
       "fileType": "pyson",
-      "sizeBytes": 5720693,
-      "sha256": "a2c35dd9efc7873af6216700f55d849401144e1fc63af8071d6ff11ef80314d5",
+      "sizeBytes": 5990136,
+      "sha256": "05a9f9f0b01d3ef436e860f5f9165de79a7162717dc175875a3c98f0b3387dd1",
       "purpose": null,
       "targetJson": null,
       "targetSchemaVersion": null,
@@ -165,8 +165,8 @@
       "fileName": "effects.pyson",
       "source": "GamePacks",
       "fileType": "pyson",
-      "sizeBytes": 789132,
-      "sha256": "68b555e36c3b7b379c3fff685f501a419560289e81f6c073f6db1460cf60a13c",
+      "sizeBytes": 836322,
+      "sha256": "23e41e6a4ddccefb6e0f14d64b0414dcb00e240bd26cb3e9a45a635ec046253f",
       "purpose": null,
       "targetJson": null,
       "targetSchemaVersion": null,
@@ -4633,45 +4633,10 @@
   ],
   "duplicates": [
     {
-      "sha256": "10515c95bd3e8e106a300c69256de3449cbf793ed1bd6799a0b0468fd62734cc",
-      "paths": [
-        "bin/packs/items/GADGET.pyson",
-        "sdk/scripts/common/data/items_pyson/GADGET.pyson"
-      ]
-    },
-    {
-      "sha256": "49ca8d10cbd3a6feeaeda90fff4a043a33196121e11267974aea597b4bd4b477",
-      "paths": [
-        "bin/packs/items/BUFF.pyson",
-        "sdk/scripts/common/data/items_pyson/BUFF.pyson"
-      ]
-    },
-    {
-      "sha256": "68b555e36c3b7b379c3fff685f501a419560289e81f6c073f6db1460cf60a13c",
-      "paths": [
-        "bin/packs/items/effects.pyson",
-        "sdk/scripts/common/data/effects.pyson"
-      ]
-    },
-    {
       "sha256": "7e1973c398bb2098c1db8807e5b9536edd1d85c883ce7fb59ed1e60ae8a000a8",
       "paths": [
         "bin/packs/items/PART.pyson",
         "sdk/scripts/common/data/items_pyson/PART.pyson"
-      ]
-    },
-    {
-      "sha256": "a2c35dd9efc7873af6216700f55d849401144e1fc63af8071d6ff11ef80314d5",
-      "paths": [
-        "bin/packs/items/WEAPON.pyson",
-        "sdk/scripts/common/data/items_pyson/WEAPON.pyson"
-      ]
-    },
-    {
-      "sha256": "ab0fc45e53f69496879a2b7337949b24f0d39793626c308c8351683a562b0802",
-      "paths": [
-        "bin/packs/items/CLOTH.pyson",
-        "sdk/scripts/common/data/items_pyson/CLOTH.pyson"
       ]
     },
     {
@@ -4682,32 +4647,11 @@
       ]
     },
     {
-      "sha256": "bf3afc45a51f3733954d9db8839799c70addf15f5d2bfac9a7649b1f3bb87e49",
-      "paths": [
-        "bin/packs/items/AMMO.pyson",
-        "sdk/scripts/common/data/items_pyson/AMMO.pyson"
-      ]
-    },
-    {
-      "sha256": "e0f503050b6e79a61206eaa9689d9b721b541d91953694c5f72fd19e82515cbf",
-      "paths": [
-        "bin/packs/items/LOOT.pyson",
-        "sdk/scripts/common/data/items_pyson/LOOT.pyson"
-      ]
-    },
-    {
       "sha256": "e329e93ad633b7b1216edaa4afd39f838b4780ccb847690e1547bb0ba1e17a83",
       "paths": [
         "sdk/scripts/common/data/Creatures/Worm/1.pyson",
         "sdk/scripts/common/data/Creatures/Worm/2.pyson",
         "sdk/scripts/common/data/Creatures/Worm/3.pyson"
-      ]
-    },
-    {
-      "sha256": "fce4a3e3211b1bb50fa6fd58479aed91cefbf37ce21d89ba87aa953b01181236",
-      "paths": [
-        "bin/packs/items/ARTIFACT.pyson",
-        "sdk/scripts/common/data/items_pyson/ARTIFACT.pyson"
       ]
     }
   ],
@@ -5758,6 +5702,76 @@
       ]
     },
     {
+      "fileName": "AMMO.pyson",
+      "versions": [
+        {
+          "path": "bin/packs/items/AMMO.pyson",
+          "fileName": "AMMO.pyson",
+          "source": "GamePacks",
+          "fileType": "pyson",
+          "sizeBytes": 256537,
+          "sha256": "853de723720b571445192b32a4115cfb00262610c31c95e0663dafb5166ef601",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        },
+        {
+          "path": "sdk/scripts/common/data/items_pyson/AMMO.pyson",
+          "fileName": "AMMO.pyson",
+          "source": "SDK",
+          "fileType": "pyson",
+          "sizeBytes": 243550,
+          "sha256": "bf3afc45a51f3733954d9db8839799c70addf15f5d2bfac9a7649b1f3bb87e49",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        }
+      ]
+    },
+    {
+      "fileName": "ARTIFACT.pyson",
+      "versions": [
+        {
+          "path": "bin/packs/items/ARTIFACT.pyson",
+          "fileName": "ARTIFACT.pyson",
+          "source": "GamePacks",
+          "fileType": "pyson",
+          "sizeBytes": 84584,
+          "sha256": "6d4a18c5aa8c3db6aa86c27928cc2d0f2f07fbf78c653ca4b9d56e929af978ab",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        },
+        {
+          "path": "sdk/scripts/common/data/items_pyson/ARTIFACT.pyson",
+          "fileName": "ARTIFACT.pyson",
+          "source": "SDK",
+          "fileType": "pyson",
+          "sizeBytes": 80215,
+          "sha256": "fce4a3e3211b1bb50fa6fd58479aed91cefbf37ce21d89ba87aa953b01181236",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        }
+      ]
+    },
+    {
       "fileName": "boss.pyson",
       "versions": [
         {
@@ -5797,6 +5811,111 @@
           "fileType": "pyson",
           "sizeBytes": 14912,
           "sha256": "c529bad2fd94d9f31fa5c16ded0fd061e021297f938e52a3955df1d64055b2c3",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        }
+      ]
+    },
+    {
+      "fileName": "BUFF.pyson",
+      "versions": [
+        {
+          "path": "bin/packs/items/BUFF.pyson",
+          "fileName": "BUFF.pyson",
+          "source": "GamePacks",
+          "fileType": "pyson",
+          "sizeBytes": 1000062,
+          "sha256": "a1d6a93b67744b3a20584edc7e6e74b0bdf082976b67705ecc88b0a475bcd4e8",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        },
+        {
+          "path": "sdk/scripts/common/data/items_pyson/BUFF.pyson",
+          "fileName": "BUFF.pyson",
+          "source": "SDK",
+          "fileType": "pyson",
+          "sizeBytes": 953168,
+          "sha256": "49ca8d10cbd3a6feeaeda90fff4a043a33196121e11267974aea597b4bd4b477",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        }
+      ]
+    },
+    {
+      "fileName": "CLOTH.pyson",
+      "versions": [
+        {
+          "path": "bin/packs/items/CLOTH.pyson",
+          "fileName": "CLOTH.pyson",
+          "source": "GamePacks",
+          "fileType": "pyson",
+          "sizeBytes": 381567,
+          "sha256": "5298de7ab7d009442d5bc16911f4fc7dde5e4e383eff66589fab8a0a1ba876bf",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        },
+        {
+          "path": "sdk/scripts/common/data/items_pyson/CLOTH.pyson",
+          "fileName": "CLOTH.pyson",
+          "source": "SDK",
+          "fileType": "pyson",
+          "sizeBytes": 360359,
+          "sha256": "ab0fc45e53f69496879a2b7337949b24f0d39793626c308c8351683a562b0802",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        }
+      ]
+    },
+    {
+      "fileName": "effects.pyson",
+      "versions": [
+        {
+          "path": "bin/packs/items/effects.pyson",
+          "fileName": "effects.pyson",
+          "source": "GamePacks",
+          "fileType": "pyson",
+          "sizeBytes": 836322,
+          "sha256": "23e41e6a4ddccefb6e0f14d64b0414dcb00e240bd26cb3e9a45a635ec046253f",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        },
+        {
+          "path": "sdk/scripts/common/data/effects.pyson",
+          "fileName": "effects.pyson",
+          "source": "SDK",
+          "fileType": "pyson",
+          "sizeBytes": 789132,
+          "sha256": "68b555e36c3b7b379c3fff685f501a419560289e81f6c073f6db1460cf60a13c",
           "purpose": null,
           "targetJson": null,
           "targetSchemaVersion": null,
@@ -6123,6 +6242,41 @@
       ]
     },
     {
+      "fileName": "GADGET.pyson",
+      "versions": [
+        {
+          "path": "bin/packs/items/GADGET.pyson",
+          "fileName": "GADGET.pyson",
+          "source": "GamePacks",
+          "fileType": "pyson",
+          "sizeBytes": 34670,
+          "sha256": "3890ec84e5958d68070d36d8fec65efdf262e369661ec0f8ad0ac53d83b49473",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        },
+        {
+          "path": "sdk/scripts/common/data/items_pyson/GADGET.pyson",
+          "fileName": "GADGET.pyson",
+          "source": "SDK",
+          "fileType": "pyson",
+          "sizeBytes": 33137,
+          "sha256": "10515c95bd3e8e106a300c69256de3449cbf793ed1bd6799a0b0468fd62734cc",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        }
+      ]
+    },
+    {
       "fileName": "ice.pyson",
       "versions": [
         {
@@ -6387,6 +6541,41 @@
           "fileType": "pyson",
           "sizeBytes": 14342,
           "sha256": "1c01c70f5300663a892ed82b4241132221c0496160b3f9e69b78c83288dacb19",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        }
+      ]
+    },
+    {
+      "fileName": "LOOT.pyson",
+      "versions": [
+        {
+          "path": "bin/packs/items/LOOT.pyson",
+          "fileName": "LOOT.pyson",
+          "source": "GamePacks",
+          "fileType": "pyson",
+          "sizeBytes": 616404,
+          "sha256": "91214374caddf224c4814f2ae0ed0f0fb729e50d2e5c38131b419c5995a4ab41",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        },
+        {
+          "path": "sdk/scripts/common/data/items_pyson/LOOT.pyson",
+          "fileName": "LOOT.pyson",
+          "source": "SDK",
+          "fileType": "pyson",
+          "sizeBytes": 583910,
+          "sha256": "e0f503050b6e79a61206eaa9689d9b721b541d91953694c5f72fd19e82515cbf",
           "purpose": null,
           "targetJson": null,
           "targetSchemaVersion": null,
@@ -7202,6 +7391,41 @@
           "fileType": "pyson",
           "sizeBytes": 12994,
           "sha256": "d22fc29fde8af8bd6e4b13bf3f499926b2967744dc4d9f5da0ea6515b5acc60b",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        }
+      ]
+    },
+    {
+      "fileName": "WEAPON.pyson",
+      "versions": [
+        {
+          "path": "bin/packs/items/WEAPON.pyson",
+          "fileName": "WEAPON.pyson",
+          "source": "GamePacks",
+          "fileType": "pyson",
+          "sizeBytes": 5990136,
+          "sha256": "05a9f9f0b01d3ef436e860f5f9165de79a7162717dc175875a3c98f0b3387dd1",
+          "purpose": null,
+          "targetJson": null,
+          "targetSchemaVersion": null,
+          "dependencies": null,
+          "consumers": null,
+          "migrationStatus": "PendingReview",
+          "blockReason": null
+        },
+        {
+          "path": "sdk/scripts/common/data/items_pyson/WEAPON.pyson",
+          "fileName": "WEAPON.pyson",
+          "source": "SDK",
+          "fileType": "pyson",
+          "sizeBytes": 5720693,
+          "sha256": "a2c35dd9efc7873af6216700f55d849401144e1fc63af8071d6ff11ef80314d5",
           "purpose": null,
           "targetJson": null,
           "targetSchemaVersion": null,

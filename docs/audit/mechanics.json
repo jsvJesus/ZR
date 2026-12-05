@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "mechanics": [
+    {
+      "id": "stats.modifiers",
+      "name": "Permanent and temporary stat modifiers",
+      "roadmapStage": 6,
+      "sources": [
+        "sdk/scripts/common/Stats.pyc_dis"
+      ],
+      "symbols": [
+        "CharacteristicsNames",
+        "LIST_PERMANENT",
+        "LIST_TEMPORARY",
+        "AddChangeToStat"
+      ],
+      "projectSources": [
+        "src/World/Characters/Stats/PlayerStats.cs"
+      ],
+      "sourceStatus": "BehaviorFound",
+      "implementationStatus": "RequiresComparison",
+      "authority": "Server",
+      "dependencies": [],
+      "testsVerified": false
+    },
+    {
+      "id": "effects.formulas",
+      "name": "Effect stacking and interaction formulas",
+      "roadmapStage": 6,
+      "sources": [
+        "sdk/scripts/common/EffectsFormulas.pyc_dis"
+      ],
+      "symbols": [
+        "UseStacks",
+        "UseStacksMinus",
+        "FullDuration",
+        "MoreStackLessValue",
+        "impactIfHas_AND_Effects",
+        "impactIfHas_OR_Effects"
+      ],
+      "projectSources": [
+        "src/World/Items/CarryWeightEffects.cs",
+        "src/World/Characters/Stats/PlayerStats.cs"
+      ],
+      "sourceStatus": "BehaviorFound",
+      "implementationStatus": "RequiresComparison",
+      "authority": "Server",
+      "dependencies": [
+        "stats.modifiers"
+      ],
+      "testsVerified": false
+    },
+    {
+      "id": "effects.water",
+      "name": "Water depth effects",
+      "roadmapStage": 6,
+      "sources": [
+        "sdk/scripts/common/EffectsFormulas.pyc_dis"
+      ],
+      "symbols": [
+        "waterFormula",
+        "waterUnderFormula"
+      ],
+      "projectSources": [],
+      "sourceStatus": "PartialBehaviorFound",
+      "implementationStatus": "RequiresAudit",
+      "authority": "Server",
+      "dependencies": [
+        "stats.modifiers",
+        "effects.formulas"
+      ],
+      "testsVerified": false
+    },
+    {
+      "id": "loot.butchering.visuals",
+      "name": "Creature butchering visuals",
+      "roadmapStage": 8,
+      "relatedStages": [
+        11
+      ],
+      "sources": [
+        "sdk/scripts/client/Lootable.pyc_dis"
+      ],
+      "symbols": [
+        "change_model_butch",
+        "set_max_butch_tint",
+        "_change_model_butch_step",
+        "stop_model_butch"
+      ],
+      "projectSources": [
+        "src/Runtime/Gameplay/Loot/LootWorld.cs"
+      ],
+      "sourceStatus": "BehaviorFound",
+      "implementationStatus": "RequiresComparison",
+      "authority": "ServerAndClient",
+      "dependencies": [],
+      "testsVerified": false
+    },
+    {
+      "id": "trading.barter",
+      "name": "Trader barter assortment",
+      "roadmapStage": 14,
+      "sources": [
+        "sdk/scripts/client/Trader.pyc_dis",
+        "sdk/scripts/common/barter_parser.pyc_dis"
+      ],
+      "symbols": [
+        "BarterAssortment",
+        "BarterListName"
+      ],
+      "projectSources": [],
+      "sourceStatus": "ClientBehaviorFound",
+      "implementationStatus": "RequiresAudit",
+      "authority": "Server",
+      "dependencies": [],
+      "testsVerified": false
+    },
+    {
+      "id": "crafting.recipes",
+      "name": "Known crafting recipes",
+      "roadmapStage": 14,
+      "sources": [
+        "sdk/scripts/client/craft_user.pyc_dis"
+      ],
+      "symbols": [
+        "set_KnowingRecipes",
+        "add_craft_event_listener",
+        "on_is_crafting_changed"
+      ],
+      "projectSources": [],
+      "sourceStatus": "ClientBehaviorFound",
+      "implementationStatus": "RequiresAudit",
+      "authority": "Server",
+      "dependencies": [],
+      "testsVerified": false
+    },
+    {
+      "id": "crafting.item_validation",
+      "name": "Crafting item locks and restrictions",
+      "roadmapStage": 14,
+      "sources": [
+        "sdk/scripts/client/craft_user.pyc_dis"
+      ],
+      "symbols": [
+        "capture_craft_item",
+        "release_craft_items",
+        "_validate_craft_quality_item",
+        "validate_kickstart_item"
+      ],
+      "projectSources": [
+        "src/World/Items/Inventory/PlayerInventory.cs"
+      ],
+      "sourceStatus": "ClientBehaviorFound",
+      "implementationStatus": "RequiresAudit",
+      "authority": "Server",
+      "dependencies": [
+        "crafting.recipes"
+      ],
+      "testsVerified": false
+    },
+    {
+      "id": "knowledge.discovery",
+      "name": "NPC and location knowledge discovery",
+      "roadmapStage": 14,
+      "sources": [
+        "sdk/scripts/client/KnowledgeUser.pyc_dis"
+      ],
+      "symbols": [
+        "on_knowledge_npc_event0",
+        "on_ctrigger_gotknowledge0",
+        "request_knowledge_from_ctrigger0",
+        "on_got_knowledge"
+      ],
+      "projectSources": [],
+      "sourceStatus": "ClientBehaviorFound",
+      "implementationStatus": "RequiresAudit",
+      "authority": "Server",
+      "dependencies": [],
+      "testsVerified": false
+    },
+    {
+      "id": "quests.objective_types",
+      "name": "Extended quest objective types",
+      "roadmapStage": 14,
+      "sources": [
+        "sdk/scripts/common/Quest.pyc_dis"
+      ],
+      "symbols": [
+        "TYPE_ITEM_EQIP",
+        "TYPE_HAVE_EFFECT",
+        "TYPE_CRAFT_ITEM",
+        "TYPE_COOK_ITEM",
+        "TYPE_ART_ANOMALY",
+        "TYPE_DUNGEON_EVENT",
+        "TYPE_ENTITY_SEEN",
+        "TYPE_ENTER_MAP",
+        "TYPE_LEAVE_MAP"
+      ],
+      "projectSources": [],
+      "sourceStatus": "DefinitionsFound",
+      "implementationStatus": "RequiresAudit",
+      "authority": "Server",
+      "dependencies": [],
+      "testsVerified": false
+    },
+    {
+      "id": "anomalies.states",
+      "name": "Anomaly states and client effects",
+      "roadmapStage": 13,
+      "sources": [
+        "sdk/scripts/client/Anomaly.pyc_dis"
+      ],
+      "symbols": [
+        "Anomaly",
+        "RadiationSource",
+        "radius_max_effect",
+        "current_sfx_state",
+        "artifactVisionRadius"
+      ],
+      "projectSources": [],
+      "sourceStatus": "PartialBehaviorFound",
+      "implementationStatus": "RequiresAudit",
+      "authority": "ServerAndClient",
+      "dependencies": [
+        "effects.formulas"
+      ],
+      "testsVerified": false
+    }
+  ]
+}
