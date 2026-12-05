@@ -112,6 +112,33 @@ namespace Runtime.UI.Inventory
             _lastStatsPublish = now;
         }
 
+        private static WeaponModuleInfoView? ReadWeaponModuleInfo(
+            ItemDefinition definition)
+        {
+            if (definition.Class != ItemClass.Part)
+            {
+                return null;
+            }
+
+            WeaponModuleKind? kind =
+                WeaponModuleRules.GetKind(definition);
+
+            if (WeaponModuleRules.IsMagazine(definition))
+            {
+                kind = WeaponModuleKind.Magazine;
+            }
+
+            return new WeaponModuleInfoView(
+                kind?.ToString(),
+                definition.ReadBool("CanDetach"),
+                definition.ReadNumber("RecoilMod"),
+                definition.ReadNumber("SpreadMod"),
+                definition.ReadInt("AmmoCapacity"),
+                definition.ReadText("MagazineClass"),
+                definition.ReadText("ScopeType"),
+                definition.ReadBool("DisableStandardSight"));
+        }
+
         public InventoryBrowser(AssetPaths assets)
         {
             _textures = new InventoryTextures(assets);
@@ -698,15 +725,23 @@ namespace Runtime.UI.Inventory
             int[] allowedSlots =
                 item.Quantity == 1 &&
                 definition.IsEnabled
-
                     ? EquipmentRules
                         .GetAllowedSlots(definition)
                         .Where(PlayerInventory.IsVisibleEquipmentSlot)
                         .Where(inventory.IsModuleSlotAvailable)
                         .Select(slot => (int)slot)
                         .ToArray()
-
                     : Array.Empty<int>();
+
+            InstalledWeaponModuleView[] installedModules =
+                item.WeaponModules
+                    .OrderBy(pair => pair.Key)
+                    .Select(pair =>
+                        new InstalledWeaponModuleView(
+                            pair.Key.ToString(),
+                            inventory.GetDefinition(
+                                pair.Value.TypeId).Name))
+                    .ToArray();
 
             return new InventoryItemView(
                 item.InstanceId,
@@ -732,7 +767,9 @@ namespace Runtime.UI.Inventory
                 definition.WearableCategory.ToString(),
                 inventory.GetWeaponStats(item),
                 inventory.GetMagazineView(item),
-                inventory.GetItemWeight(item));
+                inventory.GetItemWeight(item),
+                ReadWeaponModuleInfo(definition),
+                installedModules);
         }
 
         public void MouseMove(
@@ -854,6 +891,20 @@ namespace Runtime.UI.Inventory
                 null);
         }
 
+        private sealed record WeaponModuleInfoView(
+            string? Kind,
+            bool CanDetach,
+            double? RecoilMultiplier,
+            double? SpreadMultiplier,
+            int? AmmoCapacity,
+            string MagazineClass,
+            string ScopeType,
+            bool DisableStandardSight);
+
+        private sealed record InstalledWeaponModuleView(
+            string Kind,
+            string Name);
+
         private sealed record InventoryItemView(
             Guid InstanceId,
             int TypeId,
@@ -873,7 +924,9 @@ namespace Runtime.UI.Inventory
             string WearableCategory,
             WeaponEffectiveStats? WeaponStats,
             WeaponMagazineView? Magazine,
-            double? TotalWeight);
+            double? TotalWeight,
+            WeaponModuleInfoView? ModuleInfo,
+            InstalledWeaponModuleView[] InstalledModules);
     }
 
     internal static class InventoryItemViewExtensions

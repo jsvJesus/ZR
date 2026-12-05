@@ -463,21 +463,35 @@ button {
     background: rgba(78, 84, 65, 0.9);
 }
 
+/* Weapon ammunition counter */
+
 .item-magazine-counter {
     position: absolute;
+
     right: 3px;
     bottom: 7px;
+
     z-index: 3;
 
-    padding: 1px 4px;
+    min-width: 34px;
+
+    padding: 2px 4px;
+
+    border: 1px solid rgba(160, 170, 150, 0.25);
+    border-radius: 0;
+
+    background: rgba(0, 0, 0, 0.48);
+
+    color: #d5d5d5;
 
     font-size: 11px;
     font-weight: 600;
-    line-height: 14px;
+    line-height: 13px;
 
-    color: #d5d5d5;
-    background: rgba(0, 0, 0, 0.75);
+    font-variant-numeric: tabular-nums;
 
+    text-align: center;
+    white-space: nowrap;
     text-shadow: 0 1px 2px #000;
 
     pointer-events: none;
@@ -488,26 +502,55 @@ button {
 }
 
 .item-magazine-counter.magazine-full {
-    color: #a1c477;
+    color: #c5d6ad;
 }
+
+/* Magazine ammunition capacity */
+
+.magazine-capacity-track {
+    background: #263c47;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.magazine-capacity-value {
+    height: 100%;
+
+    background: #72b6cf;
+}
+
+/* Installed weapon magazine */
 
 #equipment-slots .weapon-module-slot {
     overflow: hidden;
 }
 
-#equipment-slots .weapon-module-slot .item-magazine-counter {
-    left: 0;
-    right: 0;
-    bottom: 4px;
+#equipment-slots .weapon-module-slot .magazine-capacity-track {
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
 
-    padding: 0;
+    height: 3px;
+}
 
-    font-size: 8px;
-    line-height: 10px;
-    font-weight: 600;
+#equipment-slots .weapon-module-slot .magazine-capacity-value {
+    background: #72b6cf;
+}
 
-    text-align: center;
-    white-space: nowrap;
+/* Extended item information */
 
-    background: rgba(0, 0, 0, 0.65);
+#item-tooltip {
+    width: 320px;
+    max-width: calc(100vw - 8px);
+    max-height: calc(100vh - 8px);
+
+    overflow: hidden;
+}
+
+#tooltip-properties {
+    overflow-wrap: anywhere;
+
+    font-size: 13px;
+    line-height: 17px;
 }

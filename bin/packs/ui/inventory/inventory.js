@@ -350,6 +350,13 @@ function renderItem(slot, item) {
     slot.dataset.instanceId = item.instanceId;
     slot.dataset.typeId = item.typeId;
 
+    const isWeapon =
+        item.itemClass === "Weapon";
+
+    const isMagazine =
+        item.itemClass === "Part" &&
+        item.magazine != null;
+
     if (item.icon) {
         slot.appendChild(
             createImage(
@@ -367,7 +374,7 @@ function renderItem(slot, item) {
         );
     }
 
-    if (item.magazine != null) {
+    if (isWeapon && item.magazine != null) {
         const magazine = item.magazine;
 
         const counter = createElement(
@@ -377,13 +384,20 @@ function renderItem(slot, item) {
         );
 
         if (magazine.count === 0) {
-            counter.classList.add("magazine-empty");
-        } else if (magazine.count >= magazine.capacity) {
-            counter.classList.add("magazine-full");
+            counter.classList.add(
+                "magazine-empty"
+            );
+        } else if (
+            magazine.capacity > 0 &&
+            magazine.count >= magazine.capacity
+        ) {
+            counter.classList.add(
+                "magazine-full"
+            );
         }
 
         slot.appendChild(counter);
-    } else if (item.quantity > 1) {
+    } else if (!isMagazine && item.quantity > 1) {
         slot.appendChild(
             createElement(
                 "span",
@@ -391,8 +405,10 @@ function renderItem(slot, item) {
                 item.quantity
             )
         );
-    } else if (item.usesRemaining !== null &&
-               item.usesRemaining !== undefined) {
+    } else if (
+        !isMagazine &&
+        item.usesRemaining != null
+    ) {
         slot.appendChild(
             createElement(
                 "span",
@@ -402,23 +418,82 @@ function renderItem(slot, item) {
         );
     }
 
-    if (item.condition !== null &&
-        item.condition !== undefined) {
+    if (isMagazine) {
+        renderMagazineCapacity(
+            slot,
+            item.magazine
+        );
+
+        if (
+            item.condition != null &&
+            item.condition <= 0 &&
+            textures.broken
+        ) {
+            slot.appendChild(
+                createImage(
+                    textures.broken,
+                    "broken-icon"
+                )
+            );
+        }
+    } else if (item.condition != null) {
         renderCondition(
             slot,
             item.condition
         );
     }
 
-    slot.addEventListener("mouseenter", event => {
-        showTooltip(item, event);
-    });
+    slot.addEventListener(
+        "mouseenter",
+        event => showTooltip(item, event)
+    );
 
-    slot.addEventListener("mousemove", event => {
-        moveTooltip(event);
-    });
+    slot.addEventListener(
+        "mousemove",
+        event => moveTooltip(event)
+    );
 
-    slot.addEventListener("mouseleave", hideTooltip);
+    slot.addEventListener(
+        "mouseleave",
+        hideTooltip
+    );
+}
+
+function renderMagazineCapacity(slot, magazine) {
+    const capacity = Math.max(
+        0,
+        Number(magazine.capacity) || 0
+    );
+
+    const count = Math.max(
+        0,
+        Number(magazine.count) || 0
+    );
+
+    const fill = capacity > 0
+        ? Math.max(
+            0,
+            Math.min(
+                100,
+                count / capacity * 100
+            )
+        )
+        : 0;
+
+    const track = createElement(
+        "div",
+        "condition-track magazine-capacity-track"
+    );
+
+    const bar = createElement(
+        "div",
+        "condition-value magazine-capacity-value"
+    );
+
+    bar.style.width = `${fill}%`;
+
+    track.appendChild(bar);
+    slot.appendChild(track);
 }
 
 function renderCondition(slot, condition) {
@@ -489,6 +564,35 @@ function renderWeight() {
     }
 }
 
+const weaponModuleNames = {
+    Sight: "Прицел",
+    Muzzle: "Дульное устройство",
+    Magazine: "Магазин",
+    Underbarrel: "Подствольный модуль",
+    Tactical: "Тактический модуль",
+    Mount: "Крепление"
+};
+
+function formatModuleModifier(value) {
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return "—";
+    }
+
+    const delta = (number - 1) * 100;
+
+    if (Math.abs(delta) < 0.0001) {
+        return "Без изменений";
+    }
+
+    const sign = delta > 0
+        ? "+"
+        : "";
+
+    return `${sign}${delta.toFixed(1)}%`;
+}
+
 function showTooltip(item, event) {
     elements.tooltipName.textContent =
         item.name;
@@ -496,21 +600,25 @@ function showTooltip(item, event) {
     elements.tooltipDescription.textContent =
         item.description || "";
 
-    const properties = [
-        `Количество: ${item.quantity}`
-    ];
+    const properties = [];
 
-    if (item.canUse && item.useTime != null) {
+    const module = item.moduleInfo;
+    const magazine = item.magazine;
+    const stats = item.weaponStats;
+
+    if (item.quantity > 1) {
         properties.push(
-            `Время применения: ${Number(item.useTime).toFixed(1)} сек.`
+            `Количество: ${item.quantity}`
         );
     }
 
     const totalWeight = item.totalWeight ??
-        item.weaponStats?.totalWeight ??
-        (item.unitWeight != null
-            ? item.unitWeight * item.quantity
-            : null);
+        stats?.totalWeight ??
+        (
+            item.unitWeight != null
+                ? item.unitWeight * item.quantity
+                : null
+        );
 
     if (totalWeight != null) {
         properties.push(
@@ -518,65 +626,188 @@ function showTooltip(item, event) {
         );
     }
 
-    if (item.condition !== null &&
-        item.condition !== undefined) {
+    if (item.condition != null) {
         properties.push(
-            `Состояние: ${item.condition.toFixed(1)}%`
+            `Состояние: ${Number(item.condition).toFixed(1)}%`
         );
     }
 
-    if (item.usesRemaining !== null &&
-        item.usesRemaining !== undefined) {
+    if (item.canUse && item.useTime != null) {
+        properties.push(
+            `Время применения: ${Number(item.useTime).toFixed(1)} сек.`
+        );
+    }
+
+    if (item.usesRemaining != null) {
         properties.push(
             `Использований: ${item.usesRemaining}`
         );
     }
 
-    if (item.magazine != null) {
-        const magazine = item.magazine;
+    if (module) {
+        properties.push("");
+        properties.push("ХАРАКТЕРИСТИКИ МОДУЛЯ");
 
         properties.push(
-            `Патроны: ${magazine.count} / ${magazine.capacity}`
+            `Тип: ${weaponModuleNames[module.kind] || "Компонент оружия"}`
+        );
+
+        properties.push(
+            `Съёмный: ${module.canDetach ? "Да" : "Нет"}`
+        );
+
+        if (module.recoilMultiplier != null) {
+            properties.push(
+                `Отдача: ${formatModuleModifier(module.recoilMultiplier)}`
+            );
+        }
+
+        if (module.spreadMultiplier != null) {
+            properties.push(
+                `Разброс: ${formatModuleModifier(module.spreadMultiplier)}`
+            );
+        }
+
+        if (module.scopeType) {
+            properties.push(
+                "Оптическая система: Есть"
+            );
+
+            properties.push(
+                `Штатный прицел: ${
+                    module.disableStandardSight
+                        ? "Отключается"
+                        : "Не отключается"
+                }`
+            );
+        }
+
+        if (
+            module.ammoCapacity != null &&
+            magazine == null
+        ) {
+            properties.push(
+                `Вместимость: ${module.ammoCapacity} патр.`
+            );
+        }
+    }
+
+    if (magazine != null) {
+        const capacity = Math.max(
+            0,
+            Number(magazine.capacity) || 0
+        );
+
+        const count = Math.max(
+            0,
+            Number(magazine.count) || 0
+        );
+
+        const fill = capacity > 0
+            ? Math.min(
+                100,
+                count / capacity * 100
+            )
+            : 0;
+
+        properties.push("");
+        properties.push("МАГАЗИН");
+
+        properties.push(
+            `Патроны: ${count} / ${capacity}`
+        );
+
+        properties.push(
+            `Вместимость: ${capacity} патр.`
+        );
+
+        properties.push(
+            `Заполненность: ${fill.toFixed(0)}%`
+        );
+
+        properties.push(
+            `Свободно: ${Math.max(0, capacity - count)} патр.`
         );
 
         if (magazine.ammoName) {
             properties.push(
                 `Боеприпасы: ${magazine.ammoName}`
             );
-        } else {
+        }
+
+        const ammoWeight =
+            item.totalWeight != null &&
+            item.unitWeight != null &&
+            item.itemClass === "Part"
+                ? Math.max(
+                    0,
+                    item.totalWeight - item.unitWeight
+                )
+                : null;
+
+        if (ammoWeight != null) {
             properties.push(
-                "Магазин пуст"
+                `Вес патронов: ${ammoWeight.toFixed(2)} кг`
             );
         }
     }
 
-    const stats = item.weaponStats;
-
     if (stats) {
         properties.push("");
+        properties.push("ХАРАКТЕРИСТИКИ ОРУЖИЯ");
 
         properties.push(
-            `Установлено модулей: ${stats.moduleCount} / 6`
+            `Модификатор отдачи: ${formatModuleModifier(stats.recoilMultiplier)}`
         );
 
         properties.push(
-            `Отдача: ${(stats.recoilMultiplier * 100).toFixed(1)}%`
-        );
-
-        properties.push(
-            `Разброс: ${(stats.spreadMultiplier * 100).toFixed(1)}%`
+            `Модификатор разброса: ${formatModuleModifier(stats.spreadMultiplier)}`
         );
 
         if (stats.effectiveSpread != null) {
             properties.push(
-                `Угол разброса: ${stats.effectiveSpread.toFixed(3)}°`
+                `Угол разброса: ${Number(stats.effectiveSpread).toFixed(3)}°`
             );
         }
 
-        if (stats.magazineCapacity != null) {
+        if (stats.rateOfFire != null) {
+            properties.push(
+                `Скорострельность: ${stats.rateOfFire}`
+            );
+        }
+
+        if (
+            stats.magazineCapacity != null &&
+            magazine == null
+        ) {
             properties.push(
                 `Вместимость магазина: ${stats.magazineCapacity}`
             );
+        }
+
+        properties.push("");
+
+        properties.push(
+            `УСТАНОВЛЕННЫЕ МОДУЛИ (${stats.moduleCount}/6)`
+        );
+
+        const installed =
+            item.installedModules || [];
+
+        if (installed.length === 0) {
+            properties.push(
+                "Нет установленных модулей"
+            );
+        } else {
+            installed.forEach(part => {
+                const kind =
+                    weaponModuleNames[part.kind] ||
+                    "Компонент";
+
+                properties.push(
+                    `${kind}: ${part.name}`
+                );
+            });
         }
     }
 
