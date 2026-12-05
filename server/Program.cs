@@ -1,53 +1,121 @@
-using ZoneReborn.World.Assets;
-using ZoneReborn.World.Items;
+using System.Runtime.InteropServices;
+using Serilog;
+using Server.Configuration;
+using Server.Core;
+using Server.Diagnostics;
 
-namespace Server
+namespace Server;
+
+internal static class Program
 {
-    internal static class Program
+    private static int Main(string[] args)
     {
-        private static int Main()
+        Log.Logger =
+            ServerLogging.CreateBootstrapLogger();
+
+        using CancellationTokenSource shutdown = new();
+
+        ConsoleCancelEventHandler cancelHandler =
+            (_, eventArgs) =>
+            {
+                eventArgs.Cancel = true;
+                shutdown.Cancel();
+            };
+
+        Console.CancelKeyPress += cancelHandler;
+
+        try
         {
-            Console.WriteLine("Server starting...");
+            using PosixSignalRegistration? termination =
+                RegisterTerminationSignal(shutdown);
 
-            try
-            {
-                AssetPaths assets =
-                    AssetPaths.FromApplication();
+            Log.Information("Server starting");
 
-                ItemDatabase database =
-                    ItemDatabase.Read(assets);
+            string configurationPath =
+                GetConfigurationPath(args);
 
-                Console.WriteLine(
-                    $"Item Database: {database.Count} items loaded.");
+            ServerSettings settings =
+                ServerSettings.Load(configurationPath);
 
-                foreach (ItemClass itemClass in
-                         Enum.GetValues<ItemClass>())
-                {
-                    int count =
-                        database.FindClass(itemClass).Count;
+            var logger =
+                ServerLogging.CreateLogger(settings.Logging);
 
-                    Console.WriteLine(
-                        $"{itemClass}: {count}");
-                }
+            Log.CloseAndFlush();
+            Log.Logger = logger;
 
-                foreach (string warning in database.Warnings)
-                {
-                    Console.WriteLine(
-                        $"[Warning] {warning}");
-                }
+            Log.Information(
+                "Configuration loaded: {Path}",
+                configurationPath);
 
-                Console.WriteLine(
-                    "Item Database initialized successfully.");
+            ServerHost server = new(settings);
 
-                return 0;
-            }
-            catch (Exception exception)
-            {
-                Console.Error.WriteLine(
-                    $"[Error] {exception}");
+            server.Run(shutdown.Token);
 
-                return 1;
-            }
+            Log.Information(
+                "Server stopped successfully");
+
+            return 0;
         }
+        catch (OperationCanceledException)
+            when (shutdown.IsCancellationRequested)
+        {
+            Log.Information(
+                "Server startup or execution cancelled");
+
+            return 0;
+        }
+        catch (Exception exception)
+        {
+            Log.Fatal(
+                exception,
+                "Server terminated unexpectedly");
+
+            return 1;
+        }
+        finally
+        {
+            Console.CancelKeyPress -= cancelHandler;
+
+            Log.CloseAndFlush();
+        }
+    }
+
+    private static string GetConfigurationPath(
+        string[] args)
+    {
+        if (args.Length == 0)
+        {
+            return Path.Combine(
+                AppContext.BaseDirectory,
+                "server.json");
+        }
+
+        if (args.Length == 2 &&
+            args[0] == "--config")
+        {
+            return Path.GetFullPath(args[1]);
+        }
+
+        throw new ArgumentException(
+            "Usage: Server [--config <path>]");
+    }
+
+    private static PosixSignalRegistration?
+        RegisterTerminationSignal(
+            CancellationTokenSource shutdown)
+    {
+        if (!OperatingSystem.IsLinux() &&
+            !OperatingSystem.IsMacOS())
+        {
+            return null;
+        }
+
+        return PosixSignalRegistration.Create(
+            PosixSignal.SIGTERM,
+            context =>
+            {
+                context.Cancel = true;
+                shutdown.Cancel();
+            });
     }
 }

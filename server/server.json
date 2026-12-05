@@ -1,0 +1,34 @@
+{
+  "network": {
+    "address": "0.0.0.0",
+    "port": 27015,
+    "maxConnections": 100
+  },
+  "simulation": {
+    "tickRate": 30,
+    "maxCatchUpTicks": 4,
+    "commandQueueCapacity": 4096,
+    "maxCommandsPerTick": 256,
+    "statisticsIntervalSeconds": 10
+  },
+  "data": {
+    "root": "server-data"
+  },
+  "worlds": {
+    "levelsPath": "levels",
+    "maxWorldInstances": 16,
+    "maxPlayersPerWorld": 100
+  },
+  "database": {
+    "enabled": false,
+    "host": "127.0.0.1",
+    "port": 3305,
+    "databaseName": "DB_ZR_GAME",
+    "connectionStringEnvironmentVariable": "SERVER_DB_CONNECTION_STRING"
+  },
+  "logging": {
+    "minimumLevel": "Information",
+    "directory": "logs/server",
+    "retainedFileCount": 14
+  }
+}

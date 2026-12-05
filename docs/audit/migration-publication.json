@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "67184cc7a267252a18f2f0f8b07f33e36fb391df3d0ce936fc6c094de497b06d",
+  "dataVersion": "b30a93fc40542483a7a245fda647eb9ca796f41db590d85572e6edb87f085e18",
   "catalogVersion": "stage-one-1",
-  "directory": "artifacts/data-publication/67184cc7a267252a18f2f0f8b07f33e36fb391df3d0ce936fc6c094de497b06d",
+  "directory": "artifacts/data-publication/b30a93fc40542483a7a245fda647eb9ca796f41db590d85572e6edb87f085e18",
   "publicFiles": 11,
   "serverFiles": 338,
-  "sourceRegistrySha256": "aa990c8a9a0dab6a86199b17b4508afbfd2b3c91feaf7c71d45389c4b4cb0387",
+  "sourceRegistrySha256": "2d439d0cc849a33393dd11945cdf0fdfe0df4ffcb7f8f7dd7af228b18b0b8a7d",
   "publicItemFields": [
     "typeId",
     "itemClass",
