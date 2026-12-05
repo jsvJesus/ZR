@@ -11,6 +11,16 @@ namespace DataAudit
 
             try
             {
+                if (args.Length > 0 &&
+                    string.Equals(
+                        args[0],
+                        "--convert",
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    return PysonMigration.Run(
+                        args.Skip(1).ToArray());
+                }
+
                 string projectRoot = args.Length > 0
                     ? Path.GetFullPath(args[0])
                     : Directory.GetCurrentDirectory();
