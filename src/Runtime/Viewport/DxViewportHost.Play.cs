@@ -94,6 +94,10 @@ public sealed partial class DxViewportHost
                     "Назначена некорректная точка появления персонажа.");
             }
 
+            ItemDatabase itemDatabase = await Task.Run(
+                () => ItemDatabase.ReloadForSession(assets, cancellation.Token),
+                cancellation.Token);
+
             var characterCatalog =
                 await LoadCharacterCatalogAsync(
                     assets,
@@ -105,13 +109,6 @@ public sealed partial class DxViewportHost
                 ? characterCatalog.DefaultOutfit
                 : _characterOutfit ??
                   characterCatalog.DefaultOutfit;
-
-            ItemDatabase itemDatabase =
-                await Task.Run(
-                    () => ItemDatabase.Read(
-                        assets,
-                        cancellation.Token),
-                    cancellation.Token);
 
             SkinCatalog skinCatalog =
                 SkinCatalog.Read(

@@ -1,6 +1,7 @@
 using System.Numerics;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters.Locomotion;
+using ZoneReborn.World.Data;
 
 namespace ZoneReborn.World.Characters;
 
@@ -34,9 +35,8 @@ public sealed class CharacterCameraProfiles
 
     internal static CharacterCameraProfiles Read(AssetPaths assets, CancellationToken cancellationToken)
     {
-        string path = Path.GetFullPath(Path.Combine(assets.Root, "..", "..", "sdk", "scripts", "common", "data",
-            "items_pyson", "tracker_global.pyson"));
-        var root = Map(PysonLiteralReader.Read(path, cancellationToken));
+        string path = Path.Combine(assets.Root, "data", "cameras", "tracker_global.json");
+        var root = Map(SubsystemData.Read(assets, "cameras/tracker_global.json", cancellationToken));
         var tracker = Map(root["tracker_global"]);
         var result = new CharacterCameraProfiles();
         foreach (string status in new[] { "bored", "incombat", "aim" })

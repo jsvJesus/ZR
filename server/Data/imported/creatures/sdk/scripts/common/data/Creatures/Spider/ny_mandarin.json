@@ -1,0 +1,482 @@
+{
+  "IdleSoundRadius": 23.0,
+  "actions": {
+    "Ambush": {},
+    "Angry": {
+      "sounds": [
+        "mob/spider/angry"
+      ]
+    },
+    "AttackSpecial": {
+      "model_actions": {
+        "actions": [
+          "Spider_AttackSpecial"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/spider/attack"
+      ]
+    },
+    "AttackSpike": {
+      "model_actions": {
+        "actions": [
+          "Spider_Attack"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/spider/attack"
+      ]
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "Spider_Dead"
+        ],
+        "random": true
+      }
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "Spider_Die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/spider/death"
+      ]
+    },
+    "Hide": {
+      "model_actions": {
+        "actions": [
+          "Spider_Dug"
+        ],
+        "random": true
+      }
+    },
+    "HideDown": {
+      "model_actions": {
+        "actions": [
+          "Spider_DigIn"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/spider/idle"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/spider/idle"
+      ]
+    },
+    "Pain": {
+      "model_actions": {
+        "actions": [
+          "Spider_Pain"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/spider/pain"
+      ]
+    },
+    "RiseUp": {
+      "model_actions": {
+        "actions": [
+          "Spider_DigOut"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/spider/idle"
+      ]
+    },
+    "Spider_Attack_Empty": {},
+    "test_static": {}
+  },
+  "agro_range": 40.0,
+  "alltypes": [
+    "1",
+    "2",
+    "2_black",
+    "2_cave",
+    "2_hay",
+    "2_lab",
+    "2_stone",
+    "2_water",
+    "3",
+    "3_torf",
+    "3_web",
+    "4",
+    "dung_spider",
+    "event_spider_torf",
+    "ny_mandarin",
+    "paukan",
+    "test_static"
+  ],
+  "assist": {
+    "friends": [
+      "boars"
+    ],
+    "radius": 10.0
+  },
+  "bleed_effect_sfx": "sfx/hits/mobs_bleeding/bleed_green_spider.xml",
+  "bleed_sfx": {
+    "default": "Flesh_Green"
+  },
+  "buchering_time": 15.0,
+  "clan": "spiders",
+  "coefLevel": 15,
+  "collide_distance": 4.0,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "cues_sounds": {
+    "hit": "mob/spider/hit"
+  },
+  "death_bleed": [
+    {
+      "dispersion": 0.9,
+      "frequency": 0.5,
+      "sfx": "sfx/hits/bleed_green_decal.xml",
+      "time": 3.0
+    }
+  ],
+  "decompose_time": [
+    119.0,
+    120.0
+  ],
+  "default_state": "walk_around",
+  "depth_idle": 4.0,
+  "effect_hips": "SpiderHub",
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 50,
+  "footsteps_sound": "mob/spider/footsteps",
+  "health": 20,
+  "height": 2.61,
+  "height_idle": 2.0,
+  "hips_offset": [
+    0.0,
+    0.1,
+    0.0
+  ],
+  "hitbox_path": "spider/hitbox_general.xml",
+  "interaction_distance": 1.3,
+  "karma": 30,
+  "loot": "Spider_NY_Mandarin",
+  "looting_time": 10.0,
+  "looting_types": [
+    "Butchering"
+  ],
+  "lose_agro_range": 120.0,
+  "melee_distance": 1.8,
+  "melee_height": 1.8,
+  "model": "spider/spider_orange.model",
+  "model_scale": 0.15,
+  "multiplier": {
+    "EARS": 3.2,
+    "EYES": 3.0,
+    "HEAD": 0.8,
+    "HEART": 4.0,
+    "LEG_LOWER": 0.1,
+    "LEG_UPPER": 0.4,
+    "TORSO": 1.0
+  },
+  "navmesh_girth": 0.5,
+  "pitch_param": {
+    "$tuple": [
+      -80.0,
+      80.0
+    ]
+  },
+  "promenade_time": {
+    "$tuple": [
+      10.0,
+      60.0
+    ]
+  },
+  "radius_model": 1.4,
+  "roll_param": {
+    "$tuple": [
+      -60.0,
+      60.0
+    ]
+  },
+  "skills": {},
+  "skins_stiffness": 20.0,
+  "sound_pitch": 0.13,
+  "sound_volume": 0.25,
+  "states": {
+    "IDLE": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and health_percent < 100",
+          "to_state": "escape"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -305.43413502561816,
+          -201.55591327187983
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "IdleBoar"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "ambush": {
+      "agro_range": 6.0,
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and health_percent < 100",
+          "to_state": "escape"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -562.5682338069254,
+          -116.57306457847304
+        ]
+      },
+      "persistent_actions": [
+        "Hide"
+      ]
+    },
+    "before_recover": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and health_percent < 100",
+          "to_state": "escape"
+        },
+        {
+          "criteria": "health_percent == 100",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -37.241222852025544,
+          -195.02833439427013
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "default_sound"
+      ],
+      "speed": {
+        "walk_around": [
+          1.2,
+          4.5
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -268.57852234277334,
+          226.8720167524085
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 1.56
+      },
+      "persistent_actions": [
+        "Dead"
+      ],
+      "pitch_param": [
+        -60,
+        60
+      ],
+      "roll_param": [
+        -60,
+        60
+      ]
+    },
+    "escape": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and state_time > 20.0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -283.3876806932381,
+          -54.6483624715641
+        ]
+      },
+      "persistent_actions": [
+        "default_sound"
+      ],
+      "speed": {
+        "escape": 8.5,
+        "follow_target": 6.0,
+        "walk_around": [
+          2.0,
+          4.5
+        ]
+      }
+    },
+    "recover": {
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -516.6531699984884,
+          126.43041405965016
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Eat"
+        ],
+        "time": 2.0
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "default_sound"
+      ],
+      "persistent_effects": {
+        "418": {
+          "stacks": 10
+        }
+      },
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "test_static": {
+      "agro_range": 0.0,
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -517.3546294978812,
+          44.14072849410661
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "test_static"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "walk_around": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "escape"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -259.9356604446124,
+          115.10319562244172
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "default_sound"
+      ],
+      "speed": {
+        "walk_around": [
+          1.2,
+          4.5
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "ARM": {
+      "MELEE": 40.0
+    },
+    "FACE": {
+      "BIO": 0.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 0.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 0.0,
+      "SUFFOCATION": 0.0
+    },
+    "FOREARM": {
+      "MELEE": 40.0
+    },
+    "HEAD": {
+      "MELEE": 100.0
+    },
+    "HEART": {
+      "BIO": 0.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 0.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 0.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_LOWER": {
+      "MELEE": 40.0
+    },
+    "LEG_UPPER": {
+      "MELEE": 40.0
+    },
+    "TORSO": {
+      "BLEED": 300.0,
+      "MELEE": 20.0
+    }
+  },
+  "tints": [
+    {}
+  ],
+  "width": 3.0,
+  "width_idle": 1.6
+}

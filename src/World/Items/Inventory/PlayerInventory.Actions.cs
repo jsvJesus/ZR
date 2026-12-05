@@ -281,6 +281,8 @@ namespace ZoneReborn.World.Items.Inventory
 
             preview._accountSkins =
                 _accountSkins?.Copy();
+            foreach (var pair in _inventorySelectedSkins)
+                preview._inventorySelectedSkins.Add(pair.Key, pair.Value);
 
             return preview;
         }
@@ -397,6 +399,9 @@ namespace ZoneReborn.World.Items.Inventory
 
             _accountSkins =
                 preview._accountSkins?.Copy();
+            _inventorySelectedSkins.Clear();
+            foreach (var pair in preview._inventorySelectedSkins)
+                _inventorySelectedSkins.Add(pair.Key, pair.Value);
 
             NotifyChanged();
 
@@ -406,8 +411,11 @@ namespace ZoneReborn.World.Items.Inventory
         public static bool IsVisibleEquipmentSlot(
             EquipmentSlot slot)
         {
-            return EquipmentRules.IsEquipmentSlot(slot) ||
-                   EquipmentRules.IsCustomizationSlot(slot);
+            return slot is EquipmentSlot.PrimaryWeapon or EquipmentSlot.SecondaryPrimaryWeapon or
+                EquipmentSlot.SecondaryWeapon or EquipmentSlot.Helmet or EquipmentSlot.Armor or
+                EquipmentSlot.Gloves or EquipmentSlot.Backpack or EquipmentSlot.Mouth or EquipmentSlot.Belt or
+                EquipmentSlot.HelmetDevice or EquipmentSlot.HelmetVisor or EquipmentSlot.ArmorPlate or
+                EquipmentSlot.Artifact1 or EquipmentSlot.Artifact2 or EquipmentSlot.Artifact3;
         }
     }
 }

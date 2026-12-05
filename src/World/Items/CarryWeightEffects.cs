@@ -1,4 +1,4 @@
-using ZoneReborn.World.Characters;
+using ZoneReborn.World.Data;
 
 namespace ZoneReborn.World.Items;
 
@@ -10,8 +10,14 @@ internal static class CarryWeightEffects
 
     internal static Dictionary<long, float> Read(string path, CancellationToken cancellationToken)
     {
-        if (PysonLiteralReader.Read(path, cancellationToken) is not List<object?> entries)
+        if (TypedJson.Read(path, cancellationToken) is not List<object?> entries)
             throw new InvalidDataException($"Invalid effects catalog: {path}");
+
+        return Read(entries);
+    }
+
+    internal static Dictionary<long, float> Read(List<object?> entries)
+    {
 
         var bonuses = new Dictionary<long, float>();
         foreach (var effect in entries.OfType<Dictionary<object, object?>>())

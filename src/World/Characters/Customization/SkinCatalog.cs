@@ -92,6 +92,23 @@ namespace ZoneReborn.World.Characters.Customization
                 }
             }
 
+            // Source TypeID is the stable association; imported skins are discoverable but
+            // require account ownership or a matching held item; selection never grants ownership.
+            foreach (ItemDefinition definition in database.AllItems.OrderBy(item => item.TypeId))
+            {
+                string? group = ItemAppearanceRules.GetGroup(definition);
+                if (group == null || !definition.IsEnabled ||
+                    definition.Integration?.IsReady == false ||
+                    !characterCatalog.Items.Any(item => item.TypeId == definition.TypeId) ||
+                    skins.Any(skin => skin.ModelTypeId == definition.TypeId))
+                    continue;
+                // Negative IDs are reserved for source-linked skins; authored skins use IDs >= 1000.
+                int id = -definition.TypeId;
+                if (skins.Any(skin => skin.Id == id))
+                    throw new InvalidDataException($"Imported skin ID {id} conflicts with skins.json.");
+                skins.Add(new SkinDefinition(id, definition.Name, group, definition.TypeId));
+            }
+
             return new SkinCatalog(skins);
         }
 
@@ -135,10 +152,7 @@ namespace ZoneReborn.World.Characters.Customization
             if (skin.Id < 1000 ||
                 skin.IsDefault ||
                 string.IsNullOrWhiteSpace(skin.Name) ||
-                skin.Group is not (
-                    "Jacket" or
-                    "Pants" or
-                    "Shoes"))
+                string.IsNullOrWhiteSpace(skin.Group))
             {
                 throw new InvalidDataException(
                     $"Некорректный скин: {skin.Id}.");
@@ -149,6 +163,7 @@ namespace ZoneReborn.World.Characters.Customization
                     out ItemDefinition? definition) ||
                 definition == null ||
                 !definition.IsEnabled ||
+                definition.Integration?.IsReady == false ||
                 definition.Class != ItemClass.Cloth ||
                 definition.ModelNames.Count == 0 ||
                 !catalog.Items.Any(item =>
@@ -164,43 +179,12 @@ namespace ZoneReborn.World.Characters.Customization
                     definition);
 
             if (slots.Length == 0 ||
-                slots.Any(slot =>
-                    !IsAllowedSlot(skin.Group, slot)))
+                ItemAppearanceRules.GetGroup(definition) != skin.Group)
             {
                 throw new InvalidDataException(
                     $"Модель скина {skin.Id} не соответствует группе {skin.Group}.");
             }
         }
 
-        private static bool IsAllowedSlot(
-            string group,
-            EquipmentSlot slot)
-        {
-            return group switch
-            {
-                "Jacket" => slot is
-                    EquipmentSlot.Body or
-                    EquipmentSlot.UnderwearBody or
-                    EquipmentSlot.Undershirt or
-                    EquipmentSlot.MiddleShirt or
-                    EquipmentSlot.Jacket or
-                    EquipmentSlot.CosmeticBody,
-
-                "Pants" => slot is
-                    EquipmentSlot.Legs or
-                    EquipmentSlot.UnderwearLegs or
-                    EquipmentSlot.Underpants or
-                    EquipmentSlot.Pants or
-                    EquipmentSlot.CosmeticPants,
-
-                "Shoes" => slot is
-                    EquipmentSlot.Feet or
-                    EquipmentSlot.UnderwearFoot or
-                    EquipmentSlot.Shoes or
-                    EquipmentSlot.CosmeticShoes,
-
-                _ => false
-            };
-        }
     }
 }

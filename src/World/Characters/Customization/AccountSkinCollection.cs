@@ -15,6 +15,10 @@ namespace ZoneReborn.World.Characters.Customization
                     _ownedSkinIds.Contains(skin.Id))
                 .ToArray();
 
+        public IReadOnlyList<SkinDefinition> AvailableSkins => _catalog.Skins;
+
+        public SkinDefinition? FindSkin(int skinId) => _catalog.Find(skinId);
+
         public IReadOnlyList<int> SelectedSkinIds =>
             _selectedSkins.Values
                 .OrderBy(id => id)

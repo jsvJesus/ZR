@@ -1,0 +1,260 @@
+{
+  "actions": {
+    "AttackTooth": {
+      "model_actions": {
+        "actions": [
+          "Vivert_AttackPaws1"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/boar/attack"
+      ]
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "Vivert_Dead"
+        ],
+        "random": true
+      }
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "Vivert_Die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/boar/death"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/boar/idle"
+      ]
+    },
+    "Pain": {
+      "sounds": [
+        "mob/boar/pain"
+      ]
+    },
+    "test_static": {}
+  },
+  "agro_range": 20.0,
+  "alltypes": [
+    "1",
+    "2",
+    "3"
+  ],
+  "bleed_effect_sfx": "sfx/hits/bleed_red_decal.xml",
+  "bleed_sfx": {
+    "default": "sfx/hits/body_hit.xml"
+  },
+  "buchering_time": 5.0,
+  "coefLevel": 99,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "decompose_time": [
+    119.0,
+    120.0
+  ],
+  "default_state": "walk_around",
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 48,
+  "footsteps_sound": "mob/boar/footsteps",
+  "health": 500,
+  "height": 3.06,
+  "height_idle": 1.12,
+  "hitbox_path": "vivert/hitbox_general.xml",
+  "interaction_distance": 1.0,
+  "karma": 17,
+  "loot": "empty",
+  "looting_time": 2.0,
+  "looting_types": [
+    "Search"
+  ],
+  "lose_agro_range": 30.0,
+  "melee_distance": 1.8,
+  "melee_height": 1.5,
+  "model": "vivert/vivert_male_lod1.model",
+  "model_scale": 1.0,
+  "multiplier": {
+    "ARM": 1.0,
+    "FACE": 1.0,
+    "FOREARM": 0.5,
+    "GROIN": 1.5,
+    "HEAD": 2.0,
+    "HEART": 1.0,
+    "LEG_LOWER": 0.5,
+    "LEG_UPPER": 1.0,
+    "TORSO": 1.0
+  },
+  "navmesh_girth": 0.5,
+  "skills": {
+    "BOAR_MELEE": {
+      "actions": [
+        "AttackTooth"
+      ],
+      "aoe_radius": 0.0,
+      "damage": {
+        "body_zones": [
+          "LEG_UPPER",
+          "TORSO"
+        ],
+        "penetration": 100.0,
+        "type": "MELEE",
+        "value": [
+          30,
+          30
+        ]
+      },
+      "global_cooldown": 1.5,
+      "type": "MELEE"
+    },
+    "BOAR_MELEE_BLEED": {
+      "actions": [
+        "AttackTooth"
+      ],
+      "aoe_radius": 0.0,
+      "damage": {
+        "body_zones": [
+          "LEG_UPPER",
+          "TORSO"
+        ],
+        "penetration": 100.0,
+        "type": "MELEE",
+        "value": [
+          30,
+          30
+        ]
+      },
+      "effects": [
+        [
+          "Bleed",
+          2
+        ]
+      ],
+      "global_cooldown": 1.5,
+      "type": "MELEE"
+    }
+  },
+  "skins_stiffness": 5.0,
+  "states": {
+    "angry": {
+      "editor_pos": {
+        "$tuple": [
+          -175.6308811560191,
+          -147.40238650960714
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "skills": {
+        "BOAR_MELEE": 5,
+        "BOAR_MELEE_BLEED": 1
+      },
+      "speed": {
+        "follow_target": 7.2,
+        "walk_around": [
+          2.0,
+          4.5
+        ]
+      }
+    },
+    "before_recover": {
+      "editor_pos": {
+        "$tuple": [
+          -178.24122285202554,
+          -50.02833439427013
+        ]
+      },
+      "speed": {
+        "walk_around": [
+          1.1,
+          4.4
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -168.57852234277334,
+          201.8720167524085
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 0.9
+      },
+      "persistent_actions": [
+        "Dead"
+      ]
+    },
+    "recover": {
+      "editor_pos": {
+        "$tuple": [
+          -173.65316999848835,
+          30.43041405965016
+        ]
+      },
+      "persistent_actions": [
+        "Idle"
+      ]
+    },
+    "walk_around": {
+      "editor_pos": {
+        "$tuple": [
+          -169.93566044461238,
+          115.10319562244172
+        ]
+      },
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          1.1,
+          4.4
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "default": {
+      "BIO": 700.0,
+      "BULLET": 20.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 40.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 0.0,
+      "SUFFOCATION": 0.0
+    }
+  },
+  "tints": [
+    {}
+  ],
+  "width": 2.75,
+  "width_idle": 0.8
+}

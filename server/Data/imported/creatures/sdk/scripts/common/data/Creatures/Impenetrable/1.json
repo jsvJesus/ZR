@@ -1,0 +1,733 @@
+{
+  "IdleSoundRadius": 27.0,
+  "actions": {
+    "Attack_1_douwn_to_up": {
+      "model_actions": {
+        "actions": [
+          "Impenetrable_AttackTooth"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/Impenetrable/attack"
+      ]
+    },
+    "Attack_1_up_to_down": {
+      "model_actions": {
+        "actions": [
+          "Impenetrable_AttackSpecial"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/Impenetrable/attack"
+      ]
+    },
+    "Attack_5": {
+      "model_actions": {
+        "actions": [
+          "Impenetrable_AttackPaws"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/Impenetrable/attack"
+      ]
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "Impenetrable_Dead"
+        ],
+        "random": true
+      }
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "Impenetrable_Die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/Impenetrable/death"
+      ]
+    },
+    "Eat": {
+      "model_actions": {
+        "actions": [
+          "Impenetrable_Eat"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/Impenetrable/idle"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/Impenetrable/idle"
+      ]
+    },
+    "Pain": {
+      "model_actions": {
+        "actions": [
+          "Impenetrable_Pain"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/Impenetrable/pain"
+      ]
+    },
+    "Threat": {
+      "model_actions": {
+        "actions": [
+          "Impenetrable_Threatening"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/Impenetrable/attack"
+      ]
+    },
+    "sit_static": {
+      "model_actions": {
+        "actions": [
+          "corpse"
+        ],
+        "random": true
+      }
+    },
+    "standing": {
+      "model_actions": {
+        "actions": [
+          "up"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/Impenetrable/pain"
+      ]
+    },
+    "test_static": {}
+  },
+  "agro_range": 20.0,
+  "alltypes": [
+    "1",
+    "2",
+    "3",
+    "test_static"
+  ],
+  "assist": {
+    "friends": [],
+    "radius": 10.0
+  },
+  "attack_objects": 0,
+  "avatar_ignore": 0,
+  "bleed_effect_sfx": "sfx/hits/mobs_bleeding/bleed_red_decal_impenetrable.xml",
+  "bleed_sfx": {
+    "HEAD": "Flesh",
+    "default": "Heavy_Metal"
+  },
+  "buchering_time": 30.0,
+  "clan": "impenetrables",
+  "coefLevel": 94,
+  "collide_distance": 4.0,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "cue_fall_node": {
+    "fall": ""
+  },
+  "cue_footstep_node": {
+    "footprint_sound": ""
+  },
+  "cues_sounds": {
+    "flap": "mob/Impenetrable/flap",
+    "hit": "mob/Impenetrable/hit"
+  },
+  "death_bleed": [
+    {
+      "dispersion": 1.8,
+      "frequency": 0.5,
+      "sfx": "sfx/hits/bleed_red_decal.xml",
+      "time": 10.0
+    }
+  ],
+  "decompose_time": [
+    239.0,
+    240.0
+  ],
+  "default_state": "walk_around",
+  "depth_idle": 1.8,
+  "effect_hips": "Bip01 Pelvis",
+  "enemies": [
+    "paukan"
+  ],
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 5000,
+  "fall_sound": "mob/Impenetrable/fall",
+  "footsteps_sound": "mob/Impenetrable/footsteps",
+  "health": 22950,
+  "height": 2.1,
+  "height_idle": 1.55,
+  "hips_offset": [
+    0.0,
+    0.1,
+    0.0
+  ],
+  "hitbox_path": "impenetrable/hitbox_general.xml",
+  "interaction_distance": 1.8,
+  "karma": 99,
+  "loot": "Impenetrable_1",
+  "looting_time": 20.0,
+  "looting_types": [
+    "Search"
+  ],
+  "lose_agro_range": 30.0,
+  "melee_distance": 3.1,
+  "melee_height": 1.8,
+  "model": "impenetrable/impenetrable_lod1.model",
+  "model_scale": 1.9,
+  "multiplier": {
+    "ARM": 0.0,
+    "FOREARM": 0.0,
+    "HEAD": 1.0,
+    "LEG_LOWER": 0.0,
+    "LEG_UPPER": 0.0,
+    "TORSO": 0.0
+  },
+  "navmesh_girth": 0.5,
+  "pitch_param": {
+    "$tuple": [
+      -5.0,
+      5.0
+    ]
+  },
+  "promenade_time": {
+    "$tuple": [
+      10.0,
+      60.0
+    ]
+  },
+  "radius_model": 0.25,
+  "roll_param": {
+    "$tuple": [
+      -10.0,
+      10.0
+    ]
+  },
+  "skills": {
+    "IMPENETRABLE_MELEE": {
+      "actions": [
+        "Attack_1_douwn_to_up"
+      ],
+      "aoe_radius": 0.0,
+      "global_cooldown": 1.8,
+      "stop_movement": 1.7,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.26,
+          "effect_chance": 0.25,
+          "effect_id": 5,
+          "effect_stack": 1,
+          "penetration": 240.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              70.0,
+              100.0
+            ]
+          }
+        }
+      ]
+    },
+    "IMPENETRABLE_MELEE2": {
+      "actions": [
+        "Attack_1_up_to_down"
+      ],
+      "aoe_radius": 0.0,
+      "global_cooldown": 2.0,
+      "stop_movement": 1.7,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.77,
+          "effect_chance": 0.25,
+          "effect_id": 5,
+          "effect_stack": 1,
+          "penetration": 240.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              110.0,
+              150.0
+            ]
+          }
+        }
+      ]
+    },
+    "IMPENETRABLE_MELEE3": {
+      "actions": [
+        "Attack_5"
+      ],
+      "aoe_radius": 0.0,
+      "global_cooldown": 4.0,
+      "stop_movement": 3.3,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.5,
+          "effect_chance": 1.0,
+          "effect_id": 5,
+          "effect_stack": 5,
+          "penetration": 150.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              50.0,
+              80.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.6,
+          "effect_chance": 0.4,
+          "effect_id": 5,
+          "effect_stack": 1,
+          "penetration": 150.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              34.0,
+              80.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.7,
+          "effect_chance": 0.2,
+          "effect_id": 5,
+          "effect_stack": 1,
+          "penetration": 150.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              40.0,
+              80.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.3,
+          "penetration": 150.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              30.0,
+              80.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.6,
+          "penetration": 150.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              43.0,
+              80.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.6,
+          "penetration": 150.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              55.0,
+              80.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "skins_stiffness": 999.0,
+  "states": {
+    "angry": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -94.63088115601909,
+          -38.40238650960714
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "skills": {
+        "IMPENETRABLE_MELEE": 3,
+        "IMPENETRABLE_MELEE2": 3,
+        "IMPENETRABLE_MELEE3": 1
+      },
+      "speed": {
+        "follow_target": 8.0,
+        "walk_around": [
+          0.8,
+          1.8
+        ]
+      }
+    },
+    "before_recover": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "health_percent == 100",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -405.24122285202554,
+          -68.02833439427013
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          0.6,
+          1.4
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -174.57852234277334,
+          222.8720167524085
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 2.5
+      },
+      "persistent_actions": [
+        "Dead"
+      ],
+      "pitch_param": [
+        -60,
+        60
+      ],
+      "roll_param": [
+        -60,
+        60
+      ]
+    },
+    "recover": {
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -193.65316999848835,
+          -258.56958594034984
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Eat"
+        ],
+        "time": 5.3
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "persistent_effects": {
+        "418": {
+          "stacks": 80
+        }
+      },
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "sit_static": {
+      "agro_range": 0.0,
+      "change_state_timer": [
+        2,
+        "walk_around"
+      ],
+      "conditions": [
+        {
+          "criteria": "health_percent > 90 and state_time > 1.9",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -439.0928934548349,
+          220.97781448147907
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "sit_static"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      },
+      "transitions": {
+        "walk_around": {
+          "actions": [
+            "standing"
+          ],
+          "time": 3.0
+        }
+      }
+    },
+    "test_static": {
+      "agro_range": 0.0,
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -196.3546294978812,
+          -177.8592715058934
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "test_static"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "walk_around": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -259.9356604446124,
+          115.10319562244172
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          0.6,
+          1.4
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "ARM": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 700.0,
+      "PSY": 0.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "FOREARM": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 700.0,
+      "PSY": 0.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "HEAD": {
+      "BIO": 700.0,
+      "BULLET": 400.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 700.0,
+      "PSY": 0.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_LOWER": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 700.0,
+      "PSY": 0.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_UPPER": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 700.0,
+      "PSY": 0.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "TORSO": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 700.0,
+      "PSY": 0.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    }
+  },
+  "tints": [
+    {}
+  ],
+  "tracker": {
+    "angularVelocity": 150.0,
+    "maxPitch": 45.0,
+    "maxYaw": 60.0,
+    "minPitch": -20.0,
+    "minYaw": -60.0,
+    "pointing_node_name": "Headtracker_point",
+    "primary_node_name": "Headtracker_primary",
+    "secondary_nodes": [
+      [
+        "Bip01 Head",
+        10
+      ],
+      [
+        "Bip01 Neck",
+        3
+      ]
+    ]
+  },
+  "width": 1.2,
+  "width_idle": 0.7
+}

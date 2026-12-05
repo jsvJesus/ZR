@@ -1,0 +1,317 @@
+{
+  "profiles": 60,
+  "uniqueNames": 60,
+  "sourceAndWorkingHashEqual": false,
+  "referencingItems": 61,
+  "referencedProfiles": 56,
+  "componentReferences": 91,
+  "uniqueComponentIds": 57,
+  "missingComponentIds": [],
+  "missingProfiles": [],
+  "references": [
+    {
+      "typeId": 510066,
+      "profile": "MOSSBERG_500A_CRUISER_MAGAZINE"
+    },
+    {
+      "typeId": 510068,
+      "profile": "MOSSBERG_500A_CRUISER_MAGAZINE"
+    },
+    {
+      "typeId": 510070,
+      "profile": "FRANCHI_SPAS_12_MAGAZINE"
+    },
+    {
+      "typeId": 510071,
+      "profile": "BENELLI_M4_MAGAZINE"
+    },
+    {
+      "typeId": 510072,
+      "profile": "BENELLI_M4_MAGAZINE"
+    },
+    {
+      "typeId": 2074,
+      "profile": "TT"
+    },
+    {
+      "typeId": 2094,
+      "profile": "PM"
+    },
+    {
+      "typeId": 2870,
+      "profile": "GLOCK_17"
+    },
+    {
+      "typeId": 2874,
+      "profile": "GLOCK_18"
+    },
+    {
+      "typeId": 2920,
+      "profile": "IMI_DESERT_EAGLE_50"
+    },
+    {
+      "typeId": 3270,
+      "profile": "PPSH_41"
+    },
+    {
+      "typeId": 3620,
+      "profile": "IMI_UZI"
+    },
+    {
+      "typeId": 3660,
+      "profile": "CZUB_VZ65_SCORPION"
+    },
+    {
+      "typeId": 3680,
+      "profile": "INGRAM_MAC_10"
+    },
+    {
+      "typeId": 3713,
+      "profile": "HK_MP5_SD"
+    },
+    {
+      "typeId": 3721,
+      "profile": "HK_MP5K"
+    },
+    {
+      "typeId": 3760,
+      "profile": "SITES_SPECTRE_M4"
+    },
+    {
+      "typeId": 4200,
+      "profile": "SAYGA_12K"
+    },
+    {
+      "typeId": 4651,
+      "profile": "MOSSBERG_500A_CRUISER"
+    },
+    {
+      "typeId": 4705,
+      "profile": "DAEWOO_USAS_12"
+    },
+    {
+      "typeId": 4720,
+      "profile": "FRANCHI_SPAS_12"
+    },
+    {
+      "typeId": 4809,
+      "profile": "BENELLI_M4"
+    },
+    {
+      "typeId": 5070,
+      "profile": "MOSIN_NAGANT"
+    },
+    {
+      "typeId": 5100,
+      "profile": "SKS"
+    },
+    {
+      "typeId": 5190,
+      "profile": "AKM"
+    },
+    {
+      "typeId": 5192,
+      "profile": "AKM"
+    },
+    {
+      "typeId": 5210,
+      "profile": "AK74"
+    },
+    {
+      "typeId": 5212,
+      "profile": "AK74"
+    },
+    {
+      "typeId": 5220,
+      "profile": "AKS74U"
+    },
+    {
+      "typeId": 5250,
+      "profile": "AK74M"
+    },
+    {
+      "typeId": 5280,
+      "profile": "AK100_556"
+    },
+    {
+      "typeId": 5281,
+      "profile": "AK100S_556"
+    },
+    {
+      "typeId": 5282,
+      "profile": "AK103"
+    },
+    {
+      "typeId": 5283,
+      "profile": "AK100S_762"
+    },
+    {
+      "typeId": 5284,
+      "profile": "AK105"
+    },
+    {
+      "typeId": 5300,
+      "profile": "AK100_545"
+    },
+    {
+      "typeId": 5301,
+      "profile": "AK100_556"
+    },
+    {
+      "typeId": 5302,
+      "profile": "AK109"
+    },
+    {
+      "typeId": 5350,
+      "profile": "SVD"
+    },
+    {
+      "typeId": 5441,
+      "profile": "OC_14_1"
+    },
+    {
+      "typeId": 5444,
+      "profile": "OC_14_4"
+    },
+    {
+      "typeId": 5500,
+      "profile": "AS_VAL"
+    },
+    {
+      "typeId": 5501,
+      "profile": "VSS_VINTOREZ"
+    },
+    {
+      "typeId": 5510,
+      "profile": "SR3"
+    },
+    {
+      "typeId": 5515,
+      "profile": "SR3M"
+    },
+    {
+      "typeId": 6110,
+      "profile": "FN_FAL"
+    },
+    {
+      "typeId": 6200,
+      "profile": "FN_FNC"
+    },
+    {
+      "typeId": 6300,
+      "profile": "COLT_M16A1"
+    },
+    {
+      "typeId": 6305,
+      "profile": "COLT_M16A2"
+    },
+    {
+      "typeId": 6310,
+      "profile": "COLT_M16A3"
+    },
+    {
+      "typeId": 6312,
+      "profile": "COLT_M16A4"
+    },
+    {
+      "typeId": 6325,
+      "profile": "COLT_M4A1"
+    },
+    {
+      "typeId": 6400,
+      "profile": "FAMAS_F1"
+    },
+    {
+      "typeId": 6411,
+      "profile": "FAMAS_G2"
+    },
+    {
+      "typeId": 6445,
+      "profile": "STEYR_AUG"
+    },
+    {
+      "typeId": 6500,
+      "profile": "SIG_SAUER_SG550"
+    },
+    {
+      "typeId": 6510,
+      "profile": "SIG_SAUER_SG552"
+    },
+    {
+      "typeId": 6700,
+      "profile": "WALTHER_WA2000"
+    },
+    {
+      "typeId": 6710,
+      "profile": "ACCURACY_INTERNATIONAL_L96A1"
+    },
+    {
+      "typeId": 7715,
+      "profile": "FN_M249_SAW"
+    },
+    {
+      "typeId": 8450,
+      "profile": "BARRETT_M82A1"
+    }
+  ],
+  "componentIds": [
+    501,
+    502,
+    529,
+    549,
+    553,
+    510043,
+    510044,
+    510045,
+    510046,
+    510047,
+    510051,
+    510052,
+    510055,
+    510056,
+    510059,
+    510063,
+    510068,
+    510070,
+    510072,
+    510076,
+    510081,
+    510086,
+    510087,
+    510088,
+    510095,
+    510099,
+    510101,
+    510107,
+    510110,
+    510112,
+    510115,
+    510117,
+    510121,
+    510125,
+    510141,
+    510146,
+    510148,
+    510152,
+    510153,
+    510198,
+    510201,
+    510206,
+    510211,
+    520006,
+    522104,
+    522120,
+    522121,
+    522122,
+    522125,
+    522130,
+    522131,
+    522132,
+    522210,
+    522590,
+    522600,
+    522660,
+    525100
+  ],
+  "sourceAndWorkingSemanticEqual": true
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zonereborn:data:cameras:1",
+  "title": "ZoneReborn cameras typed-json-v1 import",
+  "description": "Lossless source-specific payload. Unknown fields are retained. Numeric keys use $i:/$f:/$b:, escaped strings use $s:, tuples use {$tuple:[...]}. Import-only data requires subsystem validation before activation.",
+  "type": [
+    "object"
+  ],
+  "x-sourceRootKinds": [
+    "dictionary"
+  ],
+  "x-preserveUnknownFields": true,
+  "additionalProperties": true
+}

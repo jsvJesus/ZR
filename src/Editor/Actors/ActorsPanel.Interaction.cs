@@ -46,6 +46,8 @@ namespace Editor.Actors
                     Changed();
                 });
 
+            BuildActorResourceSelector(actor);
+
             _properties.Children.Add(new Separator());
 
             _properties.Children.Add(new TextBlock
@@ -76,8 +78,11 @@ namespace Editor.Actors
                     BuildProperties();
                 });
 
+            BuildLootSubcategoryFilter(actor.LootCategory);
+
             var items = _catalog
                 .FindCategory(actor.LootCategory)
+                .Where(item => _lootSubcategoryId == null || item.CategoryId == _lootSubcategoryId)
                 .Where(item =>
                     item.Definition?.IsSpawnable == true)
                 .ToArray();

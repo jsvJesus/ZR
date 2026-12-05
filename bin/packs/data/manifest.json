@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "format": "typed-json-v1",
+  "dataVersion": "fd13f9c43d07d6be3cf0bccb905e32cdc58a32fe2c39a59dc002a45732339be6",
+  "audience": "public",
+  "policy": "explicit-public-allowlist-v1",
+  "publicSources": [
+    "sdk/scripts/common/data/items_pyson/tracker_global.pyson"
+  ],
+  "files": [
+    {
+      "path": "cameras/tracker_global.json",
+      "subsystem": "cameras",
+      "schema": "schemas/cameras.schema.json",
+      "sourcePath": "sdk/scripts/common/data/items_pyson/tracker_global.pyson",
+      "sourceSha256": "6d172dbf6a12df66b46695cb6e8766082435efa30b9d702044a1ff1d3a44d39e",
+      "sourceEncoding": "utf-8",
+      "sha256": "a1891c5e772d56d1ff335fee7cea48733d870f32cab36936af40f21092b7a9fc",
+      "rootKind": "dictionary",
+      "count": 1,
+      "activation": "runtime-camera",
+      "schemaSha256": "2676b5c84f4f7c1ed9fb785f9c2e3fd6b7d57f614f4c33e7daf85069a52bd6e8"
+    }
+  ]
+}

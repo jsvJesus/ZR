@@ -11,6 +11,7 @@ public sealed partial class CharacterEquipmentCatalog
         new ReadOnlyDictionary<string, string>(new Dictionary<string, string>());
     private const string TeethModel = "characters2/clothing/ManNude/ManTeeth.model";
     private readonly AssetPaths _assets;
+    private readonly ItemDatabase _database;
     private readonly Dictionary<int, CharacterEquipmentItem> _byType;
     private readonly CharacterEquipmentItem[] _nudeParts;
     private readonly int[] _defaultTypes;
@@ -27,12 +28,14 @@ public sealed partial class CharacterEquipmentCatalog
         ItemDatabase database)
     {
         _assets = assets;
+        _database = database;
 
         AllItems = Array.AsReadOnly(items);
 
         Items = Array.AsReadOnly(
             items.Where(item =>
-                    database.Get(item.TypeId).IsEnabled)
+                    database.Get(item.TypeId).IsEnabled &&
+                    database.Get(item.TypeId).Integration?.IsReady != false)
                 .ToArray());
 
         _byType = items.ToDictionary(
@@ -58,21 +61,16 @@ public sealed partial class CharacterEquipmentCatalog
                      ItemClass.Weapon
                  })
         {
-            string file =
-                $"{itemClass.ToString().ToUpperInvariant()}.pyson";
-
-            string path = Path.Combine(
-                database.SourceDirectory,
-                file);
+            string path = $"JSON {itemClass}";
 
             bool isWeapon = itemClass == ItemClass.Weapon;
 
-            var entries = database.GetSourceEntries(itemClass);
-
-            foreach (object? entry in entries)
+            foreach (ItemDefinition definition in database.AllItems.Where(item => item.Class == itemClass))
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                var data = Map(entry, path);
+                if ((!definition.IsEnabled || (definition.IsCustom && definition.Integration?.IsReady == false)) && !definition.IsProtected)
+                    continue;
+                var data = definition.Source;
                 int type = Integer(Required(data, "TypeID", path), path);
                 string context = $"{path}, TypeID {type}";
                 int[] slots = isWeapon
@@ -104,8 +102,6 @@ public sealed partial class CharacterEquipmentCatalog
                     if (!tints.TryAdd(tintMatter, Text(tint.Value, context)))
                         throw new InvalidDataException($"{context}: повторный Tint {tintMatter}.");
                 }
-                foreach (string model in models.Concat(alternatives.SelectMany(pair => pair.Models)).Distinct(StringComparer.OrdinalIgnoreCase))
-                    ValidateModel(assets, model, context);
                 string script = Text(Get(data, "_script_name_", ""), context);
                 var weaponDefinition = isWeapon ? CharacterWeaponDefinition.Read(data, type, context) : null;
                 int categoryId = weaponDefinition?.CategoryId ?? Integer(Get(data, "Category", 42L), context);
@@ -272,7 +268,7 @@ public sealed partial class CharacterEquipmentCatalog
     {
         if (!model.EndsWith(".model", StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException($"{context}: ожидался путь .model: {model}");
-        string path = AssetPathResolver.Resolve(assets.Root, model);
+        string path = ZoneReborn.World.Scene.SourceModelReader.Resolve(assets, model);
         if (!File.Exists(path)) throw new FileNotFoundException($"{context}: не найдена модель {model}", path);
     }
 

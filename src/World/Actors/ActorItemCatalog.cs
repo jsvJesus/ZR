@@ -13,6 +13,8 @@ namespace ZoneReborn.World.Actors
 
         public ItemDefinition? Definition { get; init; }
 
+        public ItemIntegrationStatus? Integration => Definition?.Integration;
+
         public override string ToString()
         {
             return $"[{TypeId}] {Name}";
@@ -59,7 +61,7 @@ namespace ZoneReborn.World.Actors
 
             var items = new List<ActorItemDefinition>();
 
-            foreach (ItemDefinition item in database.Items)
+            foreach (ItemDefinition item in database.AllItems)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 

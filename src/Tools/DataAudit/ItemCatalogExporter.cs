@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using ZoneReborn.World.Characters;
 
 namespace DataAudit
@@ -141,17 +142,7 @@ namespace DataAudit
                 ComputeHash(effectsJson),
                 effectsCount));
 
-            var manifest = new CatalogManifest(
-                SchemaVersion: 1,
-                CatalogFormat: "typed-json-v1",
-                OriginalItems: itemIds.Count,
-                Effects: effectsCount,
-                Files: manifestEntries);
-
-            byte[] manifestJson =
-                JsonSerializer.SerializeToUtf8Bytes(
-                    manifest,
-                    JsonOptions);
+            byte[] manifestJson = CreateManifest(itemsDirectory, itemIds.Count, effectsCount, manifestEntries);
 
             pending.Add(new PendingCatalogFile(
                 "manifest.json",
@@ -274,6 +265,58 @@ namespace DataAudit
             return archive;
         }
 
+        private static byte[] CreateManifest(string directory, int originalItems, int effects, List<CatalogManifestEntry> entries)
+        {
+            string manifestPath = Path.Combine(directory, "manifest.json");
+            JsonObject manifest = File.Exists(manifestPath)
+                ? JsonNode.Parse(File.ReadAllBytes(manifestPath))?.AsObject() ?? throw new InvalidDataException($"Invalid JSON: {manifestPath}")
+                : new JsonObject();
+            manifest["schemaVersion"] = 1;
+            manifest["catalogFormat"] = "typed-json-v1";
+            manifest["catalogVersion"] ??= Guid.NewGuid().ToString("N");
+            manifest["originalItems"] = originalItems;
+            if (!File.Exists(manifestPath) || manifest.ContainsKey("totalItems")) manifest["totalItems"] = originalItems;
+            manifest["effects"] = effects;
+            var files = new JsonArray();
+            foreach (CatalogManifestEntry entry in entries)
+            {
+                JsonObject row = manifest["files"]?.AsArray().OfType<JsonObject>()
+                    .SingleOrDefault(file => file["class"]?.GetValue<string>() == entry.Class)?.DeepClone().AsObject() ?? new JsonObject();
+                row["class"] = entry.Class;
+                row["path"] = entry.Path;
+                row["sourcePath"] = entry.SourcePath;
+                row["sourceSha256"] = entry.SourceSha256;
+                row["sha256"] = entry.Sha256;
+                row["count"] = entry.Count;
+                files.Add(row);
+            }
+            manifest["files"] = files;
+            manifest["categoriesPath"] = "categories.json";
+            manifest["categoriesSha256"] = DependencyHash("categories.json");
+            manifest["attachmentsPath"] = "shopAttaches.json";
+            manifest["attachmentsSha256"] = DependencyHash("shopAttaches.json");
+            var schemas = new JsonArray();
+            foreach (string name in new[] { "typed-json", "item", "manifest", "categories", "effects", "integration" }.OrderBy(name => name, StringComparer.Ordinal))
+            {
+                string relative = $"schemas/{name}.schema.json";
+                JsonObject row = manifest["schemaFiles"]?.AsArray().OfType<JsonObject>()
+                    .SingleOrDefault(schema => schema["path"]?.GetValue<string>() == relative)?.DeepClone().AsObject() ?? new JsonObject();
+                row["path"] = relative;
+                row["sha256"] = DependencyHash(relative);
+                schemas.Add(row);
+            }
+            manifest["schemaFiles"] = schemas;
+            return JsonSerializer.SerializeToUtf8Bytes(manifest, JsonOptions);
+
+            string DependencyHash(string relative)
+            {
+                string path = Path.Combine(directory, relative);
+                if (!File.Exists(path))
+                    throw new InvalidDataException($"Catalog import prerequisite is missing: {path}. Restore the project category catalog, confirmed attachment profiles and six item schemas before exporting. Existing definitions were retained.");
+                return ComputeHash(File.ReadAllBytes(path));
+            }
+        }
+
         private static int ValidateItems(
             PysonNode root,
             string itemClass,
@@ -389,8 +432,7 @@ namespace DataAudit
                 byte[] existing =
                     File.ReadAllBytes(path);
 
-                if (!existing.AsSpan().SequenceEqual(
-                        file.Content))
+                if (!SameContent(path, existing, file.Content))
                 {
                     throw new InvalidDataException(
                         $"Catalog file already exists and differs: {path}. " +
@@ -467,9 +509,7 @@ namespace DataAudit
         {
             if (File.Exists(path))
             {
-                if (!File.ReadAllBytes(path)
-                        .AsSpan()
-                        .SequenceEqual(content))
+                if (!SameContent(path, File.ReadAllBytes(path), content))
                 {
                     throw new InvalidDataException(
                         $"File already exists and differs: {path}");
@@ -512,12 +552,9 @@ namespace DataAudit
             string RelativePath,
             byte[] Content);
 
-        private sealed record CatalogManifest(
-            int SchemaVersion,
-            string CatalogFormat,
-            int OriginalItems,
-            int Effects,
-            List<CatalogManifestEntry> Files);
+        private static bool SameContent(string path, byte[] left, byte[] right) =>
+            left.AsSpan().SequenceEqual(right) ||
+            (Path.GetFileName(path) == "manifest.json" && JsonNode.DeepEquals(JsonNode.Parse(left), JsonNode.Parse(right)));
 
         private sealed record CatalogManifestEntry(
             string Class,

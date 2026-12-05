@@ -1,0 +1,121 @@
+{
+  "frames": [
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide1",
+      "aux_audio": {
+        "$i:0": "event:/cutscenes/1_start_game/environment/1_street"
+      },
+      "font": 26,
+      "id": 33,
+      "image": "textures\u0007rt_scenes\\Scene_Start_1.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide2",
+      "aux_audio": {
+        "$i:0": "event:/cutscenes/1_start_game/environment/2_bar"
+      },
+      "font": 26,
+      "id": 245,
+      "image": "textures\u0007rt_scenes\\Scene_Start_2.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide3",
+      "font": 26,
+      "id": 35,
+      "image": "textures\u0007rt_scenes\\Scene_Start_3.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide4",
+      "aux_audio": {
+        "$i:0": "event:/cutscenes/1_start_game/environment/empty"
+      },
+      "id": 246,
+      "image": "textures\u0007rt_scenes\\Scene_Start_4.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide5",
+      "id": 247,
+      "image": "textures\u0007rt_scenes\\Scene_Start_6.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide6",
+      "id": 242,
+      "image": "textures\u0007rt_scenes\\Scene_Start_5.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide7",
+      "id": 39,
+      "image": "textures\u0007rt_scenes\\Scene_Start_7.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide8",
+      "id": 40,
+      "image": "textures\u0007rt_scenes\\Scene_Start_8.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide9",
+      "aux_audio": {
+        "$i:0": "event:/cutscenes/1_start_game/environment/3_street_soft"
+      },
+      "id": 41,
+      "image": "textures\u0007rt_scenes\\Scene_Start_9.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide10",
+      "id": 42,
+      "image": "textures\u0007rt_scenes\\Scene_Start_10.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide11",
+      "aux_audio": {
+        "$i:0": "event:/cutscenes/1_start_game/environment/empty"
+      },
+      "id": 43,
+      "image": "textures\u0007rt_scenes\\Scene_Start_11.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide12",
+      "aux_audio": {
+        "$i:0": "event:/cutscenes/1_start_game/environment/4_train_station"
+      },
+      "id": 44,
+      "image": "textures\u0007rt_scenes\\Scene_Start_12.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide13",
+      "aux_audio": {
+        "$i:0": "event:/cutscenes/1_start_game/environment/5_el_train"
+      },
+      "id": 45,
+      "image": "textures\u0007rt_scenes\\Scene_Start_13.dds",
+      "substrate": true
+    },
+    {
+      "audio": "event:/cutscenes/1_start_game/voice_over/slide14",
+      "aux_audio": {
+        "$i:0": "event:/cutscenes/1_start_game/environment/6_boat"
+      },
+      "id": 234,
+      "image": "textures\u0007rt_scenes\\Scene_Start_14.dds",
+      "substrate": true
+    }
+  ],
+  "settings": {
+    "ambient": "event:/music/spaces/house_charon",
+    "color": "#aa007f",
+    "font": 26,
+    "time": 3
+  }
+}

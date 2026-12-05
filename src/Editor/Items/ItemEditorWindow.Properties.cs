@@ -67,7 +67,10 @@ namespace Editor.Items
                 await CreateItemAsync(true);
             };
 
-            return toolbar;
+            var controls = new StackPanel { Spacing = 5 };
+            controls.Children.Add(toolbar);
+            controls.Children.Add(BuildCatalogActions());
+            return controls;
         }
 
         private void BuildPropertyEditor(
@@ -212,8 +215,7 @@ namespace Editor.Items
 
             ItemDefinition? template = null;
 
-            if (copy ||
-                itemClass is ItemClass.Weapon or ItemClass.Cloth)
+            if (copy)
             {
                 template = selected;
 

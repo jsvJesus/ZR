@@ -1,0 +1,500 @@
+{
+  "HITBOX_FIX": "repey",
+  "IdleSoundRadius": 35.0,
+  "actions": {
+    "Angry": {
+      "sounds": [
+        "mob/repey/angry"
+      ]
+    },
+    "Attack": {
+      "model_actions": {
+        "actions": [
+          "attack"
+        ],
+        "random": true
+      },
+      "sfxes": [
+        "sfx/Mob/Repey/pre_attack_aoe.xml"
+      ],
+      "sounds": [
+        "mob/repey/attack"
+      ]
+    },
+    "Attack_mele": {
+      "model_actions": {
+        "actions": [
+          "attack_melee"
+        ],
+        "random": true
+      },
+      "sounds": [
+        ""
+      ]
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "death"
+        ],
+        "random": true
+      }
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/repey/death"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/repey/idle"
+      ]
+    },
+    "Pain": {
+      "model_actions": {
+        "actions": [
+          "pain"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/repey/pain"
+      ]
+    },
+    "test_static": {}
+  },
+  "agro_range": 20.0,
+  "alltypes": [
+    "4",
+    "Big_Repey",
+    "small",
+    "test"
+  ],
+  "assist": {
+    "freeze_time": 3.0,
+    "friends": [
+      "repeys"
+    ],
+    "model_actions": [
+      "assist_anim"
+    ],
+    "radius": 50.0,
+    "sfx": "sfx/Mob/Repey/assist.xml"
+  },
+  "bleed_effect_sfx": "sfx/hits/mobs_bleeding/bleed_red_decal_repey.xml",
+  "bleed_sfx": {
+    "HEAD": "Flesh",
+    "default": "Flesh"
+  },
+  "buchering_time": 30.0,
+  "clan": "repeys",
+  "coefLevel": 105,
+  "collide_distance": 4.0,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "cue_fall_node": {
+    "fall": ""
+  },
+  "cue_footstep_node": {
+    "footprint_sound": ""
+  },
+  "cues_sounds": {
+    "flap": "mob/repey/flap",
+    "hit": "mob/repey/hit"
+  },
+  "death_bleed": [
+    {
+      "dispersion": 1.8,
+      "frequency": 0.5,
+      "sfx": "sfx/hits/bleed_red_decal.xml",
+      "time": 10.0
+    }
+  ],
+  "decompose_time": [
+    119.0,
+    120.0
+  ],
+  "default_state": "walk_around",
+  "depth_idle": 1.8,
+  "effect_hips": "Bip01 Pelvis",
+  "enemies": [
+    "paukan"
+  ],
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 1400,
+  "fall_sound": "mob/repey/fall",
+  "footsteps_sound": "mob/repey/footsteps",
+  "health": 2000,
+  "height": 2.1,
+  "height_idle": 1.55,
+  "hips_offset": [
+    0.0,
+    0.1,
+    0.0
+  ],
+  "hitbox_path": "repey/hitbox_general.xml",
+  "interaction_distance": 1.8,
+  "karma": 99,
+  "loot": "Repey",
+  "looting_time": 20.0,
+  "looting_types": [
+    "Butchering"
+  ],
+  "lose_agro_range": 30.0,
+  "melee_distance": 3.2,
+  "melee_height": 1.9,
+  "model": "repey/repey.model",
+  "model_scale": 0.5,
+  "multiplier": {
+    "HEAD": 0.1,
+    "LEG_LOWER": 0.5,
+    "TORSO": 0.2
+  },
+  "navmesh_girth": 0.5,
+  "pitch_param": {
+    "$tuple": [
+      -5.0,
+      5.0
+    ]
+  },
+  "promenade_time": {
+    "$tuple": [
+      60.0,
+      120.0
+    ]
+  },
+  "radius_model": 0.25,
+  "roll_param": {
+    "$tuple": [
+      -10.0,
+      10.0
+    ]
+  },
+  "skills": {
+    "MELE": {
+      "actions": [
+        "Attack_mele"
+      ],
+      "aoe_radius": 0.0,
+      "cooldown": 1.5,
+      "global_cooldown": 1.0,
+      "ignore_tracking": "True",
+      "stop_movement": 0.8,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "LEG_LOWER",
+            "LEG_UPPER",
+            "TORSO"
+          ],
+          "delay": 0.5,
+          "effect_chance": 0.2,
+          "effect_id": 402,
+          "effect_stack": 1,
+          "penetration": 300.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              30.0,
+              60.0
+            ]
+          }
+        }
+      ]
+    },
+    "SPIKE_AOE": {
+      "actions": [
+        "Attack"
+      ],
+      "aoe_attack_chance": 1.0,
+      "aoe_radius": 15.0,
+      "cast_range": 5.0,
+      "cooldown": 3.0,
+      "global_cooldown": 3.45,
+      "stop_movement": 2.0,
+      "type": "AOE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "TORSO"
+          ],
+          "delay": 1.72,
+          "effect_chance": 0.2,
+          "effect_id": 52,
+          "effect_stack": 1,
+          "penetration": 300.0,
+          "sfx": "sfx/Mob/Repey/attack_aoe.xml",
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              30.0,
+              60.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "skins_stiffness": 25.0,
+  "states": {
+    "angry": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent == 100",
+          "to_state": "walk_around"
+        },
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent <= 25",
+          "to_state": "escape"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -268.6308811560191,
+          -97.40238650960714
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "skills": {
+        "SPIKE_AOE": 1
+      },
+      "speed": {
+        "follow_target": 10.0,
+        "walk_around": [
+          2.4,
+          3.0
+        ]
+      }
+    },
+    "before_recover": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "health_percent == 100",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -43.241222852025544,
+          -214.02833439427013
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          7.0,
+          10.0
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -268.57852234277334,
+          235.8720167524085
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 1.4
+      },
+      "persistent_actions": [
+        "Dead"
+      ],
+      "pitch_param": [
+        -60,
+        60
+      ],
+      "roll_param": [
+        -60,
+        60
+      ]
+    },
+    "escape": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent == 100 and  state_time > 1.0",
+          "to_state": "walk_around"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent > 90",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -463.38768069323805,
+          -190.6483624715641
+        ]
+      },
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "escape": 10.0,
+        "follow_target": 10.0,
+        "walk_around": [
+          2.4,
+          3.0
+        ]
+      }
+    },
+    "recover": {
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -532.6531699984884,
+          84.43041405965016
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Eat"
+        ],
+        "time": 1.8
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "persistent_effects": {
+        "418": {
+          "stacks": 10
+        }
+      },
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "walk_around": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent <= 25",
+          "to_state": "escape"
+        },
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -259.9356604446124,
+          115.10319562244172
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          2.4,
+          3.0
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "HEAD": {
+      "BIO": 700.0,
+      "BULLET": 150.0,
+      "COLD": 700.0,
+      "ELECTROSTATIC": 700.0,
+      "EXPLOSION": 150.0,
+      "GRAVITATION": 500.0,
+      "INFRARED": 700.0,
+      "MELEE": 150.0,
+      "PSY": 700.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_LOWER": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 0.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "TORSO": {
+      "BIO": 700.0,
+      "BULLET": 50.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 50.0,
+      "PSY": 0.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    }
+  },
+  "tints": [
+    {}
+  ],
+  "width": 1.2,
+  "width_idle": 0.7
+}

@@ -1,0 +1,6936 @@
+{
+  "tracker_global": {
+    "aim": {
+      "crawl_idle": {
+        "cam_dist_0pitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_0pitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_maxpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_minpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": {
+          "$tuple": [
+            -0.01,
+            0.01
+          ]
+        },
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                50,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.010000000000000009,
+            0.010000000000000009
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.8590377,
+            2.81602532
+          ]
+        }
+      },
+      "crawl_walk": {
+        "cam_dist_0pitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_0pitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_maxpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_minpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": {
+          "$tuple": [
+            -0.01,
+            0.01
+          ]
+        },
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                50,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.010000000000000009,
+            0.010000000000000009
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.8590377,
+            2.81602532
+          ]
+        }
+      },
+      "crouch_idle": {
+        "cam_dist_0pitch": [
+          2.21699992,
+          2.21699992,
+          2.21699992
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.21699992,
+          2.21699992,
+          2.21699992
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.21699992,
+          2.21699992,
+          2.21699992
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.3599999999999999,
+          1.0,
+          -0.01999999000000008
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.1499999999999999,
+          0.9300000000000002,
+          0.52
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.13,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.3599999999999999,
+          1.0,
+          -0.01999999000000008
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.3599999999999999,
+          1.0,
+          -0.01999999000000008
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 0.49,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 0.0,
+        "head_pitch": [
+          -0.8382499999999998,
+          0.8292500000000003
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.24657865999999995,
+            0.40335333000000007
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 1.0,
+        "leg_rotate_outside": 0.77,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.88468019,
+            2.44346095
+          ]
+        }
+      },
+      "crouch_run": {
+        "cam_dist_0pitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.22999999999999998,
+          1.46,
+          -0.07000000000000006
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.18999999999999995,
+          1.1099999999999999,
+          0.54
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.13,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.22999999999999998,
+          1.46,
+          -0.07000000000000006
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.22999999999999998,
+          1.46,
+          -0.07000000000000006
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.8889999999999998,
+          0.9742500000000003
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.24657865999999995,
+            0.40335333000000007
+          ]
+        },
+        "hips_offset_by_rotate": 0.0075,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.88468019,
+            2.44346095
+          ]
+        }
+      },
+      "crouch_walk": {
+        "cam_dist_0pitch": [
+          2.04699992,
+          2.04699992,
+          2.04699992
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.04699992,
+          2.04699992,
+          2.04699992
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.04699992,
+          2.04699992,
+          2.04699992
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.3700000000000001,
+          1.2800000000000002,
+          -0.01999999000000008
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.18000000000000016,
+          1.1099999999999999,
+          0.54
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.13,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.3700000000000001,
+          1.2800000000000002,
+          -0.01999999000000008
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.3700000000000001,
+          1.2800000000000002,
+          -0.01999999000000008
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 0.0,
+        "head_pitch": [
+          -0.9397499999999998,
+          0.8727500000000001
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.6108652381980155,
+            0.6108652381980153
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.88468019,
+            2.44346095
+          ]
+        }
+      },
+      "idle": {
+        "cam_dist_0pitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          2.8000000000000003,
+          2.54
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_maxpitch_la": [
+          3.7599999999999993,
+          2.39,
+          1.93
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          1.85,
+          1.3
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.29000000000000004,
+          1.17,
+          -0.08000000000000007
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.6000000000000001
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.04999999999999982
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.36225,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 0.0,
+        "head_pitch": [
+          -0.9034999999999997,
+          0.8872499999999997
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.6108652381980155,
+            0.5453617994034334
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.1125,
+        "leg_rotate_outside": 0.02,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                0,
+                58
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                13,
+                99,
+                30
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                10,
+                99,
+                16
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                11,
+                99,
+                8
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                14,
+                99,
+                3
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.7815312300000006,
+            3.08923278
+          ]
+        }
+      },
+      "run": {
+        "cam_dist_0pitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.29000000000000004,
+          1.17,
+          0.30000000000000027
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.6299999999999999
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 0.0,
+        "head_pitch": [
+          -0.7584999999999998,
+          0.93075
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.24657865999999995,
+            0.40335333000000007
+          ]
+        },
+        "hips_offset_by_rotate": 0.02,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                0,
+                58
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                13,
+                99,
+                30
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                10,
+                99,
+                16
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                11,
+                99,
+                8
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                14,
+                99,
+                3
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.7815312300000006,
+            3.08923278
+          ]
+        }
+      },
+      "walk": {
+        "cam_dist_0pitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          1.6,
+          1.6,
+          1.6
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.29000000000000004,
+          1.17,
+          0.27
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.33999999999999986,
+          1.54,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 0.0,
+        "head_pitch": [
+          -0.9252499999999998,
+          0.8727499999999997
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.16076274000000002,
+            0.22589141000000001
+          ]
+        },
+        "hips_offset_by_rotate": 0.02,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                0,
+                58
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                13,
+                99,
+                30
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                10,
+                99,
+                16
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                11,
+                99,
+                8
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                14,
+                99,
+                3
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.7815312300000006,
+            3.08923278
+          ]
+        }
+      }
+    },
+    "bored": {
+      "crawl_idle": {
+        "cam_dist_0pitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_0pitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_maxpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_minpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": {
+          "$tuple": [
+            -0.01,
+            0.01
+          ]
+        },
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                50,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.010000000000000009,
+            0.010000000000000009
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.8590377,
+            2.81602532
+          ]
+        }
+      },
+      "crawl_walk": {
+        "cam_dist_0pitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_0pitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_maxpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "cam_dist_minpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          0.8900000000000001,
+          -0.040000000000000036
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": {
+          "$tuple": [
+            -0.01,
+            0.01
+          ]
+        },
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                50,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.010000000000000009,
+            0.010000000000000009
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.8590377,
+            2.81602532
+          ]
+        }
+      },
+      "crouch_idle": {
+        "cam_dist_0pitch": [
+          2.98,
+          2.68,
+          2.41
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.23,
+          1.86,
+          1.15
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.36,
+          2.09,
+          1.67
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.5899999999999999,
+          1.1800000000000002,
+          0.25
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.10999999999999988,
+          1.5099999999999993,
+          0.2599999999999998
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.13,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.6000000000000001,
+          1.1099999999999999,
+          -0.17999999999999994
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.41999999999999993,
+          1.0500000000000003,
+          0.2200000000000002
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.6000000000000001,
+          1.1099999999999999,
+          -0.17999999999999994
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.41999999999999993,
+          2.0,
+          0.14000000000000012
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.6000000000000001,
+          1.1099999999999999,
+          -0.17999999999999994
+        ],
+        "foot_blendFaktor": 0.9975,
+        "foot_rotate_limit": 0.291375,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.3162499999999999,
+          0.29275000000000007
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                28,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                98,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.8913825200000001,
+            0.71379085
+          ]
+        },
+        "hips_offset_by_rotate": 0.05,
+        "leg_rotate_inside": 0.0,
+        "leg_rotate_outside": 0.275,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 1,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.62117284
+          ],
+          [
+            0.15,
+            0.47632716
+          ],
+          [
+            0.34166667,
+            0.23237654
+          ],
+          [
+            0.51625,
+            0.00367284
+          ],
+          [
+            0.69916667,
+            0.11268519
+          ],
+          [
+            0.86375,
+            0.19666667
+          ],
+          [
+            1.0,
+            0.21012346
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16,
+            0.87333333
+          ],
+          [
+            0.31,
+            0.65166667
+          ],
+          [
+            0.51041667,
+            0.08
+          ],
+          [
+            0.66583333,
+            0.23777778
+          ],
+          [
+            0.82416667,
+            0.29666667
+          ],
+          [
+            1.0,
+            0.31111111
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.9371714482126468,
+            2.9116882254578886
+          ]
+        }
+      },
+      "crouch_run": {
+        "cam_dist_0pitch": [
+          2.94,
+          2.58,
+          2.33
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.35,
+          1.93,
+          1.15
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.25,
+          2.04,
+          1.6
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.4500000000000002,
+          1.6,
+          0.3700000000000001
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.18999999999999995,
+          1.1099999999999999,
+          0.54
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.13,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.6499999999999999,
+          1.4100000000000001,
+          -0.06000000000000005
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.41999999999999993,
+          1.0300000000000002,
+          0.56
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.6499999999999999,
+          1.4100000000000001,
+          -0.06000000000000005
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.41999999999999993,
+          2.0,
+          0.14000000000000012
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.6499999999999999,
+          1.4100000000000001,
+          -0.06000000000000005
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.38149999999999995,
+          0.29275000000000007
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                22,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                99,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.26179938999999997,
+            0.26179938999999997
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.8590377,
+            2.81602532
+          ]
+        }
+      },
+      "crouch_walk": {
+        "cam_dist_0pitch": [
+          3.11,
+          2.8000000000000003,
+          2.44
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.23,
+          1.86,
+          1.15
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.36,
+          2.09,
+          1.6
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.41999999999999993,
+          1.33,
+          0.29000000000000004
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.10999999999999988,
+          1.5099999999999993,
+          0.2599999999999998
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.13,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.6099999999999999,
+          1.2800000000000002,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.41999999999999993,
+          1.0500000000000003,
+          0.3900000000000001
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.6099999999999999,
+          1.2800000000000002,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.41999999999999993,
+          2.0,
+          0.14000000000000012
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.6099999999999999,
+          1.2800000000000002,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.483,
+          0.3869999999999998
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                30,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                99,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.8436654699999999,
+            0.8387825068881837
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.859023847691912,
+            2.8160887480928505
+          ]
+        }
+      },
+      "idle": {
+        "cam_dist_0pitch": [
+          3.94,
+          3.5700000000000003,
+          3.18
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.32,
+          1.79,
+          0.9500000000000001
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.9,
+          2.5,
+          2.0
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.66,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.66,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.66,
+        "camera_pivotPosition_0pitch": [
+          0.2599999999999998,
+          1.7599999999999993,
+          0.41000000000000014
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.10999999999999988,
+          1.5099999999999993,
+          0.2599999999999998
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.7800000000000002,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.41000000000000014,
+          1.6600000000000001,
+          -0.26
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.43999999999999995,
+          1.4699999999999993,
+          0.029999999999999805
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.0899999999999999,
+          0.8500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.6600000000000001,
+          0.3999999999999999
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.6699999999999999,
+          2.0,
+          -0.22999999999999998
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 1.449,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.9832500000000001,
+          0.90175
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.87266463,
+            0.87266463
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.1275,
+        "leg_rotate_outside": 0.1375,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 1,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.64111111
+          ],
+          [
+            0.15,
+            0.50388889
+          ],
+          [
+            0.34166667,
+            0.27277778
+          ],
+          [
+            0.51625,
+            0.05611111
+          ],
+          [
+            0.70333333,
+            0.33833333
+          ],
+          [
+            0.86375,
+            0.56
+          ],
+          [
+            1.0,
+            0.66222222
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          {
+            "$tuple": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "$tuple": [
+              0.16,
+              0.88
+            ]
+          },
+          {
+            "$tuple": [
+              0.31,
+              0.67
+            ]
+          },
+          {
+            "$tuple": [
+              0.5,
+              0.46
+            ]
+          },
+          {
+            "$tuple": [
+              0.67,
+              0.62
+            ]
+          },
+          {
+            "$tuple": [
+              0.82,
+              0.86
+            ]
+          },
+          {
+            "$tuple": [
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                96,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                36,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                6,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                6,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                18,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -3.032335042414948,
+            3.0106929596902186
+          ]
+        }
+      },
+      "run": {
+        "cam_dist_0pitch": [
+          3.8000000000000003,
+          3.67,
+          3.27
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.32,
+          1.79,
+          0.9500000000000001
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.9,
+          2.46,
+          2.0
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.66,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.66,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.66,
+        "camera_pivotPosition_0pitch": [
+          0.29000000000000004,
+          1.9100000000000001,
+          0.5099999999999998
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.10999999999999988,
+          1.5099999999999993,
+          0.2599999999999998
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.52,
+          1.4699999999999993,
+          0.2200000000000002
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.0899999999999999,
+          0.8500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.6699999999999999,
+          2.0,
+          -0.22999999999999998
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          0.0,
+          0.0
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -1.7681918866447774,
+            1.7542762839446375
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.16527,
+        "torso_accelerationStep": 0.084725,
+        "torso_deadzone_enable": 1,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.00208333,
+            0.41111111
+          ],
+          [
+            0.12410714,
+            0.40833333
+          ],
+          [
+            0.27946429,
+            0.41111111
+          ],
+          [
+            0.4827381,
+            0.41944444
+          ],
+          [
+            0.61934524,
+            0.38333333
+          ],
+          [
+            0.77678571,
+            0.35833333
+          ],
+          [
+            1.0,
+            0.3
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            0.39444444
+          ],
+          [
+            0.10416667,
+            0.41666667
+          ],
+          [
+            0.31041666,
+            0.50555556
+          ],
+          [
+            0.51458333,
+            0.47222222
+          ],
+          [
+            0.70625,
+            0.46111111
+          ],
+          [
+            0.88125,
+            0.41111111
+          ],
+          [
+            1.0,
+            0.28333333
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -0.26179938779914935,
+            0.26179938779914935
+          ]
+        }
+      },
+      "sprint": {
+        "cam_dist_0pitch": [
+          3.83,
+          3.7600000000000002,
+          3.45
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.32,
+          1.82,
+          1.16
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.9,
+          2.5,
+          2.16
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.2599999999999998,
+          2.0,
+          0.18999999999999995
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.10999999999999988,
+          1.5099999999999993,
+          0.2599999999999998
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.46999999999999975,
+          1.4699999999999993,
+          0.25
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.0899999999999999,
+          0.8500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.6699999999999999,
+          2.0,
+          -0.22999999999999998
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 0.0,
+        "head_pitch": [
+          0.0,
+          0.0
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.0,
+            -0.0
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.972491427588416,
+            3.10249727834512
+          ]
+        }
+      },
+      "walk": {
+        "cam_dist_0pitch": [
+          3.95,
+          3.63,
+          3.24
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.32,
+          1.8800000000000001,
+          1.02
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.9,
+          2.5500000000000003,
+          2.0
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.66,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.66,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.66,
+        "camera_pivotPosition_0pitch": [
+          0.33000000000000007,
+          1.77,
+          0.41000000000000014
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.10999999999999988,
+          1.5099999999999993,
+          0.2599999999999998
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.4500000000000002,
+          1.4699999999999993,
+          0.06999999999999984
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.0899999999999999,
+          0.8500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.6699999999999999,
+          2.0,
+          -0.22999999999999998
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.5,
+          1.6600000000000001,
+          -0.26
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.27275,
+          0.29275
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.6108652399999999,
+            0.61086524
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.1590325,
+        "torso_accelerationStep": 0.101875,
+        "torso_deadzone_enable": 1,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.00208333,
+            0.41111111
+          ],
+          [
+            0.12410714,
+            0.40833333
+          ],
+          [
+            0.27946429,
+            0.41111111
+          ],
+          [
+            0.4827381,
+            0.41944444
+          ],
+          [
+            0.61934524,
+            0.38333333
+          ],
+          [
+            0.77678571,
+            0.35833333
+          ],
+          [
+            1.0,
+            0.3
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.856862215067081,
+            2.6915188715073564
+          ]
+        }
+      }
+    },
+    "incombat": {
+      "crawl_idle": {
+        "cam_dist_0pitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_0pitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_maxpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_minpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": {
+          "$tuple": [
+            -0.01,
+            0.01
+          ]
+        },
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                50,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.010000000000000009,
+            0.010000000000000009
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.8590377,
+            2.81602532
+          ]
+        }
+      },
+      "crawl_walk": {
+        "cam_dist_0pitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_0pitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_maxpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          0.8300000000000001,
+          0.8300000000000001,
+          0.8300000000000001
+        ],
+        "cam_dist_minpitch_la": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": {
+          "$tuple": [
+            -0.01,
+            0.01
+          ]
+        },
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                50,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                50,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.010000000000000009,
+            0.010000000000000009
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.8590377,
+            2.81602532
+          ]
+        }
+      },
+      "crouch_idle": {
+        "cam_dist_0pitch": [
+          2.87,
+          2.47,
+          2.04
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.19,
+          1.67,
+          1.12
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.46,
+          2.06,
+          1.73
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.5500000000000003,
+          1.1799999999999997,
+          0.20999999999999996
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.1499999999999999,
+          0.9300000000000002,
+          0.52
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.3999999999999999,
+          1.1099999999999999,
+          0.18000000000000016
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.4900000000000002,
+          1.0500000000000003,
+          0.06999999999999984
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.56,
+          2.0,
+          0.14000000000000012
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 0.9975,
+        "foot_rotate_limit": 0.291375,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.3,
+          0.3
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                19,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                99,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.959931088596881,
+            0.08726646259971638
+          ]
+        },
+        "hips_offset_by_rotate": 0.05,
+        "leg_rotate_inside": 0.0,
+        "leg_rotate_outside": 0.335,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.652
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                98,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                35,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                12,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                16,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -3.0719540164352193,
+            2.7865926837341464
+          ]
+        }
+      },
+      "crouch_run": {
+        "cam_dist_0pitch": [
+          2.73,
+          2.44,
+          2.07
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.38,
+          1.98,
+          1.3
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.3000000000000003,
+          2.1,
+          1.75
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.5500000000000003,
+          1.5500000000000003,
+          0.25
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.18999999999999995,
+          1.1099999999999999,
+          0.54
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.13,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.41999999999999993,
+          0.9900000000000002,
+          0.73
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.5,
+          2.0,
+          0.14000000000000012
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.38,
+          0.3
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                18,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                99,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.959931088596881,
+            0.08726646259971638
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -1.0,
+          0.8984999999999996
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                17,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.884680187696228,
+            2.443460952792061
+          ]
+        }
+      },
+      "crouch_walk": {
+        "cam_dist_0pitch": [
+          2.84,
+          2.45,
+          2.0100000000000002
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.38,
+          2.0,
+          1.33
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.37,
+          2.1,
+          1.73
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.4900000000000002,
+          1.37,
+          0.3999999999999999
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.18000000000000016,
+          1.1099999999999999,
+          0.54
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.13,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.3700000000000001,
+          0.9300000000000002,
+          0.08999999999999986
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          0.27,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.0700000000000003,
+          0.5
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.6400000000000001,
+          2.0,
+          0.14000000000000012
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          -0.050000000000000044
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.63,
+          0.0
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                24,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                99,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.959931088596881,
+            0.08726646259971638
+          ]
+        },
+        "hips_offset_by_rotate": 0.1,
+        "leg_rotate_inside": 0.0,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -1.45,
+          0.6519999999999999
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                99,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                5,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                0,
+                99,
+                50
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.884680187696228,
+            2.443460952792061
+          ]
+        }
+      },
+      "idle": {
+        "cam_dist_0pitch": [
+          4.0,
+          3.67,
+          3.25
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          2.8000000000000003,
+          2.54
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.14,
+          1.72,
+          0.8
+        ],
+        "cam_dist_maxpitch_la": [
+          3.7599999999999993,
+          2.39,
+          1.93
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.5,
+          2.14,
+          1.3
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          1.85,
+          1.3
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.4500000000000002,
+          1.83,
+          0.8700000000000001
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.29000000000000004,
+          1.17,
+          -0.08000000000000007
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.43000000000000016,
+          1.65,
+          -0.51
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.6000000000000001
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.6699999999999999,
+          2.0,
+          -0.21999999999999997
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.36225,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.66,
+          -0.1
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                22,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                99,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -1.2217304763960306,
+            -0.0
+          ]
+        },
+        "hips_offset_by_rotate": 0.0,
+        "leg_rotate_inside": 0.1125,
+        "leg_rotate_outside": 0.02,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          1.45
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                98,
+                0,
+                58
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                56,
+                99,
+                30
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                0,
+                99,
+                16
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                0,
+                99,
+                8
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                18,
+                99,
+                3
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.781531228903363,
+            3.0892327760299634
+          ]
+        }
+      },
+      "run": {
+        "cam_dist_0pitch": [
+          3.69,
+          3.44,
+          3.1
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.14,
+          1.67,
+          0.8
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.5,
+          2.09,
+          1.3
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.4500000000000002,
+          1.79,
+          0.6200000000000001
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.29000000000000004,
+          1.17,
+          0.30000000000000027
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.43000000000000016,
+          1.65,
+          -0.51
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.6299999999999999
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.5500000000000003,
+          2.0,
+          -0.20999999999999996
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.9135,
+          0.8627499999999999
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                99,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                55,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -0.7785017210090999,
+            0.8229744527401717
+          ]
+        },
+        "hips_offset_by_rotate": 0.1,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          0.9855
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                0,
+                58
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                13,
+                99,
+                30
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                10,
+                99,
+                16
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                11,
+                99,
+                8
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                14,
+                99,
+                3
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.7815312300000006,
+            3.08923278
+          ]
+        }
+      },
+      "walk": {
+        "cam_dist_0pitch": [
+          3.79,
+          3.5300000000000002,
+          3.2600000000000002
+        ],
+        "cam_dist_0pitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_0pitch_portshell": [
+          0.0,
+          4.0,
+          0.76
+        ],
+        "cam_dist_maxpitch": [
+          2.14,
+          1.6600000000000001,
+          0.8
+        ],
+        "cam_dist_maxpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_maxpitch_portshell": [
+          0.79,
+          2.7,
+          0.47000000000000003
+        ],
+        "cam_dist_minpitch": [
+          2.5,
+          1.97,
+          1.3
+        ],
+        "cam_dist_minpitch_la": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cam_dist_minpitch_portshell": [
+          0.0,
+          4.0,
+          0.63
+        ],
+        "camera_pivotMaxDist_0pitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_maxpitch_unarmed_aim": 0.83,
+        "camera_pivotMaxDist_minpitch_unarmed_aim": 0.83,
+        "camera_pivotPosition_0pitch": [
+          0.4500000000000002,
+          1.75,
+          0.8199999999999998
+        ],
+        "camera_pivotPosition_0pitch_la": [
+          0.29000000000000004,
+          1.17,
+          0.27
+        ],
+        "camera_pivotPosition_0pitch_portshell": [
+          0.29000000000000004,
+          1.67,
+          0.10000000000000009
+        ],
+        "camera_pivotPosition_0pitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_maxpitch": [
+          0.43000000000000016,
+          1.65,
+          -0.51
+        ],
+        "camera_pivotPosition_maxpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.54
+        ],
+        "camera_pivotPosition_maxpitch_portshell": [
+          0.25,
+          1.67,
+          0.3500000000000001
+        ],
+        "camera_pivotPosition_maxpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch": [
+          0.5500000000000003,
+          2.0,
+          -0.20999999999999996
+        ],
+        "camera_pivotPosition_minpitch_la": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "camera_pivotPosition_minpitch_portshell": [
+          0.25,
+          1.3900000000000001,
+          -0.6599999999999999
+        ],
+        "camera_pivotPosition_minpitch_unarmed_aim": [
+          0.25,
+          1.5500000000000003,
+          0.0
+        ],
+        "foot_blendFaktor": 1.0,
+        "foot_rotate_limit": 0.45,
+        "head_AddPitch": 0.0,
+        "head_AddRoll": 0.0,
+        "head_AddYaw": 0.0,
+        "head_accelerationPorog": 0.03,
+        "head_accelerationStep": 0.08,
+        "head_blendFaktor": 1.0,
+        "head_pitch": [
+          -0.66,
+          -0.1
+        ],
+        "head_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Neck",
+                27,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Neck1",
+                0,
+                50,
+                50
+              ]
+            },
+            {
+              "$tuple": [
+                "Head",
+                99,
+                50,
+                50
+              ]
+            }
+          ]
+        },
+        "head_yaw": {
+          "$tuple": [
+            -1.2217304763960306,
+            -0.0
+          ]
+        },
+        "hips_offset_by_rotate": 0.1,
+        "leg_rotate_inside": 0.2,
+        "leg_rotate_outside": 0.8,
+        "torso_accelerationPorog": 0.3,
+        "torso_accelerationStep": 0.5,
+        "torso_deadzone_enable": 0,
+        "torso_deadzone_pitch_weights": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.14285714,
+            0.55
+          ],
+          [
+            0.28571429,
+            0.6
+          ],
+          [
+            0.42857143,
+            0.65
+          ],
+          [
+            0.57142857,
+            0.7
+          ],
+          [
+            0.71428571,
+            0.75
+          ],
+          [
+            0.85714286,
+            0.8
+          ]
+        ],
+        "torso_deadzone_yaw_weights": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.16666667,
+            1.0
+          ],
+          [
+            0.33333333,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.66666667,
+            1.0
+          ],
+          [
+            0.83333333,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "torso_pitch": [
+          -0.78975,
+          1.0
+        ],
+        "torso_weight": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "Hips",
+                99,
+                0,
+                58
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine",
+                13,
+                99,
+                30
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine1",
+                10,
+                99,
+                16
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine2",
+                11,
+                99,
+                8
+              ]
+            },
+            {
+              "$tuple": [
+                "Spine3",
+                14,
+                99,
+                3
+              ]
+            }
+          ]
+        },
+        "torso_yaw": {
+          "$tuple": [
+            -2.7815312300000006,
+            3.08923278
+          ]
+        }
+      }
+    }
+  }
+}

@@ -84,5 +84,36 @@
       "sha256": "917ddbeb17ed30fb21af5804333d896274d6454df0c28994787d1f3ba44a3588",
       "count": 484
     }
+  ],
+  "categoriesPath": "categories.json",
+  "categoriesSha256": "9744ab2cfff15becb586e5a1d9770a05547b8ddb56638646d6061752cd04bec4",
+  "catalogVersion": "stage-one-1",
+  "attachmentsPath": "shopAttaches.json",
+  "attachmentsSha256": "c1f53122ab0ca6a8f90433606dd78055516aad0eea552a75e178bd2d47ca4d8d",
+  "schemaFiles": [
+    {
+      "path": "schemas/categories.schema.json",
+      "sha256": "94c66c81e1f13a2845c03a2e8f3fe0374f6c733983d30d473404ef984fd73203"
+    },
+    {
+      "path": "schemas/effects.schema.json",
+      "sha256": "6a1da00ba62c3d32b495e55cfeca7957cb121c0923bbcb36a930892fac76d657"
+    },
+    {
+      "path": "schemas/integration.schema.json",
+      "sha256": "ccd56f98c425a599fa7b55be2cd465953cfa48066880a253e780c7b16a883b32"
+    },
+    {
+      "path": "schemas/item.schema.json",
+      "sha256": "a8f878e4e0142f7c691e44e485597eedeaa0ba63bcfdf34b1037bae165f568c3"
+    },
+    {
+      "path": "schemas/manifest.schema.json",
+      "sha256": "6ddaa9832583d27a7cfac3d831ab306d6eb4a958bc142d15d930057b0def00dd"
+    },
+    {
+      "path": "schemas/typed-json.schema.json",
+      "sha256": "a0fcf75ddcfbf42335fb22fad5dc5c57ca1b956138b7587f905766f603b3cfd8"
+    }
   ]
 }

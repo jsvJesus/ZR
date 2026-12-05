@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": 0,
+      "parentId": null,
+      "name": "Вооружение",
+      "localizationKey": "WEAPON",
+      "classes": [
+        "Ammo",
+        "Buff",
+        "Explosion",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 1,
+      "parentId": 0,
+      "name": "Пистолет",
+      "localizationKey": "PISTOL",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 2,
+      "parentId": 0,
+      "name": "Пистолет-пулемет",
+      "localizationKey": "SUBMACHINEGUN",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 3,
+      "parentId": 0,
+      "name": "Гладкоствольное",
+      "localizationKey": "SMOOTHBORE",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 4,
+      "parentId": 70,
+      "name": "Крупнокалиберное",
+      "localizationKey": "HEAVY",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 5,
+      "parentId": 0,
+      "name": "Винтовка",
+      "localizationKey": "TREADED_BAR",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 6,
+      "parentId": 0,
+      "name": "Пулемет",
+      "localizationKey": "MACHINEGUN",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 7,
+      "parentId": 0,
+      "name": "Гранатомёт",
+      "localizationKey": "LAUNCHER",
+      "classes": [
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 8,
+      "parentId": 0,
+      "name": "Патроны",
+      "localizationKey": "CARTRIDGE",
+      "classes": [
+        "Ammo"
+      ]
+    },
+    {
+      "id": 9,
+      "parentId": 14,
+      "name": "Магазины и т.п.",
+      "localizationKey": "MAGAZINE",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 10,
+      "parentId": 25,
+      "name": "Контейнер артефактов",
+      "localizationKey": "ARTIFACT_CONTAINER",
+      "classes": [
+        "Buff"
+      ]
+    },
+    {
+      "id": 11,
+      "parentId": 14,
+      "name": "Дульные устройства",
+      "localizationKey": "MUZZLE_DEVICE",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 12,
+      "parentId": 25,
+      "name": "Магнитный захват",
+      "localizationKey": "ARTIFACT_EXTRACTOR",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 13,
+      "parentId": 60,
+      "name": "Столовая посуда",
+      "localizationKey": "CROCKERY",
+      "classes": [
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 14,
+      "parentId": 0,
+      "name": "Детали",
+      "localizationKey": "PARTS_GUN",
+      "classes": [
+        "Buff",
+        "Loot",
+        "Part"
+      ]
+    },
+    {
+      "id": 15,
+      "parentId": 25,
+      "name": "Источники питания",
+      "localizationKey": "BATTERY",
+      "classes": [
+        "Ammo",
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 16,
+      "parentId": null,
+      "name": "Одежда",
+      "localizationKey": "CLOTHING",
+      "classes": [
+        "Cloth",
+        "Loot",
+        "Part"
+      ]
+    },
+    {
+      "id": 17,
+      "parentId": 16,
+      "name": "Шапки",
+      "localizationKey": "HAT",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 18,
+      "parentId": 16,
+      "name": "Маски",
+      "localizationKey": "MASK",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 19,
+      "parentId": 16,
+      "name": "Куртки",
+      "localizationKey": "JACKET",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 20,
+      "parentId": 16,
+      "name": "Штаны",
+      "localizationKey": "PANTS",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 21,
+      "parentId": 16,
+      "name": "Жилеты",
+      "localizationKey": "VEST",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 22,
+      "parentId": 16,
+      "name": "Перчатки",
+      "localizationKey": "GLOVES",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 23,
+      "parentId": 16,
+      "name": "Ботинки",
+      "localizationKey": "BOOTS",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 24,
+      "parentId": 16,
+      "name": "Рюкзаки",
+      "localizationKey": "BACKPACK",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 25,
+      "parentId": null,
+      "name": "Приборы",
+      "localizationKey": "DEVICES",
+      "classes": [
+        "Ammo",
+        "Buff",
+        "Cloth",
+        "Gadget",
+        "Loot",
+        "Part"
+      ]
+    },
+    {
+      "id": 26,
+      "parentId": 25,
+      "name": "Радиационный контроль",
+      "localizationKey": "RADIOMETER",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 27,
+      "parentId": null,
+      "name": "Инструменты",
+      "localizationKey": "TOOL",
+      "classes": [
+        "Buff",
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 28,
+      "parentId": 0,
+      "name": "Компоненты патрона",
+      "localizationKey": "CARTRIDGE_PARTS",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 29,
+      "parentId": 41,
+      "name": "Схемы и чертежи",
+      "localizationKey": "SCHEME",
+      "classes": [
+        "Buff"
+      ]
+    },
+    {
+      "id": 30,
+      "parentId": 25,
+      "name": "Фонари",
+      "localizationKey": "FLASHLIGHT",
+      "classes": [
+        "Cloth",
+        "Part"
+      ]
+    },
+    {
+      "id": 31,
+      "parentId": 25,
+      "name": "Радиостанции",
+      "localizationKey": "RADIO",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 32,
+      "parentId": 25,
+      "name": "Оптика и прицелы",
+      "localizationKey": "SIGHT_AND_OPTICS",
+      "classes": [
+        "Gadget",
+        "Part"
+      ]
+    },
+    {
+      "id": 33,
+      "parentId": 0,
+      "name": "Гранаты",
+      "localizationKey": "GRENADE",
+      "classes": [
+        "Ammo",
+        "Explosion"
+      ]
+    },
+    {
+      "id": 34,
+      "parentId": 25,
+      "name": "Детали электроники",
+      "localizationKey": "ELECTRIC_PARTS",
+      "classes": [
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 35,
+      "parentId": null,
+      "name": "Медицина",
+      "localizationKey": "MEDICINE",
+      "classes": [
+        "Buff",
+        "Loot"
+      ]
+    },
+    {
+      "id": 36,
+      "parentId": null,
+      "name": "Пища",
+      "localizationKey": "FOOD",
+      "classes": [
+        "Buff",
+        "Loot"
+      ]
+    },
+    {
+      "id": 37,
+      "parentId": null,
+      "name": "Артефакты",
+      "localizationKey": "ARTIFACT",
+      "classes": [
+        "Artifact",
+        "Buff"
+      ]
+    },
+    {
+      "id": 38,
+      "parentId": null,
+      "name": "Природные",
+      "localizationKey": "NATURE",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 39,
+      "parentId": 38,
+      "name": "Животные",
+      "localizationKey": "CREATURE",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 40,
+      "parentId": null,
+      "name": "Технические",
+      "localizationKey": "TECHNICAL",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 41,
+      "parentId": null,
+      "name": "Документы",
+      "localizationKey": "DOCUMENTS",
+      "classes": [
+        "Buff",
+        "Loot"
+      ]
+    },
+    {
+      "id": 42,
+      "parentId": 48,
+      "name": "undefined",
+      "localizationKey": "UNDEFINED",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 43,
+      "parentId": 16,
+      "name": "Бронешлемы",
+      "localizationKey": "HELMET",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 44,
+      "parentId": 16,
+      "name": "Очки",
+      "localizationKey": "GLASSES",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 45,
+      "parentId": 16,
+      "name": "Костюмы",
+      "localizationKey": "SUITE",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 46,
+      "parentId": 16,
+      "name": "Защитные костюмы",
+      "localizationKey": "HE_SUITE",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 47,
+      "parentId": null,
+      "name": "Support",
+      "localizationKey": "SUPPORT",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 48,
+      "parentId": null,
+      "name": "Разное",
+      "localizationKey": "MISC",
+      "classes": [
+        "Ammo",
+        "Buff",
+        "Cloth",
+        "Loot",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 49,
+      "parentId": null,
+      "name": "Хим.вещества",
+      "localizationKey": "SUBSTANCE_CHEM",
+      "classes": [
+        "Buff",
+        "Loot"
+      ]
+    },
+    {
+      "id": 50,
+      "parentId": 60,
+      "name": "Хим.оборудование",
+      "localizationKey": "EQUIPMENT_CHEM",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 51,
+      "parentId": null,
+      "name": "Aaaaaaaaaaa",
+      "localizationKey": "AAAAAAAAAAA",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 52,
+      "parentId": null,
+      "name": "Упаковки и свертки",
+      "localizationKey": "PACKAGE",
+      "classes": [
+        "Buff"
+      ]
+    },
+    {
+      "id": 53,
+      "parentId": 32,
+      "name": "Бинокли",
+      "localizationKey": "BINOCULARS",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 54,
+      "parentId": 32,
+      "name": "Коллиматорные прицелы",
+      "localizationKey": "COLLIMATOR",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 55,
+      "parentId": 32,
+      "name": "Оптические прицелы",
+      "localizationKey": "OPTICAL",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 56,
+      "parentId": 0,
+      "name": "Компоненты гранат",
+      "localizationKey": "GRENADE_PARTS",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 57,
+      "parentId": 16,
+      "name": "Ткани",
+      "localizationKey": "CLOTH_PARTS",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 58,
+      "parentId": 38,
+      "name": "Цветы и растения",
+      "localizationKey": "PLANT",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 59,
+      "parentId": 38,
+      "name": "Грибы",
+      "localizationKey": "MUSHROOM",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 60,
+      "parentId": null,
+      "name": "Посуда",
+      "localizationKey": "TABLEWARE",
+      "classes": [
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 61,
+      "parentId": 14,
+      "name": "Крепление",
+      "localizationKey": "MOUNT",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 62,
+      "parentId": 16,
+      "name": "Бронежилеты",
+      "localizationKey": "BODYARMOR",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 63,
+      "parentId": 14,
+      "name": "Прочие детали",
+      "localizationKey": "MISC_GUN_PARTS",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 64,
+      "parentId": 16,
+      "name": "Противогазы",
+      "localizationKey": "GASMASK",
+      "classes": [
+        "Cloth",
+        "Part"
+      ]
+    },
+    {
+      "id": 65,
+      "parentId": 25,
+      "name": "Наушники",
+      "localizationKey": "HEADPHONES",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 66,
+      "parentId": null,
+      "name": "Бижутерия",
+      "localizationKey": "JEWELRY",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 67,
+      "parentId": 16,
+      "name": "Чехлы",
+      "localizationKey": "CLOTH_ATTACH",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 68,
+      "parentId": 70,
+      "name": "Амулет",
+      "localizationKey": "AMULET",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 69,
+      "parentId": 64,
+      "name": "Фильтры",
+      "localizationKey": "GASMASK_FILTER",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 70,
+      "parentId": null,
+      "name": "Скрыто",
+      "localizationKey": "HIDDEN",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    }
+  ],
+  "source": {
+    "path": "sdk/scripts/common/ItemCategories.pyc_dis",
+    "sha256": "671b080afb6afb1d3f77668cbeaf60d609c0f41a3176c19b0abdd72c4b3c1b7e",
+    "localizationPath": "bin/packs/local/Russian/ItemCategories.xml",
+    "localizationSha256": "7b540b55d5d0eb1b204049dd1367f737d958d51a2577a564281542d48c8771cd"
+  }
+}

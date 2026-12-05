@@ -1,0 +1,38 @@
+{
+  "frames": [
+    {
+      "audio": "event:/ui/grades/process",
+      "aux_audio": {
+        "$i:0": "event:/ambient/pads/breathing"
+      },
+      "id": 1,
+      "image": "textures\flora\\wheat.dds"
+    },
+    {
+      "audio": "event:/ui/grades/luck",
+      "id": 2,
+      "image": "textures\\event\new_year\\salat_cucum_01.dds"
+    },
+    {
+      "audio": "event:/ui/grades/fail",
+      "id": 25,
+      "image": "characters\\creatures\brutor_musroom\brutor_mushroom.dds"
+    },
+    {
+      "aux_audio": {
+        "$i:0": "event:/ambient/pads/dark"
+      },
+      "id": 3,
+      "image": "textures\\entities\flag_green.dds"
+    },
+    {
+      "id": 24,
+      "image": "textures\buildings\\caravan_event\foundation_1_diff.dds"
+    }
+  ],
+  "settings": {
+    "ambient": "event:/music/radio/classical",
+    "color": "#d4cfc1",
+    "time": 1
+  }
+}

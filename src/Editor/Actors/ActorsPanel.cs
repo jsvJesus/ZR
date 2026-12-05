@@ -42,6 +42,7 @@ namespace Editor.Actors
         private AssetPaths? _assets;
         private LoadedLevel? _level;
         private ActorItemCatalog? _catalog;
+        private ActorResourceCatalog? _resourceCatalog;
 
         private bool _refreshing;
         private bool _catalogLoading;
@@ -163,8 +164,10 @@ namespace Editor.Actors
             {
                 AssetPaths assets = _assets;
 
-                _catalog = await Task.Run(
-                    () => ActorItemCatalog.Read(assets));
+                var catalogs = await Task.Run(() =>
+                    (Items: ActorItemCatalog.Read(assets), Resources: ActorResourceCatalog.Read(assets)));
+                _catalog = catalogs.Items;
+                _resourceCatalog = catalogs.Resources;
 
                 if (_viewport != null)
                 {
@@ -395,6 +398,12 @@ namespace Editor.Actors
 
             if (actor.Kind == ActorKind.MobSpawn)
             {
+                BuildActorResourceSelector(actor);
+                AddText(_properties, "Модель предпросмотра", actor.InteractionModel, value =>
+                {
+                    actor.InteractionModel = value.Trim();
+                    Changed();
+                });
                 AddText(
                     _properties,
                     "Template ID",
@@ -560,8 +569,11 @@ namespace Editor.Actors
                 actor.LootCategory,
                 "Не выбран");
 
+            BuildLootSubcategoryFilter(actor.LootCategory);
+
             var items = _catalog
                 .FindCategory(actor.LootCategory)
+                .Where(item => _lootSubcategoryId == null || item.CategoryId == _lootSubcategoryId)
                 .ToList();
 
             ActorItemDefinition selected = empty;

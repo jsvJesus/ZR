@@ -11,6 +11,9 @@ namespace Runtime.Viewport
     public sealed partial class DxViewportHost
     {
         private Guid? _activeInventoryWeaponId;
+        private InventoryAppearance? _displayedInventoryAppearance;
+        private bool _inventoryAppearanceRefreshRequested;
+        private long _inventoryAppearanceRetryAt;
 
         private PendingEquipmentChange?
             _pendingEquipmentChange;
@@ -222,6 +225,24 @@ namespace Runtime.Viewport
                        next.ActiveWeapon;
         }
 
+        private void RefreshInventoryAppearance()
+        {
+            if (!_inventoryAppearanceRefreshRequested || _inventory == null || IsEquipmentChanging ||
+                Stopwatch.GetTimestamp() < _inventoryAppearanceRetryAt)
+                return;
+            InventoryAppearance next = ReadInventoryAppearance(_inventory, _activeInventoryWeaponId, null);
+            if (_displayedInventoryAppearance != null && SameAppearance(_displayedInventoryAppearance, next))
+            {
+                _inventoryAppearanceRefreshRequested = false;
+                return;
+            }
+            _inventoryAppearanceRetryAt = Stopwatch.GetTimestamp() + Stopwatch.Frequency;
+            // Reuse the existing transactional model swap after a held cosmetic is removed.
+            // This internal action does not grant or select a skin and accepts no browser input.
+            _ = ExecuteInventoryCommand(_inventory, new InventoryCommand(0, _inventory.Revision,
+                "refreshAppearance", Guid.Empty, null, 0, 0, 0, false), fromQuickSlot: true);
+        }
+
         private Task<InventoryCommandResult>
             ExecuteInventoryCommand(
                 PlayerInventory inventory,
@@ -309,7 +330,8 @@ namespace Runtime.Viewport
                         error));
             }
 
-            if (command.Action is not (
+            bool refreshAppearance = fromQuickSlot && command.Action == "refreshAppearance";
+            if (!refreshAppearance && command.Action is not (
                 "equip" or
                 "autoEquip" or
                 "unequip" or
@@ -348,7 +370,12 @@ namespace Runtime.Viewport
 
             PlayerInventory preview = inventory.CreateEquipmentPreview();
 
-            if (command.Action == "customizeAppearance")
+            if (refreshAppearance)
+            {
+                if (command.Revision != inventory.Revision)
+                    return Task.FromResult(EquipmentResult(inventory, command, false, "Инвентарь изменился."));
+            }
+            else if (command.Action == "customizeAppearance")
             {
                 bool valid =
                     command.Revision == inventory.Revision &&
@@ -404,7 +431,7 @@ namespace Runtime.Viewport
                 }
             }
 
-            InventoryAppearance previous =
+            InventoryAppearance previous = _displayedInventoryAppearance ??
                 ReadInventoryAppearance(
                     inventory,
                     _activeInventoryWeaponId,
@@ -436,6 +463,8 @@ namespace Runtime.Viewport
                 {
                     _activeInventoryWeaponId =
                         next.ActiveWeapon?.InstanceId;
+                    _displayedInventoryAppearance = next;
+                    _inventoryAppearanceRefreshRequested = false;
                 }
 
                 return Task.FromResult(
@@ -659,6 +688,8 @@ namespace Runtime.Viewport
 
             _activeInventoryWeaponId =
                 pending.Appearance.ActiveWeapon?.InstanceId;
+            _displayedInventoryAppearance = pending.Appearance;
+            _inventoryAppearanceRefreshRequested = false;
 
             bool committed =
                 pending.Inventory.TryCommitEquipmentPreview(

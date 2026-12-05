@@ -1,0 +1,757 @@
+{
+  "HITBOX_FIX": "draug",
+  "IdleSoundRadius": 75.0,
+  "actions": {
+    "Angry": {
+      "sounds": [
+        "mob/draug/angry"
+      ]
+    },
+    "AttackBelow": {
+      "model_actions": {
+        "actions": [
+          "draug_attack_2"
+        ],
+        "random": true
+      },
+      "sfxes": [
+        "sfx/Mob/Draug/attack_aoe_2.xml"
+      ],
+      "sounds": [
+        "mob/draug/attack"
+      ]
+    },
+    "AttackGround": {
+      "model_actions": {
+        "actions": [
+          "draug_attack_1"
+        ],
+        "random": true
+      },
+      "sfxes": [
+        "sfx/Mob/Draug/attack_aoe_1.xml"
+      ],
+      "sounds": [
+        "mob/draug/attack"
+      ]
+    },
+    "AttackPaws": {
+      "model_actions": {
+        "actions": [
+          "draug_attack_5"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/draug/attack"
+      ]
+    },
+    "AttackStream": {
+      "model_actions": {
+        "actions": [
+          "draug_attack_4"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/draug/attack"
+      ]
+    },
+    "AttackStreamFast": {
+      "model_actions": {
+        "actions": [
+          "draug_attack_4_fast"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/draug/attack"
+      ]
+    },
+    "AttackTop": {
+      "model_actions": {
+        "actions": [
+          "draug_attack_3"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/draug/attack"
+      ]
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "draug_dead"
+        ],
+        "random": true
+      }
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "draug_die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/draug/death"
+      ]
+    },
+    "Eat": {
+      "model_actions": {
+        "actions": [
+          "draug_idle_gesture"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/draug/idle"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/draug/idle"
+      ]
+    },
+    "Pain": {
+      "model_actions": {
+        "actions": [
+          "draug_hit"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/draug/pain"
+      ]
+    }
+  },
+  "agro_range": 70.0,
+  "alltypes": [
+    "4",
+    "boss"
+  ],
+  "assist": {
+    "friends": [
+      "imps",
+      "outcasts",
+      "draug"
+    ],
+    "radius": 18.0
+  },
+  "bleed_effect_sfx": "sfx/hits/mobs_bleeding/bleed_red_decal_draug.xml",
+  "bleed_sfx": {
+    "default": "Flesh"
+  },
+  "buchering_time": 26.0,
+  "clan": "imps",
+  "coefLevel": 119,
+  "collide_distance": 4.0,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "cue_fall_node": {
+    "fall": ""
+  },
+  "cue_footstep_node": {
+    "footprint_sound": ""
+  },
+  "cues_sounds": {
+    "digin": "mob/bes/digging",
+    "digout": "mob/bes/dig_out",
+    "flap": "mob/draug/flap",
+    "hit": "mob/draug/hit",
+    "hit_front": "mob/draug/hit_front"
+  },
+  "death_bleed": [
+    {
+      "dispersion": 1.1,
+      "frequency": 0.8,
+      "sfx": "sfx/hits/bleed_red_decal.xml",
+      "time": 7.0
+    }
+  ],
+  "decompose_time": [
+    119.0,
+    120.0
+  ],
+  "default_state": "walk_around",
+  "depth_idle": 1.0,
+  "distance_use_target_filter": 10.0,
+  "effect_hips": "spine_imp",
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 30000,
+  "fall_sound": "mob/blyak/fall",
+  "footsteps_sound": "mob/draug/footsteps",
+  "health": 500000,
+  "health_without_pops": 50000,
+  "height": 3.5,
+  "height_idle": 1.85,
+  "hips_offset": [
+    0.0,
+    0.1,
+    0.0
+  ],
+  "hitbox_path": "draug/hitbox_general.xml",
+  "interaction_distance": 2.5,
+  "karma": 99,
+  "loot": "Draug_boss",
+  "looting_time": 12.0,
+  "looting_types": [
+    "Butchering"
+  ],
+  "lose_agro_range": 60.0,
+  "melee_distance": 2.0,
+  "melee_height": 3.0,
+  "model": "draug/draug_boss.model",
+  "model_scale": 1.1,
+  "multiplier": {
+    "BLISTER": 0.2,
+    "HEAD": 1.0,
+    "LEG_LOWER": 0.3,
+    "L_ARM": 0.4,
+    "R_ARM": 0.4,
+    "TORSO": 0.8
+  },
+  "navmesh_girth": 3.0,
+  "pitch_param": {
+    "$tuple": [
+      -5.0,
+      20.0
+    ]
+  },
+  "promenade_time": {
+    "$tuple": [
+      10.0,
+      60.0
+    ]
+  },
+  "radius_model": 0.25,
+  "roll_param": {
+    "$tuple": [
+      -10.0,
+      10.0
+    ]
+  },
+  "skills": {
+    "DRAUG_AOE_1": {
+      "actions": [
+        "AttackGround"
+      ],
+      "aoe_radius": 20.0,
+      "cast_range": 10.0,
+      "cooldown": 5.0,
+      "global_cooldown": 2.0,
+      "stop_movement": 1.5,
+      "type": "EXPLOSION",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "TORSO",
+            "ARM"
+          ],
+          "delay": 0.5,
+          "direct": {
+            "YPR": [
+              0.0,
+              90,
+              0.0
+            ],
+            "angle": 90.0,
+            "disp": [
+              0.0,
+              1.0,
+              -0.8
+            ],
+            "far_plane": 15.0,
+            "near_plane": 2.0
+          },
+          "effect_chance": 0.5,
+          "effect_id": 5,
+          "effect_stack": 5,
+          "penetration": 180.0,
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              110.0,
+              140.0
+            ]
+          }
+        }
+      ]
+    },
+    "DRAUG_AOE_2": {
+      "actions": [
+        "AttackBelow"
+      ],
+      "aoe_radius": 20.0,
+      "cast_range": 10.0,
+      "cooldown": 5.0,
+      "global_cooldown": 1.9,
+      "stop_movement": 1.72,
+      "type": "EXPLOSION",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "TORSO",
+            "ARM"
+          ],
+          "delay": 0.39,
+          "direct": {
+            "YPR": [
+              0.0,
+              90,
+              0.0
+            ],
+            "angle": 90.0,
+            "disp": [
+              0.0,
+              1.0,
+              -0.8
+            ],
+            "far_plane": 15.0,
+            "near_plane": 2.0
+          },
+          "effect_chance": 0.5,
+          "effect_id": 5,
+          "effect_stack": 5,
+          "penetration": 180.0,
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              110.0,
+              140.0
+            ]
+          }
+        }
+      ]
+    },
+    "DRAUG_MELEE_1": {
+      "actions": [
+        "AttackTop"
+      ],
+      "aoe_radius": 4.0,
+      "cast_range": 2.0,
+      "global_cooldown": 1.9,
+      "stop_movement": 1.25,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "TORSO",
+            "ARM"
+          ],
+          "delay": 0.39,
+          "effect_chance": 0.5,
+          "effect_id": 5,
+          "effect_stack": 5,
+          "penetration": 500.0,
+          "sfx": "sfx/Mob/Draug/attack_aoe_3.xml",
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              150.0,
+              200.0
+            ]
+          }
+        }
+      ]
+    },
+    "DRAUG_MELEE_2": {
+      "actions": [
+        "AttackStream"
+      ],
+      "aoe_radius": 4.0,
+      "cast_range": 2.0,
+      "global_cooldown": 1.9,
+      "stop_movement": 1.8,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "TORSO",
+            "ARM"
+          ],
+          "delay": 0.39,
+          "penetration": 500.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              150.0,
+              200.0
+            ]
+          }
+        }
+      ]
+    },
+    "DRAUG_MELEE_3": {
+      "actions": [
+        "AttackPaws"
+      ],
+      "aoe_radius": 4.0,
+      "cast_range": 2.0,
+      "global_cooldown": 1.9,
+      "stop_movement": 1.5,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "TORSO",
+            "ARM"
+          ],
+          "delay": 0.39,
+          "penetration": 500.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              150.0,
+              200.0
+            ]
+          }
+        }
+      ]
+    },
+    "DRAUG_MELEE_4": {
+      "actions": [
+        "AttackStreamFast"
+      ],
+      "aoe_radius": 4.0,
+      "global_cooldown": 1.9,
+      "stop_movement": 1.0,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "TORSO",
+            "ARM"
+          ],
+          "delay": 0.39,
+          "penetration": 500.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              150.0,
+              200.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "skins_stiffness": 25.0,
+  "states": {
+    "angry": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and target_distance >= 15",
+          "to_state": "attacking_ranged"
+        },
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -260.6308811560191,
+          -52.40238650960714
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Angry"
+      ],
+      "skills": {
+        "DRAUG_AOE_1": 1,
+        "DRAUG_AOE_2": 1,
+        "DRAUG_MELEE_1": 6,
+        "DRAUG_MELEE_2": 4,
+        "DRAUG_MELEE_3": 2,
+        "DRAUG_MELEE_4": 2
+      },
+      "speed": {
+        "follow_target": 10.4,
+        "walk_around": [
+          1.6,
+          1.8
+        ]
+      }
+    },
+    "attacking_ranged": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and target_distance < 15",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -495.1194697941089,
+          -232.070309821828
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Angry"
+      ],
+      "skills": {
+        "DRAUG_AOE_1": 8,
+        "DRAUG_AOE_2": 6
+      },
+      "speed": {
+        "follow_target": 10.4,
+        "walk_around": [
+          1.6,
+          1.8
+        ]
+      }
+    },
+    "before_recover": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and target_distance > 10",
+          "to_state": "attacking_ranged"
+        },
+        {
+          "criteria": "targets_count > 0 and target_distance <= 10",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "health_percent == 100",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -35.241222852025544,
+          -240.02833439427013
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          1.6,
+          1.8
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -37.57852234277334,
+          120.87201675240851
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 1.6
+      },
+      "persistent_actions": [
+        "Dead"
+      ],
+      "pitch_param": [
+        -60,
+        60
+      ],
+      "roll_param": [
+        -60,
+        60
+      ]
+    },
+    "recover": {
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          24.34683000151165,
+          -18.56958594034984
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Eat"
+        ],
+        "time": 5.3
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "persistent_effects": {
+        "418": {
+          "stacks": 30
+        }
+      },
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "walk_around": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and target_distance > 15",
+          "to_state": "attacking_ranged"
+        },
+        {
+          "criteria": "targets_count > 0 and target_distance <= 15",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -284.9356604446124,
+          121.10319562244172
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          1.6,
+          1.8
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "HEAD": {
+      "BIO": 700.0,
+      "BULLET": 310.0,
+      "COLD": 700.0,
+      "ELECTROSTATIC": 700.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 700.0,
+      "INFRARED": 420.0,
+      "MELEE": 420.0,
+      "PSY": 700.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_LOWER": {
+      "BIO": 700.0,
+      "BULLET": 310.0,
+      "COLD": 700.0,
+      "ELECTROSTATIC": 700.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 700.0,
+      "INFRARED": 460.0,
+      "MELEE": 460.0,
+      "PSY": 700.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "L_ARM": {
+      "BIO": 700.0,
+      "BULLET": 310.0,
+      "COLD": 700.0,
+      "ELECTROSTATIC": 700.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 700.0,
+      "INFRARED": 480.0,
+      "MELEE": 480.0,
+      "PSY": 700.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "R_ARM": {
+      "BIO": 700.0,
+      "BULLET": 310.0,
+      "COLD": 700.0,
+      "ELECTROSTATIC": 700.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 700.0,
+      "INFRARED": 480.0,
+      "MELEE": 480.0,
+      "PSY": 700.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "TORSO": {
+      "BIO": 700.0,
+      "BULLET": 310.0,
+      "COLD": 700.0,
+      "ELECTROSTATIC": 700.0,
+      "EXPLOSION": 700.0,
+      "GRAVITATION": 700.0,
+      "INFRARED": 440.0,
+      "MELEE": 440.0,
+      "PSY": 700.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    }
+  },
+  "vulnerability_ammo": [
+    {
+      "ammo_type": 602002,
+      "filter_multiplier": {
+        "BLISTER": 10.0,
+        "HEAD": 2.0,
+        "LEG_LOWER": 1.1,
+        "L_ARM": 1.2,
+        "R_ARM": 1.2,
+        "TORSO": 1.8
+      }
+    }
+  ],
+  "width": 3.0,
+  "width_idle": 0.7
+}

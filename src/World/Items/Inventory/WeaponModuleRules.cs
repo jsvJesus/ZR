@@ -18,7 +18,7 @@ namespace ZoneReborn.World.Items.Inventory
 
             int? partType = definition.ReadInt("PartType");
 
-            return definition.CategoryId switch
+            return definition.GameplayCategoryId switch
             {
                 54 or 55 => WeaponModuleKind.Sight,
 
@@ -45,7 +45,7 @@ namespace ZoneReborn.World.Items.Inventory
         {
             return definition.Class == ItemClass.Part &&
                    definition.ReadInt("PartType") == 2 &&
-                   definition.CategoryId == 9;
+                   definition.GameplayCategoryId == 9;
         }
 
         public static bool CanUseMagazine(

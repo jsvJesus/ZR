@@ -413,7 +413,9 @@ namespace ZoneReborn.World.Characters
                     }
                 }
 
-                if (!triple && c is ('\r' or '\n'))
+                // Some archived SO exports contain physical newlines inside
+                // quoted values. Preserve these only in offline migration.
+                if (!_migration && !triple && c is ('\r' or '\n'))
                 {
                     throw Error("Перенос строки внутри литерала");
                 }

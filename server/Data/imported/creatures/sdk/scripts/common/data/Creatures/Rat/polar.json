@@ -1,0 +1,502 @@
+{
+  "IdleSoundRadius": 15.0,
+  "actions": {
+    "Angry": {
+      "sounds": [
+        "mob/big_rat/angry"
+      ]
+    },
+    "AttackJump": {
+      "model_actions": {
+        "actions": [
+          "Rat_AttackTooth"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/rat/attack"
+      ]
+    },
+    "AttackTooth": {
+      "model_actions": {
+        "actions": [
+          "AttackMele"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/big_rat/attack"
+      ]
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "Rat_Dead"
+        ],
+        "random": true
+      },
+      "pitch_param": [
+        "-60",
+        "60"
+      ],
+      "roll_param": [
+        "-60",
+        "60"
+      ]
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "Rat_Die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/big_rat/death"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/big_rat/idle"
+      ]
+    },
+    "Pain": {
+      "model_actions": {
+        "actions": [
+          "Rat_Pain"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/big_rat/pain"
+      ]
+    },
+    "Sniff": {
+      "model_actions": {
+        "actions": [
+          "rat_idle_long"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/rat/idle"
+      ]
+    },
+    "mele": {
+      "model_actions": {
+        "actions": [
+          "AttackMele"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/rat/attack"
+      ]
+    },
+    "test_static": {}
+  },
+  "agro_range": 400.0,
+  "aling_to_ground_smart": true,
+  "alltypes": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "Rat_lab",
+    "event_rat_king",
+    "new_year",
+    "so_origins_tutorial",
+    "test_static"
+  ],
+  "assist": {
+    "friends": [
+      "rats"
+    ],
+    "radius": 10.0
+  },
+  "attack_objects": 1,
+  "bleed_effect_sfx": "sfx/hits/mobs_bleeding/bleed_red_decal_big_rat.xml",
+  "bleed_sfx": {
+    "default": "Flesh"
+  },
+  "buchering_time": 12.0,
+  "clan": "rats",
+  "coefLevel": 95,
+  "collide_distance": 4.0,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "cue_footstep_node": {
+    "footprint_sound": ""
+  },
+  "cues_sounds": {
+    "hit": "mob/rat/hit"
+  },
+  "death_bleed": [
+    {
+      "dispersion": 0.1,
+      "frequency": 0.1,
+      "sfx": "sfx/hits/bleed_red_decal.xml",
+      "time": 1.0
+    }
+  ],
+  "decompose_time": [
+    59.0,
+    60.0
+  ],
+  "default_state": "walk_around",
+  "depth_idle": 0.2,
+  "distance_use_target_filter": 5.0,
+  "effect_hips": "Bip001 Pelvis",
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 0,
+  "footsteps_sound": "mob/big_rat/footsteps",
+  "health": 250,
+  "height": 0.25,
+  "height_idle": 0.07,
+  "hips_offset": [
+    0.0,
+    0.1,
+    0.0
+  ],
+  "hitbox_path": "rat/hitbox_general.xml",
+  "interaction_distance": 1.3,
+  "karma": 0,
+  "loot": "",
+  "looting_time": 6.0,
+  "looting_types": [
+    "Butchering"
+  ],
+  "lose_agro_range": 55.0,
+  "melee_distance": 2.3,
+  "melee_height": 1.5,
+  "model": "rat/rat_lod1.model",
+  "model_scale": 8.0,
+  "multiplier": {
+    "TORSO": 1.0
+  },
+  "navmesh_girth": 0.5,
+  "pitch_param": {
+    "$tuple": [
+      -60.0,
+      60.0
+    ]
+  },
+  "radius_model": 0.025,
+  "roll_param": {
+    "$tuple": [
+      -20.0,
+      20.0
+    ]
+  },
+  "skills": {
+    "RAT_JUMP": {
+      "actions": [
+        "AttackJump"
+      ],
+      "aoe_radius": 0.0,
+      "cast_range": 1.0,
+      "cooldown": 5.0,
+      "global_cooldown": 2.0,
+      "type": "DIRECT",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "LEG_LOWER",
+            "LEG_UPPER"
+          ],
+          "delay": 0.08,
+          "effect_chance": 0.01,
+          "effect_id": 401,
+          "effect_stack": 1,
+          "penetration": 0.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              22.0,
+              37.0
+            ]
+          }
+        }
+      ]
+    },
+    "RAT_MELEE": {
+      "actions": [
+        "mele"
+      ],
+      "aoe_radius": 0.0,
+      "cast_range": 0.0,
+      "global_cooldown": 1.0,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "LEG_LOWER"
+          ],
+          "delay": 0.4,
+          "effect_chance": 0.01,
+          "effect_id": 401,
+          "effect_stack": 1,
+          "penetration": 45.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              22.0,
+              37.0
+            ]
+          }
+        }
+      ]
+    },
+    "RAT_MELEE_NEWYEAR": {
+      "actions": [
+        "AttackTooth"
+      ],
+      "aoe_radius": 0.0,
+      "global_cooldown": 1.5,
+      "stop_movement": 1.0,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "LEG_LOWER"
+          ],
+          "delay": 0.08,
+          "effect_chance": 0.33,
+          "effect_id": 558,
+          "effect_stack": 1,
+          "penetration": 30.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              4.0,
+              6.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "skins_stiffness": 5.0,
+  "states": {
+    "angry": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and health_percent <= 30",
+          "to_state": "escape"
+        },
+        {
+          "criteria": "targets_count == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          98.36911884398091,
+          -10.40238650960714
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Angry"
+      ],
+      "skills": {
+        "RAT_JUMP": 1,
+        "RAT_MELEE": 3,
+        "RAT_MELEE_NEWYEAR": 0
+      },
+      "speed": {
+        "follow_target": 4.2,
+        "walk_around": [
+          1.7,
+          3.4
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -12.57852234277334,
+          190.8720167524085
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 0.9
+      },
+      "persistent_actions": [
+        "Dead"
+      ]
+    },
+    "escape": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0  and  state_time > 20.0",
+          "to_state": "walk_around"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent > 90",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -87.38768069323811,
+          -187.6483624715641
+        ]
+      },
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "escape": 2.9,
+        "follow_target": 3.1,
+        "walk_around": [
+          2.0,
+          4.5
+        ]
+      }
+    },
+    "random_action": {
+      "actions_random": true,
+      "change_state_timer": [
+        6,
+        "walk_around"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 1",
+          "to_state": "dead"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent <= 25",
+          "to_state": "escape"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent > 25",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "targets_count == 0 and state_time > 6.0 and is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -398.664789042327,
+          -266.7363356397136
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "Sniff"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "test_static": {
+      "agro_range": 0.0,
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -297.3546294978812,
+          -29.85927150589339
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "test_static"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "walk_around": {
+      "change_state_timer": [
+        9,
+        "random_action"
+      ],
+      "conditions": [
+        {
+          "criteria": "targets_count > 0 and health_percent <= 30",
+          "to_state": "escape"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent > 30",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -259.9356604446124,
+          115.10319562244172
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          2.0,
+          4.5
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "default": {
+      "BIO": 100.0,
+      "BULLET": 0.0,
+      "COLD": 500.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 0.0,
+      "GRAVITATION": 2000.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 600.0,
+      "SUFFOCATION": 0.0
+    }
+  },
+  "tints": [
+    {
+      "body_tint_rat": "white"
+    }
+  ],
+  "turn_enable": true,
+  "turn_speed": 50.0,
+  "width": 0.3,
+  "width_idle": 0.05
+}

@@ -2,6 +2,9 @@ namespace ZoneReborn.World.Items
 {
     public sealed record ItemOverride
     {
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public Dictionary<string, System.Text.Json.JsonElement>? AdditionalData { get; init; }
+
         public string? Name { get; init; }
 
         public string? Description { get; init; }

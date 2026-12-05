@@ -72,6 +72,9 @@ namespace Runtime.Viewport
                     inventory,
                     null,
                     null).ActiveWeapon?.InstanceId;
+            _displayedInventoryAppearance = ReadInventoryAppearance(inventory, _activeInventoryWeaponId, null);
+            _inventoryAppearanceRefreshRequested = false;
+            _inventoryAppearanceRetryAt = 0;
 
             _inventory = inventory;
 
@@ -520,6 +523,9 @@ namespace Runtime.Viewport
 
         private void OnInventoryChanged()
         {
+            if (_inventory != null && _displayedInventoryAppearance != null)
+                _inventoryAppearanceRefreshRequested = !SameAppearance(_displayedInventoryAppearance,
+                    ReadInventoryAppearance(_inventory, _activeInventoryWeaponId, null));
             if (_inventory != null &&
                 _playerStats != null)
             {
@@ -536,6 +542,8 @@ namespace Runtime.Viewport
             ReleaseInventoryWindow();
             ReleaseItemUsage();
             _activeInventoryWeaponId = null;
+            _displayedInventoryAppearance = null;
+            _inventoryAppearanceRefreshRequested = false;
 
             if (_inventory == null)
             {

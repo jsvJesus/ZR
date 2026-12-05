@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zonereborn.local/schemas/items/manifest.schema.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "catalogFormat",
+    "catalogVersion",
+    "originalItems",
+    "effects",
+    "categoriesPath",
+    "categoriesSha256",
+    "attachmentsPath",
+    "attachmentsSha256",
+    "files",
+    "schemaFiles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogFormat": {
+      "const": "typed-json-v1"
+    },
+    "catalogVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "originalItems": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "totalItems": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "effects": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "categoriesPath": {
+      "type": "string"
+    },
+    "categoriesSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "attachmentsPath": {
+      "type": "string"
+    },
+    "attachmentsSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "class",
+          "count"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "schemaFiles": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "packageKind": {
+      "enum": [
+        "public",
+        "server",
+        "source"
+      ]
+    },
+    "integrationPath": {
+      "type": "string"
+    },
+    "integrationSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    }
+  },
+  "additionalProperties": true
+}

@@ -5,7 +5,7 @@ namespace ZoneReborn.World.Items.Inventory
         public static bool IsHelmet(ItemDefinition definition)
         {
             return definition.Class == ItemClass.Cloth &&
-                   definition.CategoryId == 43 &&
+                   definition.GameplayCategoryId == 43 &&
                    EquipmentRules.GetOriginalClothingSlots(definition)
                        .Contains(EquipmentSlot.Helmet);
         }
@@ -13,7 +13,7 @@ namespace ZoneReborn.World.Items.Inventory
         public static bool IsMask(ItemDefinition definition)
         {
             if (definition.Class != ItemClass.Cloth ||
-                definition.CategoryId is not (18 or 64) ||
+                definition.GameplayCategoryId is not (18 or 64) ||
                 definition.TypeId == 17995)
             {
                 return false;
@@ -49,7 +49,7 @@ namespace ZoneReborn.World.Items.Inventory
         public static bool IsBelt(ItemDefinition definition)
         {
             if (definition.Class != ItemClass.Cloth ||
-                definition.CategoryId != 21)
+                definition.GameplayCategoryId != 21)
             {
                 return false;
             }

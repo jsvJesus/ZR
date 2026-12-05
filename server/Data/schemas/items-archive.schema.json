@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zonereborn:data:items-archive:1",
+  "title": "ZoneReborn items-archive typed-json-v1 import",
+  "description": "Lossless source-specific payload. Unknown fields are retained. Numeric keys use $i:/$f:/$b:, escaped strings use $s:, tuples use {$tuple:[...]}. Import-only data requires subsystem validation before activation.",
+  "type": [
+    "array"
+  ],
+  "x-sourceRootKinds": [
+    "list"
+  ],
+  "x-preserveUnknownFields": true
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "verification": "Static item ID references only; no scene/profile/game execution. Stored files unchanged.",
+  "referenceCount": 10,
+  "missingCount": 0,
+  "references": [
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/0/lootLocations/0/loot/0/typeId",
+      "typeId": 635,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/0/lootLocations/1/loot/0/typeId",
+      "typeId": 610023,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/0/lootLocations/2/loot/0/typeId",
+      "typeId": 680,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/0/loot/0/typeId",
+      "typeId": 635,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/1/lootLocations/0/loot/0/typeId",
+      "typeId": 5220,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/1/lootLocations/1/loot/0/typeId",
+      "typeId": 4200,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/1/lootLocations/2/loot/0/typeId",
+      "typeId": 5070,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/1/lootLocations/3/loot/0/typeId",
+      "typeId": 6400,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/1/loot/0/typeId",
+      "typeId": 5220,
+      "exists": true
+    },
+    {
+      "source": "bin/packs/levels/lvl_01_start/actors.json",
+      "location": "/actors/3/loot/0/typeId",
+      "typeId": 10903,
+      "exists": true
+    }
+  ],
+  "localCharacterOutfit": {
+    "source": "%LOCALAPPDATA%/ZoneReborn/Editor/character-E6A503287100A317.json",
+    "exists": true,
+    "typeIds": [
+      54810,
+      18011,
+      15074,
+      10565,
+      10564,
+      41130,
+      4030
+    ],
+    "missingTypeIds": []
+  }
+}

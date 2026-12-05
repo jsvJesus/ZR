@@ -5,14 +5,13 @@ namespace ZoneReborn.World.Items.Inventory
     public sealed partial class PlayerInventory
     {
         private AccountSkinCollection? _accountSkins;
+        private readonly Dictionary<string, int> _inventorySelectedSkins = new(StringComparer.Ordinal);
 
         public IReadOnlyList<int> AppearanceTypes =>
-            _accountSkins?.SelectedModelTypes ??
-            Array.Empty<int>();
+            EffectiveSelectedSkins().Select(skin => skin.ModelTypeId).Distinct().OrderBy(id => id).ToArray();
 
         public IReadOnlyList<int> SelectedSkinIds =>
-            _accountSkins?.SelectedSkinIds ??
-            Array.Empty<int>();
+            EffectiveSelectedSkins().Select(skin => skin.Id).OrderBy(id => id).ToArray();
 
         public IReadOnlyDictionary<EquipmentSlot, ItemInstance>
             CombatEquipment =>
@@ -41,6 +40,7 @@ namespace ZoneReborn.World.Items.Inventory
                 collection);
 
             _accountSkins = collection.Copy();
+            _inventorySelectedSkins.Clear();
 
             NotifyChanged();
         }
@@ -48,20 +48,29 @@ namespace ZoneReborn.World.Items.Inventory
         public IReadOnlyList<SkinDefinition>
             GetAppearanceOptions()
         {
-            return _accountSkins?.OwnedSkins ??
-                   Array.Empty<SkinDefinition>();
+            return _accountSkins?.AvailableSkins.Where(skin =>
+                    _accountSkins.Owns(skin.Id) || HoldsAppearance(skin.ModelTypeId)).ToArray()
+                ?? Array.Empty<SkinDefinition>();
         }
 
         public bool TrySetAppearance(int skinId)
         {
-            if (_accountSkins == null ||
-                !_accountSkins.Owns(skinId))
+            SkinDefinition? skin = _accountSkins?.FindSkin(skinId);
+            if (_accountSkins == null || skin == null ||
+                (!_accountSkins.Owns(skinId) && !HoldsAppearance(skin.ModelTypeId)))
             {
                 return false;
             }
 
-            if (_accountSkins.IsSelected(skinId))
+            if (SelectedSkinIds.Contains(skinId))
             {
+                return true;
+            }
+
+            if (!_accountSkins.Owns(skinId))
+            {
+                _inventorySelectedSkins[skin.Group] = skinId;
+                NotifyChanged();
                 return true;
             }
 
@@ -69,6 +78,8 @@ namespace ZoneReborn.World.Items.Inventory
             {
                 return false;
             }
+
+            _inventorySelectedSkins.Remove(skin.Group);
 
             NotifyChanged();
 
@@ -78,21 +89,20 @@ namespace ZoneReborn.World.Items.Inventory
         public static bool IsAppearanceOnly(
             ItemDefinition definition)
         {
-            if (definition.Class != ItemClass.Cloth)
-            {
-                return false;
-            }
+            return definition.Class == ItemClass.Cloth && ItemAppearanceRules.IsDefaultModel(definition);
+        }
 
-            return definition.ModelNames.Any(model =>
-                model.Equals(
-                    "characters2/clothing/body/body_adidas/body_adidas.model",
-                    StringComparison.OrdinalIgnoreCase) ||
-                model.Equals(
-                    "characters2/clothing/legs/legs_adidas/legs_adidas.model",
-                    StringComparison.OrdinalIgnoreCase) ||
-                model.Equals(
-                    "characters2/clothing/boots/boots_adidas/boots_adidas.model",
-                    StringComparison.OrdinalIgnoreCase));
+        private bool HoldsAppearance(int typeId) => _items.Values.Any(item => item.TypeId == typeId);
+
+        private SkinDefinition[] EffectiveSelectedSkins()
+        {
+            if (_accountSkins == null) return Array.Empty<SkinDefinition>();
+            var selected = _accountSkins.SelectedSkinIds.Select(_accountSkins.FindSkin)
+                .OfType<SkinDefinition>().ToDictionary(skin => skin.Group, StringComparer.Ordinal);
+            foreach (var pair in _inventorySelectedSkins)
+                if (_accountSkins.FindSkin(pair.Value) is { } skin && HoldsAppearance(skin.ModelTypeId))
+                    selected[pair.Key] = skin;
+            return selected.Values.ToArray();
         }
 
         public bool IsCombatEquipped(Guid instanceId)

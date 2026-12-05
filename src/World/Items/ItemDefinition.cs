@@ -3,6 +3,8 @@ using System.Text.Json;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Scene;
 using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Data;
+using System.Numerics;
 
 namespace ZoneReborn.World.Items
 {
@@ -12,11 +14,27 @@ namespace ZoneReborn.World.Items
 
         private readonly ItemLocalization _localization;
 
+        private readonly ItemOverride _editorMetadata;
+
+        public ItemOverride EditorMetadata => _editorMetadata with
+        {
+            Properties = _editorMetadata.Properties == null ? null : new(_editorMetadata.Properties, StringComparer.Ordinal),
+            AdditionalData = _editorMetadata.AdditionalData == null ? null : new(_editorMetadata.AdditionalData)
+        };
+
+        public ItemIntegrationStatus? Integration { get; internal set; }
+
+        public IReadOnlyList<string> ReferenceIssues { get; internal set; } = Array.Empty<string>();
+
+        public string CategoryName { get; internal set; } = "";
+
         public int TypeId { get; }
 
         public ItemClass Class { get; }
 
         public int CategoryId { get; }
+
+        public int GameplayCategoryId => ReadInt("GameplayCategory") ?? CategoryId;
 
         public string Category => Class.ToString().ToUpperInvariant();
 
@@ -55,6 +73,8 @@ namespace ZoneReborn.World.Items
         public bool IsSpawnable =>
             TypeId > 0 &&
             IsEnabled &&
+            Integration?.IsReady != false &&
+            ReferenceIssues.Count == 0 &&
             !PlayerInventory.IsAppearanceOnly(this);
 
         public bool IsProtected =>
@@ -132,6 +152,7 @@ namespace ZoneReborn.World.Items
             Class = itemClass;
             Source = source;
             _localization = localization;
+            _editorMetadata = itemOverride ?? new();
             IsEnabled = itemOverride?.Enabled ?? true;
             IsCustom = itemOverride?.CustomClass != null;
             TemplateTypeId = itemOverride?.TemplateTypeId;
@@ -169,11 +190,13 @@ namespace ZoneReborn.World.Items
                 CarryWeightBonus = CarryWeightEffects.GetBonus(this, carryWeightEffects);
             }
 
-            double? cost = ReadNumber("Cost");
-
-            Cost = cost.HasValue
-                ? (decimal)cost.Value
-                : null;
+            Cost = Source.GetValueOrDefault("Cost") switch
+            {
+                long integer => (decimal)integer,
+                BigInteger integer => (decimal)integer,
+                double number when double.IsFinite(number) => (decimal)number,
+                _ => null
+            };
 
             double? condition = ReadNumber("MaxCondition");
 
@@ -386,16 +409,34 @@ namespace ZoneReborn.World.Items
             {
                 Dictionary<object, object?> map =>
                     map.ToDictionary(
-                        pair => Convert.ToString(
-                            pair.Key,
-                            CultureInfo.InvariantCulture) ?? "",
+                        pair => ProjectionKey(map, pair.Key),
                         pair => ConvertValue(pair.Value)),
 
                 List<object?> list =>
                     list.Select(ConvertValue).ToArray(),
 
+                BigInteger integer => JsonSerializer.Deserialize<JsonElement>(integer.ToString(CultureInfo.InvariantCulture)),
+
                 _ => value
             };
+        }
+
+        // Preserve legacy numeric property names for combat consumers while keeping
+        // an actual string key distinct when both 1 and "1" occur in source data.
+        private static string ProjectionKey(Dictionary<object, object?> map, object key)
+        {
+            if (key is TypedJsonTuple) return TypedJson.EncodeKey(key);
+            string text = Convert.ToString(key, CultureInfo.InvariantCulture) ?? "";
+            if (key is string name)
+            {
+                bool collision = map.Keys.Any(other => other is not string &&
+                    string.Equals(Convert.ToString(other, CultureInfo.InvariantCulture), name, StringComparison.Ordinal));
+                return collision || name.StartsWith('$') ? "$s:" + name : name;
+            }
+            if (key is not long && map.Keys.Any(other => other is long &&
+                string.Equals(Convert.ToString(other, CultureInfo.InvariantCulture), text, StringComparison.Ordinal)))
+                return TypedJson.EncodeKey(key);
+            return text;
         }
 
         private static string NormalizePath(string path)

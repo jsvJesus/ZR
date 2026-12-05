@@ -6,28 +6,53 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The literal reader is linked only into the offline DataAudit tool. -->
+    <Compile Remove="Characters/Equipment/PysonLiteralReader.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="AssimpNetter" />
     <PackageReference Include="StbImageSharp" />
     <PackageReference Include="Alimer.Bindings.MeshOptimizer" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content
-      Include="$(MSBuildThisFileDirectory)../../sdk/scripts/common/data/items_pyson/*.pyson"
-      Exclude="$(MSBuildThisFileDirectory)../../sdk/scripts/common/data/items_pyson/removed.pyson;$(MSBuildThisFileDirectory)../../sdk/scripts/common/data/items_pyson/tracker_global.pyson">
-
-      <Link>packs/items/%(Filename)%(Extension)</Link>
-
-      <TargetPath>packs/items/%(Filename)%(Extension)</TargetPath>
-
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
-    <Content Include="$(MSBuildThisFileDirectory)../../sdk/scripts/common/data/effects.pyson"
-             Link="packs/items/effects.pyson"
-             TargetPath="packs/items/effects.pyson"
+    <!-- Development runtime catalog. Distribution uses CatalogPublication's
+         separate public display projection and authoritative server package. -->
+    <Content Include="$(MSBuildThisFileDirectory)../../bin/packs/items/manifest.json;$(MSBuildThisFileDirectory)../../bin/packs/items/categories.json;$(MSBuildThisFileDirectory)../../bin/packs/items/effects.json;$(MSBuildThisFileDirectory)../../bin/packs/items/shopAttaches.json"
+             Link="packs/items/%(Filename)%(Extension)"
+             TargetPath="packs/items/%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest"
-             CopyToPublishDirectory="PreserveNewest" />
+             CopyToPublishDirectory="Never" />
+    <Content Include="$(MSBuildThisFileDirectory)../../bin/packs/items/definitions/*.json"
+             Link="packs/items/definitions/%(Filename)%(Extension)"
+             TargetPath="packs/items/definitions/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="Never" />
+    <Content Include="$(MSBuildThisFileDirectory)../../bin/packs/items/schemas/*.schema.json"
+             Link="packs/items/schemas/%(Filename)%(Extension)"
+             TargetPath="packs/items/schemas/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="Never" />
+    <Content Include="$(MSBuildThisFileDirectory)../../bin/packs/config/npc-catalog.json"
+             Link="packs/config/npc-catalog.json"
+             TargetPath="packs/config/npc-catalog.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="Never" />
+    <Content Include="$(MSBuildThisFileDirectory)../../bin/packs/data/manifest.json"
+             Link="packs/data/manifest.json"
+             TargetPath="packs/data/manifest.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="Never" />
+    <Content Include="$(MSBuildThisFileDirectory)../../bin/packs/data/cameras/tracker_global.json"
+             Link="packs/data/cameras/tracker_global.json"
+             TargetPath="packs/data/cameras/tracker_global.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="Never" />
+    <Content Include="$(MSBuildThisFileDirectory)../../bin/packs/data/schemas/cameras.schema.json"
+             Link="packs/data/schemas/cameras.schema.json"
+             TargetPath="packs/data/schemas/cameras.schema.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="Never" />
   </ItemGroup>
 </Project>

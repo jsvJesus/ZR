@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zonereborn.local/schemas/items/item.schema.json",
+  "title": "Item definition catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "TypeID",
+      "Category"
+    ],
+    "properties": {
+      "TypeID": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647
+      },
+      "Category": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647
+      },
+      "_editor": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "dropOnDeath": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "maxStack": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "customClass": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ]
+          },
+          "templateTypeId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "additionalProperties": {
+      "$ref": "typed-json.schema.json"
+    }
+  }
+}

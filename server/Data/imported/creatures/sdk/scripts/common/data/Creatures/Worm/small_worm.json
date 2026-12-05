@@ -1,0 +1,303 @@
+{
+  "agro_range": 10.0,
+  "alltypes": [
+    "1",
+    "2",
+    "3",
+    "large_worm",
+    "small_worm",
+    "w"
+  ],
+  "bleed_effect_sfx": "sfx/hits/bleed_red_decal.xml",
+  "buchering_time": 5.0,
+  "coefLevel": 99,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "decompose_time": [
+    119.0,
+    120.0
+  ],
+  "default_state": "hidden",
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 200,
+  "footsteps_sound": "mob/dog/footsteps",
+  "health": 1500,
+  "height": 4.0,
+  "height_idle": 3.5,
+  "hitbox_path": "worm/hitbox_general.xml",
+  "karma": 30,
+  "looting_time": 2.0,
+  "looting_types": [
+    "Search",
+    "Butchering"
+  ],
+  "lose_agro_range": 12.0,
+  "model": "worm/worm_hulud.model",
+  "model_scale": 0.1,
+  "multiplier": {
+    "ARM": 1.0,
+    "FACE": 1.0,
+    "FOREARM": 0.5,
+    "GROIN": 1.5,
+    "HEAD": 2.0,
+    "HEART": 1.0,
+    "LEG_LOWER": 0.5,
+    "LEG_UPPER": 1.0,
+    "TORSO": 1.0
+  },
+  "navmesh_girth": 0.5,
+  "skills": {
+    "WORM_GRENADE_TEST": {
+      "actions": [
+        "Attack"
+      ],
+      "aoe_radius": 3.0,
+      "cast_range": 10.0,
+      "damage": {
+        "penetration": 100,
+        "type": "MELEE",
+        "value": [
+          20,
+          20
+        ]
+      },
+      "effects": [
+        [
+          "Bleed",
+          0
+        ]
+      ],
+      "explode_delay": 2,
+      "global_cooldown": 1.5,
+      "throw_start_position": {
+        "$tuple": [
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      "throwing_type": "BIO",
+      "type": "THROW"
+    },
+    "WORM_RANGE_TEST": {
+      "actions": [
+        "Attack"
+      ],
+      "aoe_radius": 0.0,
+      "cast_range": 10.0,
+      "damage": {
+        "body_zones": [
+          "TORSO"
+        ],
+        "penetration": 100,
+        "type": "MELEE",
+        "value": [
+          30,
+          30
+        ]
+      },
+      "effects": [
+        [
+          "Bleed",
+          0
+        ]
+      ],
+      "global_cooldown": 1.5,
+      "sfxes_on_self": [
+        {
+          "delay": 0.5,
+          "direct_to_target": 0,
+          "path": "sfx/Mob/AttackPsy_new.xml",
+          "play_time": 1,
+          "source_node": "Scene Root",
+          "target_node": "HP_spine1"
+        }
+      ],
+      "type": "DIRECT"
+    }
+  },
+  "skins_stiffness": 5.0,
+  "states": {
+    "attacking_1": {
+      "caps": [
+        "Aggressive"
+      ],
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -88.16963737111391,
+          -163.0330904872867
+        ]
+      },
+      "entering_actions": {
+        "actions": [],
+        "time": 0.0
+      },
+      "movement_types": [],
+      "skills": {
+        "WORM_GRENADE_TEST": 1,
+        "WORM_RANGE_TEST": 1
+      },
+      "transitions": {
+        "hidden": {
+          "actions": [
+            "Hide"
+          ],
+          "time": 4.0
+        },
+        "injured_hidden_1": {
+          "actions": [
+            "Hide"
+          ],
+          "time": 0.5
+        }
+      }
+    },
+    "attacking_injured": {
+      "caps": [
+        "Aggressive"
+      ],
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -87.03139407014466,
+          161.81933695327143
+        ]
+      },
+      "persistent_actions": [
+        "Injured_state"
+      ],
+      "skills": {
+        "WORM_GRENADE_TEST": 1,
+        "WORM_RANGE_TEST": 2
+      },
+      "transitions": {
+        "hidden": {
+          "actions": [
+            "Hide"
+          ],
+          "time": 1.0
+        }
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -80.91185567610667,
+          -2.96131658092483
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 2.0
+      },
+      "transitions": {
+        "hidden": {
+          "actions": [],
+          "time": 0.0
+        }
+      }
+    },
+    "hidden": {
+      "agro_range": 10.0,
+      "caps": [
+        "Hidden"
+      ],
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -84.77342875682552,
+          -79.02197850545909
+        ]
+      },
+      "lose_agro_range": 12.0,
+      "transitions": {
+        "attacking_1": {
+          "actions": [
+            "Rise"
+          ],
+          "time": 0.5
+        }
+      }
+    },
+    "injured_hidden_1": {
+      "agro_range": 10.0,
+      "caps": [
+        "Hidden"
+      ],
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -84.50073841881995,
+          79.54870438691387
+        ]
+      },
+      "lose_agro_range": 12.0,
+      "persistent_actions": [
+        "Injured_state"
+      ],
+      "persistent_effects": {
+        "800": {
+          "stacks": 3
+        }
+      },
+      "transitions": {
+        "attacking_injured": {
+          "actions": [
+            "Rise"
+          ],
+          "time": 3.0
+        }
+      }
+    },
+    "revealed": {
+      "caps": [
+        "Aggressive"
+      ],
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -90.48920693905904,
+          244.2835452106765
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "default": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 60.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 0.0,
+      "SUFFOCATION": 0.0
+    }
+  },
+  "tints": [
+    {
+      "bodys": "box1",
+      "heads": "wood"
+    }
+  ],
+  "width": 2.5,
+  "width_idle": 0.5
+}

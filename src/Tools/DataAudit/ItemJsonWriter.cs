@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Numerics;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using ZoneReborn.World.Characters;
@@ -67,7 +68,7 @@ namespace DataAudit
                     break;
 
                 case "integer":
-                    writer.WriteNumberValue(ReadInteger(node));
+                    writer.WriteRawValue(ReadBigInteger(node).ToString(Culture));
                     break;
 
                 case "float":
@@ -144,13 +145,15 @@ namespace DataAudit
                     node.Text ?? throw InvalidNode(node)),
 
                 "integer" => "$i:" +
-                    ReadInteger(node).ToString(Culture),
+                    ReadBigInteger(node).ToString(Culture),
 
                 "float" => "$f:" +
                     ReadFloatKey(node),
 
                 "boolean" => "$b:" +
                     (ReadBoolean(node) ? "true" : "false"),
+
+                "tuple" => "$t:" + WriteTupleKey(node),
 
                 _ => throw new InvalidDataException(
                     $"Unsupported dictionary key: {node.Kind}")
@@ -166,19 +169,47 @@ namespace DataAudit
 
         internal static long ReadInteger(PysonNode node)
         {
-            if (node.Kind != "integer" ||
-                node.Literal == null ||
-                !long.TryParse(
-                    node.Literal.TrimEnd('l', 'L'),
-                    NumberStyles.AllowLeadingSign,
-                    Culture,
-                    out long value))
+            BigInteger value = ReadBigInteger(node);
+            if (value < long.MinValue || value > long.MaxValue)
             {
                 throw new InvalidDataException(
                     $"Unsupported integer: {node.Literal}");
             }
 
-            return value;
+            return (long)value;
+        }
+
+        private static BigInteger ReadBigInteger(PysonNode node)
+        {
+            if (node.Kind != "integer" || node.Literal == null)
+                throw InvalidNode(node);
+            string token = node.Literal.TrimEnd('l', 'L');
+            bool negative = token.StartsWith('-');
+            string unsigned = token.TrimStart('+', '-');
+            int numberBase = unsigned.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? 16 :
+                unsigned.StartsWith("0b", StringComparison.OrdinalIgnoreCase) ? 2 :
+                unsigned.StartsWith("0o", StringComparison.OrdinalIgnoreCase) ? 8 : 10;
+            if (numberBase == 10)
+                return BigInteger.Parse(token, NumberStyles.AllowLeadingSign, Culture);
+            BigInteger value = BigInteger.Zero;
+            foreach (char digit in unsigned[2..])
+            {
+                int part = digit is >= '0' and <= '9' ? digit - '0' : char.ToLowerInvariant(digit) - 'a' + 10;
+                if (part < 0 || part >= numberBase) throw InvalidNode(node);
+                value = value * numberBase + part;
+            }
+            return negative ? -value : value;
+        }
+
+        private static string WriteTupleKey(PysonNode node)
+        {
+            using MemoryStream stream = new();
+            using (Utf8JsonWriter writer = new(stream, new JsonWriterOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+            {
+                WriteSequence(writer, node);
+                writer.Flush();
+            }
+            return Convert.ToBase64String(stream.ToArray());
         }
 
         private static string ReadFloatKey(PysonNode node)
@@ -308,8 +339,8 @@ namespace DataAudit
 
                 case "integer":
                     if (target.ValueKind != JsonValueKind.Number ||
-                        !target.TryGetInt64(out long integer) ||
-                        integer != ReadInteger(source))
+                        !BigInteger.TryParse(target.GetRawText(), NumberStyles.AllowLeadingSign, Culture, out BigInteger integer) ||
+                        integer != ReadBigInteger(source))
                     {
                         throw InvalidNode(source);
                     }

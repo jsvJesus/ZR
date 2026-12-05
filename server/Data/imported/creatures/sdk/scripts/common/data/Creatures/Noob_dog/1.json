@@ -1,0 +1,467 @@
+{
+  "IdleSoundRadius": 15.0,
+  "actions": {
+    "Angry": {
+      "sounds": [
+        "mob/dog/angry"
+      ]
+    },
+    "AttackPaws": {
+      "model_actions": {
+        "actions": [
+          "Dog_AttackPaws"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/dog/attack"
+      ]
+    },
+    "AttackSpecial": {
+      "model_actions": {
+        "actions": [
+          "Dog_AttackSpecial"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/dog/attack"
+      ]
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "Dog_Dead"
+        ],
+        "random": true
+      }
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "Dog_Die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/dog/death"
+      ]
+    },
+    "Eat": {
+      "model_actions": {
+        "actions": [
+          "Dog_Eat"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/dog/attack"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/dog/idle"
+      ]
+    },
+    "Pain": {
+      "sounds": [
+        "mob/dog/pain"
+      ]
+    },
+    "test_static": {}
+  },
+  "agro_range": 7.0,
+  "alltypes": [
+    "1",
+    "test_static"
+  ],
+  "assist": {
+    "friends": [
+      "dogs",
+      "monkeys"
+    ],
+    "radius": 10.0
+  },
+  "bleed_effect_sfx": "sfx/hits/mobs_bleeding/bleed_red_decal_dog.xml",
+  "bleed_sfx": {
+    "default": "Flesh"
+  },
+  "buchering_time": 10.0,
+  "clan": "dogs",
+  "coefLevel": 5,
+  "collide_distance": 4.0,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "cue_fall_node": {
+    "fall": ""
+  },
+  "cue_footstep_node": {
+    "footprint_sound": ""
+  },
+  "death_bleed": [
+    {
+      "dispersion": 0.8,
+      "frequency": 0.5,
+      "sfx": "sfx/hits/bleed_red_decal.xml",
+      "time": 4.0
+    }
+  ],
+  "decompose_time": [
+    119.0,
+    120.0
+  ],
+  "default_state": "walk_around",
+  "defence": {
+    "default": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 0.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 0.0,
+      "SUFFOCATION": 0.0
+    }
+  },
+  "depth_idle": 1.13,
+  "effect_hips": "Bip01 Spine2",
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 12,
+  "fall_sound": "mob/dog/fall",
+  "footsteps_sound": "mob/dog/footsteps",
+  "health": 100,
+  "height": 1.83,
+  "height_idle": 0.8,
+  "hips_offset": [
+    0.0,
+    0.1,
+    0.0
+  ],
+  "hitbox_path": "dog/hitbox_general.xml",
+  "interaction_distance": 1.2,
+  "karma": 5,
+  "loot": "Dog_so_origins_big",
+  "looting_time": 10.0,
+  "looting_types": [
+    "Butchering"
+  ],
+  "lose_agro_range": 14.0,
+  "melee_distance": 1.2,
+  "melee_height": 1.0,
+  "model": "dog/dog.model",
+  "model_scale": 0.75,
+  "multiplier": {
+    "ARM": 1.0,
+    "FOREARM": 1.0,
+    "HEAD": 2.0,
+    "LEG_LOWER": 1.0,
+    "LEG_UPPER": 1.0,
+    "TORSO": 1.0
+  },
+  "navmesh_girth": 0.5,
+  "pitch_param": {
+    "$tuple": [
+      -60.0,
+      60.0
+    ]
+  },
+  "promenade_time": {
+    "$tuple": [
+      10.0,
+      60.0
+    ]
+  },
+  "radius_model": 0.4,
+  "roll_param": {
+    "$tuple": [
+      -20.0,
+      20.0
+    ]
+  },
+  "skills": {
+    "NOOBDOG_MELEE": {
+      "actions": [
+        "AttackPaws"
+      ],
+      "aoe_radius": 0.0,
+      "cooldown": 1.9,
+      "global_cooldown": 0.95,
+      "ignore_tracking": true,
+      "stop_movement": 0.85,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "LEG_UPPER",
+            "TORSO",
+            "LEG_LOWER"
+          ],
+          "delay": 0.38,
+          "penetration": 150.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              12.0,
+              18.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "skins_stiffness": 5.0,
+  "states": {
+    "angry": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent == 100",
+          "to_state": "walk_around"
+        },
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent <= 30",
+          "to_state": "escape"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -204.6308811560191,
+          -117.40238650960714
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Angry"
+      ],
+      "skills": {
+        "NOOBDOG_MELEE": 9
+      },
+      "speed": {
+        "follow_target": 6.0,
+        "walk_around": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    "before_recover": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "health_percent == 100",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          99.75877714797446,
+          -218.02833439427013
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          2.4,
+          3.3
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -228.57852234277334,
+          242.8720167524085
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 2.0
+      },
+      "persistent_actions": [
+        "Dead"
+      ],
+      "pitch_param": [
+        -60,
+        60
+      ],
+      "roll_param": [
+        -60,
+        60
+      ]
+    },
+    "escape": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and  state_time > 10.0",
+          "to_state": "walk_around"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent > 90",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -494.3876806932381,
+          -193.6483624715641
+        ]
+      },
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "escape": 5.2,
+        "follow_target": 3.1,
+        "walk_around": [
+          2.0,
+          4.5
+        ]
+      }
+    },
+    "recover": {
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -576.6531699984885,
+          86.43041405965016
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Eat"
+        ],
+        "time": 1.8
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "persistent_effects": {
+        "418": {
+          "stacks": 10
+        }
+      },
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "test_static": {
+      "agro_range": 0.0,
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -571.3546294978812,
+          168.1407284941066
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "test_static"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "walk_around": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent <= 30",
+          "to_state": "escape"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent > 30",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -223.93566044461238,
+          155.10319562244172
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          1.5,
+          2.6
+        ]
+      }
+    }
+  },
+  "tints": [
+    {
+      "body": "dvorterier",
+      "wool": "dvorterier"
+    }
+  ],
+  "tracker": {
+    "angularVelocity": 150.0,
+    "maxPitch": 45.0,
+    "maxYaw": 40.0,
+    "minPitch": -40.0,
+    "minYaw": -40.0,
+    "pointing_node_name": "Headtracker_point",
+    "primary_node_name": "Headtracker_primary",
+    "secondary_nodes": [
+      [
+        "Bip01 Head",
+        99
+      ]
+    ]
+  },
+  "width": 1.25,
+  "width_idle": 0.4
+}

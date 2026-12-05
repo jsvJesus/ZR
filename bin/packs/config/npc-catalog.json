@@ -1,0 +1,5786 @@
+{
+  "questSources": [
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/_meta.json",
+      "sha256": "68547b9a8a170af177c007cbeadc34aeefab928fab82e8deb178a74c6208fa5a"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/AID_DK_Kuchma.json",
+      "sha256": "c3eab2f37b436f2222879a4c52cf6fed1c9400072d3a63e26a7d9c2a9082481c"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/AID_Vokzal_Ivanov.json",
+      "sha256": "1994210bd223682070d9044340b6d08f8b523f9509d350edfb4a378b33ccb68b"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Batya.json",
+      "sha256": "78acdb0bceb82bbabdb278732cdf6582d2c5907f58d99c611a7ce4070d25d4c5"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Ded_Makar.json",
+      "sha256": "362a54c02e13ae029f1be30618039e8691f08683ae2c7a8e6c31c531faf80c94"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Father_Nicadim.json",
+      "sha256": "c59f38c6ec82ff6a8b152cd6a2a549634ccf5bb199b84635eeb914490715fa02"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/GateGuardian2.json",
+      "sha256": "3247e175a10500297789ce88096a0ca4ddbb1bbf50cff26cb06c92f9ef2d3a01"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Gurman.json",
+      "sha256": "19caddb068ad2914e2e8d398dca4c3c6ea588cc5ca6cb215126f8012f887bbba"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Kalchanov_Regulations_Dmitriy.json",
+      "sha256": "e47e01903e290ceb25756041f315518cb857672612ee28ca66487c1d78128351"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Kris.json",
+      "sha256": "d31dcbde2d8333b87a30c011a9242b3e063177aa55b97c013c77ece6a44c838b"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Maslov.json",
+      "sha256": "b49629e0c3b8b7ad6500fb76469a4da63d98846f8994fa5e799664453f3208ad"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Meniala_Standart.json",
+      "sha256": "e315c9cf856d54e5ece6a829c65b4e4838f0cf6964cff6df53a8d1b62bfc427e"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Mitrich.json",
+      "sha256": "1f984f353534cc594489002857c8bd87857fb0f9e661ae3fa10bb8d7d35d0c9e"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Muhomor.json",
+      "sha256": "427ac2882bd7a80193dd281a0c1077b669dcb19f1dd3ace5f892883709ccec9e"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Pavluha_Rat.json",
+      "sha256": "1487f70eecb1d6d30462fc0d34d664eccb011c143c9812fcda3f3446a499651a"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/quest_test_help.json",
+      "sha256": "d5cb8c643f4878abb838465b7ca9b053be75e88f87874668fbab7f6201c382d9"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/quest_test_help_new.json",
+      "sha256": "78823214f0da8d44a664fdbb94179caf8abdb55710ea0160f7ec3c0c686275cf"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Sizif.json",
+      "sha256": "e818fa698a110497bff62fa96f2b16ec371a0e2bff433b5bf1a61651e371b565"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Somnov_Radik.json",
+      "sha256": "6c8a6e616ec2453fc04d7c59cde92d38bae93fd5a30e6f3c979c4d5e958b87f5"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Starodubov.json",
+      "sha256": "44c096d93126aefad061296ee0d787c7c25fe1f16a4833fec342da7c2b378038"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Stepan_Dedko.json",
+      "sha256": "3818f906e54d609880e733568f6af1219647b57c7802d203609c7f089e072805"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Stepan_Phase_Gromyko.json",
+      "sha256": "f4396a351bccf0a5351d71ba84af7babfdb5476f29dfc4b56ec5f12d026ae38d"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Tut_Vlad_Lenin.json",
+      "sha256": "5485f0ba089c44b819e391746217db16fa851b6bfe82c25103eb56e6b0578fa2"
+    },
+    {
+      "path": "sdk/scripts/common/data/Quests/QuestsAutogenerator/Valday.json",
+      "sha256": "06ebd1e1dbe432d0b7a671bb0c6ba67085cb57e9fd1b1e8855cd963d20731cd3"
+    }
+  ],
+  "questers": [
+    "AID_DK_Kuchma",
+    "AID_Vokzal_Ivanov",
+    "Batya",
+    "Ded_Makar",
+    "Father_Nicadim",
+    "GateGuardian2",
+    "Gurman",
+    "Kalchanov_Regulations_Dmitriy",
+    "Kris",
+    "Maslov",
+    "Meniala_Standart",
+    "Mitrich",
+    "Muhomor",
+    "Pavluha_Rat",
+    "Sizif",
+    "Somnov_Radik",
+    "Starodubov",
+    "Stepan_Dedko",
+    "Stepan_Phase_Gromyko",
+    "Tut_Vlad_Lenin",
+    "Valday",
+    "_meta",
+    "quest_test_help",
+    "quest_test_help_new"
+  ],
+  "records": {
+    "!!default": {
+      "en_name": "Berman",
+      "fractionID": 0,
+      "npcID": 0,
+      "ru_name": "Берман",
+      "space": "event_new_year_main_2024"
+    },
+    "AID_Boloto_Esculap": {
+      "BarterListName": "Medic_All_barter",
+      "en_name": "Aesculapius",
+      "fractionID": 7,
+      "head_preset_name": "Aid_trader",
+      "npcID": 1,
+      "prof_name": "DOCTOR",
+      "ru_name": "Эскулап",
+      "space": "outlands"
+    },
+    "AID_DK_Kuchma": {
+      "BarterListName": "Medic_All_barter",
+      "en_name": "Khristoforovich",
+      "fractionID": 6,
+      "head_preset_name": "Aid_trader",
+      "npcID": 2,
+      "prof_name": "DOCTOR",
+      "ru_name": "Христофорыч",
+      "space": "city_lubech_2"
+    },
+    "AID_Gurman_Petya": {
+      "BarterListName": "Medic_All_barter",
+      "en_name": "Trainee Petya",
+      "fractionID": 12,
+      "head_preset_name": "Aid_trader",
+      "npcID": 3,
+      "prof_name": "DOCTOR",
+      "ru_name": "Стажёр Петя",
+      "space": "outlands"
+    },
+    "AID_Radius_Beloruchka": {
+      "BarterListName": "Medic_All_barter",
+      "en_name": "Kid-glove",
+      "fractionID": 12,
+      "head_preset_name": "Aid_trader",
+      "npcID": 4,
+      "prof_name": "DOCTOR",
+      "ru_name": "Белоручка",
+      "space": "tunguska"
+    },
+    "AID_Vokzal_Ivanov": {
+      "BarterListName": "Medic_All_barter",
+      "en_name": "Paramedic",
+      "fractionID": 12,
+      "head_preset_name": "Aid_trader",
+      "npcID": 5,
+      "prof_name": "DOCTOR",
+      "ru_name": "Фельдшер",
+      "space": "city_lubech_2"
+    },
+    "AT_Belye_Semen": {
+      "en_name": "Semyon Shiva",
+      "fractionID": 14,
+      "head_preset_name": "Armor_trader",
+      "npcID": 6,
+      "prof_name": "ARMORER",
+      "ru_name": "Семён \"Шива\"",
+      "space": "outlands"
+    },
+    "AT_Camp_Guard": {
+      "en_name": "Camp guard",
+      "npcID": 819,
+      "ru_name": "Охранник лагеря",
+      "space": "black_forest"
+    },
+    "AT_Cave_Naperst": {
+      "en_name": "Thimblerigger",
+      "fractionID": 7,
+      "head_preset_name": "Armor_trader_bandit",
+      "npcID": 7,
+      "prof_name": "ARMORER",
+      "ru_name": "Напёрсточник",
+      "space": "outlands"
+    },
+    "AT_Gurman_Zaicev": {
+      "en_name": "Zaitsev",
+      "fractionID": 5,
+      "head_preset_name": "Armor_trader",
+      "npcID": 8,
+      "prof_name": "ARMORER",
+      "ru_name": "Зайцев",
+      "space": "outlands"
+    },
+    "AT_LVZ_Sport": {
+      "en_name": "Sport",
+      "fractionID": 7,
+      "head_preset_name": "Armor_trader",
+      "npcID": 9,
+      "prof_name": "ARMORER",
+      "ru_name": "Спорт",
+      "space": "vesuvius_2"
+    },
+    "AT_NZBig_Artem": {
+      "en_name": "Artyom",
+      "fractionID": 5,
+      "head_preset_name": "defaultPreset",
+      "npcID": 387,
+      "prof_name": "SKLAD_NZ_ARTEM",
+      "ru_name": "Артём",
+      "space": "novaya_north"
+    },
+    "AT_NZBig_Boris": {
+      "en_name": "Boris",
+      "fractionID": 6,
+      "head_preset_name": "BNZ_Boris",
+      "npcID": 384,
+      "prof_name": "ARMORER",
+      "ru_name": "Борис",
+      "space": "novaya_north"
+    },
+    "AT_Sewer_Tunnel": {
+      "en_name": "Sewer tunnel",
+      "npcID": 834,
+      "ru_name": "Канализационный тоннель"
+    },
+    "AT_Vokzal_Egor": {
+      "en_name": "Egor Kroev",
+      "fractionID": 5,
+      "head_preset_name": "Armor_trader",
+      "npcID": 10,
+      "prof_name": "ARMORER",
+      "ru_name": "Егор Кроев",
+      "space": "city_lubech_2"
+    },
+    "AT_ataman": {
+      "en_name": "Ataman",
+      "fractionID": 0,
+      "head_preset_name": "AT_ataman2",
+      "npcID": 809,
+      "ru_name": "Атаман",
+      "space": "black_forest"
+    },
+    "AT_doc": {
+      "en_name": "Doc",
+      "fractionID": 0,
+      "head_preset_name": "AT_doc2",
+      "npcID": 810,
+      "prof_name": "DOCTOR",
+      "ru_name": "Док",
+      "space": "black_forest"
+    },
+    "AT_dog": {
+      "en_name": "Needle",
+      "npcID": 830,
+      "ru_name": "Стрелка"
+    },
+    "AT_refa": {
+      "BarterListName": "AT_refa_barter",
+      "en_name": "Refa",
+      "fractionID": 0,
+      "head_preset_name": "AT_refa2",
+      "npcID": 811,
+      "prof_name": "UNMASTER",
+      "ru_name": "Рефа",
+      "space": "black_forest"
+    },
+    "AT_stockman": {
+      "en_name": "Detachment stockman",
+      "fractionID": 0,
+      "head_preset_name": "AT_stockman",
+      "npcID": 817,
+      "prof_name": "SKLAD_ATAMAN",
+      "ru_name": "Кладовщик отряда",
+      "space": "black_forest"
+    },
+    "AT_vereteno": {
+      "en_name": "Shank",
+      "fractionID": 0,
+      "head_preset_name": "AT_vereteno2",
+      "npcID": 812,
+      "prof_name": "WEAPONER",
+      "ru_name": "Веретено",
+      "space": "black_forest"
+    },
+    "Ahmed_Fan_Blan": {
+      "en_name": "Ahmed ibn Fah-Blahn",
+      "fractionID": 13,
+      "head_preset_name": "Ahmed_Fan_Blan",
+      "npcID": 27,
+      "prof_name": "",
+      "ru_name": "Ахмед ибн Фах Блан",
+      "space": "vesuvius_2"
+    },
+    "Aibolit": {
+      "BarterListName": "Medic_All_barter",
+      "en_name": "Dr. Dolittle",
+      "fractionID": 12,
+      "head_preset_name": "Aibolit",
+      "npcID": 28,
+      "prof_name": "DOCTOR",
+      "ru_name": "Айболит",
+      "space": "vesuvius_2"
+    },
+    "Aid_trader": {
+      "en_name": "Pharmacist",
+      "fractionID": 0,
+      "npcID": 29,
+      "prof_name": "",
+      "ru_name": "Аптекарь",
+      "space": "zoo"
+    },
+    "Alex": {
+      "en_name": "Alex",
+      "fractionID": 8,
+      "head_preset_name": "Rashid_New",
+      "npcID": 420,
+      "ru_name": "Алекс",
+      "space": "city_lubech_2"
+    },
+    "Alibek": {
+      "en_name": "Alibek",
+      "fractionID": 0,
+      "npcID": 565,
+      "ru_name": "Алибек",
+      "space": "usov_topi"
+    },
+    "Ammo_trader": {
+      "en_name": "Armourer",
+      "fractionID": 5,
+      "head_preset_name": "Ammo_trader",
+      "npcID": 32,
+      "prof_name": "",
+      "ru_name": "Оружейник",
+      "space": "zoo"
+    },
+    "Ammo_trader_bandit": {
+      "en_name": "Armourer",
+      "fractionID": 5,
+      "npcID": 33,
+      "prof_name": "",
+      "ru_name": "Торговец патронами",
+      "space": "testers"
+    },
+    "Ander": {
+      "en_name": "Ander",
+      "fractionID": 9,
+      "head_preset_name": "Ander",
+      "npcID": 35,
+      "prof_name": "",
+      "ru_name": "Андер",
+      "space": "outlands"
+    },
+    "Anomaly_Res": {
+      "BarterListName": "Summer_Event",
+      "en_name": "Anomaly researcher",
+      "npcID": 802,
+      "ru_name": "Исследователь аномалий",
+      "space": "outlands_airport"
+    },
+    "Antikvar": {
+      "en_name": "Antiquarian",
+      "fractionID": 0,
+      "head_preset_name": "Antikvar",
+      "npcID": 36,
+      "prof_name": "",
+      "ru_name": "Антиквар",
+      "space": "unknown_npc_1x1"
+    },
+    "Armor_trader": {
+      "en_name": "Armor Trader",
+      "fractionID": 8,
+      "head_preset_name": "Armor_trader",
+      "npcID": 37,
+      "prof_name": "",
+      "ru_name": "Продавец брони",
+      "space": "zoo"
+    },
+    "Armor_trader_bandit": {
+      "en_name": "Armor Trader",
+      "fractionID": 0,
+      "npcID": 38,
+      "ru_name": "Продавец брони"
+    },
+    "Army_guardian": {
+      "en_name": "Military Security",
+      "fractionID": 8,
+      "head_preset_name": "Army_guardian",
+      "npcID": 39,
+      "prof_name": "",
+      "ru_name": "Военная охрана",
+      "space": "vesuvius_2"
+    },
+    "Arthur": {
+      "en_name": "Arthur",
+      "fractionID": 13,
+      "head_preset_name": "Arthur",
+      "npcID": 40,
+      "prof_name": "",
+      "ru_name": "Артур",
+      "space": "city_lubech_2"
+    },
+    "BASE_Armor_trader": {
+      "en_name": "Base Cloth trader",
+      "fractionID": 0,
+      "npcID": 41,
+      "ru_name": "Бронник базы",
+      "space": "outlands"
+    },
+    "BASE_Bank_AUTOSTATION_NOVIKOVO": {
+      "en_name": "Autostation Novikovo Stockman",
+      "fractionID": 0,
+      "npcID": 717,
+      "prof_name": "BASE_Bank_AUTOSTATION_NOVIKOVO",
+      "ru_name": "Кладовщик Автостанции Новиково",
+      "space": "vesuvius_2"
+    },
+    "BASE_Bank_Agricultural_supply": {
+      "en_name": "Agricultural supply",
+      "fractionID": 0,
+      "npcID": 535,
+      "prof_name": "BASE_Bank_Agricultural_supply",
+      "ru_name": "Кладовщик Сельхозбазы",
+      "space": "black_forest"
+    },
+    "BASE_Bank_Chemical": {
+      "en_name": "Chemical stockman (WILL BE REMOVED)",
+      "npcID": 617,
+      "prof_name": "BASE_Bank_Chemical",
+      "ru_name": "Кладовщик Химмогильника  (БУДЕТ УДАЛЕН)",
+      "space": "outlands"
+    },
+    "BASE_Bank_DPU_7": {
+      "en_name": "DPU 7 Supply",
+      "head_preset_name": "defaultPreset",
+      "npcID": 532,
+      "prof_name": "BASE_Bank_DPU_7",
+      "ru_name": "Кладовщик ДПУ 7",
+      "space": "black_forest"
+    },
+    "BASE_Bank_FISH_FARMING": {
+      "en_name": "Fishing farm Stockman",
+      "npcID": 716,
+      "prof_name": "BASE_Bank_FISH_FARMING",
+      "ru_name": "Кладовщик Рыбхоза",
+      "space": "vesuvius_2"
+    },
+    "BASE_Bank_Fire_Station": {
+      "en_name": "Bank FireStation",
+      "head_preset_name": "defaultPreset",
+      "npcID": 531,
+      "prof_name": "BASE_Bank_Fire_Station",
+      "ru_name": "Кладовщик Пожарки",
+      "space": "black_forest"
+    },
+    "BASE_Bank_Hillvillage": {
+      "en_name": "Hillvillage stockman",
+      "npcID": 616,
+      "prof_name": "BASE_Bank_Hillvillage",
+      "ru_name": "Кладовщик Деревни на холме",
+      "space": "outlands"
+    },
+    "BASE_Bank_Psycho": {
+      "en_name": "Mental Hospital Stockman",
+      "npcID": 615,
+      "prof_name": "BASE_Bank_Psycho",
+      "ru_name": "Кладовщик Психбольницы",
+      "space": "outlands"
+    },
+    "BASE_Bank_Sanatorium": {
+      "en_name": "Abandoned Mine stockman",
+      "fractionID": 0,
+      "npcID": 618,
+      "prof_name": "BASE_Bank_Sanatorium",
+      "ru_name": "Кладовщик Заброшенного рудника",
+      "space": "outlands"
+    },
+    "BASE_Bank_Sand_pit": {
+      "en_name": "Sand pit Supply",
+      "npcID": 534,
+      "prof_name": "BASE_Bank_Sand_pit",
+      "ru_name": "Кладовщик Карьера",
+      "space": "black_forest"
+    },
+    "BASE_Bank_Sawmill": {
+      "en_name": "Sawmill stockman (WILL BE REMOVED)",
+      "npcID": 619,
+      "prof_name": "BASE_Bank_Sawmill",
+      "ru_name": "Кладовщик Лесопилки (БУДЕТ УДАЛЕН)",
+      "space": "outlands"
+    },
+    "BASE_Bank_Substation": {
+      "en_name": "Substation Supply",
+      "npcID": 533,
+      "prof_name": "BASE_Bank_Substation",
+      "ru_name": "Кладовщик Подстанции",
+      "space": "black_forest"
+    },
+    "BASE_Bank_Tunguska": {
+      "en_name": "Tunguska stockman",
+      "fractionID": 0,
+      "npcID": 614,
+      "prof_name": "BASE_Bank_Tunguska",
+      "ru_name": "Кладовщик базы на Тунгуске",
+      "space": "tunguska"
+    },
+    "BASE_Fraction_Trader": {
+      "en_name": "Settlement spokesman",
+      "npcID": 711,
+      "ru_name": "Представитель поселения",
+      "space": "black_forest"
+    },
+    "BASE_Repairman": {
+      "en_name": "Base Technician",
+      "fractionID": 0,
+      "npcID": 42,
+      "ru_name": "Техник базы",
+      "space": "black_forest"
+    },
+    "BASE_Repairman_Sawmill": {
+      "BarterListName": "gurman_parts_barter",
+      "en_name": "Technician",
+      "fractionID": 0,
+      "head_preset_name": "BASE_Repairman_Sawmill",
+      "npcID": 43,
+      "prof_name": "",
+      "ru_name": "Техник",
+      "space": "donate_base_small"
+    },
+    "BASE_Teleporter": {
+      "en_name": "Base Guide",
+      "npcID": 708,
+      "ru_name": "Проводник базы",
+      "space": "black_forest"
+    },
+    "BASE_Trader": {
+      "en_name": "Base Trader",
+      "npcID": 421,
+      "ru_name": "Скупщик базы",
+      "space": "outlands"
+    },
+    "BASE_Weapon_trader": {
+      "en_name": "Base Armourer",
+      "fractionID": 0,
+      "npcID": 44,
+      "ru_name": "Оружейник базы",
+      "space": "outlands"
+    },
+    "BASE_Weapon_trader_Sawmill": {
+      "en_name": "Sawmill Armourer",
+      "npcID": 45,
+      "ru_name": "Оружейник лесопилки"
+    },
+    "BF_door_amfibia": {
+      "en_name": "Door",
+      "npcID": 640,
+      "ru_name": "Дверь"
+    },
+    "BF_ichthyander": {
+      "en_name": "Ichthyander",
+      "fractionID": 0,
+      "head_preset_name": "BF_ichthyander",
+      "npcID": 639,
+      "ru_name": "Ихтиандр",
+      "space": "black_forest_apartments"
+    },
+    "BNZ_Archeologist": {
+      "en_name": "Arkady \"Rusty\"",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 392,
+      "prof_name": "",
+      "ru_name": "Аркадий \"Ржавый\"",
+      "space": "novaya_north"
+    },
+    "BNZ_Ivan_Prilukov": {
+      "en_name": "Ivan Prilukov",
+      "fractionID": 8,
+      "head_preset_name": "defaultPreset",
+      "npcID": 399,
+      "prof_name": "",
+      "ru_name": "Иван Прилуков",
+      "space": "novaya_north"
+    },
+    "BNZ_Kater_ostrov": {
+      "en_name": "Boat",
+      "fractionID": 0,
+      "npcID": 400,
+      "ru_name": "Катер"
+    },
+    "BNZ_Korj_lodka": {
+      "en_name": "Pryanikov",
+      "fractionID": 4,
+      "head_preset_name": "BNZ_Korj_lodka",
+      "npcID": 398,
+      "prof_name": "",
+      "ru_name": "Пряников",
+      "space": "novaya_north"
+    },
+    "BNZ_Ostrov_1": {
+      "en_name": "Interesting place",
+      "fractionID": 0,
+      "npcID": 393,
+      "ru_name": "Интересное место"
+    },
+    "BNZ_Ostrov_2": {
+      "en_name": "Interesting place",
+      "npcID": 394,
+      "ru_name": "Интересное место"
+    },
+    "BNZ_Ostrov_3": {
+      "en_name": "Interesting place",
+      "npcID": 395,
+      "ru_name": "Интересное место"
+    },
+    "BNZ_Petr_Fisher": {
+      "en_name": "Peter",
+      "fractionID": 7,
+      "head_preset_name": "BNZ_Petr_Fisher",
+      "npcID": 397,
+      "prof_name": "",
+      "ru_name": "Пётр",
+      "space": "novaya_north"
+    },
+    "BNZ_Pobegailo": {
+      "en_name": "Pobegaylo",
+      "fractionID": 12,
+      "head_preset_name": "Selectevich",
+      "npcID": 389,
+      "prof_name": "DOCENT",
+      "ru_name": "Побегайло",
+      "space": "novaya_north"
+    },
+    "BNZ_Samoed": {
+      "en_name": "Samoyed",
+      "fractionID": 4,
+      "head_preset_name": "BNZ_Samoed",
+      "npcID": 396,
+      "ru_name": "Самоед",
+      "space": "novaya_north"
+    },
+    "BNZ_Skvornik": {
+      "en_name": "Skvornik",
+      "fractionID": 12,
+      "head_preset_name": "BNZ_Skvornik",
+      "npcID": 391,
+      "prof_name": "",
+      "ru_name": "Скворник",
+      "space": "novaya_north"
+    },
+    "BNZ_Udmurt": {
+      "en_name": "Udmurt",
+      "fractionID": 9,
+      "head_preset_name": "defaultPreset",
+      "npcID": 390,
+      "prof_name": "",
+      "ru_name": "Удмурт",
+      "space": "novaya_north"
+    },
+    "BTC_Sniper": {
+      "en_name": "Base Sniper",
+      "fractionID": 0,
+      "npcID": 707,
+      "ru_name": "Снайпер базы"
+    },
+    "Balamut": {
+      "en_name": "Balamut",
+      "fractionID": 13,
+      "head_preset_name": "Balamut",
+      "npcID": 46,
+      "prof_name": "",
+      "ru_name": "Баламут",
+      "space": "city_lubech_2"
+    },
+    "BanditBot1": {
+      "en_name": "Marauder",
+      "fractionID": 0,
+      "npcID": 747,
+      "ru_name": "Мародер",
+      "space": "inst_solo_origins"
+    },
+    "BanditBot2": {
+      "en_name": "Marauder",
+      "npcID": 748,
+      "ru_name": "Мародер",
+      "space": "inst_solo_origins"
+    },
+    "Bank_DK": {
+      "en_name": "Bank_DK (deleted)",
+      "npcID": 780,
+      "prof_name": "Bank_DK",
+      "ru_name": "Кладовщик ДК (удален)",
+      "space": "testers"
+    },
+    "Bank_Gurman": {
+      "en_name": "Sergey the Smuggler",
+      "fractionID": 13,
+      "head_preset_name": "Bank_Gurman",
+      "npcID": 47,
+      "prof_name": "SKLAD_GURMAN",
+      "ru_name": "Серёга \"Челнок\"",
+      "space": "outlands"
+    },
+    "Bank_Imarek": {
+      "en_name": "Semyon \"Levak\"",
+      "fractionID": 5,
+      "head_preset_name": "Bank_Imarek",
+      "npcID": 48,
+      "prof_name": "SKLAD_IMAREK",
+      "ru_name": "Сёма \"Левак\"",
+      "space": "outlands"
+    },
+    "Bank_NZ": {
+      "en_name": "Andrey",
+      "fractionID": 6,
+      "head_preset_name": "Bank_NZ",
+      "npcID": 49,
+      "prof_name": "SKLAD_NZ",
+      "ru_name": "Андрей",
+      "space": "novaya_north"
+    },
+    "Bank_Naemnik": {
+      "en_name": "Investigator",
+      "fractionID": 9,
+      "head_preset_name": "Bank_Naemnik",
+      "npcID": 50,
+      "prof_name": "",
+      "ru_name": "Следователь",
+      "space": "vesuvius_2"
+    },
+    "Bank_RadioTower": {
+      "en_name": "Anton Poddubny",
+      "fractionID": 5,
+      "head_preset_name": "Bank_RadioTower",
+      "npcID": 51,
+      "prof_name": "SKLAD_MERC_RADIO",
+      "ru_name": "Антон Поддубный",
+      "space": "vesuvius_2"
+    },
+    "Bank_SZ": {
+      "en_name": "Victor Serebryakov",
+      "fractionID": 8,
+      "head_preset_name": "Bank_SZ",
+      "npcID": 52,
+      "prof_name": "SKLAD_VOKZAL",
+      "ru_name": "Виктор Серебряков",
+      "space": "city_lubech_2"
+    },
+    "Bank_Swamp": {
+      "en_name": "Strogach",
+      "fractionID": 7,
+      "head_preset_name": "Bank_Swamp",
+      "npcID": 53,
+      "prof_name": "SKLAD_BANDIT_SWAMP",
+      "ru_name": "Строгач",
+      "space": "outlands"
+    },
+    "Bank_Thief": {
+      "en_name": "Suspicious Stockman (WILL BE MOVED)",
+      "fractionID": 7,
+      "head_preset_name": "Bank_Thief",
+      "npcID": 54,
+      "prof_name": "SKLAD_THIEF",
+      "ru_name": "Подозрительный кладовщик (БУДЕТ ПЕРЕМЕЩЕН)",
+      "space": "testers"
+    },
+    "Bank_Tunguska": {
+      "en_name": "Miklukho Maclay",
+      "fractionID": 11,
+      "head_preset_name": "Bank_Tunguska",
+      "npcID": 55,
+      "prof_name": "SKLAD_HUNTER",
+      "ru_name": "Миклухо Маклай",
+      "space": "tunguska"
+    },
+    "Bank_tunnel": {
+      "en_name": "Hog",
+      "fractionID": 7,
+      "head_preset_name": "Bank_tunnel",
+      "npcID": 56,
+      "prof_name": "SKLAD_BANDIT_CAVE",
+      "ru_name": "Боров",
+      "space": "outlands"
+    },
+    "Bank_vezuv_uchenie": {
+      "en_name": "Lab assistant Mantsevich",
+      "fractionID": 12,
+      "head_preset_name": "Bank_vezuv_uchenie",
+      "npcID": 57,
+      "prof_name": "SKLAD_SCIENTIST_AEGIS",
+      "ru_name": "Лаборант Манцевич",
+      "space": "vesuvius_2"
+    },
+    "Bar_commoner": {
+      "en_name": "Barfly",
+      "fractionID": 0,
+      "npcID": 586,
+      "ru_name": "Завсегдатай бара",
+      "space": "city_lubech_2"
+    },
+    "Barmen_LVZ": {
+      "en_name": "Pivovarov",
+      "fractionID": 6,
+      "head_preset_name": "Barmen_LVZ",
+      "npcID": 58,
+      "prof_name": "BARMAN",
+      "ru_name": "Пивоваров",
+      "space": "vesuvius_2"
+    },
+    "Base_Manager_AUTOSTATION_NOVIKOVO": {
+      "en_name": "Base Manager",
+      "fractionID": 0,
+      "npcID": 719,
+      "ru_name": "Управляющий базы",
+      "space": "vesuvius_2"
+    },
+    "Base_Manager_CityN": {
+      "en_name": "Base Manager",
+      "npcID": 739,
+      "ru_name": "Управляющий базой",
+      "space": "event_new_year_main_2024"
+    },
+    "Base_Manager_DPU7": {
+      "en_name": "Base Manager",
+      "fractionID": 0,
+      "npcID": 694,
+      "ru_name": "Управляющий базы",
+      "space": "black_forest"
+    },
+    "Base_Manager_FISH_FARMING": {
+      "en_name": "Base Manager",
+      "npcID": 718,
+      "ru_name": "Управляющий базы",
+      "space": "vesuvius_2"
+    },
+    "Base_Manager_Fireworks": {
+      "en_name": "Base Manager",
+      "npcID": 696,
+      "ru_name": "Управляющий базы",
+      "space": "black_forest"
+    },
+    "Base_Manager_Hill_House": {
+      "en_name": "Base Manager",
+      "npcID": 691,
+      "ru_name": "Управляющий базы",
+      "space": "outlands"
+    },
+    "Base_Manager_Mine": {
+      "en_name": "Base Manager",
+      "npcID": 692,
+      "ru_name": "Управляющий базы",
+      "space": "outlands"
+    },
+    "Base_Manager_Podstacia": {
+      "en_name": "Base Manager",
+      "npcID": 695,
+      "ru_name": "Управляющий базы",
+      "space": "black_forest"
+    },
+    "Base_Manager_Psiho": {
+      "en_name": "Base Manager",
+      "npcID": 690,
+      "ru_name": "Управляющий базы",
+      "space": "outlands"
+    },
+    "Base_Manager_Sand_Karier": {
+      "en_name": "Base Manager",
+      "npcID": 697,
+      "ru_name": "Управляющий базы",
+      "space": "black_forest"
+    },
+    "Base_Manager_Selhozsnab": {
+      "en_name": "Base Manager",
+      "npcID": 693,
+      "ru_name": "Управляющий базы",
+      "space": "black_forest"
+    },
+    "Base_Manager_Tunga": {
+      "en_name": "Base Manager",
+      "npcID": 705,
+      "ru_name": "Управляющий базы",
+      "space": "tunguska"
+    },
+    "Basmach": {
+      "en_name": "Basmach",
+      "fractionID": 8,
+      "head_preset_name": "Basmach",
+      "npcID": 59,
+      "prof_name": "",
+      "ru_name": "Басмач",
+      "space": "city_lubech_2"
+    },
+    "Bast": {
+      "en_name": "Bast",
+      "fractionID": 0,
+      "head_preset_name": "Bast",
+      "npcID": 540,
+      "ru_name": "Лапоть",
+      "space": "black_forest"
+    },
+    "Batrak": {
+      "en_name": "Laborer",
+      "npcID": 784,
+      "ru_name": "Батрак",
+      "space": "city_lubech_2"
+    },
+    "Batya": {
+      "en_name": "Mr. Big",
+      "fractionID": 7,
+      "head_preset_name": "Batya",
+      "npcID": 60,
+      "prof_name": "",
+      "ru_name": "Батя",
+      "space": "vesuvius_2"
+    },
+    "Beaver": {
+      "en_name": "Beaver",
+      "fractionID": 4,
+      "head_preset_name": "Beaver",
+      "npcID": 61,
+      "prof_name": "",
+      "ru_name": "Бобёр",
+      "space": "outlands_cave"
+    },
+    "Beloyarov": {
+      "en_name": "Beloyarov",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 452,
+      "ru_name": "Белояров",
+      "space": "black_forest"
+    },
+    "Beluha": {
+      "en_name": "Belukha",
+      "fractionID": 7,
+      "head_preset_name": "Beluha",
+      "npcID": 62,
+      "prof_name": "",
+      "ru_name": "Белуха",
+      "space": "outlands_airport"
+    },
+    "Beluha_door": {
+      "en_name": "Closed door",
+      "fractionID": 0,
+      "npcID": 598,
+      "ru_name": "Запертая дверь"
+    },
+    "Beluha_doorin": {
+      "en_name": "Door",
+      "npcID": 599,
+      "ru_name": "Дверь"
+    },
+    "Bingo": {
+      "en_name": "Bingo",
+      "fractionID": 0,
+      "head_preset_name": "Test_Bingo_1",
+      "npcID": 415,
+      "ru_name": "Бинго",
+      "space": "city_lubech_2"
+    },
+    "Bingo_Bro": {
+      "en_name": "Bingo's brother",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 418,
+      "ru_name": "Брат Бинго",
+      "space": "testers"
+    },
+    "Blyak_luk": {
+      "en_name": "Manhole cover",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 608,
+      "ru_name": "Крышка люка"
+    },
+    "Bolotnik": {
+      "en_name": "Swampman",
+      "fractionID": 4,
+      "head_preset_name": "Bolotnik",
+      "npcID": 63,
+      "prof_name": "",
+      "ru_name": "Болотник",
+      "space": "outlands"
+    },
+    "Brat_Jann": {
+      "en_name": "Jean Bratovski",
+      "fractionID": 0,
+      "head_preset_name": "Brat_Jann",
+      "npcID": 64,
+      "prof_name": "",
+      "ru_name": "Жан Братовски",
+      "space": "vesuvius_2"
+    },
+    "Brat_Paul": {
+      "en_name": "Paul Bratovski",
+      "fractionID": 0,
+      "head_preset_name": "Brat_Paul",
+      "npcID": 65,
+      "prof_name": "",
+      "ru_name": "Поль Братовски",
+      "space": "vesuvius_2"
+    },
+    "Bro_1": {
+      "en_name": "Passenger",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 66,
+      "prof_name": "",
+      "ru_name": "Пассажир",
+      "space": "start_station_lesnaya"
+    },
+    "Bro_2": {
+      "en_name": "Stranger",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 67,
+      "prof_name": "",
+      "ru_name": "Незнакомец",
+      "space": "start_station"
+    },
+    "Buch": {
+      "en_name": "Butch",
+      "fractionID": 9,
+      "head_preset_name": "Buch",
+      "npcID": 68,
+      "prof_name": "",
+      "ru_name": "Буч",
+      "space": "outlands"
+    },
+    "Bugor": {
+      "en_name": "Bugor",
+      "fractionID": 7,
+      "head_preset_name": "Bugor",
+      "npcID": 69,
+      "prof_name": "",
+      "ru_name": "Бугор",
+      "space": "pk_prison01"
+    },
+    "Buyan": {
+      "en_name": "Rowdy",
+      "fractionID": 0,
+      "head_preset_name": "Buyan",
+      "npcID": 596,
+      "ru_name": "Буян",
+      "space": "outlands"
+    },
+    "Cap_Bljdad": {
+      "en_name": "Captain Feck-o",
+      "fractionID": 14,
+      "head_preset_name": "Cap_Bljdad",
+      "npcID": 70,
+      "prof_name": "",
+      "ru_name": "Капитан Блждад",
+      "space": "outlands"
+    },
+    "CaptureBase_Sklad": {
+      "en_name": "Stockman*WILL BE DELEATED*",
+      "fractionID": 0,
+      "head_preset_name": "CaptureBase_Sklad",
+      "npcID": 71,
+      "prof_name": "SKLAD_BASE",
+      "ru_name": "Кладовщик базы группировки *БУДЕТ УДАЛЕН*",
+      "space": "zoo"
+    },
+    "Caravanner": {
+      "en_name": "Caravanner",
+      "npcID": 765,
+      "ru_name": "Странствующий торговец",
+      "space": "city_lubech_2"
+    },
+    "Charon": {
+      "en_name": "Charon",
+      "fractionID": 0,
+      "head_preset_name": "Charon_new_one",
+      "npcID": 530,
+      "ru_name": "Харон",
+      "space": "unknown_npc_1x1"
+    },
+    "Chereshnikov": {
+      "en_name": "Professor Chereshnikov",
+      "fractionID": 12,
+      "head_preset_name": "Chereshnikov",
+      "npcID": 72,
+      "prof_name": "",
+      "ru_name": "Профессор Черешников",
+      "space": "vesuvius_2"
+    },
+    "Chicken": {
+      "en_name": "Chicken",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 413,
+      "ru_name": "Курица",
+      "space": "outlands"
+    },
+    "Clan_manager": {
+      "en_name": "Clans Registrator",
+      "fractionID": 10,
+      "head_preset_name": "Clan_manager",
+      "npcID": 73,
+      "prof_name": "",
+      "ru_name": "Регистратор группировок",
+      "space": "vesuvius_2"
+    },
+    "Collector": {
+      "BarterListName": "minecamp_parts_barter",
+      "en_name": "Chemist",
+      "fractionID": 0,
+      "head_preset_name": "Collector",
+      "npcID": 74,
+      "prof_name": "",
+      "ru_name": "Химик",
+      "space": "vesuvius_2"
+    },
+    "Corporal": {
+      "en_name": "Private",
+      "fractionID": 0,
+      "head_preset_name": "Corporal",
+      "npcID": 75,
+      "prof_name": "",
+      "ru_name": "Рядовой",
+      "space": "start_tutorial_warehouse"
+    },
+    "DNG_utes_gusrd": {
+      "en_name": "Utes Mersenary",
+      "npcID": 629,
+      "ru_name": "Наемник \"Утёса\"",
+      "space": "usov_topi"
+    },
+    "DUT_Muslim": {
+      "en_name": "Muslim",
+      "head_preset_name": "DUT_Muslim",
+      "npcID": 637,
+      "ru_name": "Муслим",
+      "space": "usov_topi"
+    },
+    "D_pilot_1": {
+      "en_name": "Pilotski Pilon",
+      "npcID": 518,
+      "ru_name": "Пилотский пилот",
+      "space": "test_dungeon_v3"
+    },
+    "D_sience_1": {
+      "en_name": "Sidor The Sientist",
+      "npcID": 517,
+      "ru_name": "Сидор Учёный",
+      "space": "test_dungeon_v3"
+    },
+    "Danilko": {
+      "en_name": "Danilko",
+      "fractionID": 0,
+      "head_preset_name": "Danilko",
+      "npcID": 603,
+      "ru_name": "Данилко",
+      "space": "vesuvius_2"
+    },
+    "Dark_Stalker": {
+      "en_name": "Dobronravov",
+      "fractionID": 4,
+      "head_preset_name": "Dark_Stalker",
+      "npcID": 76,
+      "prof_name": "",
+      "ru_name": "Добронравов",
+      "space": "novaya_south"
+    },
+    "Dead_Stalker_Swamp": {
+      "en_name": "Corpse",
+      "npcID": 808,
+      "ru_name": "Труп",
+      "space": "tunguska_caravan"
+    },
+    "Ded_Makar": {
+      "en_name": "Old Makar",
+      "fractionID": 14,
+      "head_preset_name": "Ded_Makar",
+      "npcID": 77,
+      "prof_name": "",
+      "ru_name": "Дед Макар",
+      "space": "unknown_npc_1x1"
+    },
+    "Deserter": {
+      "en_name": "Deserter",
+      "fractionID": 0,
+      "npcID": 767,
+      "ru_name": "Дезертир",
+      "space": "start_station_lesnaya"
+    },
+    "Dima_golova": {
+      "en_name": "Dima Brains",
+      "fractionID": 3,
+      "head_preset_name": "Dima_golova",
+      "npcID": 79,
+      "prof_name": "",
+      "ru_name": "Дима Голова",
+      "space": "city_lubech_2"
+    },
+    "Diogen": {
+      "en_name": "Diogenes",
+      "fractionID": 0,
+      "head_preset_name": "Diogen",
+      "npcID": 80,
+      "prof_name": "",
+      "ru_name": "Диоген",
+      "space": "tunguska_caravan"
+    },
+    "Dirty_Iuriy": {
+      "en_name": "Dirty Yuriy",
+      "fractionID": 4,
+      "head_preset_name": "Dirty_Iuriy",
+      "npcID": 81,
+      "prof_name": "",
+      "ru_name": "Грязный Юрий",
+      "space": "outlands"
+    },
+    "Doc_Home": {
+      "en_name": "Doctor House",
+      "fractionID": 12,
+      "head_preset_name": "Doc_Home",
+      "npcID": 82,
+      "prof_name": "",
+      "ru_name": "Доктор Домов",
+      "space": "vesuvius_2"
+    },
+    "Doctor_Zakharov": {
+      "en_name": "\"Doctor\" Zakharov",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 449,
+      "ru_name": "\"Доктор\" Захаров",
+      "space": "black_forest"
+    },
+    "Door_bandit_cave_exit": {
+      "en_name": "Door",
+      "npcID": 597,
+      "ru_name": "Дверь"
+    },
+    "Door_lab_spider": {
+      "en_name": "Door",
+      "npcID": 558,
+      "ru_name": "Дверь"
+    },
+    "Door_lab_spider_enter": {
+      "en_name": "Lab Door",
+      "npcID": 560,
+      "ru_name": "Дверь лаборатории"
+    },
+    "Door_secret_provod": {
+      "en_name": "Mysterious door",
+      "fractionID": 0,
+      "npcID": 613,
+      "ru_name": "Таинственная дверь"
+    },
+    "Dr_Eizenshtein": {
+      "en_name": "Doctor Eizeinshtein",
+      "fractionID": 12,
+      "head_preset_name": "Dr_Eizenshtein",
+      "npcID": 84,
+      "prof_name": "",
+      "ru_name": "Доктор Эйзенштейн",
+      "space": "outlands"
+    },
+    "Dungeon_Event": {
+      "en_name": "Special place",
+      "fractionID": 0,
+      "npcID": 471,
+      "ru_name": "Особое место"
+    },
+    "Efreitor_Druz": {
+      "en_name": "Dima Bull",
+      "fractionID": 13,
+      "head_preset_name": "Efreitor_Druz",
+      "npcID": 89,
+      "prof_name": "",
+      "ru_name": "Дима \"Бугай\"",
+      "space": "city_lubech_2"
+    },
+    "Efreitor_Kazakov": {
+      "en_name": "Kazakov",
+      "fractionID": 13,
+      "head_preset_name": "Efreitor_Kazakov",
+      "npcID": 90,
+      "prof_name": "",
+      "ru_name": "Казаков",
+      "space": "city_lubech_2"
+    },
+    "Efreitor_Kvashnia": {
+      "en_name": "Miha Kruglov",
+      "fractionID": 7,
+      "head_preset_name": "Efreitor_Kvashnia",
+      "npcID": 91,
+      "prof_name": "",
+      "ru_name": "Миха Круглов",
+      "space": "city_lubech_2"
+    },
+    "EgorSniper": {
+      "en_name": "Egor the Shooter",
+      "fractionID": 4,
+      "head_preset_name": "EgorSniper",
+      "npcID": 92,
+      "prof_name": "",
+      "ru_name": "Егор Стрелок",
+      "space": "outlands_airport"
+    },
+    "Electrical_panel": {
+      "en_name": "Electrical panel",
+      "fractionID": 0,
+      "npcID": 794,
+      "ru_name": "Электрощиток"
+    },
+    "Elk": {
+      "en_name": "Elk",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 458,
+      "ru_name": "Лось",
+      "space": "black_forest"
+    },
+    "Engineer": {
+      "en_name": "Ex-Master of Distillery",
+      "fractionID": 3,
+      "head_preset_name": "Engineer",
+      "npcID": 93,
+      "prof_name": "",
+      "ru_name": "Бывший Мастер ЛВЗ",
+      "space": "vesuvius_2"
+    },
+    "ExPolkovnik": {
+      "BarterListName": "ExPolkovnik_barter",
+      "en_name": "Retired Colonel",
+      "fractionID": 13,
+      "head_preset_name": "ExPolkovnik",
+      "npcID": 94,
+      "prof_name": "",
+      "ru_name": "Отставной Полковник",
+      "space": "tunguska"
+    },
+    "Fake_Charon": {
+      "en_name": "Stalker Guide",
+      "fractionID": 0,
+      "head_preset_name": "Charon_new_one",
+      "npcID": 386,
+      "ru_name": "Сталкер Проводник",
+      "space": "start_tutorial_warehouse"
+    },
+    "Fake_Lesnik": {
+      "en_name": "Forester",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 388,
+      "prof_name": "",
+      "ru_name": "Лесник",
+      "space": "start_tutorial"
+    },
+    "Father_Nicadim": {
+      "en_name": "Father Nicodim",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 440,
+      "ru_name": "Отец Никодим",
+      "space": "black_forest"
+    },
+    "Fedor": {
+      "en_name": "Fedor Gossip-Bird",
+      "fractionID": 3,
+      "head_preset_name": "Fedor",
+      "npcID": 96,
+      "prof_name": "",
+      "ru_name": "Федор Говорун",
+      "space": "city_lubech_2"
+    },
+    "Fedya_Prorok": {
+      "en_name": "Fedya the Prophet",
+      "fractionID": 14,
+      "head_preset_name": "Fedya_Prorok",
+      "npcID": 97,
+      "prof_name": "",
+      "ru_name": "Федя \"Пророк\"",
+      "space": "city_lubech_2"
+    },
+    "Fin": {
+      "BarterListName": "vez_fin_barter",
+      "en_name": "Fin",
+      "fractionID": 5,
+      "head_preset_name": "Fin",
+      "npcID": 99,
+      "prof_name": "",
+      "ru_name": "Фин",
+      "space": "vesuvius_2"
+    },
+    "Franc": {
+      "en_name": "Franc",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 454,
+      "ru_name": "Франк",
+      "space": "black_forest"
+    },
+    "Gaidar_door": {
+      "en_name": "Gaidar's apartment",
+      "npcID": 799,
+      "ru_name": "Квартира Гайдара"
+    },
+    "Gaidar_door_out": {
+      "en_name": "The front door",
+      "npcID": 800,
+      "ru_name": "Входная дверь"
+    },
+    "GateGuardian1": {
+      "en_name": "Miha Kruglov's voice",
+      "npcID": 610,
+      "ru_name": "Голос Михи Круглова",
+      "space": "zoo1x1"
+    },
+    "GateGuardian2": {
+      "en_name": "Sgt. Burnt",
+      "fractionID": 8,
+      "head_preset_name": "GateGuardian2",
+      "npcID": 100,
+      "prof_name": "",
+      "ru_name": "Сержант Горелый",
+      "space": "outlands_apartments"
+    },
+    "GateGuardian3": {
+      "en_name": "Kazakov's voice",
+      "fractionID": 0,
+      "npcID": 611,
+      "ru_name": "Голос Казакова"
+    },
+    "Gena_Krokodil": {
+      "en_name": "Gena",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 469,
+      "ru_name": "Гена",
+      "space": "black_forest"
+    },
+    "Gherkin": {
+      "en_name": "Gherkin",
+      "head_preset_name": "Gherkin",
+      "npcID": 539,
+      "ru_name": "Корнишон",
+      "space": "black_forest"
+    },
+    "Ghost_Kislii": {
+      "en_name": "Kolya Acid",
+      "npcID": 807,
+      "ru_name": "Коля \"Кислый\"",
+      "space": "lubech_pripyat"
+    },
+    "Gloom": {
+      "en_name": "Gloom",
+      "head_preset_name": "defaultPreset",
+      "npcID": 445,
+      "ru_name": "Угрюм",
+      "space": "black_forest"
+    },
+    "Grade_npc_lvl_2": {
+      "en_name": "Grade Master lvl 2",
+      "npcID": 561,
+      "ru_name": "Мастер тест 2 ур",
+      "space": "testers_default"
+    },
+    "Grade_npc_lvl_3": {
+      "en_name": "Grade Master lvl 3",
+      "npcID": 562,
+      "ru_name": "Мастер тест 3 ур",
+      "space": "testers_default"
+    },
+    "Grade_npc_lvl_4": {
+      "en_name": "Grade Master lvl 4",
+      "npcID": 563,
+      "ru_name": "Мастер тест 4 ур",
+      "space": "testers_default"
+    },
+    "Grade_npc_lvl_5": {
+      "en_name": "Grade Master lvl 5",
+      "npcID": 564,
+      "ru_name": "Мастер тест 5 ур",
+      "space": "testers_default"
+    },
+    "Grandpa_Moroz_2": {
+      "BarterListName": "Spring_Event",
+      "en_name": "Morozov",
+      "fractionID": 0,
+      "head_preset_name": "Grandpa_Moroz_2",
+      "npcID": 101,
+      "prof_name": "",
+      "ru_name": "Морозов",
+      "space": "outlands"
+    },
+    "Greek": {
+      "en_name": "Greek",
+      "fractionID": 8,
+      "head_preset_name": "Greek",
+      "npcID": 102,
+      "prof_name": "",
+      "ru_name": "Грек",
+      "space": "city_lubech_2"
+    },
+    "Grek_door_in": {
+      "en_name": "The Commandant's office",
+      "fractionID": 0,
+      "npcID": 798,
+      "ru_name": "Кабинет коменданта"
+    },
+    "Grishkovec": {
+      "en_name": "Grishkovets",
+      "fractionID": 13,
+      "head_preset_name": "Grishkovec",
+      "npcID": 103,
+      "prof_name": "",
+      "ru_name": "Гришковец",
+      "space": "outlands"
+    },
+    "Gurev_Miss_Nikolay": {
+      "en_name": "Gurev \"Miss\" Nikolay",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 441,
+      "ru_name": "Гурев \"Барышня\" Николай",
+      "space": "black_forest"
+    },
+    "Gurman": {
+      "en_name": "Gourmet",
+      "fractionID": 13,
+      "head_preset_name": "Gurman",
+      "npcID": 104,
+      "prof_name": "",
+      "ru_name": "Гурман",
+      "space": "outlands"
+    },
+    "Harley": {
+      "en_name": "Harley \"Fluffy Bunny Feet\"",
+      "fractionID": 0,
+      "head_preset_name": "Harley",
+      "npcID": 622,
+      "ru_name": "Харли \"Счастливчик\"",
+      "space": "tunguska"
+    },
+    "Hatter": {
+      "en_name": "Hatter",
+      "fractionID": 3,
+      "head_preset_name": "Hatter",
+      "npcID": 106,
+      "prof_name": "",
+      "ru_name": "Шляпник",
+      "space": "city_lubech_2"
+    },
+    "Heliman": {
+      "en_name": "Heliman",
+      "fractionID": 0,
+      "npcID": 519,
+      "ru_name": "Вертолетун",
+      "space": "testers"
+    },
+    "Hitrec": {
+      "BarterListName": "Hitrec_Recomendation_Convert",
+      "en_name": "Sly",
+      "fractionID": 6,
+      "head_preset_name": "Hitrec",
+      "npcID": 107,
+      "prof_name": "",
+      "ru_name": "Хитрец",
+      "space": "outlands"
+    },
+    "Hood": {
+      "en_name": "Hood",
+      "fractionID": 0,
+      "head_preset_name": "Hood",
+      "npcID": 108,
+      "prof_name": "",
+      "ru_name": "Капюшон",
+      "space": "outlands_airport"
+    },
+    "Hunter": {
+      "en_name": "Robbed Stalker",
+      "fractionID": 4,
+      "head_preset_name": "Hunter",
+      "npcID": 109,
+      "prof_name": "",
+      "ru_name": "Обворованный сталкер",
+      "space": "vesuvius_2"
+    },
+    "Igor_Stupka": {
+      "en_name": "Sad Stalker",
+      "fractionID": 4,
+      "head_preset_name": "Igor_Stupka",
+      "npcID": 110,
+      "prof_name": "",
+      "ru_name": "Печальный сталкер",
+      "space": "tunguska_caravan"
+    },
+    "Imarek": {
+      "en_name": "Imarek",
+      "fractionID": 8,
+      "head_preset_name": "Imarek",
+      "npcID": 111,
+      "prof_name": "",
+      "ru_name": "Имярек",
+      "space": "outlands"
+    },
+    "Interrogated": {
+      "en_name": "Interrogated",
+      "npcID": 816,
+      "ru_name": "Допрашиваемый",
+      "space": "city_lubech_2"
+    },
+    "Interrogation_room": {
+      "en_name": "Interrogation room",
+      "npcID": 828,
+      "ru_name": "Дверь в допросную"
+    },
+    "Item_Converter": {
+      "BarterListName": "exchange_belochka_ny",
+      "en_name": "Exchanger",
+      "fractionID": 0,
+      "head_preset_name": "Item_Converter",
+      "npcID": 112,
+      "prof_name": "",
+      "ru_name": "Меняла",
+      "space": "outlands_airport"
+    },
+    "Ivan_Hell": {
+      "en_name": "Ivan Hell",
+      "fractionID": 9,
+      "head_preset_name": "new_Ivan_Hell",
+      "npcID": 113,
+      "prof_name": "",
+      "ru_name": "Иван \"Ад\"",
+      "space": "vesuvius_2"
+    },
+    "Ivan_Hell_office": {
+      "en_name": "Ivan Hell's office",
+      "fractionID": 0,
+      "npcID": 725,
+      "ru_name": "Кабинет Вани Ада"
+    },
+    "Ivan_Hell_office_enter": {
+      "en_name": "Ivan Hell's office",
+      "npcID": 731,
+      "ru_name": "Кабинет Вани Ада"
+    },
+    "Jeka": {
+      "en_name": "Zheka",
+      "fractionID": 0,
+      "head_preset_name": "Jeka",
+      "npcID": 114,
+      "prof_name": "",
+      "ru_name": "Жека",
+      "space": "outlands_airport"
+    },
+    "Jenin_Drug": {
+      "en_name": "Jenya's Friend",
+      "fractionID": 0,
+      "npcID": 115,
+      "ru_name": "Женин Друк",
+      "space": "zoo1x1"
+    },
+    "Jivoderov": {
+      "en_name": "Doctor Knacker",
+      "fractionID": 12,
+      "head_preset_name": "Jivoderov",
+      "npcID": 116,
+      "prof_name": "",
+      "ru_name": "Доктор Живодеров",
+      "space": "vesuvius_2"
+    },
+    "Jora_Karas": {
+      "en_name": "George Karasev",
+      "fractionID": 0,
+      "head_preset_name": "Jora_Karas",
+      "npcID": 117,
+      "prof_name": "",
+      "ru_name": "Георгий Карасёв",
+      "space": "city_lubech_2"
+    },
+    "Jura_Barabashka": {
+      "en_name": "Yura Barabashka",
+      "fractionID": 4,
+      "head_preset_name": "Jura_Barabashka",
+      "npcID": 118,
+      "prof_name": "",
+      "ru_name": "Юра \"Барабашка\"",
+      "space": "outlands"
+    },
+    "KP2": {
+      "en_name": "Dima Bull's voice",
+      "fractionID": 0,
+      "npcID": 612,
+      "ru_name": "Голос Димы Бугая"
+    },
+    "Kalchanov_Regulations_Dmitriy": {
+      "en_name": "Kalchanov \"Regulations\" Dmitriy",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 442,
+      "ru_name": "Калчанов \"Устав\" Дмитрий",
+      "space": "black_forest"
+    },
+    "Kashtan": {
+      "en_name": "Chestnut",
+      "fractionID": 3,
+      "head_preset_name": "Kashtan",
+      "npcID": 119,
+      "prof_name": "",
+      "ru_name": "Каштан",
+      "space": "city_lubech_2"
+    },
+    "Kich": {
+      "en_name": "Kich",
+      "fractionID": 9,
+      "head_preset_name": "Kich",
+      "npcID": 120,
+      "prof_name": "",
+      "ru_name": "Кич",
+      "space": "outlands"
+    },
+    "Kim": {
+      "en_name": "Kim",
+      "fractionID": 0,
+      "head_preset_name": "Kim",
+      "npcID": 761,
+      "ru_name": "Ким",
+      "space": "start_station_lesnaya"
+    },
+    "Kiryukhin": {
+      "en_name": "Kiryukhin",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 451,
+      "ru_name": "Кирюхин",
+      "space": "black_forest"
+    },
+    "Kolia_Tesla": {
+      "en_name": "Kolya Tesla",
+      "fractionID": 12,
+      "head_preset_name": "Kolia_Tesla",
+      "npcID": 121,
+      "prof_name": "",
+      "ru_name": "Коля \"Тесла\"",
+      "space": "outlands"
+    },
+    "Kolja_Kislii": {
+      "en_name": "Kolya Acid",
+      "fractionID": 13,
+      "head_preset_name": "Kolja_Kislii",
+      "npcID": 123,
+      "prof_name": "",
+      "ru_name": "Коля \"Кислый\"",
+      "space": "city_lubech_2"
+    },
+    "Kolokol_Island": {
+      "en_name": "The Bell",
+      "fractionID": 0,
+      "npcID": 620,
+      "ru_name": "Колокол"
+    },
+    "Kolya_Kaskader": {
+      "en_name": "Kolya's PDA",
+      "fractionID": 0,
+      "npcID": 566,
+      "ru_name": "КПК Коли \"Каскадера\""
+    },
+    "Korobochka": {
+      "en_name": "Boxy",
+      "fractionID": 14,
+      "head_preset_name": "Korobochka",
+      "npcID": 124,
+      "prof_name": "",
+      "ru_name": "Коробочка",
+      "space": "outlands"
+    },
+    "Kosmatii": {
+      "en_name": "Shaggy",
+      "fractionID": 11,
+      "head_preset_name": "Kosmatii",
+      "npcID": 125,
+      "prof_name": "",
+      "ru_name": "Косматый",
+      "space": "outlands"
+    },
+    "Krechetov": {
+      "en_name": "Krechetov",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 453,
+      "ru_name": "Кречетов",
+      "space": "black_forest"
+    },
+    "Krendel": {
+      "en_name": "Pretzel",
+      "fractionID": 14,
+      "head_preset_name": "Krendel",
+      "npcID": 126,
+      "prof_name": "",
+      "ru_name": "Крендель",
+      "space": "outlands"
+    },
+    "Kris": {
+      "en_name": "Ratty",
+      "fractionID": 0,
+      "head_preset_name": "Kris",
+      "npcID": 127,
+      "prof_name": "",
+      "ru_name": "Крыс",
+      "space": "zoo"
+    },
+    "Krol": {
+      "en_name": "Krol",
+      "fractionID": 14,
+      "head_preset_name": "Krol",
+      "npcID": 128,
+      "prof_name": "",
+      "ru_name": "Крол",
+      "space": "outlands"
+    },
+    "Kyrier": {
+      "en_name": "Courier",
+      "fractionID": 0,
+      "head_preset_name": "Kyrier",
+      "npcID": 129,
+      "prof_name": "",
+      "ru_name": "Курьер",
+      "space": "outlands"
+    },
+    "Kyznec": {
+      "en_name": "Blacksmith",
+      "fractionID": 3,
+      "npcID": 130,
+      "ru_name": "Кузнец",
+      "space": "test_main"
+    },
+    "LVZ_bandit_weapon_trader": {
+      "en_name": "Gunner",
+      "fractionID": 7,
+      "npcID": 131,
+      "prof_name": "",
+      "ru_name": "Оружейник",
+      "space": "zoo"
+    },
+    "Laborant": {
+      "en_name": "Assistant",
+      "fractionID": 0,
+      "npcID": 786,
+      "ru_name": "Лаборант",
+      "space": "city_lubech_2"
+    },
+    "Lebedev_Kostya": {
+      "en_name": "Lebedev Kostya",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 456,
+      "ru_name": "Лебедев Костя",
+      "space": "black_forest"
+    },
+    "Leonid_Ceaser": {
+      "en_name": "Leonid Caesar",
+      "fractionID": 8,
+      "head_preset_name": "Leonid_Ceaser",
+      "npcID": 132,
+      "prof_name": "",
+      "ru_name": "Леонид Кесаревич",
+      "space": "tunguska"
+    },
+    "Leshich": {
+      "en_name": "Leshich",
+      "fractionID": 13,
+      "head_preset_name": "Leshich",
+      "npcID": 133,
+      "prof_name": "",
+      "ru_name": "Лешич",
+      "space": "tunguska_caravan"
+    },
+    "Lev": {
+      "en_name": "Lev Valerianovich",
+      "fractionID": 12,
+      "head_preset_name": "Lev",
+      "npcID": 134,
+      "prof_name": "",
+      "ru_name": "Лев Валерианович",
+      "space": "city_lubech_2"
+    },
+    "Lifter": {
+      "en_name": "Elevator operator",
+      "fractionID": 0,
+      "head_preset_name": "Lifter",
+      "npcID": 551,
+      "prof_name": "GUIDE",
+      "ru_name": "Лифтер",
+      "space": "vesuvius_2"
+    },
+    "Limb_Chaplain": {
+      "en_name": "Chaplain",
+      "fractionID": 0,
+      "head_preset_name": "Limb_Chaplain",
+      "npcID": 665,
+      "ru_name": "Капеллан",
+      "space": "vesuvius_2"
+    },
+    "Limb_Iscariot": {
+      "en_name": "Iscariot",
+      "head_preset_name": "Limb_Iscariot",
+      "npcID": 667,
+      "ru_name": "Искариот",
+      "space": "vesuvius_2"
+    },
+    "Limb_Lazarus": {
+      "en_name": "Lazarus",
+      "head_preset_name": "Limb_Lazarus",
+      "npcID": 664,
+      "ru_name": "Лазарь",
+      "space": "unknown_npc_1x1"
+    },
+    "Limb_Leviathan": {
+      "en_name": "Leviathan",
+      "head_preset_name": "Limb_Leviathan",
+      "npcID": 666,
+      "ru_name": "Левиафан",
+      "space": "vesuvius_2"
+    },
+    "Limb_Reaper": {
+      "en_name": "Reaper",
+      "head_preset_name": "Limb_Reaper",
+      "npcID": 668,
+      "prof_name": "WEAPONER",
+      "ru_name": "Жнец",
+      "space": "vesuvius_2"
+    },
+    "Limb_Simurgh": {
+      "en_name": "Simurgh",
+      "fractionID": 0,
+      "head_preset_name": "Limb_Simurgh",
+      "npcID": 663,
+      "ru_name": "Симург",
+      "space": "vesuvius_2"
+    },
+    "Lisiy": {
+      "en_name": "Bald",
+      "fractionID": 7,
+      "head_preset_name": "Lisiy",
+      "npcID": 135,
+      "prof_name": "",
+      "ru_name": "Лысый",
+      "space": "outlands"
+    },
+    "Litovski": {
+      "en_name": "Litovski",
+      "fractionID": 9,
+      "head_preset_name": "Litovski",
+      "npcID": 136,
+      "prof_name": "",
+      "ru_name": "Литовский",
+      "space": "vesuvius_2"
+    },
+    "Lodochnik_Aero_Usov": {
+      "en_name": "Panich",
+      "fractionID": 0,
+      "head_preset_name": "Lodochnik_Aero_Usov",
+      "npcID": 523,
+      "prof_name": "GUIDE",
+      "ru_name": "Паныч",
+      "space": "outlands_airport"
+    },
+    "Lovchiy": {
+      "en_name": "Trapper",
+      "fractionID": 11,
+      "head_preset_name": "Lovchiy",
+      "npcID": 137,
+      "prof_name": "",
+      "ru_name": "Ловчий",
+      "space": "outlands"
+    },
+    "Lt_Burda": {
+      "en_name": "Lieutenant Burda",
+      "fractionID": 0,
+      "head_preset_name": "Lt_Burda",
+      "npcID": 555,
+      "ru_name": "Лейтенант Бурда",
+      "space": "vesuvius_2"
+    },
+    "Lub_Bandit_1": {
+      "en_name": "Gavrik",
+      "head_preset_name": "bandit_guard",
+      "npcID": 477,
+      "ru_name": "Гаврик",
+      "space": "unknown_npc_1x1"
+    },
+    "Lub_Bandit_2": {
+      "en_name": "Bandit",
+      "npcID": 478,
+      "ru_name": "Бандит",
+      "space": "city_lubech_underground"
+    },
+    "Lub_Franklin": {
+      "en_name": "Franklin",
+      "fractionID": 0,
+      "head_preset_name": "Sizif",
+      "npcID": 489,
+      "ru_name": "Франклин",
+      "space": "city_lubech_2"
+    },
+    "Lub_Ohrana_Sklada_1": {
+      "en_name": "Daniel",
+      "fractionID": 0,
+      "head_preset_name": "lubech_guardian",
+      "npcID": 472,
+      "ru_name": "Данила",
+      "space": "city_lubech_2"
+    },
+    "Lub_Ohrana_Sklada_2": {
+      "en_name": "Ivan",
+      "fractionID": 0,
+      "head_preset_name": "lubech_guardian",
+      "npcID": 473,
+      "ru_name": "Иван",
+      "space": "city_lubech_2"
+    },
+    "Lub_Scavenger_1": {
+      "en_name": "Vitya Gambit",
+      "fractionID": 0,
+      "head_preset_name": "Lub_Scavenger_1",
+      "npcID": 481,
+      "ru_name": "Витя Гамбит",
+      "space": "city_lubech_2"
+    },
+    "Lub_Scavenger_2": {
+      "en_name": "Spectator",
+      "fractionID": 0,
+      "npcID": 482,
+      "ru_name": "Зритель",
+      "space": "city_lubech_2"
+    },
+    "Lub_Stalker_1": {
+      "en_name": "Doctor Zabotkin",
+      "npcID": 479,
+      "prof_name": "DOCTOR",
+      "ru_name": "Военврач Заботкин",
+      "space": "city_lubech_2"
+    },
+    "Lub_Stalker_2": {
+      "en_name": "Stalker",
+      "npcID": 480,
+      "ru_name": "Сталкер"
+    },
+    "Lub_Vankouver": {
+      "en_name": "Vancouver",
+      "fractionID": 0,
+      "head_preset_name": "bandit_guard",
+      "npcID": 466,
+      "ru_name": "Ванкувер",
+      "space": "city_lubech_2"
+    },
+    "Lubech": {
+      "en_name": "Liubech",
+      "fractionID": 0,
+      "npcID": 483,
+      "ru_name": "Любеч",
+      "space": "unknown_npc_1x1"
+    },
+    "Lubech_suburbs": {
+      "en_name": "Liubech's Outlands",
+      "npcID": 595,
+      "ru_name": "Окрестности Любеча"
+    },
+    "Lyubech_resident": {
+      "en_name": "Lyubech resident",
+      "npcID": 768,
+      "ru_name": "Житель Любеча",
+      "space": "start_station_lesnaya"
+    },
+    "Maneken": {
+      "en_name": "Dummy",
+      "npcID": 782,
+      "ru_name": "Манекен",
+      "space": "mob_move"
+    },
+    "Mark": {
+      "en_name": "Mark",
+      "fractionID": 13,
+      "head_preset_name": "Mark",
+      "npcID": 170,
+      "prof_name": "",
+      "ru_name": "Марк",
+      "space": "city_lubech_2"
+    },
+    "Maslenkov": {
+      "en_name": "Maslenkov",
+      "fractionID": 0,
+      "head_preset_name": "Maslenkov",
+      "npcID": 171,
+      "prof_name": "",
+      "ru_name": "Масленков",
+      "space": "vesuvius_2"
+    },
+    "Maslov": {
+      "en_name": "Gleb Maslov",
+      "fractionID": 5,
+      "head_preset_name": "Maslov",
+      "npcID": 172,
+      "prof_name": "",
+      "ru_name": "Глеб Маслов",
+      "space": "outlands"
+    },
+    "Matchmaker": {
+      "en_name": "Matchmaker",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 457,
+      "ru_name": "Сват",
+      "space": "black_forest"
+    },
+    "Mazai": {
+      "en_name": "Kostya Mazai",
+      "head_preset_name": "Mazai",
+      "npcID": 495,
+      "ru_name": "Костя Мазай",
+      "space": "outlands"
+    },
+    "Medbrat_Popov": {
+      "en_name": "Popov",
+      "head_preset_name": "Medbrat_Popov",
+      "npcID": 600,
+      "prof_name": "DOCTOR",
+      "ru_name": "Попов",
+      "space": "black_forest"
+    },
+    "Medicines": {
+      "en_name": "Medicines",
+      "npcID": 842,
+      "ru_name": "Медикаменты",
+      "space": "anomaly_event_shop"
+    },
+    "Medved": {
+      "en_name": "The Bear",
+      "fractionID": 0,
+      "head_preset_name": "Medved",
+      "npcID": 174,
+      "prof_name": "",
+      "ru_name": "Медвед",
+      "space": "event_new_year_main_2024"
+    },
+    "Medved_man": {
+      "en_name": "Berman",
+      "fractionID": 0,
+      "head_preset_name": "Medved_man",
+      "npcID": 175,
+      "prof_name": "",
+      "ru_name": "Берман",
+      "space": "event_new_year_main_2024"
+    },
+    "Meniala1": {
+      "BarterListName": "Shtopor_barter",
+      "en_name": "Corkscrew",
+      "fractionID": 6,
+      "head_preset_name": "Meniala1",
+      "npcID": 176,
+      "prof_name": "",
+      "ru_name": "Штопор",
+      "space": "tunguska"
+    },
+    "Meniala_RavenWood": {
+      "BarterListName": "Tunnel_barter",
+      "en_name": "Vendor",
+      "fractionID": 0,
+      "head_preset_name": "Meniala_RavenWood",
+      "npcID": 177,
+      "prof_name": "",
+      "ru_name": "Вендор",
+      "space": "outlands"
+    },
+    "Meniala_Standart": {
+      "en_name": "Pusher",
+      "fractionID": 7,
+      "head_preset_name": "Meniala_Standart",
+      "npcID": 178,
+      "prof_name": "BARMAN",
+      "ru_name": "Толкач",
+      "space": "outlands"
+    },
+    "Metrofan": {
+      "en_name": "Mitrofan",
+      "fractionID": 6,
+      "head_preset_name": "Metrofan",
+      "npcID": 179,
+      "prof_name": "BARMAN",
+      "ru_name": "Митрофан",
+      "space": "city_lubech_2"
+    },
+    "Mikulo": {
+      "en_name": "Mikulo",
+      "fractionID": 0,
+      "head_preset_name": "Mikulo",
+      "npcID": 180,
+      "prof_name": "",
+      "ru_name": "Микуло",
+      "space": "city_lubech_2"
+    },
+    "Mirniy": {
+      "en_name": "Nikolay Still",
+      "fractionID": 8,
+      "head_preset_name": "Mirniy",
+      "npcID": 181,
+      "prof_name": "",
+      "ru_name": "Николай Мирный",
+      "space": "outlands_airport"
+    },
+    "Misha_ohotnik": {
+      "en_name": "Misha the Hunter",
+      "fractionID": 11,
+      "head_preset_name": "Misha_ohotnik",
+      "npcID": 182,
+      "prof_name": "",
+      "ru_name": "Миша \"Охотник\"",
+      "space": "city_lubech_2"
+    },
+    "Mitka": {
+      "BarterListName": "tunguska_parts_barter",
+      "en_name": "Mitka the Hunter",
+      "fractionID": 14,
+      "head_preset_name": "Mitka",
+      "npcID": 183,
+      "prof_name": "ENGINEER",
+      "ru_name": "Митька",
+      "space": "tunguska"
+    },
+    "Mitrich": {
+      "BarterListName": "hunter_black_forest",
+      "en_name": "Mitrich",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 460,
+      "ru_name": "Митрич",
+      "space": "black_forest"
+    },
+    "Mokruh": {
+      "en_name": "Butcher",
+      "fractionID": 7,
+      "head_preset_name": "Mokruh",
+      "npcID": 184,
+      "prof_name": "",
+      "ru_name": "Мокрух",
+      "space": "outlands"
+    },
+    "Mokruh_Porter": {
+      "en_name": "Porter",
+      "fractionID": 0,
+      "head_preset_name": "Mokruh_Porter",
+      "npcID": 648,
+      "ru_name": "Швейцар",
+      "space": "outlands"
+    },
+    "Monroe": {
+      "en_name": "Monroe",
+      "head_preset_name": "Monroe",
+      "npcID": 522,
+      "ru_name": "Монро",
+      "space": "outlands"
+    },
+    "Morse": {
+      "BarterListName": "Morse_NG_radio_barter",
+      "en_name": "Morse",
+      "fractionID": 12,
+      "head_preset_name": "Morse",
+      "npcID": 185,
+      "prof_name": "ENGINEER",
+      "ru_name": "Морзе",
+      "space": "vesuvius_2"
+    },
+    "Muhomor": {
+      "en_name": "Fly Agaric",
+      "fractionID": 14,
+      "head_preset_name": "Muhomor",
+      "npcID": 186,
+      "prof_name": "",
+      "ru_name": "Мухомор",
+      "space": "outlands"
+    },
+    "Murder": {
+      "en_name": "Woolf",
+      "fractionID": 9,
+      "head_preset_name": "Murder",
+      "npcID": 187,
+      "prof_name": "",
+      "ru_name": "Вульф",
+      "space": "tunguska"
+    },
+    "MushroomBot1": {
+      "en_name": "Adept of fungus",
+      "fractionID": 0,
+      "npcID": 744,
+      "ru_name": "Адепт гриба",
+      "space": "testers"
+    },
+    "MushroomBot2": {
+      "en_name": "Adept of fungus",
+      "npcID": 745,
+      "ru_name": "Адепт гриба",
+      "space": "inst_solo_vesuvius_dungeon"
+    },
+    "MushroomBot3": {
+      "en_name": "Adept of fungus",
+      "npcID": 746,
+      "ru_name": "Адепт гриба",
+      "space": "inst_solo_vesuvius_dungeon"
+    },
+    "Mys_safe": {
+      "en_name": "Mysterious safe",
+      "npcID": 727,
+      "ru_name": "Загадочный сейф"
+    },
+    "MysticHouse": {
+      "en_name": "Mysterious Walkie-Talkie",
+      "fractionID": 0,
+      "npcID": 578,
+      "ru_name": "Загадочная рация"
+    },
+    "NEW_Kyznec": {
+      "en_name": "Vatslavich",
+      "fractionID": 0,
+      "head_preset_name": "Kyznec",
+      "npcID": 490,
+      "ru_name": "Вацлавич",
+      "space": "city_lubech_2"
+    },
+    "NGD_Sator_Tenet": {
+      "en_name": "Sator Tenet",
+      "head_preset_name": "NGD_Sator_Tenet",
+      "npcID": 627,
+      "ru_name": "Сатор Тенет",
+      "space": "inst_polary_expedition"
+    },
+    "NG_Herald": {
+      "en_name": "Shill",
+      "npcID": 424,
+      "ru_name": "Зазывала",
+      "space": "tunguska"
+    },
+    "NG_Herald_1": {
+      "en_name": "Shill",
+      "npcID": 430,
+      "ru_name": "Зазывала",
+      "space": "vesuvius_2"
+    },
+    "NG_Herald_2": {
+      "en_name": "Shill",
+      "npcID": 431,
+      "ru_name": "Зазывала",
+      "space": "outlands"
+    },
+    "NG_Herald_4": {
+      "en_name": "Shill",
+      "npcID": 432,
+      "ru_name": "Зазывала",
+      "space": "city_lubech_2"
+    },
+    "NG_Herald_5": {
+      "en_name": "Shill",
+      "npcID": 741,
+      "ru_name": "Зазывала",
+      "space": "black_forest"
+    },
+    "NG_Herald_6": {
+      "en_name": "Shill",
+      "npcID": 833,
+      "ru_name": "Зазывала",
+      "space": "novaya_north"
+    },
+    "NG_kot_zima": {
+      "en_name": "\"New\" Cat",
+      "fractionID": 0,
+      "npcID": 423,
+      "ru_name": "\"Новый\" Кот",
+      "space": "event_new_year_lighthouse"
+    },
+    "NG_stalker": {
+      "en_name": "Christmas Stalker",
+      "npcID": 422,
+      "ru_name": "Новогодний Сталкер",
+      "space": "event_new_year_lighthouse"
+    },
+    "NPC_test_1": {
+      "en_name": "Test NPC 1",
+      "npcID": 638,
+      "ru_name": "Тест НПЦ 1"
+    },
+    "NQ_zoo_A": {
+      "en_name": "test-messanger",
+      "fractionID": 0,
+      "head_preset_name": "NQ_zoo_A",
+      "npcID": 188,
+      "prof_name": "",
+      "ru_name": "тест-посыльный",
+      "space": "zoo"
+    },
+    "NQ_zoo_B": {
+      "en_name": "NQ B",
+      "fractionID": 0,
+      "head_preset_name": "NQ_zoo_B",
+      "npcID": 189,
+      "prof_name": "",
+      "ru_name": "НК Б",
+      "space": "zoo"
+    },
+    "NQ_zoo_C": {
+      "en_name": "NQ C",
+      "fractionID": 0,
+      "head_preset_name": "NQ_zoo_C",
+      "npcID": 190,
+      "prof_name": "",
+      "ru_name": "НК С",
+      "space": "zoo"
+    },
+    "NZD_Anton_Sorokin": {
+      "en_name": "Anton Sorokin",
+      "head_preset_name": "NZD_Anton_Sorokin",
+      "npcID": 628,
+      "ru_name": "Антоха Сорокин",
+      "space": "inst_polary_expedition"
+    },
+    "NZD_Galo": {
+      "en_name": "Dr. Miroslav Galo",
+      "fractionID": 0,
+      "head_preset_name": "NZD_Galo",
+      "npcID": 626,
+      "ru_name": "Доктор Мирослав Гало",
+      "space": "inst_polary_expedition"
+    },
+    "NZ_Kriogen": {
+      "en_name": "Gesha \"Kriogen\"",
+      "head_preset_name": "NZ_Kriogen",
+      "npcID": 625,
+      "ru_name": "Геша \"Криоген\"",
+      "space": "novaya_north"
+    },
+    "NZ_London": {
+      "en_name": "Zheka London",
+      "head_preset_name": "NZ_London",
+      "npcID": 649,
+      "ru_name": "Жека Лондон",
+      "space": "unknown_npc_1x1"
+    },
+    "NZ_Provodnik2": {
+      "en_name": "Vityok",
+      "fractionID": 9,
+      "head_preset_name": "NZ_Provodnik2",
+      "npcID": 191,
+      "prof_name": "",
+      "ru_name": "Витёк",
+      "space": "novaya_south"
+    },
+    "NZ_guard": {
+      "en_name": "Security",
+      "fractionID": 0,
+      "npcID": 192,
+      "ru_name": "Охранник",
+      "space": "tunguska"
+    },
+    "NZ_lab_terminal1": {
+      "en_name": "Input terminal",
+      "npcID": 580,
+      "ru_name": "Входной терминал"
+    },
+    "NZ_lab_terminal2": {
+      "en_name": "Input terminal",
+      "fractionID": 0,
+      "npcID": 581,
+      "ru_name": "Входной терминал"
+    },
+    "Nishtyak": {
+      "BarterListName": "Nishtyak_Barter",
+      "en_name": "Mitya Awesome",
+      "fractionID": 3,
+      "head_preset_name": "Nishtyak",
+      "npcID": 193,
+      "prof_name": "",
+      "ru_name": "Митька \"Ништяк\"",
+      "space": "outlands_airport"
+    },
+    "Nishtyak_Son": {
+      "BarterListName": "Arkasha_Muhomor_barter",
+      "en_name": "Arkasha Fly Agaric",
+      "fractionID": 14,
+      "head_preset_name": "Nishtyak_Son",
+      "npcID": 194,
+      "prof_name": "",
+      "ru_name": "Аркаша \"Мухомор\"",
+      "space": "tunguska"
+    },
+    "Nomad": {
+      "en_name": "Nomad",
+      "npcID": 815,
+      "ru_name": "Номад",
+      "space": "lubech_pripyat"
+    },
+    "Notes_military": {
+      "en_name": "Notes from military",
+      "fractionID": 0,
+      "npcID": 726,
+      "ru_name": "Заметки военного"
+    },
+    "Nothing_1_apr": {
+      "en_name": "Altar of Fools",
+      "fractionID": 0,
+      "npcID": 402,
+      "ru_name": "Алтарь Фулов"
+    },
+    "OC_Doctor": {
+      "en_name": "Club manager",
+      "head_preset_name": "OC_NZ_UPR",
+      "npcID": 497,
+      "ru_name": "Управляющий клубом",
+      "space": "officers_club_vesuvius"
+    },
+    "OC_Door_NZ_out": {
+      "en_name": "Door",
+      "fractionID": 0,
+      "npcID": 506,
+      "ru_name": "Дверь"
+    },
+    "OC_Door_Tunga_out": {
+      "en_name": "Door",
+      "fractionID": 0,
+      "npcID": 507,
+      "ru_name": "Дверь"
+    },
+    "OC_Guide_Ataman": {
+      "en_name": "Susanin",
+      "fractionID": 0,
+      "head_preset_name": "OC_Guide_Ataman",
+      "npcID": 836,
+      "prof_name": "OC_Guide",
+      "ru_name": "Сусанин",
+      "space": "officers_club_blackforest"
+    },
+    "OC_Guide_Gurman": {
+      "en_name": "Vasian \"The Whiskered\"",
+      "fractionID": 13,
+      "head_preset_name": "defaultPreset",
+      "npcID": 498,
+      "prof_name": "OC_Guide",
+      "ru_name": "Васян \"Усина\"",
+      "space": "officers_club_outlands"
+    },
+    "OC_Guide_NZ": {
+      "en_name": "Eric Korvinov",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 500,
+      "prof_name": "OC_Guide",
+      "ru_name": "Эрик Корвинов",
+      "space": "officers_club_nz_north"
+    },
+    "OC_Guide_Radiotower": {
+      "en_name": "Avraham Natanovich",
+      "head_preset_name": "defaultPreset",
+      "npcID": 499,
+      "prof_name": "OC_Guide",
+      "ru_name": "Абрам Натанович",
+      "space": "officers_club_vesuvius"
+    },
+    "OC_Guide_Radius": {
+      "en_name": "Andrey Glass",
+      "head_preset_name": "defaultPreset",
+      "npcID": 501,
+      "ru_name": "Андрей Гласс",
+      "space": "officers_club_tunguska"
+    },
+    "OC_Manager_Ataman": {
+      "en_name": "Peter Rumyantsev",
+      "fractionID": 0,
+      "head_preset_name": "OC_Manager_Ataman",
+      "npcID": 827,
+      "prof_name": "OC_Doorman",
+      "ru_name": "Пётр Румянцев",
+      "space": "black_forest"
+    },
+    "OC_Manager_Gurman": {
+      "en_name": "Bather",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 502,
+      "prof_name": "OC_Doorman",
+      "ru_name": "Банщик",
+      "space": "outlands"
+    },
+    "OC_Manager_NZ": {
+      "en_name": "Comrade Zimin",
+      "fractionID": 8,
+      "head_preset_name": "OC_Manager_NZ",
+      "npcID": 504,
+      "prof_name": "OC_Doorman",
+      "ru_name": "Товарищ Зимин",
+      "space": "novaya_north"
+    },
+    "OC_Manager_Radiotower": {
+      "en_name": "Bohdan Shtripka",
+      "fractionID": 9,
+      "head_preset_name": "defaultPreset",
+      "npcID": 503,
+      "prof_name": "OC_Doorman",
+      "ru_name": "Богдан Штрипка",
+      "space": "vesuvius_2"
+    },
+    "OC_Manager_Radius": {
+      "en_name": "Quartermaster",
+      "fractionID": 11,
+      "head_preset_name": "OC_Manager_Radiotower",
+      "npcID": 505,
+      "prof_name": "OC_Doorman",
+      "ru_name": "Интендант",
+      "space": "tunguska"
+    },
+    "Old_Shkaf": {
+      "en_name": "Old wardrobe",
+      "fractionID": 0,
+      "npcID": 791,
+      "ru_name": "Старый шкаф"
+    },
+    "Otshelnik_Timoha": {
+      "BarterListName": "Otshelnik_Timoha_barter",
+      "en_name": "Timokha the Hermit",
+      "fractionID": 6,
+      "head_preset_name": "Otshelnik_Timoha",
+      "npcID": 195,
+      "prof_name": "",
+      "ru_name": "Отшельник Тимоха",
+      "space": "vesuvius_2"
+    },
+    "PK_Trader_NZ01": {
+      "BarterListName": "NZ_Art_Ammo",
+      "en_name": "Spit the Pusher",
+      "fractionID": 6,
+      "head_preset_name": "PK_Trader_NZ01",
+      "npcID": 196,
+      "prof_name": "",
+      "ru_name": "Плевок",
+      "space": "novaya_south"
+    },
+    "PK_stop": {
+      "en_name": "I do not speak with PK",
+      "fractionID": 0,
+      "npcID": 543,
+      "ru_name": "Я не говорю с преступниками"
+    },
+    "Palka": {
+      "en_name": "Stick",
+      "fractionID": 0,
+      "head_preset_name": "Palka",
+      "npcID": 198,
+      "prof_name": "",
+      "ru_name": "Палка",
+      "space": "city_lubech_2"
+    },
+    "Palych": {
+      "en_name": "Palych",
+      "fractionID": 0,
+      "head_preset_name": "Palych",
+      "npcID": 199,
+      "prof_name": "",
+      "ru_name": "Палыч",
+      "space": "outlands"
+    },
+    "Patisson": {
+      "en_name": "Patisson",
+      "fractionID": 12,
+      "head_preset_name": "Patisson",
+      "npcID": 200,
+      "prof_name": "",
+      "ru_name": "Патиссон",
+      "space": "unknown_npc_1x1"
+    },
+    "Paukan_door": {
+      "en_name": "Door",
+      "fractionID": 0,
+      "npcID": 488,
+      "ru_name": "Дверь"
+    },
+    "Pavluha_Rat": {
+      "en_name": "Pavlo Rat",
+      "fractionID": 0,
+      "head_preset_name": "Pavluha_Rat",
+      "npcID": 202,
+      "prof_name": "",
+      "ru_name": "Павлуха Рэт",
+      "space": "zoo"
+    },
+    "Pechkin": {
+      "en_name": "Pechkin",
+      "fractionID": 3,
+      "head_preset_name": "Pechkin",
+      "npcID": 203,
+      "prof_name": "",
+      "ru_name": "Печкин",
+      "space": "city_lubech_2"
+    },
+    "Petr_Gid": {
+      "en_name": "Peter the Guide",
+      "fractionID": 0,
+      "head_preset_name": "Petr_Gid",
+      "npcID": 204,
+      "prof_name": "",
+      "ru_name": "Петя \"Гид\"",
+      "space": "vesuvius_2"
+    },
+    "Pilman_guard": {
+      "en_name": "Pillman's guard",
+      "npcID": 775,
+      "ru_name": "Охранник Пильмана",
+      "space": "black_forest"
+    },
+    "Plyuch": {
+      "en_name": "Ivy",
+      "fractionID": 5,
+      "head_preset_name": "Plyuch",
+      "npcID": 205,
+      "prof_name": "BARMAN",
+      "ru_name": "Плющ",
+      "space": "city_lubech_2"
+    },
+    "Podmasterie": {
+      "en_name": "Distillery Apprentice",
+      "fractionID": 0,
+      "head_preset_name": "Podmasterie",
+      "npcID": 206,
+      "prof_name": "",
+      "ru_name": "Подмастерье с ЛВЗ",
+      "space": "vesuvius_2"
+    },
+    "Porechny": {
+      "BarterListName": "Porechny_Egida",
+      "en_name": "Corporal Porechny",
+      "fractionID": 0,
+      "head_preset_name": "Porechny",
+      "npcID": 604,
+      "ru_name": "Ефрейтор Поречный",
+      "space": "vesuvius_2"
+    },
+    "Portal_Apatrments_out": {
+      "en_name": "Exit",
+      "npcID": 844,
+      "ru_name": "Выход из подъезда"
+    },
+    "Predsedatel": {
+      "en_name": "Chairperson",
+      "fractionID": 0,
+      "head_preset_name": "Predsedatel",
+      "npcID": 520,
+      "ru_name": "Председатель",
+      "space": "outlands"
+    },
+    "Priest": {
+      "BarterListName": "Veles_night",
+      "en_name": "Priest",
+      "fractionID": 3,
+      "head_preset_name": "Priest",
+      "npcID": 207,
+      "ru_name": "Поп",
+      "space": "outlands"
+    },
+    "Prisone_Trade_Food": {
+      "BarterListName": "Prisone_Trade_barter",
+      "en_name": "Senya Spaghetti",
+      "fractionID": 7,
+      "head_preset_name": "Prisone_Trade_Food",
+      "npcID": 208,
+      "prof_name": "",
+      "ru_name": "Сенька \"Спагетти\"",
+      "space": "pk_prison01"
+    },
+    "Prisoner": {
+      "en_name": "Captive",
+      "fractionID": 0,
+      "head_preset_name": "kovcheg_prisoner",
+      "npcID": 209,
+      "prof_name": "",
+      "ru_name": "Пленник",
+      "space": "vesuvius_2"
+    },
+    "Prohor_puteichik": {
+      "en_name": "Prokhor the Trackman",
+      "fractionID": 13,
+      "head_preset_name": "Prohor_puteichik",
+      "npcID": 210,
+      "prof_name": "",
+      "ru_name": "Прохор Путейщик",
+      "space": "unknown_npc_1x1"
+    },
+    "Provodnik_Aegis": {
+      "en_name": "Zolotov",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_Aegis",
+      "npcID": 709,
+      "ru_name": "Золотов",
+      "space": "vesuvius_2"
+    },
+    "Provodnik_Airport": {
+      "en_name": "Mykola Afanasyich",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_Airport",
+      "npcID": 211,
+      "prof_name": "GUIDE",
+      "ru_name": "Мыкола Афанасьич",
+      "space": "outlands_airport"
+    },
+    "Provodnik_AirportOutlNew": {
+      "en_name": "Pioneer",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_AirportOutlNew",
+      "npcID": 212,
+      "prof_name": "GUIDE",
+      "ru_name": "Пионер",
+      "space": "outlands_airport"
+    },
+    "Provodnik_Airport_Outlands": {
+      "en_name": "Gleb Kochetkov",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_Airport_Outlands",
+      "npcID": 213,
+      "prof_name": "GUIDE",
+      "ru_name": "Глеб Кочетков",
+      "space": "outlands_airport"
+    },
+    "Provodnik_Caravan_Outlands": {
+      "en_name": "Lyokha \"The Companion\"",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_Caravan_Outlands",
+      "npcID": 214,
+      "prof_name": "GUIDE",
+      "ru_name": "Леха \"Попутчик\"",
+      "space": "tunguska_caravan"
+    },
+    "Provodnik_Caravan_Outlands_Ozero": {
+      "en_name": "Leather Stocking",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_Caravan_Outlands_Ozero",
+      "npcID": 215,
+      "prof_name": "GUIDE",
+      "ru_name": "Кожаный чулок",
+      "space": "tunguska_caravan"
+    },
+    "Provodnik_NZ_Airport": {
+      "en_name": "Alexander",
+      "fractionID": 13,
+      "head_preset_name": "Provodnik_NZ_Airport",
+      "npcID": 216,
+      "prof_name": "GUIDE",
+      "ru_name": "Александр",
+      "space": "novaya_north"
+    },
+    "Provodnik_NZ_Tungus": {
+      "en_name": "Snickers",
+      "fractionID": 6,
+      "head_preset_name": "Provodnik_NZ_Tungus",
+      "npcID": 217,
+      "prof_name": "GUIDE",
+      "ru_name": "Сникерс",
+      "space": "novaya_south"
+    },
+    "Provodnik_NZ_Vesuv": {
+      "en_name": "Vostrikov",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_NZ_Vesuv",
+      "npcID": 218,
+      "prof_name": "GUIDE",
+      "ru_name": "Востриков",
+      "space": "novaya_north"
+    },
+    "Provodnik_Outlands_Airport": {
+      "en_name": "Savva Kochetkov",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_Outlands_Airport",
+      "npcID": 220,
+      "prof_name": "GUIDE",
+      "ru_name": "Савва Кочетков",
+      "space": "outlands"
+    },
+    "Provodnik_Outlands_Caravan": {
+      "en_name": "Shucher",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_Outlands_Caravan",
+      "npcID": 221,
+      "prof_name": "GUIDE",
+      "ru_name": "Шухер",
+      "space": "outlands"
+    },
+    "Provodnik_Tungus_Airport": {
+      "en_name": "Navigator Lukashin",
+      "fractionID": 9,
+      "head_preset_name": "Provodnik_Tungus_Airport",
+      "npcID": 229,
+      "prof_name": "GUIDE",
+      "ru_name": "Штурман Лукашин",
+      "space": "tunguska"
+    },
+    "Provodnik_Tungus_NZ": {
+      "en_name": "Kolya the Badger",
+      "fractionID": 11,
+      "head_preset_name": "Provodnik_Tungus_NZ",
+      "npcID": 230,
+      "prof_name": "GUIDE",
+      "ru_name": "Коля \"Барсук\"",
+      "space": "tunguska"
+    },
+    "Provodnik_Tunguska_Caravan": {
+      "en_name": "Yaeger",
+      "fractionID": 4,
+      "head_preset_name": "Provodnik_Tunguska_Caravan",
+      "npcID": 231,
+      "prof_name": "GUIDE",
+      "ru_name": "Егерь",
+      "space": "tunguska"
+    },
+    "Provodnik_Vesuv_NZ": {
+      "en_name": "Boatman",
+      "fractionID": 0,
+      "head_preset_name": "Provodnik_Vesuv_NZ",
+      "npcID": 232,
+      "prof_name": "GUIDE",
+      "ru_name": "Лодочник",
+      "space": "vesuvius"
+    },
+    "Pustota": {
+      "en_name": " ",
+      "fractionID": 0,
+      "npcID": 527,
+      "ru_name": " "
+    },
+    "Q_aero_shkaf_1": {
+      "en_name": "Iron cabinet",
+      "npcID": 713,
+      "ru_name": "Железный шкаф"
+    },
+    "Q_aero_shkaf_2": {
+      "en_name": "Iron Cabinet 2",
+      "npcID": 714,
+      "ru_name": "Железный шкаф 2"
+    },
+    "Q_aero_shkaf_3": {
+      "en_name": "Iron Cabinet 3",
+      "npcID": 715,
+      "ru_name": "Железный шкаф 3"
+    },
+    "RADIO_Omega": {
+      "en_name": "WALKIE-TALKIE [UNION frequency]",
+      "fractionID": 0,
+      "npcID": 703,
+      "ru_name": "РАЦИЯ [Частота СОЮЗа]",
+      "space": "unknown_npc_1x1"
+    },
+    "RP_Boloto_Monter": {
+      "en_name": "Fitter",
+      "fractionID": 7,
+      "head_preset_name": "Repairman",
+      "npcID": 11,
+      "prof_name": "ENGINEER",
+      "ru_name": "Монтер",
+      "space": "outlands"
+    },
+    "RP_Cave_Mihalich": {
+      "en_name": "Mikhalych Chelyabinskiy",
+      "fractionID": 7,
+      "head_preset_name": "Repair_bandit",
+      "npcID": 12,
+      "prof_name": "ENGINEER",
+      "ru_name": "Михалыч \"Челябинский\"",
+      "space": "outlands"
+    },
+    "RP_Gurman_Frol": {
+      "BarterListName": "gurman_parts_barter",
+      "en_name": "Frol",
+      "fractionID": 5,
+      "head_preset_name": "Repairman",
+      "npcID": 13,
+      "prof_name": "ENGINEER",
+      "ru_name": "Фрол",
+      "space": "outlands"
+    },
+    "RP_Petrovich": {
+      "en_name": "Petrovich",
+      "fractionID": 0,
+      "head_preset_name": "RP_Petrovich",
+      "npcID": 419,
+      "prof_name": "ENGINEER",
+      "ru_name": "Петрович",
+      "space": "novaya_north"
+    },
+    "RP_Radio_Shpilka": {
+      "BarterListName": "crossroads_ak_parts_barter",
+      "en_name": "Hairpin",
+      "fractionID": 5,
+      "head_preset_name": "Repairman",
+      "npcID": 14,
+      "prof_name": "ARMORER",
+      "ru_name": "Шпилька",
+      "space": "vesuvius_2"
+    },
+    "Rabbit": {
+      "en_name": "Hare",
+      "fractionID": 0,
+      "head_preset_name": "Rabbit",
+      "npcID": 233,
+      "prof_name": "",
+      "ru_name": "Заяц",
+      "space": "outlands"
+    },
+    "Radioman": {
+      "en_name": "Karl",
+      "fractionID": 0,
+      "head_preset_name": "Radioman",
+      "npcID": 234,
+      "prof_name": "",
+      "ru_name": "Карл",
+      "space": "outlands_airport"
+    },
+    "Radius_Guard": {
+      "en_name": "Hunter",
+      "fractionID": 11,
+      "head_preset_name": "Radius_Guard",
+      "npcID": 235,
+      "prof_name": "",
+      "ru_name": "Охотник",
+      "space": "tunguska"
+    },
+    "Rashid": {
+      "en_name": "Rashid",
+      "fractionID": 9,
+      "head_preset_name": "Rashid",
+      "npcID": 236,
+      "prof_name": "",
+      "ru_name": "Рашид",
+      "space": "city_lubech_2"
+    },
+    "Rashid_New": {
+      "en_name": "Alex",
+      "fractionID": 0,
+      "npcID": 237,
+      "prof_name": "",
+      "ru_name": "Алекс",
+      "space": "city_lubech_2"
+    },
+    "Reinforced_Aero_Krasnoe": {
+      "en_name": "Fortified area manager",
+      "npcID": 433,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "outlands_airport"
+    },
+    "Reinforced_BF_BP_Krasnoe": {
+      "en_name": "Fortified area manager",
+      "npcID": 698,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "black_forest"
+    },
+    "Reinforced_BF_Dacha": {
+      "en_name": "Fortified area manager",
+      "npcID": 701,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "black_forest"
+    },
+    "Reinforced_BF_Fishing": {
+      "en_name": "Fortified area manager",
+      "npcID": 699,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "black_forest"
+    },
+    "Reinforced_BF_Hunting": {
+      "en_name": "Fortified area manager",
+      "npcID": 702,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "black_forest"
+    },
+    "Reinforced_BF_Okr_Krasnoe": {
+      "en_name": "Fortified area manager",
+      "npcID": 700,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "black_forest"
+    },
+    "Reinforced_NZ_East": {
+      "en_name": "Fortified area manager",
+      "npcID": 687,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "novaya_south"
+    },
+    "Reinforced_NZ_South": {
+      "en_name": "Fortified area manager",
+      "npcID": 688,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "novaya_south"
+    },
+    "Reinforced_NZ_Station": {
+      "en_name": "Fortified area manager",
+      "npcID": 686,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "novaya_south"
+    },
+    "Reinforced_NZ_West": {
+      "en_name": "Fortified area manager",
+      "npcID": 689,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "novaya_south"
+    },
+    "Reinforced_Out_Abandon_Radio": {
+      "en_name": "Fortified area manager",
+      "npcID": 685,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "outlands"
+    },
+    "Reinforced_Out_Autostop": {
+      "en_name": "Fortified area manager",
+      "npcID": 680,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "outlands"
+    },
+    "Reinforced_Out_Crossroads": {
+      "en_name": "Fortified area manager",
+      "npcID": 682,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "outlands"
+    },
+    "Reinforced_Out_Lodka": {
+      "en_name": "Fortified area manager",
+      "npcID": 679,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "outlands"
+    },
+    "Reinforced_Out_Refinery": {
+      "en_name": "Fortified area manager",
+      "npcID": 681,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "outlands"
+    },
+    "Reinforced_Out_Road_Viselki": {
+      "en_name": "Fortified area manager",
+      "npcID": 683,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "outlands"
+    },
+    "Reinforced_Out_Sawmill": {
+      "en_name": "Fortified area manager",
+      "npcID": 684,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "outlands"
+    },
+    "Reinforced_VES_bunker": {
+      "en_name": "Fortified area manager",
+      "npcID": 723,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius_2"
+    },
+    "Reinforced_VES_railway_station": {
+      "en_name": "Fortified area manager",
+      "npcID": 721,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius_2"
+    },
+    "Reinforced_VES_rest_base": {
+      "en_name": "Fortified area manager",
+      "npcID": 722,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius_2"
+    },
+    "Reinforced_VES_snt": {
+      "en_name": "Fortified area manager",
+      "npcID": 724,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius_2"
+    },
+    "Reinforced_VES_traffic_police_post": {
+      "en_name": "Fortified area manager",
+      "npcID": 720,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius_2"
+    },
+    "Reinforced_VEZ_anomaly_way": {
+      "en_name": "Fortified area manager",
+      "npcID": 735,
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius_2"
+    },
+    "Reinforced_Vez_GOKwest": {
+      "en_name": "Fortified area manager",
+      "npcID": 491,
+      "prof_name": "Vez_GOKwest",
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius"
+    },
+    "Reinforced_Vez_Hvorostovka": {
+      "en_name": "Fortified area manager",
+      "npcID": 493,
+      "prof_name": "Vez_Hvorostovka",
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius"
+    },
+    "Reinforced_Vez_Novikovo": {
+      "en_name": "Fortified area manager",
+      "npcID": 492,
+      "prof_name": "Vez_Novikovo",
+      "ru_name": "Управляющий Укрепрайона",
+      "space": "vesuvius"
+    },
+    "Repair_bandit": {
+      "en_name": "Bandits Technician",
+      "npcID": 238,
+      "ru_name": "Техник братков"
+    },
+    "Repairman": {
+      "en_name": "Petrovich",
+      "fractionID": 0,
+      "head_preset_name": "Repairman",
+      "npcID": 239,
+      "prof_name": "",
+      "ru_name": "Петрович",
+      "space": "zoo"
+    },
+    "Ryzhij": {
+      "BarterListName": "Item_Converter_small_things_barter",
+      "en_name": "Reddy",
+      "fractionID": 6,
+      "head_preset_name": "Ryzhij",
+      "npcID": 241,
+      "prof_name": "",
+      "ru_name": "Рыжий",
+      "space": "outlands_airport"
+    },
+    "Salnikov": {
+      "BarterListName": "Salnikov_electro_tool",
+      "en_name": "Fedor Salnikov",
+      "fractionID": 0,
+      "head_preset_name": "Salnikov",
+      "npcID": 243,
+      "ru_name": "Фёдор Сальников",
+      "space": "outlands_airport"
+    },
+    "Sanek_Bivaliy": {
+      "en_name": "Sanek the Old Coon",
+      "fractionID": 0,
+      "head_preset_name": "Sanek_Bivaliy",
+      "npcID": 244,
+      "prof_name": "",
+      "ru_name": "Санек \"Бывалый\"",
+      "space": "city_lubech_2"
+    },
+    "Sapelnikov_Volt_Gregory": {
+      "en_name": "Sapelnikov \"Volt\" Gregory",
+      "head_preset_name": "defaultPreset",
+      "npcID": 446,
+      "ru_name": "Сапельников \"Вольт\" Григорий",
+      "space": "black_forest"
+    },
+    "Savva_Garaze": {
+      "en_name": "Savva Garaze",
+      "head_preset_name": "defaultPreset",
+      "npcID": 461,
+      "ru_name": "Савва Гарадзэ",
+      "space": "black_forest"
+    },
+    "Scar": {
+      "en_name": "Scar",
+      "fractionID": 0,
+      "npcID": 601,
+      "ru_name": "Шрам",
+      "space": "unknown_npc_1x1"
+    },
+    "Science_trader": {
+      "en_name": "Vasiliy Pilnov",
+      "fractionID": 12,
+      "head_preset_name": "Science_trader",
+      "npcID": 245,
+      "prof_name": "LABORANT",
+      "ru_name": "Василий Пыльнов",
+      "space": "outlands"
+    },
+    "Science_trader_vez": {
+      "BarterListName": "vez_laborant_barter",
+      "en_name": "Stepanenko",
+      "fractionID": 5,
+      "head_preset_name": "Science_trader_vez",
+      "npcID": 246,
+      "prof_name": "LABORANT",
+      "ru_name": "Степаненко",
+      "space": "vesuvius_2"
+    },
+    "Selectevich": {
+      "en_name": "Litan Selektevich",
+      "fractionID": 12,
+      "head_preset_name": "Selectevich",
+      "npcID": 247,
+      "prof_name": "",
+      "ru_name": "Литан Селектевич",
+      "space": "novaya_north"
+    },
+    "Semashko": {
+      "en_name": "Private Semashko",
+      "fractionID": 0,
+      "head_preset_name": "Semashko",
+      "npcID": 607,
+      "ru_name": "Рядовой Семашко",
+      "space": "outlands_airport"
+    },
+    "Senya_Sapozhnikov": {
+      "en_name": "Senya Sapozhnikov",
+      "fractionID": 12,
+      "head_preset_name": "Senya_Sapozhnikov",
+      "npcID": 248,
+      "prof_name": "",
+      "ru_name": "Сеня Сапожников",
+      "space": "tunguska"
+    },
+    "Seryi": {
+      "en_name": "Seriy",
+      "fractionID": 0,
+      "npcID": 251,
+      "prof_name": "",
+      "ru_name": "Серый",
+      "space": "inst_solo_origins"
+    },
+    "Shepelev": {
+      "en_name": "Shepelev",
+      "fractionID": 3,
+      "head_preset_name": "Shepelev",
+      "npcID": 252,
+      "prof_name": "",
+      "ru_name": "Шепелев",
+      "space": "outlands_airport"
+    },
+    "Shepeleva": {
+      "en_name": "Dispatcher",
+      "fractionID": 3,
+      "head_preset_name": "Shepeleva",
+      "npcID": 253,
+      "prof_name": "",
+      "ru_name": "Диспетчерша",
+      "space": "novaya_north"
+    },
+    "Sherstnov": {
+      "en_name": "Dmitriy Sherstnov",
+      "fractionID": 12,
+      "head_preset_name": "Sherstnov",
+      "npcID": 254,
+      "prof_name": "",
+      "ru_name": "Дмитрий Шерстнов",
+      "space": "novaya_north"
+    },
+    "Shperling": {
+      "en_name": "Captain Shperling",
+      "fractionID": 9,
+      "head_preset_name": "Shperling",
+      "npcID": 255,
+      "prof_name": "",
+      "ru_name": "Капитан Шперлинг",
+      "space": "outlands"
+    },
+    "Shtaket": {
+      "BarterListName": "Shtaket_Barter",
+      "en_name": "Shtaket",
+      "fractionID": 7,
+      "head_preset_name": "Shtaket",
+      "npcID": 256,
+      "prof_name": "",
+      "ru_name": "Штакет",
+      "space": "city_lubech_2"
+    },
+    "Sibiryak": {
+      "BarterListName": "Vegetables_barter",
+      "en_name": "Roma Siberian",
+      "fractionID": 5,
+      "head_preset_name": "Sibiryak",
+      "npcID": 257,
+      "prof_name": "",
+      "ru_name": "Рома \"Сибиряк\"",
+      "space": "outlands_airport"
+    },
+    "Sizif": {
+      "en_name": "Sisyphus",
+      "fractionID": 6,
+      "head_preset_name": "Sizif",
+      "npcID": 258,
+      "prof_name": "",
+      "ru_name": "Сизиф",
+      "space": "outlands"
+    },
+    "Snake": {
+      "en_name": "Snake",
+      "fractionID": 0,
+      "head_preset_name": "Snake",
+      "npcID": 732,
+      "ru_name": "Снэйк",
+      "space": "vesuvius_2"
+    },
+    "Solo_lib_phone": {
+      "en_name": "Old phone",
+      "npcID": 776,
+      "ru_name": "Старый телефон"
+    },
+    "Somnov_Radik": {
+      "en_name": "Somnov Radik",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 444,
+      "prof_name": "SKLAD_KRASNOE",
+      "ru_name": "Сомнов Радик",
+      "space": "black_forest"
+    },
+    "Souteneur": {
+      "en_name": "Radik",
+      "fractionID": 7,
+      "head_preset_name": "Souteneur",
+      "npcID": 259,
+      "prof_name": "",
+      "ru_name": "Радик",
+      "space": "vesuvius_2"
+    },
+    "Special_trader": {
+      "en_name": "Special Goods",
+      "fractionID": 0,
+      "head_preset_name": "Special_trader",
+      "npcID": 260,
+      "prof_name": "",
+      "ru_name": "Торговец особыми товарами",
+      "space": "zoo"
+    },
+    "Spirit_Apocalypse": {
+      "en_name": "Spirit of Apocalypse",
+      "npcID": 428,
+      "ru_name": "Дух Апокалипсиса"
+    },
+    "Spirit_Christmas": {
+      "en_name": "Christmas Spirit",
+      "npcID": 425,
+      "ru_name": "Дух Рождества"
+    },
+    "Spirit_Russia": {
+      "en_name": "Russian Spirit",
+      "npcID": 427,
+      "ru_name": "Русский Дух"
+    },
+    "Spirit_Soviet": {
+      "en_name": "Soviet Spirit",
+      "npcID": 426,
+      "ru_name": "Дух Советской эпохи"
+    },
+    "Spirit_eSports": {
+      "en_name": "eSports Spirit",
+      "npcID": 429,
+      "ru_name": "Дух Киберспорта"
+    },
+    "SpringExitOut": {
+      "en_name": "Exit",
+      "npcID": 845,
+      "ru_name": "Выход"
+    },
+    "Spring_102": {
+      "en_name": "Hundred-Second",
+      "fractionID": 0,
+      "head_preset_name": "Spring_102",
+      "npcID": 839,
+      "ru_name": "Сто-второй",
+      "space": "anomaly_event_shop"
+    },
+    "Spring_Agent": {
+      "BarterListName": "Spring_Event",
+      "en_name": "Organization agent",
+      "npcID": 841,
+      "ru_name": "Агент организации",
+      "space": "vesuvius_2"
+    },
+    "Spring_Doc": {
+      "BarterListName": "Spring_Event_Sputnik",
+      "en_name": "Kolesnikov",
+      "head_preset_name": "Spring_Doc",
+      "npcID": 837,
+      "ru_name": "Колесников",
+      "space": "anomaly_event_shop"
+    },
+    "Spring_Door_to": {
+      "en_name": "Mistic anomaly",
+      "npcID": 843,
+      "ru_name": "Загадочная аномалия"
+    },
+    "Spring_Photoman": {
+      "en_name": "Photographer",
+      "head_preset_name": "Spring_Photoman",
+      "npcID": 840,
+      "ru_name": "Фотограф"
+    },
+    "Spring_Six": {
+      "en_name": "Sixth",
+      "head_preset_name": "Spring_6",
+      "npcID": 838,
+      "ru_name": "Шестой",
+      "space": "anomaly_event_shop"
+    },
+    "Stalker_Bomzh": {
+      "en_name": "Gaidar",
+      "fractionID": 3,
+      "head_preset_name": "Stalker_Bomzh",
+      "npcID": 263,
+      "prof_name": "",
+      "ru_name": "Гайдар",
+      "space": "unknown_npc_1x1"
+    },
+    "Stalker_Bomzh_2": {
+      "en_name": "Seriy",
+      "fractionID": 3,
+      "head_preset_name": "Stalker_Bomzh_2",
+      "npcID": 264,
+      "prof_name": "",
+      "ru_name": "Серый",
+      "space": "outlands"
+    },
+    "Stalker_Bomzh_3": {
+      "en_name": "Local man",
+      "fractionID": 3,
+      "npcID": 265,
+      "prof_name": "",
+      "ru_name": "Местный",
+      "space": "city_lubech_2"
+    },
+    "Stalker_Bomzh_4": {
+      "en_name": "Belyash",
+      "fractionID": 6,
+      "head_preset_name": "Stalker_Bomzh_4",
+      "npcID": 266,
+      "prof_name": "",
+      "ru_name": "Беляш",
+      "space": "city_lubech_2"
+    },
+    "Stalker_Bomzh_5": {
+      "BarterListName": "Stalker_Bomzh_5_Moonshine",
+      "en_name": "Gaffer",
+      "fractionID": 3,
+      "head_preset_name": "Stalker_Bomzh_5",
+      "npcID": 267,
+      "prof_name": "",
+      "ru_name": "Дед",
+      "space": "outlands_airport"
+    },
+    "Stalker_Bomzh_Domovoi": {
+      "en_name": "Sergunya",
+      "fractionID": 3,
+      "head_preset_name": "Stalker_Bomzh_Domovoi",
+      "npcID": 268,
+      "prof_name": "",
+      "ru_name": "Сергуня",
+      "space": "unknown_npc_1x1"
+    },
+    "Stalker_Reveler": {
+      "en_name": "Stalker reveler",
+      "npcID": 818,
+      "ru_name": "Сталкер-гуляка",
+      "space": "event_new_year_main_2024"
+    },
+    "Stalker_novice": {
+      "en_name": "Stalker-novice",
+      "fractionID": 0,
+      "npcID": 763,
+      "ru_name": "Сталкер-новичок",
+      "space": "start_station_lesnaya"
+    },
+    "Stalker_veteran": {
+      "en_name": "Stalker-veteran",
+      "npcID": 764,
+      "ru_name": "Сталкер-ветеран",
+      "space": "start_station_lesnaya"
+    },
+    "Starodubov": {
+      "en_name": "Starodubov",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 439,
+      "ru_name": "Стародубов",
+      "space": "black_forest"
+    },
+    "Staryi_stalker": {
+      "en_name": "Old Turygin",
+      "fractionID": 13,
+      "head_preset_name": "Staryi_stalker",
+      "npcID": 269,
+      "prof_name": "",
+      "ru_name": "Дед Турыгин",
+      "space": "city_lubech_2"
+    },
+    "Stas_Kachinskiy": {
+      "en_name": "Stas Kachinskiy",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 468,
+      "ru_name": "Стас Качинский",
+      "space": "black_forest"
+    },
+    "StationBossBot": {
+      "en_name": "Marauder's leader",
+      "npcID": 749,
+      "ru_name": "Предводитель мародеров",
+      "space": "inst_solo_origins"
+    },
+    "Statist": {
+      "en_name": "Stalker",
+      "fractionID": 0,
+      "head_preset_name": "Statist",
+      "npcID": 270,
+      "prof_name": "",
+      "ru_name": "Сталкер",
+      "space": "vesuvius_2"
+    },
+    "Stepan_Brodyaga": {
+      "en_name": "Stepan the Tramp",
+      "fractionID": 0,
+      "head_preset_name": "Stepan_Brodyaga",
+      "npcID": 271,
+      "prof_name": "",
+      "ru_name": "Степан \"Бродяга\"",
+      "space": "city_lubech_2"
+    },
+    "Stepan_Dedko": {
+      "en_name": "Stepan Dedko",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 470,
+      "prof_name": "SKLAD_USOV",
+      "ru_name": "Степан Дедько",
+      "space": "black_forest"
+    },
+    "Stepan_Phase_Gromyko": {
+      "en_name": "Stepan \"Phase\" Gromyko",
+      "head_preset_name": "defaultPreset",
+      "npcID": 462,
+      "ru_name": "Степан \"Фаза\" Громыко",
+      "space": "black_forest"
+    },
+    "Stuff_Sanitar_Gur": {
+      "en_name": "Corpsman",
+      "fractionID": 12,
+      "head_preset_name": "Hood",
+      "npcID": 272,
+      "prof_name": "",
+      "ru_name": "Санитар",
+      "space": "outlands"
+    },
+    "Styg": {
+      "en_name": "Stygian",
+      "fractionID": 0,
+      "head_preset_name": "Styg",
+      "npcID": 602,
+      "ru_name": "Стигиец",
+      "space": "vesuvius_2"
+    },
+    "Suhar": {
+      "en_name": "Rusk",
+      "fractionID": 7,
+      "head_preset_name": "Suhar",
+      "npcID": 273,
+      "prof_name": "",
+      "ru_name": "Сухарь",
+      "space": "pk_prison01"
+    },
+    "Sumkin_Tatter_Dmitriy": {
+      "en_name": "Sumkin \"Tatter\" Dmitriy",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 448,
+      "ru_name": "Сумкин \"Учет\" Дмитрий",
+      "space": "black_forest"
+    },
+    "Sun_Sun": {
+      "en_name": "San Sanych",
+      "head_preset_name": "Sun_Sun",
+      "npcID": 403,
+      "ru_name": "Сан Саныч",
+      "space": "start_station"
+    },
+    "Sunset": {
+      "en_name": "Sunset",
+      "head_preset_name": "defaultPreset",
+      "npcID": 459,
+      "ru_name": "Закат",
+      "space": "black_forest"
+    },
+    "Susl": {
+      "en_name": "Susl",
+      "head_preset_name": "Susl",
+      "npcID": 538,
+      "prof_name": "SKLAD",
+      "ru_name": "Сусл",
+      "space": "black_forest"
+    },
+    "Suspicious_man": {
+      "en_name": "Suspicious man",
+      "fractionID": 0,
+      "npcID": 766,
+      "ru_name": "Подозрительный тип",
+      "space": "start_station_lesnaya"
+    },
+    "Svetlii_Nastavnik_Mihail": {
+      "en_name": "Light Mentor Mikhail",
+      "fractionID": 14,
+      "head_preset_name": "Svetlii_Nastavnik_Mihail",
+      "npcID": 275,
+      "prof_name": "",
+      "ru_name": "Светлый Наставник Михаил",
+      "space": "outlands"
+    },
+    "Swamp_Trader": {
+      "BarterListName": "Swamp_Shkurnik_barter",
+      "en_name": "Skinner",
+      "fractionID": 11,
+      "head_preset_name": "Swamp_Trader",
+      "npcID": 276,
+      "prof_name": "",
+      "ru_name": "Шкурник",
+      "space": "outlands"
+    },
+    "TR_Gurman_Arsen": {
+      "BarterListName": "Arsen_TOZ_6B2",
+      "en_name": "Arsen",
+      "fractionID": 6,
+      "head_preset_name": "Trader",
+      "npcID": 15,
+      "prof_name": "TRADER",
+      "ru_name": "Арсэн",
+      "space": "outlands"
+    },
+    "TR_Ment_Polishuk": {
+      "BarterListName": "TR_Ment_Polishuk",
+      "en_name": "Supply manager Polishchuk",
+      "fractionID": 8,
+      "head_preset_name": "Trader",
+      "npcID": 16,
+      "prof_name": "TRADER",
+      "ru_name": "Завхоз Полищук",
+      "space": "city_lubech_2"
+    },
+    "TR_Radio_Yakov": {
+      "en_name": "Yakov Samuilovich",
+      "fractionID": 6,
+      "head_preset_name": "Vesuvius_Trader",
+      "npcID": 17,
+      "prof_name": "TRADER",
+      "ru_name": "Яков Самуилович",
+      "space": "vesuvius_2"
+    },
+    "TR_Radius_Prapor": {
+      "en_name": "Ensign",
+      "fractionID": 6,
+      "head_preset_name": "Trader",
+      "npcID": 18,
+      "prof_name": "TRADER",
+      "ru_name": "Прапор",
+      "space": "tunguska"
+    },
+    "Tagir": {
+      "en_name": "Tagir \"Sherkhan\"",
+      "fractionID": 0,
+      "head_preset_name": "Tagir",
+      "npcID": 521,
+      "ru_name": "Тагир \"Шерхан\"",
+      "space": "outlands_cave"
+    },
+    "Tailor": {
+      "BarterListName": "Tailor_Barter",
+      "en_name": "Sanya the Tailor",
+      "fractionID": 0,
+      "head_preset_name": "Tailor",
+      "npcID": 277,
+      "ru_name": "Саня Портной",
+      "space": "outlands_airport"
+    },
+    "Tatarin": {
+      "en_name": "Tatar",
+      "fractionID": 7,
+      "head_preset_name": "Tatarin",
+      "npcID": 278,
+      "prof_name": "",
+      "ru_name": "Татарин",
+      "space": "outlands"
+    },
+    "Tavr": {
+      "en_name": "Tavr",
+      "fractionID": 11,
+      "head_preset_name": "Tavr",
+      "npcID": 279,
+      "prof_name": "",
+      "ru_name": "Тавр",
+      "space": "tunguska_caravan"
+    },
+    "Teklberry": {
+      "en_name": "Tackleberry",
+      "fractionID": 9,
+      "head_preset_name": "Teklberry",
+      "npcID": 281,
+      "prof_name": "",
+      "ru_name": "Тэклберри",
+      "space": "outlands"
+    },
+    "Temych": {
+      "en_name": "Tyomich the Stalker",
+      "fractionID": 13,
+      "head_preset_name": "Temych",
+      "npcID": 282,
+      "prof_name": "",
+      "ru_name": "Темыч \"Сталкер\"",
+      "space": "city_lubech_2"
+    },
+    "TestUdoZooNPC": {
+      "en_name": "Todd",
+      "fractionID": 0,
+      "head_preset_name": "TestUdoZooNPC",
+      "npcID": 283,
+      "prof_name": "",
+      "ru_name": "Тодд",
+      "space": "zoo"
+    },
+    "Test_Boatman": {
+      "en_name": "Boatman",
+      "npcID": 401,
+      "ru_name": "Лодочник",
+      "space": "testers"
+    },
+    "Test_Grade": {
+      "en_name": "Grade NPC",
+      "npcID": 542,
+      "ru_name": "Грейд НПЦ",
+      "space": "testers"
+    },
+    "Test_Grisha": {
+      "en_name": "Grisha",
+      "npcID": 779,
+      "ru_name": "Гриша",
+      "space": "testers"
+    },
+    "Test_King_The_Fisher": {
+      "en_name": "Test Fisher King",
+      "npcID": 509,
+      "ru_name": "Тест Король-рыбак",
+      "space": "testers"
+    },
+    "Thug": {
+      "en_name": "Thug",
+      "fractionID": 0,
+      "npcID": 541,
+      "ru_name": "Бандит"
+    },
+    "Timka": {
+      "en_name": "Timka",
+      "fractionID": 14,
+      "head_preset_name": "Timka",
+      "npcID": 284,
+      "prof_name": "",
+      "ru_name": "Тимка",
+      "space": "outlands"
+    },
+    "Toad": {
+      "en_name": "Vova the Toad",
+      "fractionID": 0,
+      "head_preset_name": "Toad",
+      "npcID": 285,
+      "prof_name": "",
+      "ru_name": "Вова \"Жаба\"",
+      "space": "vesuvius_2"
+    },
+    "Toha_izvozchik": {
+      "en_name": "Toha Cabby",
+      "head_preset_name": "Toha_izvozchik",
+      "npcID": 550,
+      "prof_name": "GUIDE",
+      "ru_name": "Тоха Извозчик",
+      "space": "vesuvius_2"
+    },
+    "Trader": {
+      "en_name": "Loot Buyer",
+      "npcID": 286,
+      "ru_name": "Скупщик хабара",
+      "space": "test_main"
+    },
+    "Trader_All_01": {
+      "en_name": "Grisha Farmer",
+      "fractionID": 6,
+      "head_preset_name": "Trader_All_01",
+      "npcID": 287,
+      "prof_name": "",
+      "ru_name": "Гриша \"Сельпо\"",
+      "space": "outlands"
+    },
+    "Traktorist": {
+      "en_name": "Driver Pasha",
+      "fractionID": 0,
+      "npcID": 536,
+      "ru_name": "Тракторист Паша",
+      "space": "usov_topi"
+    },
+    "Tree_Backpack": {
+      "en_name": "Backpack on the tree",
+      "npcID": 793,
+      "ru_name": "Рюкзак на дереве"
+    },
+    "Trup_3213": {
+      "en_name": "Corpse",
+      "fractionID": 0,
+      "head_preset_name": "Trup_3213",
+      "npcID": 289,
+      "prof_name": "",
+      "ru_name": "Труп",
+      "space": "unknown_npc_1x1"
+    },
+    "Tunnel_provodnik_NZ2": {
+      "en_name": "Johan \"The Mole\"",
+      "fractionID": 7,
+      "head_preset_name": "Tunnel_provodnik_NZ2",
+      "npcID": 292,
+      "prof_name": "",
+      "ru_name": "Йохан \"Крот\"",
+      "space": "outlands"
+    },
+    "Tut_Armorer": {
+      "en_name": "Schweik",
+      "fractionID": 0,
+      "head_preset_name": "Tut_Armorer",
+      "npcID": 755,
+      "ru_name": "Швейк",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Bariga": {
+      "BarterListName": "Tut_Bariga",
+      "en_name": "Ostap",
+      "fractionID": 6,
+      "head_preset_name": "Tut_Bariga_Ostap",
+      "npcID": 406,
+      "ru_name": "Остап",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Barn_Keeper": {
+      "en_name": "Barn keeper",
+      "fractionID": 0,
+      "npcID": 803,
+      "ru_name": "Смотритель амбара"
+    },
+    "Tut_Bidon": {
+      "en_name": "Watering can",
+      "fractionID": 0,
+      "npcID": 414,
+      "ru_name": "Бидон"
+    },
+    "Tut_Cap_Stalker": {
+      "en_name": "Captured stalker",
+      "npcID": 806,
+      "ru_name": "Пленный сталкер"
+    },
+    "Tut_Doc": {
+      "en_name": "Felix Yasenetsky",
+      "fractionID": 0,
+      "head_preset_name": "Tut_Doc",
+      "npcID": 753,
+      "ru_name": "Феликс Ясенецкий",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Engeneer": {
+      "BarterListName": "Tut_Engeneer",
+      "en_name": "Smolin",
+      "head_preset_name": "Tut_Engeneer",
+      "npcID": 762,
+      "ru_name": "Смолин",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Guard_1": {
+      "en_name": "Spectrum",
+      "head_preset_name": "Tut_Guard_1",
+      "npcID": 758,
+      "ru_name": "Спектр",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Guard_2": {
+      "en_name": "Behemoth",
+      "head_preset_name": "Tut_Guard_2",
+      "npcID": 759,
+      "ru_name": "Бегемот",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Guard_3": {
+      "en_name": "Chester",
+      "fractionID": 0,
+      "head_preset_name": "Tut_Guard_3",
+      "npcID": 760,
+      "ru_name": "Честер",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Guard_Boss": {
+      "en_name": "Klensky",
+      "fractionID": 0,
+      "head_preset_name": "Tut_Guard_Boss",
+      "npcID": 754,
+      "ru_name": "Клёнский",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Help": {
+      "en_name": "Lesnaya station",
+      "npcID": 408,
+      "ru_name": "Станция \"Лесная\"",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Kochegar": {
+      "en_name": "Misha Kochegarov",
+      "fractionID": 0,
+      "head_preset_name": "Tut_Kochegar",
+      "npcID": 407,
+      "ru_name": "Миша Кочегаров",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Marked": {
+      "en_name": "Wounded guard",
+      "head_preset_name": "Tut_Guard_3",
+      "npcID": 770,
+      "ru_name": "Раненный охранник",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Station_Watchman": {
+      "en_name": "Watchman",
+      "fractionID": 0,
+      "head_preset_name": "Tut_Station_Watchman",
+      "npcID": 405,
+      "ru_name": "Сторож",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Travel_Trader": {
+      "en_name": "Local trader",
+      "fractionID": 0,
+      "npcID": 757,
+      "ru_name": "Местный торговец",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Village_guard": {
+      "en_name": "Village guard",
+      "npcID": 769,
+      "ru_name": "Охранник деревни",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Vlad_Lenin": {
+      "BarterListName": "Station_Lenin_Barter",
+      "en_name": "Vladimir Ilyich",
+      "fractionID": 3,
+      "head_preset_name": "Tut_Vlad_Lenin",
+      "npcID": 404,
+      "ru_name": "Владимир Ильич",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_Weaponer": {
+      "en_name": "Luger",
+      "fractionID": 0,
+      "head_preset_name": "Tut_Weaponer",
+      "npcID": 756,
+      "ru_name": "Люгер",
+      "space": "start_station_lesnaya"
+    },
+    "Tut_kamen": {
+      "en_name": "Stone",
+      "fractionID": 0,
+      "npcID": 417,
+      "ru_name": "Камень"
+    },
+    "Tut_stalker": {
+      "en_name": "Stalker",
+      "fractionID": 13,
+      "head_preset_name": "Tut_stalker",
+      "npcID": 409,
+      "ru_name": "Сталкер",
+      "space": "start_station"
+    },
+    "TutorTest": {
+      "en_name": "Tutor",
+      "fractionID": 0,
+      "npcID": 434,
+      "prof_name": "",
+      "ru_name": "Обучальщик",
+      "space": "test_start_loc"
+    },
+    "Tyjidaev_Barsul": {
+      "en_name": "Tyjidaev Barsul",
+      "head_preset_name": "defaultPreset",
+      "npcID": 455,
+      "ru_name": "Тыджидаев Барсул",
+      "space": "black_forest"
+    },
+    "UNION_Tech": {
+      "en_name": "UNION`s technician",
+      "npcID": 813,
+      "ru_name": "Техник СОЮЗа"
+    },
+    "Uncle_Tolya": {
+      "en_name": "Uncle Tolya",
+      "head_preset_name": "defaultPreset",
+      "npcID": 450,
+      "ru_name": "Дядя Толя",
+      "space": "black_forest"
+    },
+    "Usov_resist": {
+      "en_name": "Usov resistance",
+      "npcID": 537,
+      "ru_name": "Сопротивление Усова",
+      "space": "black_forest"
+    },
+    "Utes_guardian": {
+      "en_name": "PSC \"Utes\"",
+      "head_preset_name": "defaultPreset",
+      "npcID": 463,
+      "ru_name": "ЧОП \"Утёс\"",
+      "space": "black_forest"
+    },
+    "Vahter": {
+      "en_name": "Vaxter_test",
+      "npcID": 528,
+      "ru_name": "Вахтер",
+      "space": "black_forest"
+    },
+    "Valday": {
+      "BarterListName": "hunter_black_forest",
+      "en_name": "Valday",
+      "fractionID": 0,
+      "head_preset_name": "Valday",
+      "npcID": 513,
+      "ru_name": "Валдай",
+      "space": "black_forest"
+    },
+    "Valentin": {
+      "en_name": "Valentin",
+      "fractionID": 9,
+      "head_preset_name": "Valentin",
+      "npcID": 293,
+      "prof_name": "",
+      "ru_name": "Валентин",
+      "space": "city_lubech_2"
+    },
+    "Valera": {
+      "BarterListName": "Vokzal_repairman_Barter",
+      "en_name": "Valera",
+      "fractionID": 3,
+      "head_preset_name": "Valera",
+      "npcID": 294,
+      "prof_name": "ENGINEER",
+      "ru_name": "Валера",
+      "space": "city_lubech_2"
+    },
+    "Vasiatka": {
+      "en_name": "Vasyatka",
+      "fractionID": 4,
+      "head_preset_name": "Vasiatka",
+      "npcID": 295,
+      "prof_name": "",
+      "ru_name": "Васятка",
+      "space": "outlands"
+    },
+    "Vatman": {
+      "en_name": "Whatman",
+      "fractionID": 12,
+      "head_preset_name": "Vatman",
+      "npcID": 296,
+      "prof_name": "",
+      "ru_name": "Ватман",
+      "space": "vesuvius_2"
+    },
+    "Vault_Storozh": {
+      "en_name": "Vault watchman",
+      "fractionID": 0,
+      "head_preset_name": "Vault_Storozh",
+      "npcID": 728,
+      "ru_name": "Сторож убежища",
+      "space": "vesuvius_2"
+    },
+    "Vesuvius": {
+      "en_name": "Vesuvius",
+      "npcID": 704,
+      "ru_name": "Везувий",
+      "space": "unknown_npc_1x1"
+    },
+    "Veterinar": {
+      "BarterListName": "Veterinar_barter",
+      "en_name": "Veterinarian",
+      "fractionID": 14,
+      "head_preset_name": "Veterinar",
+      "npcID": 297,
+      "prof_name": "",
+      "ru_name": "Ветеринар",
+      "space": "outlands"
+    },
+    "Vetrichenko": {
+      "en_name": "Vetrichenko",
+      "fractionID": 12,
+      "head_preset_name": "Vetrichenko",
+      "npcID": 298,
+      "prof_name": "",
+      "ru_name": "Ветриченко",
+      "space": "outlands_airport"
+    },
+    "Voice_bahind_door": {
+      "en_name": "Voice behind the door",
+      "npcID": 826,
+      "ru_name": "Голос из-за двери"
+    },
+    "Voronin": {
+      "en_name": "Voronin",
+      "fractionID": 0,
+      "head_preset_name": "Voronin",
+      "npcID": 299,
+      "prof_name": "",
+      "ru_name": "Воронин",
+      "space": "outlands"
+    },
+    "Vroom_Vroom": {
+      "en_name": "Vroom-Vroom",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 447,
+      "ru_name": "Рум-Рум",
+      "space": "black_forest"
+    },
+    "WINTER_Arthur": {
+      "en_name": "Arthur",
+      "fractionID": 13,
+      "head_preset_name": "Arthur",
+      "npcID": 300,
+      "prof_name": "",
+      "ru_name": "Артур",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Basmach": {
+      "en_name": "Madjahead",
+      "fractionID": 0,
+      "head_preset_name": "Basmach",
+      "npcID": 301,
+      "prof_name": "",
+      "ru_name": "Маджахед",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Bear_White": {
+      "en_name": "Bear The White",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Bear_White",
+      "npcID": 302,
+      "prof_name": "",
+      "ru_name": "Белый Медвед",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Cheburashka": {
+      "en_name": "Cheburashka",
+      "head_preset_name": "WINTER_Cheburashka",
+      "npcID": 825,
+      "ru_name": "Чебурашка",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Crocodile": {
+      "en_name": "Crocodile",
+      "head_preset_name": "WINTER_Gena",
+      "npcID": 824,
+      "ru_name": "Крокодил",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_DedMorozExit": {
+      "en_name": "Father Frost",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_DedMorozExit",
+      "npcID": 303,
+      "prof_name": "",
+      "ru_name": "Дед Мороз",
+      "space": "testers"
+    },
+    "WINTER_Delivery_guard": {
+      "en_name": "Gate Guard",
+      "npcID": 831,
+      "ru_name": "Охранник КПП",
+      "space": "event_new_year_delivery"
+    },
+    "WINTER_Dima_golova": {
+      "en_name": "Dima Brain",
+      "fractionID": 6,
+      "head_preset_name": "WINTER_Dima_golova",
+      "npcID": 304,
+      "prof_name": "",
+      "ru_name": "Дима Пятка",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Dog_hunter": {
+      "en_name": "Kapustin",
+      "fractionID": 8,
+      "head_preset_name": "WINTER_Dog_hunter",
+      "npcID": 305,
+      "prof_name": "",
+      "ru_name": "Свекольный",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Efreitor_Druz": {
+      "en_name": "Potashev",
+      "fractionID": 8,
+      "head_preset_name": "Efreitor_Druz",
+      "npcID": 306,
+      "prof_name": "",
+      "ru_name": "Поташев",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Efreitor_Kazakov": {
+      "en_name": "Razboinikov",
+      "fractionID": 8,
+      "head_preset_name": "Efreitor_Kazakov",
+      "npcID": 307,
+      "prof_name": "",
+      "ru_name": "Разбойников",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Efreitor_Kvashnia": {
+      "en_name": "Kvashina",
+      "fractionID": 8,
+      "head_preset_name": "WINTER_Efreitor_Kvashnia",
+      "npcID": 308,
+      "prof_name": "",
+      "ru_name": "Страшина",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Fedor": {
+      "en_name": "Fedor",
+      "fractionID": 6,
+      "head_preset_name": "WINTER_Fedor",
+      "npcID": 309,
+      "prof_name": "",
+      "ru_name": "Федор",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Fedya_Prorok": {
+      "en_name": "Kostya the Apostle",
+      "fractionID": 0,
+      "head_preset_name": "Fedya_Prorok",
+      "npcID": 310,
+      "prof_name": "",
+      "ru_name": "Костя Апостол",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Greek": {
+      "en_name": "Egyptian",
+      "fractionID": 0,
+      "head_preset_name": "Greek",
+      "npcID": 311,
+      "prof_name": "",
+      "ru_name": "Египтянин",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Gurman": {
+      "en_name": "Omnivore",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Gurman",
+      "npcID": 737,
+      "ru_name": "Всеядный",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Hatter": {
+      "en_name": "Bolvanschik",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Hatter",
+      "npcID": 312,
+      "prof_name": "",
+      "ru_name": "Болванщик",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Ippolit": {
+      "en_name": "Ippolit",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Ippolit",
+      "npcID": 822,
+      "ru_name": "Ипполит"
+    },
+    "WINTER_Ivan_4": {
+      "en_name": "Ivan the Terrible",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Ivan_Grozny",
+      "npcID": 821,
+      "ru_name": "Иван Грозный"
+    },
+    "WINTER_Kashtan": {
+      "en_name": "Chestnut",
+      "fractionID": 6,
+      "head_preset_name": "WINTER_Kashtan",
+      "npcID": 313,
+      "prof_name": "",
+      "ru_name": "Фундук",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Kolja_Kislii": {
+      "en_name": "Petya Bitter",
+      "fractionID": 13,
+      "head_preset_name": "Kolja_Kislii",
+      "npcID": 314,
+      "prof_name": "",
+      "ru_name": "Петя Горький",
+      "space": "event_new_year_main_2017"
+    },
+    "WINTER_Kyrier": {
+      "en_name": "Messenger",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Kyrier",
+      "npcID": 315,
+      "prof_name": "",
+      "ru_name": "Гонец",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Kyznec": {
+      "en_name": "Foreman",
+      "fractionID": 13,
+      "head_preset_name": "NEW_Kyznec",
+      "npcID": 316,
+      "prof_name": "",
+      "ru_name": "Мастер",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Lev": {
+      "en_name": "Dubinko",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Lev",
+      "npcID": 317,
+      "prof_name": "",
+      "ru_name": "Дубинко",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Luka": {
+      "en_name": "Luke",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Luka",
+      "npcID": 823,
+      "ru_name": "Лука"
+    },
+    "WINTER_Metrofan": {
+      "en_name": "Trickyman",
+      "fractionID": 5,
+      "head_preset_name": "WINTER_Metrofan",
+      "npcID": 318,
+      "prof_name": "SKLAD_NG",
+      "ru_name": "Хитрован",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Misha_ohotnik": {
+      "en_name": "Some Tramp",
+      "fractionID": 11,
+      "head_preset_name": "WINTER_Misha_ohotnik",
+      "npcID": 319,
+      "prof_name": "",
+      "ru_name": "Какой-то бомж",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Palka": {
+      "en_name": "Stick",
+      "fractionID": 9,
+      "head_preset_name": "WINTER_Palka",
+      "npcID": 320,
+      "prof_name": "",
+      "ru_name": "Копалка",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Pavel_Privokzalov": {
+      "en_name": "Stepan Railroad",
+      "fractionID": 7,
+      "head_preset_name": "Pavel_Privokzalov",
+      "npcID": 321,
+      "prof_name": "",
+      "ru_name": "Степа Электричкин",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Pechkin": {
+      "en_name": "Matroskin",
+      "fractionID": 6,
+      "head_preset_name": "WINTER_Pechkin",
+      "npcID": 322,
+      "prof_name": "",
+      "ru_name": "Матроскин",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Plyuch": {
+      "en_name": "Horsetail",
+      "fractionID": 6,
+      "head_preset_name": "WINTER_Plyuch",
+      "npcID": 323,
+      "prof_name": "",
+      "ru_name": "Хвощ",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Prohor_puteichik": {
+      "en_name": "Appolinary the Trackman",
+      "fractionID": 13,
+      "head_preset_name": "Prohor_puteichik",
+      "npcID": 324,
+      "prof_name": "",
+      "ru_name": "Аполлинарий Стрелочник",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Provod_Nik": {
+      "en_name": "Handbook Nik",
+      "fractionID": 0,
+      "npcID": 738,
+      "ru_name": "Ник Справочник",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Rashid": {
+      "en_name": "Vakhid",
+      "fractionID": 0,
+      "head_preset_name": "Rashid",
+      "npcID": 325,
+      "prof_name": "",
+      "ru_name": "Вахид",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Rashid_New": {
+      "BarterListName": "exchange_belochka_ny",
+      "en_name": "Johnny",
+      "fractionID": 0,
+      "head_preset_name": "Rashid_New",
+      "npcID": 326,
+      "prof_name": "",
+      "ru_name": "Джонни",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Sanek_Bivaliy": {
+      "en_name": "Vasyok the Old Coon",
+      "fractionID": 0,
+      "head_preset_name": "Sanek_Bivaliy",
+      "npcID": 327,
+      "prof_name": "",
+      "ru_name": "Васек Тертый",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Sergeant_Dibenko": {
+      "en_name": "Academic Leshchenko",
+      "fractionID": 0,
+      "head_preset_name": "Lev",
+      "npcID": 328,
+      "prof_name": "",
+      "ru_name": "Академик Лещенко",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Sergeant_Drachuk": {
+      "en_name": "Robo-Valentin",
+      "fractionID": 8,
+      "head_preset_name": "Valentin",
+      "npcID": 329,
+      "prof_name": "",
+      "ru_name": "Робот Валентин",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Shtaket": {
+      "en_name": "Pashtet",
+      "fractionID": 6,
+      "head_preset_name": "Shtaket",
+      "npcID": 330,
+      "prof_name": "",
+      "ru_name": "Паштет",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Sizif": {
+      "en_name": "Sisyphus",
+      "fractionID": 0,
+      "head_preset_name": "Sizif",
+      "npcID": 331,
+      "prof_name": "",
+      "ru_name": "Сифа",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_SnowTrader": {
+      "BarterListName": "WINTER_SnowTrader_mask",
+      "en_name": "Snow Trader",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_SnowTrader",
+      "npcID": 332,
+      "prof_name": "",
+      "ru_name": "Торговец снегом",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Stalker_Bomzh": {
+      "en_name": "Kipling",
+      "fractionID": 6,
+      "head_preset_name": "WINTER_Kipling",
+      "npcID": 333,
+      "prof_name": "",
+      "ru_name": "Киплинг",
+      "space": "event_new_year_main_2017"
+    },
+    "WINTER_Stalker_Bomzh_3": {
+      "en_name": "Cheburek",
+      "fractionID": 6,
+      "head_preset_name": "Stalker_Bomzh_3",
+      "npcID": 334,
+      "prof_name": "",
+      "ru_name": "Чебурек",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Stalker_Bomzh_4": {
+      "en_name": "Alexasha",
+      "fractionID": 6,
+      "head_preset_name": "Stalker_Bomzh_4",
+      "npcID": 335,
+      "prof_name": "",
+      "ru_name": "Алексаша",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Staryi_stalker": {
+      "en_name": "Ancient Stalker",
+      "fractionID": 13,
+      "head_preset_name": "Staryi_stalker",
+      "npcID": 336,
+      "prof_name": "",
+      "ru_name": "Древний сталкер",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Temych": {
+      "en_name": "Pohomich",
+      "fractionID": 13,
+      "head_preset_name": "WINTER_Temych",
+      "npcID": 337,
+      "prof_name": "",
+      "ru_name": "Похомыч",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Valentin": {
+      "en_name": "Chudoruk",
+      "fractionID": 0,
+      "head_preset_name": "Mark",
+      "npcID": 338,
+      "prof_name": "",
+      "ru_name": "Чудорук",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_Valera": {
+      "en_name": "Cholera",
+      "fractionID": 0,
+      "head_preset_name": "WINTER_Valera",
+      "npcID": 339,
+      "prof_name": "",
+      "ru_name": "Халера",
+      "space": "event_new_year_main_2024"
+    },
+    "WINTER_doc_Zinoviev": {
+      "en_name": "Doctor Kamenev",
+      "fractionID": 12,
+      "head_preset_name": "doc_Zinoviev",
+      "npcID": 340,
+      "prof_name": "",
+      "ru_name": "Доктор Каменев",
+      "space": "event_new_year_main_2017"
+    },
+    "WT_Belye_Vovchik": {
+      "BarterListName": "Vegetables_barter",
+      "en_name": "Vova Chingachgook",
+      "fractionID": 14,
+      "head_preset_name": "Weapon_trader",
+      "npcID": 19,
+      "prof_name": "WEAPONER",
+      "ru_name": "Вовчик \"Чингачгук\"",
+      "space": "outlands"
+    },
+    "WT_Cave_Marat": {
+      "en_name": "Marat Uganda",
+      "fractionID": 7,
+      "head_preset_name": "Ammo_trader_bandit",
+      "npcID": 20,
+      "prof_name": "WEAPONER",
+      "ru_name": "Марат \"Уганда\"",
+      "space": "outlands"
+    },
+    "WT_DK_Vlad": {
+      "en_name": "Vlad The Wad",
+      "fractionID": 5,
+      "head_preset_name": "Ammo_trader",
+      "npcID": 21,
+      "prof_name": "WEAPONER",
+      "ru_name": "Влад \"Пыж\"",
+      "space": "city_lubech_2"
+    },
+    "WT_Gurman_Samostrel": {
+      "en_name": "Samostrel",
+      "fractionID": 13,
+      "head_preset_name": "Weapon_trader",
+      "npcID": 22,
+      "prof_name": "WEAPONER",
+      "ru_name": "Самострел",
+      "space": "outlands"
+    },
+    "WT_Imarek_PavelPetr": {
+      "en_name": "Pavel Petrovich",
+      "fractionID": 8,
+      "head_preset_name": "Trader",
+      "npcID": 23,
+      "prof_name": "WEAPONER",
+      "ru_name": "Павел Петрович",
+      "space": "outlands"
+    },
+    "WT_LVZ_Pushkin": {
+      "en_name": "Pushkin",
+      "fractionID": 7,
+      "head_preset_name": "LVZ_bandit_weapon_trader",
+      "npcID": 24,
+      "prof_name": "WEAPONER",
+      "ru_name": "Пушкин",
+      "space": "vesuvius_2"
+    },
+    "WT_Radio_GlebStrelok": {
+      "en_name": "Gleb The Shooter",
+      "fractionID": 5,
+      "head_preset_name": "Weapon_trader",
+      "npcID": 25,
+      "prof_name": "WEAPONER",
+      "ru_name": "Глеб \"Стрелок\"",
+      "space": "vesuvius_2"
+    },
+    "WT_Vokzal_SerScor": {
+      "BarterListName": "Serj_Nagan_TTmag",
+      "en_name": "Serge",
+      "fractionID": 5,
+      "head_preset_name": "Weapon_trader",
+      "npcID": 26,
+      "prof_name": "WEAPONER",
+      "ru_name": "Серж",
+      "space": "city_lubech_2"
+    },
+    "WT_donate_base": {
+      "BarterListName": "ClanBaza_Donat_barter",
+      "en_name": "Headquarters weapon trader",
+      "fractionID": 0,
+      "npcID": 788,
+      "ru_name": "Оружейник штаба",
+      "space": "donate_base2025"
+    },
+    "WT_reload_room": {
+      "en_name": "Assistant",
+      "fractionID": 0,
+      "npcID": 796,
+      "ru_name": "Помощник",
+      "space": "vesuvius_2"
+    },
+    "Waiting_room_in": {
+      "en_name": "Metal door",
+      "npcID": 733,
+      "ru_name": "Металлическая дверь"
+    },
+    "Waiting_room_out": {
+      "en_name": "Metal door",
+      "npcID": 734,
+      "ru_name": "Металлическая дверь"
+    },
+    "Watchman_Utes": {
+      "en_name": "Watchman Utes",
+      "fractionID": 0,
+      "npcID": 584,
+      "ru_name": "Караульный Утеса",
+      "space": "black_forest"
+    },
+    "Weapon_trader": {
+      "en_name": "Armourer",
+      "fractionID": 5,
+      "head_preset_name": "Weapon_trader",
+      "npcID": 341,
+      "prof_name": "",
+      "ru_name": "Оружейник",
+      "space": "zoo"
+    },
+    "Weapon_trader_Stupka": {
+      "en_name": "Vadim Stupka",
+      "fractionID": 5,
+      "head_preset_name": "Weapon_trader_Stupka",
+      "npcID": 342,
+      "prof_name": "",
+      "ru_name": "Вадим Ступка",
+      "space": "outlands_airport"
+    },
+    "Yashka_Beast": {
+      "en_name": "Yashka",
+      "fractionID": 4,
+      "head_preset_name": "Yashka_Beast",
+      "npcID": 343,
+      "prof_name": "",
+      "ru_name": "Яшка",
+      "space": "outlands"
+    },
+    "Zelenkin": {
+      "BarterListName": "Medic_All_barter",
+      "en_name": "Zelenkin",
+      "fractionID": 9,
+      "head_preset_name": "Zelenkin",
+      "npcID": 344,
+      "prof_name": "",
+      "ru_name": "Зеленкин",
+      "space": "vesuvius_2"
+    },
+    "Zombie_Boris": {
+      "en_name": "Altered Boris",
+      "fractionID": 0,
+      "npcID": 526,
+      "ru_name": "Измененный Борис",
+      "space": "outlands"
+    },
+    "Zona": {
+      "en_name": "Zone",
+      "npcID": 412,
+      "ru_name": "Зона",
+      "space": "unknown_npc_1x1"
+    },
+    "Zone_source": {
+      "en_name": "Source",
+      "npcID": 559,
+      "ru_name": "Источник"
+    },
+    "Zypin_Lock_Vasiliy": {
+      "en_name": "Zypin \"Lock\" Vasiliy",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 443,
+      "ru_name": "Зыпин \"Затвор\" Василий",
+      "space": "black_forest"
+    },
+    "admin_donat_doorman2": {
+      "en_name": null,
+      "fractionID": 0,
+      "npcID": 346,
+      "prof_name": "",
+      "ru_name": null,
+      "space": "test_capture"
+    },
+    "bandit_guard": {
+      "en_name": "Bandit",
+      "fractionID": 7,
+      "head_preset_name": "bandit_guard",
+      "npcID": 347,
+      "prof_name": "",
+      "ru_name": "Бандит",
+      "space": "zoo"
+    },
+    "bandit_guardian": {
+      "en_name": "Swamp man",
+      "fractionID": 7,
+      "head_preset_name": "bandit_guardian",
+      "npcID": 348,
+      "prof_name": "",
+      "ru_name": "Человек с болота",
+      "space": "vesuvius_2"
+    },
+    "bank_Plevok": {
+      "en_name": "Venya",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 588,
+      "prof_name": "SKLAD_NZ_PLEVOK",
+      "ru_name": "Веня",
+      "space": "novaya_south"
+    },
+    "bd_Palach": {
+      "BarterListName": "bd_Palach_jewelry",
+      "en_name": "Muddy",
+      "fractionID": 7,
+      "head_preset_name": "bd_Palach",
+      "npcID": 349,
+      "prof_name": "",
+      "ru_name": "Хмырь",
+      "space": "vesuvius_2"
+    },
+    "boatman": {
+      "en_name": "Boatman",
+      "fractionID": 0,
+      "npcID": 435,
+      "ru_name": "Лодочник",
+      "space": "test_zoo10x10"
+    },
+    "bufet": {
+      "en_name": "Pantryman",
+      "head_preset_name": "bufet",
+      "npcID": 609,
+      "ru_name": "Буфетчик",
+      "space": "outlands_airport"
+    },
+    "c_Vodovozov": {
+      "en_name": "Vodovozov",
+      "fractionID": 0,
+      "head_preset_name": "c_Vodovozov",
+      "npcID": 605,
+      "ru_name": "Рядовой Водовозов",
+      "space": "outlands_apartments"
+    },
+    "clan_Donat_Bankir": {
+      "en_name": "WILL BE DELEATED. TAKE ALL THE STUFF.",
+      "fractionID": 0,
+      "head_preset_name": "clan_Donat_Bankir",
+      "npcID": 350,
+      "prof_name": "",
+      "ru_name": "БУДЕТ УДАЛЕН. ВЕЩИ ЗАБРАТЬ!",
+      "space": "donate_base_big"
+    },
+    "clan_Gurman3_doorman2": {
+      "en_name": "SYNDICATE sentinel",
+      "fractionID": 0,
+      "head_preset_name": "clan_Gurman3_doorman2",
+      "npcID": 351,
+      "prof_name": "",
+      "ru_name": "Часовой",
+      "space": "test_base05"
+    },
+    "clan_base_trader": {
+      "en_name": "Base Seller",
+      "fractionID": 0,
+      "head_preset_name": "clan_base_trader",
+      "npcID": 352,
+      "prof_name": "Auction",
+      "ru_name": "Олег",
+      "space": "vesuvius_2"
+    },
+    "clan_pochta_trader": {
+      "en_name": "Headquarters Stockman",
+      "fractionID": 0,
+      "head_preset_name": "clan_pochta_trader",
+      "npcID": 353,
+      "prof_name": "SKLAD_DONAT",
+      "ru_name": "Кладовщик штаба",
+      "space": "test_base05"
+    },
+    "clan_serp2_doorman2": {
+      "en_name": "-CITADEL- sentinel",
+      "fractionID": 0,
+      "head_preset_name": "clan_serp2_doorman2",
+      "npcID": 354,
+      "prof_name": "",
+      "ru_name": "Часовой",
+      "space": "donate_base_big"
+    },
+    "cons_Pavlov": {
+      "BarterListName": "Summer_Event",
+      "en_name": "Consultant Pavlov",
+      "fractionID": 0,
+      "head_preset_name": "cons_Pavlov",
+      "npcID": 524,
+      "ru_name": "Консультант Павлов",
+      "space": "outlands"
+    },
+    "dead_boar": {
+      "en_name": "Fresh grave",
+      "fractionID": 0,
+      "npcID": 797,
+      "ru_name": "Свежая могила"
+    },
+    "doc_Garin": {
+      "en_name": "Doctor Garin",
+      "fractionID": 0,
+      "head_preset_name": "doc_Garin",
+      "npcID": 773,
+      "ru_name": "Доктор Гарин",
+      "space": "outlands_airport"
+    },
+    "doc_Zinoviev": {
+      "en_name": "Doctor Zinoviev",
+      "fractionID": 12,
+      "head_preset_name": "doc_Zinoviev",
+      "npcID": 355,
+      "prof_name": "",
+      "ru_name": "Доктор Зиновьев",
+      "space": "city_lubech_2"
+    },
+    "donate_base_doorman": {
+      "en_name": "Guide",
+      "fractionID": 0,
+      "head_preset_name": "donate_base_doorman",
+      "npcID": 356,
+      "prof_name": "",
+      "ru_name": "Проводник",
+      "space": "black_forest"
+    },
+    "donate_base_doorman_inside": {
+      "en_name": "Guide",
+      "npcID": 790,
+      "ru_name": "Проводник",
+      "space": "donate_base_small"
+    },
+    "door_2f_lab_enter": {
+      "en_name": "Door",
+      "npcID": 579,
+      "ru_name": "Дверь"
+    },
+    "door_2f_lab_enter_fake": {
+      "en_name": "Door",
+      "npcID": 583,
+      "ru_name": "Входной терминал"
+    },
+    "door_2f_lab_exit": {
+      "en_name": "Door",
+      "npcID": 577,
+      "ru_name": "Дверь"
+    },
+    "door_Belaya_nastavnik": {
+      "en_name": "Door",
+      "npcID": 592,
+      "ru_name": "Дверь"
+    },
+    "door_Belaya_nastavnik_out": {
+      "en_name": "Door",
+      "npcID": 593,
+      "ru_name": "Дверь"
+    },
+    "door_caravan_Haron": {
+      "en_name": "Strange door",
+      "npcID": 494,
+      "ru_name": "Странная дверь"
+    },
+    "door_dungeon_ves_enter": {
+      "en_name": "Terminal",
+      "npcID": 743,
+      "ru_name": "Терминал"
+    },
+    "dungeon_v3": {
+      "en_name": "Test Dungeon",
+      "fractionID": 0,
+      "npcID": 514,
+      "ru_name": "Тест Данж",
+      "space": "outlands"
+    },
+    "fs_Ryjei": {
+      "en_name": "Docent Krasnov",
+      "fractionID": 12,
+      "head_preset_name": "fs_Ryjei",
+      "npcID": 357,
+      "ru_name": "Доцент Краснов",
+      "space": "vesuvius_2"
+    },
+    "fs_Shpricev": {
+      "en_name": "Docent Simonov",
+      "fractionID": 12,
+      "head_preset_name": "fs_Shpricev",
+      "npcID": 358,
+      "prof_name": "",
+      "ru_name": "Доцент Симонов",
+      "space": "vesuvius_2"
+    },
+    "gaz_voda": {
+      "en_name": "Soda machine",
+      "fractionID": 0,
+      "npcID": 585,
+      "ru_name": "Газированная вода"
+    },
+    "guard_AD": {
+      "en_name": "Hell's mercenary",
+      "npcID": 557,
+      "ru_name": "Наёмник Ада",
+      "space": "vesuvius_2"
+    },
+    "guard_Bar_LVZ": {
+      "en_name": "Bandit guard",
+      "npcID": 556,
+      "ru_name": "Бандит",
+      "space": "vesuvius_2"
+    },
+    "guard_DK": {
+      "en_name": "Bouncer",
+      "fractionID": 0,
+      "npcID": 552,
+      "ru_name": "Вышибала",
+      "space": "city_lubech_2"
+    },
+    "guard_Fin": {
+      "en_name": "Ryaba guard",
+      "npcID": 554,
+      "ru_name": "Охранник \"Рябинушки\"",
+      "space": "vesuvius_2"
+    },
+    "guard_Imarek": {
+      "en_name": "Imarek's bodyguard",
+      "fractionID": 0,
+      "npcID": 548,
+      "ru_name": "Телохранитель Имярека",
+      "space": "outlands"
+    },
+    "guard_Mokruh": {
+      "en_name": "Mokruha thug",
+      "npcID": 549,
+      "ru_name": "Браток Мокруха",
+      "space": "outlands"
+    },
+    "guard_Outlands_sci": {
+      "en_name": "Camp guard",
+      "npcID": 547,
+      "ru_name": "Охрана лагеря",
+      "space": "outlands"
+    },
+    "guard_Plevok": {
+      "en_name": "Spit bodyguard",
+      "npcID": 587,
+      "ru_name": "Телохранитель Плевка",
+      "space": "novaya_south"
+    },
+    "guard_Port": {
+      "en_name": "Port worker",
+      "npcID": 650,
+      "ru_name": "Работник порта",
+      "space": "novaya_north"
+    },
+    "guard_RadioTower": {
+      "en_name": "Radiotower guard",
+      "npcID": 553,
+      "ru_name": "Охрана радиовышки",
+      "space": "vesuvius_2"
+    },
+    "guard_neutral": {
+      "en_name": "Guard",
+      "npcID": 546,
+      "ru_name": "Охрана",
+      "space": "outlands"
+    },
+    "guard_vokzal": {
+      "en_name": "Railstation guard",
+      "fractionID": 0,
+      "npcID": 742,
+      "ru_name": "Охрана вокзала",
+      "space": "city_lubech_2"
+    },
+    "gurman_guard": {
+      "en_name": "Gourmet guard",
+      "fractionID": 0,
+      "npcID": 525,
+      "ru_name": "Охранник Гурмана",
+      "space": "outlands"
+    },
+    "hunter_trader_1": {
+      "BarterListName": "Hunter_Trader_Ammo",
+      "en_name": "Provisioner",
+      "fractionID": 11,
+      "head_preset_name": "hunter_trader_1",
+      "npcID": 359,
+      "prof_name": "TRADER",
+      "ru_name": "Поставщик",
+      "space": "unknown_npc_1x1"
+    },
+    "karma_npc": {
+      "BarterListName": "Dungeon_pve_barter",
+      "en_name": "Expert",
+      "fractionID": 0,
+      "head_preset_name": "karma_npc",
+      "npcID": 360,
+      "prof_name": "",
+      "ru_name": "Специалист",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Apostle_Andrew": {
+      "en_name": "Apostle Andrew",
+      "fractionID": 0,
+      "head_preset_name": "kovcheg_Apostle_Andrew",
+      "npcID": 661,
+      "ru_name": "Апостол Андрей",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Filipok": {
+      "en_name": "Filipok",
+      "head_preset_name": "kovcheg_Filipok",
+      "npcID": 671,
+      "ru_name": "Филипок",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Fullmetal_Chief": {
+      "en_name": "Fullmetal Chief",
+      "head_preset_name": "kovcheg_Fullmetal_Chief",
+      "npcID": 670,
+      "ru_name": "Стальной Начальник",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Ilya": {
+      "en_name": "Ilya",
+      "fractionID": 0,
+      "head_preset_name": "kovcheg_Ilya",
+      "npcID": 662,
+      "ru_name": "Илья",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Lenya": {
+      "en_name": "Lenya",
+      "fractionID": 0,
+      "head_preset_name": "kovcheg_Lenya",
+      "npcID": 678,
+      "ru_name": "Лёня",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Mario": {
+      "en_name": "Mario",
+      "fractionID": 0,
+      "head_preset_name": "kovcheg_Mario",
+      "npcID": 669,
+      "ru_name": "Марио",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Nikita_Sergeevich": {
+      "en_name": "Nikita Sergeevich",
+      "fractionID": 0,
+      "head_preset_name": "kovcheg_Nikita_S",
+      "npcID": 672,
+      "ru_name": "Никита Сергеевич",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Rodion": {
+      "en_name": "Rodion",
+      "head_preset_name": "kovcheg_Rodion",
+      "npcID": 675,
+      "ru_name": "Родион",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Romych": {
+      "en_name": "Romych",
+      "head_preset_name": "kovcheg_Romych",
+      "npcID": 676,
+      "ru_name": "Ромыч",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Ruvik": {
+      "en_name": "Ruvik",
+      "head_preset_name": "kovcheg_Ruvik",
+      "npcID": 677,
+      "ru_name": "Рувик",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_Tikhon": {
+      "en_name": "Tikhon",
+      "head_preset_name": "kovcheg_Tikhon",
+      "npcID": 674,
+      "ru_name": "Тихон",
+      "space": "vesuvius_2"
+    },
+    "kovcheg_guard": {
+      "en_name": "Advocate of the commune",
+      "npcID": 736,
+      "ru_name": "Защитник общины",
+      "space": "vesuvius_2"
+    },
+    "lab_Pan": {
+      "en_name": "Assistant Panov",
+      "fractionID": 0,
+      "head_preset_name": "lab_Pan",
+      "npcID": 774,
+      "ru_name": "Лаборант Панов",
+      "space": "inst_solo_shop"
+    },
+    "lub_Kochegar": {
+      "en_name": "Misha Kochegarov",
+      "head_preset_name": "Tut_Kochegar",
+      "npcID": 778,
+      "ru_name": "Миша Кочегаров",
+      "space": "city_lubech_2"
+    },
+    "lub_Twig": {
+      "en_name": "Twig",
+      "npcID": 792,
+      "ru_name": "Прутик",
+      "space": "city_lubech_2"
+    },
+    "lub_door_tech": {
+      "en_name": "Engeneer",
+      "npcID": 801,
+      "ru_name": "Техник",
+      "space": "city_lubech_2"
+    },
+    "lub_technic": {
+      "en_name": "Technician",
+      "fractionID": 0,
+      "npcID": 783,
+      "ru_name": "Техник",
+      "space": "city_lubech_2"
+    },
+    "lubech_guardian": {
+      "en_name": "Union Soldier",
+      "fractionID": 0,
+      "npcID": 361,
+      "prof_name": "",
+      "ru_name": "Солдат СОЮЗа",
+      "space": "outlands"
+    },
+    "lubech_merc": {
+      "en_name": "Mercenary",
+      "fractionID": 0,
+      "head_preset_name": "lubech_merc",
+      "npcID": 362,
+      "prof_name": "",
+      "ru_name": "Наёмник",
+      "space": "vesuvius_2"
+    },
+    "merc_guard": {
+      "en_name": "Guard",
+      "fractionID": 9,
+      "head_preset_name": "merc_guard",
+      "npcID": 363,
+      "prof_name": "",
+      "ru_name": "Охранник",
+      "space": "outlands"
+    },
+    "money_giver": {
+      "en_name": "Testers helper",
+      "fractionID": 0,
+      "head_preset_name": "money_giver",
+      "npcID": 364,
+      "prof_name": "",
+      "ru_name": "Помощник тестера",
+      "space": "testers"
+    },
+    "noname": {
+      "en_name": null,
+      "head_preset_name": "defaultPreset",
+      "npcID": 365,
+      "ru_name": null,
+      "space": "shop_portals_apartments"
+    },
+    "out_lab_radio": {
+      "en_name": "Radio",
+      "fractionID": 0,
+      "npcID": 582,
+      "ru_name": "Радиостанция"
+    },
+    "patol_outlands_union": {
+      "en_name": "UNION guard",
+      "npcID": 829,
+      "ru_name": "Патрульный СОЮЗа"
+    },
+    "prapNicheporenko": {
+      "en_name": "Nicheporenko",
+      "fractionID": 8,
+      "head_preset_name": "prapNicheporenko",
+      "npcID": 367,
+      "prof_name": "",
+      "ru_name": "Ничепоренко",
+      "space": "outlands"
+    },
+    "prison_guard": {
+      "en_name": "Jailer",
+      "fractionID": 8,
+      "head_preset_name": "prison_guard",
+      "npcID": 368,
+      "prof_name": "",
+      "ru_name": "Тюремщик",
+      "space": "pk_prison01"
+    },
+    "profShleimovich": {
+      "en_name": "Professor Schleimovich",
+      "fractionID": 12,
+      "head_preset_name": "profShleimovich",
+      "npcID": 369,
+      "prof_name": "",
+      "ru_name": "Профессор Шлеймович",
+      "space": "outlands"
+    },
+    "prof_Pilman": {
+      "en_name": "Professor Pilman",
+      "fractionID": 0,
+      "head_preset_name": "prof_Pilman",
+      "npcID": 771,
+      "ru_name": "Профессор Пильман",
+      "space": "black_forest"
+    },
+    "provod_Gauss": {
+      "en_name": "Gauss",
+      "fractionID": 0,
+      "head_preset_name": "defaultPreset",
+      "npcID": 621,
+      "prof_name": "GUIDE",
+      "ru_name": "Гаусс",
+      "space": "tunguska"
+    },
+    "pvp_npc": {
+      "en_name": "Battle Registrar",
+      "fractionID": 0,
+      "head_preset_name": "pvp_npc",
+      "npcID": 370,
+      "prof_name": "",
+      "ru_name": "Регистратор",
+      "space": "zoo"
+    },
+    "pvp_npc1": {
+      "en_name": "PvP testers",
+      "npcID": 437,
+      "ru_name": "ПвП для тестеров"
+    },
+    "pvp_npc_NEW": {
+      "en_name": "PVP test Helper",
+      "fractionID": 0,
+      "head_preset_name": "pvp_npc",
+      "npcID": 438,
+      "ru_name": "Помощник тестера PVP",
+      "space": "tunguska"
+    },
+    "q1067coprseTriggerNPC": {
+      "en_name": "Corpse",
+      "npcID": 636,
+      "ru_name": "Труп"
+    },
+    "q1078corpseTriggerNPC": {
+      "en_name": "Corpse",
+      "npcID": 635,
+      "ru_name": "Труп"
+    },
+    "q1291triggerbox": {
+      "en_name": "Switch cabinet",
+      "fractionID": 0,
+      "npcID": 591,
+      "ru_name": "Электрошкаф"
+    },
+    "qTungMercBossCorpseTriggerNPC": {
+      "en_name": "Papers",
+      "npcID": 633,
+      "ru_name": "Бумаги"
+    },
+    "qTungMercBoxCorpseTriggerNPC": {
+      "en_name": "Suitcase",
+      "npcID": 634,
+      "ru_name": "Чемодан"
+    },
+    "q_shkaf_15366": {
+      "en_name": "Switch cabinet",
+      "npcID": 712,
+      "ru_name": "Электрошкаф"
+    },
+    "quest_test_help": {
+      "en_name": "Old Quest helper",
+      "fractionID": 0,
+      "head_preset_name": "quest_test_help",
+      "npcID": 371,
+      "prof_name": "FASHION",
+      "ru_name": "Старый Помощник Квестам",
+      "space": "testers"
+    },
+    "quest_test_help_new": {
+      "en_name": "New Quest helper",
+      "fractionID": 3,
+      "head_preset_name": "quest_test_help_new",
+      "npcID": 372,
+      "prof_name": "",
+      "ru_name": "Новый Помощник по Квестам",
+      "space": "testers"
+    },
+    "quest_tung_safe": {
+      "en_name": "Safe",
+      "fractionID": 0,
+      "npcID": 568,
+      "ru_name": "Сейф"
+    },
+    "questnpc_1786_door_ex": {
+      "en_name": "Door",
+      "npcID": 589,
+      "ru_name": "Дверь"
+    },
+    "questnpc_1786_door_in": {
+      "en_name": "Door",
+      "npcID": 590,
+      "ru_name": "Дверь"
+    },
+    "questnpc_military_secret": {
+      "en_name": "Military's stash",
+      "npcID": 632,
+      "ru_name": "Тайник военных"
+    },
+    "real_cabman_1": {
+      "en_name": "Kolya \"Baranka\"",
+      "fractionID": 0,
+      "npcID": 647,
+      "ru_name": "Коля \"Баранка\"",
+      "space": "unknown_npc_1x1"
+    },
+    "secret_trader_1": {
+      "en_name": "Gypsy",
+      "fractionID": 0,
+      "head_preset_name": "secret_trader_1",
+      "npcID": 373,
+      "prof_name": "",
+      "ru_name": "Барыга",
+      "space": "unknown_npc_1x1"
+    },
+    "security": {
+      "en_name": "Security",
+      "npcID": 496,
+      "ru_name": "Охранник",
+      "space": "black_forest"
+    },
+    "sergeant_kojemiaka": {
+      "en_name": "Sgt. Kozhemyaka",
+      "fractionID": 8,
+      "head_preset_name": "sergeant_kojemiaka",
+      "npcID": 374,
+      "prof_name": "",
+      "ru_name": "Сержант Кожемяка",
+      "space": "pk_prison01"
+    },
+    "sklad_Mercenary": {
+      "en_name": "Mercenary warehouse",
+      "fractionID": 0,
+      "npcID": 623,
+      "ru_name": "Склад наемников"
+    },
+    "sklad_door": {
+      "en_name": "Warehouse door",
+      "npcID": 624,
+      "ru_name": "Дверь со склада"
+    },
+    "stalker_guardian": {
+      "en_name": "Stalker's guard",
+      "fractionID": 13,
+      "head_preset_name": "stalker_guardian",
+      "npcID": 375,
+      "prof_name": "",
+      "ru_name": "Сталкер охранник",
+      "space": "city_lubech_2"
+    },
+    "stoneman_1": {
+      "en_name": "Private Serov",
+      "fractionID": 8,
+      "head_preset_name": "stoneman_1",
+      "npcID": 376,
+      "prof_name": "",
+      "ru_name": "Рядовой Серов",
+      "space": "pk_prison01"
+    },
+    "stoneman_2": {
+      "en_name": "Khromtsov",
+      "fractionID": 8,
+      "head_preset_name": "stoneman_2",
+      "npcID": 377,
+      "prof_name": "",
+      "ru_name": "Хромцов",
+      "space": "pk_prison01"
+    },
+    "sv_Besok": {
+      "en_name": "Besok",
+      "fractionID": 0,
+      "head_preset_name": "sv_Besok",
+      "npcID": 569,
+      "ru_name": "Бесок",
+      "space": "outlands"
+    },
+    "sv_Bregel": {
+      "en_name": "Brueghel",
+      "head_preset_name": "sv_Bregel",
+      "npcID": 573,
+      "ru_name": "Брейгель",
+      "space": "outlands"
+    },
+    "sv_Foka": {
+      "en_name": "Foka",
+      "head_preset_name": "sv_Foka",
+      "npcID": 576,
+      "ru_name": "Фока",
+      "space": "outlands"
+    },
+    "sv_Nosatiy": {
+      "en_name": "Nosy",
+      "head_preset_name": "sv_Nosatiy",
+      "npcID": 574,
+      "ru_name": "Носатый",
+      "space": "outlands"
+    },
+    "sv_Siviy": {
+      "en_name": "Ash Gray",
+      "head_preset_name": "sv_Siviy",
+      "npcID": 572,
+      "ru_name": "Сивый",
+      "space": "outlands"
+    },
+    "sv_Sysoy": {
+      "en_name": "Sysoy",
+      "head_preset_name": "sv_Sysoy",
+      "npcID": 570,
+      "ru_name": "Сысой",
+      "space": "outlands"
+    },
+    "sv_Tushkan": {
+      "en_name": "Jerboa",
+      "head_preset_name": "sv_Tushkan",
+      "npcID": 571,
+      "ru_name": "Тушкан",
+      "space": "outlands"
+    },
+    "sv_Vodomer": {
+      "en_name": "Water Meter",
+      "head_preset_name": "sv_Vodomer",
+      "npcID": 575,
+      "ru_name": "Водомер",
+      "space": "outlands"
+    },
+    "sv_Zalipuha": {
+      "en_name": "Sticky",
+      "fractionID": 0,
+      "head_preset_name": "sv_Zalipuha",
+      "npcID": 594,
+      "ru_name": "Залипуха",
+      "space": "outlands"
+    },
+    "test": {
+      "en_name": null,
+      "fractionID": 0,
+      "head_preset_name": "test",
+      "npcID": 378,
+      "prof_name": "",
+      "ru_name": null,
+      "space": "test_weapon"
+    },
+    "test_Tixomir": {
+      "en_name": "Tixomir",
+      "npcID": 750,
+      "ru_name": "Тихомир",
+      "space": "testers"
+    },
+    "test_Venty": {
+      "en_name": "Venty",
+      "npcID": 641,
+      "ru_name": "Венти",
+      "space": "testmap_2"
+    },
+    "test_conductor": {
+      "en_name": "Conductor",
+      "npcID": 789,
+      "ru_name": "Проводник",
+      "space": "outlands"
+    },
+    "test_dung": {
+      "en_name": "Test Dung",
+      "npcID": 515,
+      "ru_name": "Тест Данж",
+      "space": "test_dungeon"
+    },
+    "test_golos_crim_o": {
+      "en_name": "Voice criminal old",
+      "npcID": 652,
+      "ru_name": "Голос бандит старый",
+      "space": "testers"
+    },
+    "test_golos_crim_y": {
+      "en_name": "Voice criminal young",
+      "npcID": 651,
+      "ru_name": "Голос бандит молодой",
+      "space": "testers"
+    },
+    "test_golos_insp_o": {
+      "en_name": "Voice inspired old",
+      "npcID": 654,
+      "ru_name": "Голос идейный старый",
+      "space": "testers"
+    },
+    "test_golos_insp_y": {
+      "en_name": "Voice Inspired young",
+      "npcID": 653,
+      "ru_name": "Голос идейный молодой",
+      "space": "testers"
+    },
+    "test_golos_intel_o": {
+      "en_name": "Voice intel old",
+      "npcID": 656,
+      "ru_name": "Голос интеллигент старый",
+      "space": "testers"
+    },
+    "test_golos_intel_y": {
+      "en_name": "Voice intel young",
+      "npcID": 655,
+      "ru_name": "Голос интеллигент молодой",
+      "space": "testers"
+    },
+    "test_golos_marginal_o": {
+      "en_name": "Voice marginal old",
+      "npcID": 658,
+      "ru_name": "Голос маргинал старый",
+      "space": "testers"
+    },
+    "test_golos_marginal_y": {
+      "en_name": "Voice marginal young",
+      "npcID": 657,
+      "ru_name": "Голос маргинал молодой",
+      "space": "testers"
+    },
+    "test_lostman": {
+      "en_name": "Lost man",
+      "fractionID": 0,
+      "npcID": 646,
+      "ru_name": "Заплутавший человек",
+      "space": "testmap_1"
+    },
+    "testman": {
+      "en_name": "Base Manager",
+      "fractionID": 8,
+      "head_preset_name": "testman",
+      "npcID": 379,
+      "prof_name": "",
+      "ru_name": "Менеджер штаба",
+      "space": "zoo"
+    },
+    "tualet": {
+      "en_name": "Strange toilet cubicle",
+      "fractionID": 0,
+      "npcID": 606,
+      "ru_name": "Странная туалетная кабинка"
+    },
+    "tut_Gluh": {
+      "en_name": "Grouse",
+      "head_preset_name": "tut_Gluh",
+      "npcID": 752,
+      "ru_name": "Глухарь",
+      "space": "inst_solo_origins"
+    },
+    "tut_Shust": {
+      "en_name": "Pathfinder",
+      "head_preset_name": "tut_Shust",
+      "npcID": 751,
+      "ru_name": "Следопыт",
+      "space": "start_station_lesnaya"
+    },
+    "tut_luk_enter": {
+      "en_name": "Drain cover",
+      "npcID": 410,
+      "ru_name": "Крышка люка"
+    },
+    "tut_luk_exit": {
+      "en_name": "Drain cover",
+      "npcID": 411,
+      "ru_name": "Крышка люка"
+    },
+    "tut_station_guard": {
+      "en_name": "Station guard",
+      "fractionID": 0,
+      "npcID": 772,
+      "ru_name": "Охранник станции",
+      "space": "start_station_lesnaya"
+    },
+    "vampir_zamok": {
+      "en_name": "Locked door",
+      "npcID": 630,
+      "ru_name": "Запертая дверь"
+    },
+    "vampir_zamok_exit": {
+      "en_name": "Door outside",
+      "npcID": 631,
+      "ru_name": "Дверь наружу"
+    },
+    "vokzal_technician": {
+      "en_name": "Maxim Anatolievich",
+      "fractionID": 13,
+      "head_preset_name": "vokzal_technician",
+      "npcID": 380,
+      "prof_name": "ENGINEER",
+      "ru_name": "Максим Анатолич",
+      "space": "city_lubech_2"
+    },
+    "whites_guardian": {
+      "en_name": "\"White's\" guardian",
+      "fractionID": 14,
+      "head_preset_name": "whites_guardian",
+      "npcID": 381,
+      "prof_name": "",
+      "ru_name": "Охранник \"Белых\"",
+      "space": "outlands"
+    },
+    "zoo_warehouse": {
+      "en_name": null,
+      "fractionID": 0,
+      "head_preset_name": "zoo_warehouse",
+      "npcID": 382,
+      "prof_name": "",
+      "ru_name": null,
+      "space": "zoo"
+    },
+    "zoo_warehouse_doorman": {
+      "en_name": null,
+      "fractionID": 0,
+      "head_preset_name": "zoo_warehouse_doorman",
+      "npcID": 383,
+      "prof_name": "",
+      "ru_name": null,
+      "space": "zoo"
+    }
+  },
+  "schemaVersion": 1,
+  "source": "sdk/scripts/common/data/AdditionalNPCParametersData.json",
+  "sourceSha256": "a6d306206f6eb68156c03cacaa0c558bed5209fee68c62e33821ab1a285e2cce"
+}

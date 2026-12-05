@@ -47,7 +47,7 @@ namespace Runtime.Viewport
             foreach (LevelActor actor in _actorDocument.Actors)
             {
                 if (!actor.Enabled ||
-                    !actor.IsLootSource)
+                    (!actor.IsLootSource && actor.Kind != ActorKind.MobSpawn))
                 {
                     continue;
                 }

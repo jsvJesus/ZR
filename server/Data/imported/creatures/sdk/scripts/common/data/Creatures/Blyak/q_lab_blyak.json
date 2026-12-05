@@ -1,0 +1,701 @@
+{
+  "IdleSoundRadius": 75.0,
+  "actions": {
+    "Angry": {
+      "sounds": [
+        "mob/blyak/angry"
+      ]
+    },
+    "AttackFatal": {
+      "model_actions": {
+        "actions": [
+          "Blyak_AttackFatal"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/blyak/attack"
+      ]
+    },
+    "AttackPsy": {
+      "model_actions": {
+        "actions": [
+          "Blyak_AttackPsy"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/blyak/psyattack"
+      ]
+    },
+    "Attack_3_hits": {
+      "model_actions": {
+        "actions": [
+          "Blyak_AttackPaws"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/blyak/attack"
+      ]
+    },
+    "Attack_Tongue": {
+      "model_actions": {
+        "actions": [
+          "Blyak_AttackTooth"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/blyak/attack"
+      ]
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "Blyak_Dead"
+        ],
+        "random": true
+      }
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "Blyak_Die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/blyak/death"
+      ]
+    },
+    "Eat": {
+      "model_actions": {
+        "actions": [
+          "Blyak_Eat"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/blyak/idle"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/blyak/idle"
+      ]
+    },
+    "Pain": {
+      "model_actions": {
+        "actions": [
+          "Blyak_Pain"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/blyak/pain"
+      ]
+    },
+    "test_static": {}
+  },
+  "agro_range": 45.0,
+  "alltypes": [
+    "1",
+    "2",
+    "q_lab_blyak",
+    "test_static"
+  ],
+  "assist": {
+    "friends": [
+      "blyaks"
+    ],
+    "radius": 10.0
+  },
+  "bleed_effect_sfx": "sfx/hits/mobs_bleeding/bleed_red_decal_blyak.xml",
+  "bleed_sfx": {
+    "default": "Flesh"
+  },
+  "buchering_time": 18.0,
+  "clan": "blyaks",
+  "coefLevel": 35,
+  "collide_distance": 4.0,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "cue_fall_node": {
+    "fall": ""
+  },
+  "cue_footstep_node": {
+    "footprint_sound": ""
+  },
+  "cues_sounds": {
+    "fist_hit": "mob/blyak/fist_hit",
+    "flap": "mob/blyak/flap",
+    "paw_hit": "mob/blyak/paw_hit",
+    "tongue": "mob/blyak/tongue",
+    "tongue_hit": "mob/blyak/tongue_hit"
+  },
+  "death_bleed": [
+    {
+      "dispersion": 2.0,
+      "frequency": 1.0,
+      "sfx": "sfx/hits/bleed_red_decal.xml",
+      "time": 10.0
+    }
+  ],
+  "decompose_fade_time": 5,
+  "decompose_sfx": "sfx/Mob/decompose.xml",
+  "decompose_time": [
+    119.0,
+    120.0
+  ],
+  "default_state": "walk_around",
+  "depth_idle": 1.0,
+  "effect_hips": "Bip01 Neck",
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 300,
+  "fall_sound": "mob/blyak/fall",
+  "footsteps_sound": "mob/blyak/footsteps",
+  "health": 2100,
+  "height": 2.72,
+  "height_idle": 2.2,
+  "hips_offset": [
+    0.0,
+    0.01,
+    0.0
+  ],
+  "hitbox_path": "blyak/hitbox_general.xml",
+  "interaction_distance": 1.8,
+  "karma": 600,
+  "loot": "Blyak_lab",
+  "looting_time": 10.0,
+  "looting_types": [
+    "Butchering"
+  ],
+  "lose_agro_range": 55.0,
+  "melee_distance": 2.0,
+  "melee_height": 1.5,
+  "model": "blyak/blyak_lod1.model",
+  "model_scale": 0.9,
+  "multiplier": {
+    "ARM": 0.4,
+    "FOREARM": 0.2,
+    "HEAD": 2.2,
+    "LEG_LOWER": 0.2,
+    "LEG_UPPER": 0.4,
+    "TORSO": 0.6,
+    "ZONE1": 3.0
+  },
+  "navmesh_girth": 0.5,
+  "pitch_param": {
+    "$tuple": [
+      -5.0,
+      5.0
+    ]
+  },
+  "promenade_time": {
+    "$tuple": [
+      10.0,
+      60.0
+    ]
+  },
+  "radius_model": 0.25,
+  "roll_param": {
+    "$tuple": [
+      -3.0,
+      3.0
+    ]
+  },
+  "skills": {
+    "BLYAK_MELEE_3_HITS": {
+      "__stop_movement": 1.3,
+      "actions": [
+        "Attack_3_hits"
+      ],
+      "aoe_radius": 0.0,
+      "cooldown": 2.2,
+      "global_cooldown": 1.6,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.33,
+          "penetration": 160.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              34.0,
+              44.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.33,
+          "penetration": 160.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              34.0,
+              44.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.4,
+          "penetration": 160.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              34.0,
+              44.0
+            ]
+          }
+        }
+      ]
+    },
+    "BLYAK_MELEE_STUN": {
+      "actions": [
+        "AttackFatal"
+      ],
+      "aoe_radius": 0.0,
+      "cooldown": 2.2,
+      "global_cooldown": 0.9,
+      "stop_movement": 0.6,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 0.4,
+          "effect_chance": 0.45,
+          "effect_id": 5,
+          "effect_stack": 1,
+          "penetration": 175.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              30.0,
+              40.0
+            ]
+          }
+        }
+      ]
+    },
+    "BLYAK_MELEE_TONGUE": {
+      "__stop_movement": 1.1,
+      "actions": [
+        "Attack_Tongue"
+      ],
+      "aoe_radius": 0.0,
+      "cooldown": 15.0,
+      "global_cooldown": 1.5,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.38,
+          "penetration": 300.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              300.0,
+              400.0
+            ]
+          }
+        }
+      ]
+    },
+    "BLYAK_PSY_STUN": {
+      "actions": [
+        "AttackPsy"
+      ],
+      "aoe_radius": 0.0,
+      "cast_range": 20.0,
+      "cooldown": 20.0,
+      "global_cooldown": 1.5,
+      "stop_movement": 0.6,
+      "tracker": {
+        "angularVelocity": 999,
+        "maxPitch": 90,
+        "maxYaw": 50,
+        "minPitch": -80,
+        "minYaw": -50,
+        "pointing_node_name": "Bip01 R Hand",
+        "primary_node_name": "Bip01 R Forearm",
+        "secondary_nodes": [
+          [
+            "Bip01 R UpperArm",
+            0.01
+          ],
+          [
+            "Bip01 R Forearm",
+            999.0
+          ]
+        ]
+      },
+      "type": "DIRECT",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 0.65,
+          "effect_chance": 0.25,
+          "effect_id": 5,
+          "effect_stack": 4,
+          "penetration": 0.0,
+          "type": "PSY",
+          "value_damage": {
+            "$tuple": [
+              1.0,
+              10.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "skins_stiffness": 5.0,
+  "states": {
+    "angry": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -317.6308811560191,
+          -37.40238650960714
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Angry"
+      ],
+      "skills": {
+        "BLYAK_MELEE_3_HITS": 3,
+        "BLYAK_MELEE_STUN": 1,
+        "BLYAK_MELEE_TONGUE": 1,
+        "BLYAK_PSY_STUN": 1
+      },
+      "speed": {
+        "follow_target": 2.8,
+        "walk_around": [
+          0.8,
+          1.8
+        ]
+      }
+    },
+    "before_recover": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "health_percent == 100",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -85.24122285202554,
+          -200.02833439427013
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          0.6,
+          1.4
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -296.57852234277334,
+          252.8720167524085
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 3.7
+      },
+      "persistent_actions": [
+        "Dead"
+      ],
+      "pitch_param": [
+        -60,
+        60
+      ],
+      "roll_param": [
+        -60,
+        60
+      ]
+    },
+    "recover": {
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -16.65316999848835,
+          109.43041405965016
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Eat"
+        ],
+        "time": 5.3
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "persistent_effects": {
+        "418": {
+          "stacks": 20
+        }
+      },
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "test_static": {
+      "agro_range": 0.0,
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -25.354629497881206,
+          27.14072849410661
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "test_static"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "walk_around": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -259.9356604446124,
+          115.10319562244172
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          0.6,
+          1.4
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "ARM": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 300.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "FACE": {
+      "BIO": 0.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 0.0,
+      "SUFFOCATION": 0.0
+    },
+    "FOREARM": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 300.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "GROIN": {
+      "BIO": 0.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 0.0,
+      "SUFFOCATION": 0.0
+    },
+    "HEAD": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 300.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "HEART": {
+      "BIO": 0.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 0.0,
+      "PSY": 0.0,
+      "RADIATION": 0.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_LOWER": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 300.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_UPPER": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 300.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "TORSO": {
+      "BIO": 700.0,
+      "BULLET": 0.0,
+      "COLD": 0.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 300.0,
+      "RADIATION": 700.0,
+      "SUFFOCATION": 0.0
+    },
+    "default": {
+      "BULLET": 30.0
+    }
+  },
+  "tints": [
+    {
+      "blyak_texture_skinned": "podval"
+    }
+  ],
+  "tracker": {},
+  "width": 1.4,
+  "width_idle": 1.3
+}

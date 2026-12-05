@@ -42,46 +42,21 @@ namespace ZoneReborn.World.Actors
 
         public static ActorNpcCatalog Read(AssetPaths assets)
         {
-            string directory = Path.GetFullPath(
-                Path.Combine(
-                    assets.Root,
-                    "..",
-                    "..",
-                    "sdk",
-                    "scripts",
-                    "common",
-                    "data"));
-
-            string path = Path.Combine(
-                directory,
-                "AdditionalNPCParametersData.json");
-
-            string questsDirectory = Path.Combine(
-                directory,
-                "Quests",
-                "QuestsAutogenerator");
-
-            var questers = new HashSet<string>(
-                StringComparer.OrdinalIgnoreCase);
-
-            if (Directory.Exists(questsDirectory))
-            {
-                foreach (string file in Directory.EnumerateFiles(
-                    questsDirectory,
-                    "*.json"))
-                {
-                    questers.Add(
-                        Path.GetFileNameWithoutExtension(file));
-                }
-            }
-
+            string path = AssetPathResolver.Resolve(assets.Root, "config/npc-catalog.json");
             using var stream = File.OpenRead(path);
             using var document = JsonDocument.Parse(stream);
+            JsonElement root = document.RootElement;
+            if (!root.TryGetProperty("schemaVersion", out var version) || version.GetInt32() != 1 ||
+                !root.TryGetProperty("records", out var records) || records.ValueKind != JsonValueKind.Object ||
+                !root.TryGetProperty("questers", out var questerList) || questerList.ValueKind != JsonValueKind.Array)
+                throw new InvalidDataException($"{path}: invalid NPC catalog schema; regenerate the data snapshot.");
+            var questers = questerList.EnumerateArray().Select(value => value.GetString() ?? "")
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
             var items = new List<ActorNpcDefinition>();
 
             foreach (JsonProperty property in
-                     document.RootElement.EnumerateObject())
+                     records.EnumerateObject())
             {
                 if (property.Name == "!!default")
                 {

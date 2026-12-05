@@ -10,7 +10,7 @@ namespace Editor
             RoutedEventArgs e)
         {
             if (!CanSwitchWorkspace ||
-                Viewport.IsPlaying)
+                Viewport.IsPlaying || Viewport.IsStarting)
             {
                 StatusText.Text =
                     "Завершите Play Mode перед открытием Item Editor.";
@@ -22,6 +22,8 @@ namespace Editor
                 _workspace.Assets);
 
             await window.ShowDialog(this);
+
+            await ActorsPanel.LoadCatalogAsync(reload: true);
         }
     }
 }

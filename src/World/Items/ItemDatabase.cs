@@ -1,724 +1,374 @@
+using System.Security.Cryptography;
 using System.Text.Json;
 using ZoneReborn.World.Assets;
-using ZoneReborn.World.Characters;
+using ZoneReborn.World.Data;
 
-namespace ZoneReborn.World.Items
+namespace ZoneReborn.World.Items;
+
+public sealed partial class ItemDatabase
 {
-    public sealed class ItemDatabase
+    private static readonly object SyncRoot = new();
+    private static readonly Dictionary<string, ItemDatabase> Cache = new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+    private readonly Dictionary<int, ItemDefinition> _byId;
+    private readonly AssetPaths _assets;
+    private readonly ItemLocalization _localization;
+    private readonly IReadOnlyDictionary<long, float> _bonuses;
+    private readonly string _fingerprint;
+    public string SourceDirectory { get; }
+    public IReadOnlyList<ItemDefinition> Items { get; }
+    public IReadOnlyList<ItemDefinition> AllItems { get; }
+    public IReadOnlyList<string> Warnings { get; }
+    public ItemCategoryCatalog Categories { get; }
+    public int Count => Items.Count;
+
+    private ItemDatabase(AssetPaths assets, ItemCatalogStorage storage, CancellationToken cancellationToken)
     {
-        private static readonly object SyncRoot = new();
-
-        private static readonly Dictionary<string, ItemDatabase> Cache =
-            new(OperatingSystem.IsWindows()
-                ? StringComparer.OrdinalIgnoreCase
-                : StringComparer.Ordinal);
-
-        private static readonly ItemClass[] Classes =
-        [
-            ItemClass.Ammo,
-            ItemClass.Artifact,
-            ItemClass.Buff,
-            ItemClass.Cloth,
-            ItemClass.Explosion,
-            ItemClass.Gadget,
-            ItemClass.Loot,
-            ItemClass.Part,
-            ItemClass.Weapon
-        ];
-
-        private readonly Dictionary<int, ItemDefinition> _byId;
-
-        private readonly Dictionary<ItemClass, ItemDefinition[]> _byClass;
-
-        public string SourceDirectory { get; }
-
-        public IReadOnlyList<ItemDefinition> Items { get; }
-
-        public IReadOnlyList<ItemDefinition> AllItems { get; }
-
-        public IReadOnlyList<string> Warnings { get; }
-
-        public int Count => Items.Count;
-
-        private ItemDatabase(
-            string sourceDirectory,
-            Dictionary<int, ItemDefinition> items,
-            List<string> warnings)
+        _assets = assets;
+        SourceDirectory = storage.Directory;
+        Categories = storage.Categories;
+        var warnings = new List<string>();
+        _localization = ItemLocalization.Read(assets, warnings, cancellationToken);
+        _bonuses = CarryWeightEffects.Read(storage.Effects);
+        _byId = new();
+        foreach (var pair in storage.Records)
         {
-            SourceDirectory = sourceDirectory;
-
-            _byId = items;
-
-            ItemDefinition[] visible = items.Values
-                .Where(item => item.IsSpawnable)
-                .OrderBy(item => item.Class)
-                .ThenBy(item => item.Name)
-                .ThenBy(item => item.TypeId)
-                .ToArray();
-
-            Items = Array.AsReadOnly(visible);
-
-            AllItems = Array.AsReadOnly(
-                items.Values
-                    .Where(item => item.TypeId > 0)
-                    .OrderBy(item => item.Class)
-                    .ThenBy(item => item.Name)
-                    .ThenBy(item => item.TypeId)
-                    .ToArray());
-
-            Warnings = Array.AsReadOnly(warnings.ToArray());
-
-            _byClass = visible
-                .GroupBy(item => item.Class)
-                .ToDictionary(
-                    group => group.Key,
-                    group => group.ToArray());
-        }
-
-        public static ItemDatabase Read(
-            AssetPaths assets,
-            CancellationToken cancellationToken = default)
-        {
-            ArgumentNullException.ThrowIfNull(assets);
-
             cancellationToken.ThrowIfCancellationRequested();
+            var item = Define(storage, pair.Key);
+            warnings.AddRange(item.ReferenceIssues.Select(issue => $"TypeID {item.TypeId}: {issue}"));
+            _byId.Add(item.TypeId, item);
+        }
+        AllItems = Array.AsReadOnly(_byId.Values.OrderBy(item => item.Class).ThenBy(item => item.Name).ThenBy(item => item.TypeId).ToArray());
+        Items = Array.AsReadOnly(AllItems.Where(item => item.IsSpawnable).ToArray());
+        string legacyPath = Path.Combine(SourceDirectory, "overrides.json");
+        if (File.Exists(legacyPath) && ReadLegacyOverrides(SourceDirectory).Count != 0)
+            warnings.Add($"Legacy overrides require explicit migration: {legacyPath}");
+        Warnings = Array.AsReadOnly(warnings.ToArray());
+        _fingerprint = storage.Fingerprint();
+    }
 
-            lock (SyncRoot)
+    private ItemDefinition Define(ItemCatalogStorage storage, int id)
+    {
+            var entry = storage.Records[id];
+            var metadata = ItemCatalogStorage.Metadata(entry.Data);
+            if (metadata.CustomClass is ItemClass customClass && customClass != entry.Class)
+                throw new InvalidDataException($"{SourceDirectory}, TypeID {id}: _editor class conflicts with catalog class.");
+            var item = new ItemDefinition(id, entry.Class, entry.Data, metadata, _localization, _bonuses)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                CategoryName = storage.Categories.GetCategoryName((int)(long)entry.Data["Category"]!)
+            };
+            item.ReferenceIssues = Array.AsReadOnly(ReferenceIssues(storage, item).ToArray());
+            var integration = storage.PublishedIntegration?.GetValueOrDefault(id) ?? ItemIntegrationAudit.Inspect(item, _assets);
+            item.Integration = integration with { Issues = Array.AsReadOnly(integration.Issues.ToArray()), Slots = Array.AsReadOnly(integration.Slots.ToArray()) };
+            return item;
+    }
 
-                if (Cache.TryGetValue(
-                        assets.Root,
-                        out ItemDatabase? database))
-                {
-                    return database;
-                }
+    public static ItemDatabase Read(AssetPaths assets, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(assets);
+        lock (SyncRoot)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            // Validate even a cached snapshot against disk, so external edits/corruption
+            // are observed at the next session boundary. Existing holders keep theirs.
+            if (!Cache.TryGetValue(assets.Root, out var database) || database._fingerprint != ItemCatalogStorage.ReadFingerprint(Path.Combine(assets.Root, "items")))
+                Cache[assets.Root] = database = Load(assets, cancellationToken);
+            return database;
+        }
+    }
 
-                database = Load(
-                    assets,
-                    cancellationToken);
+    private static ItemDatabase Load(AssetPaths assets, CancellationToken cancellationToken = default) =>
+        new(assets, ItemCatalogStorage.Read(Path.Combine(assets.Root, "items"), cancellationToken), cancellationToken);
 
-                Cache.Add(assets.Root, database);
+    public static ItemDatabase ReadForEditor(AssetPaths assets, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(assets);
+        lock (SyncRoot) return Load(assets, cancellationToken);
+    }
 
-                return database;
+    public static ItemDatabase ReloadForSession(AssetPaths assets, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(assets);
+        lock (SyncRoot) return Cache[assets.Root] = Load(assets, cancellationToken);
+    }
+
+    public ItemDefinition Get(int typeId) => _byId.TryGetValue(typeId, out var item) ? item : throw new KeyNotFoundException($"Unknown item TypeID: {typeId}");
+    public bool TryGet(int typeId, out ItemDefinition? item) => _byId.TryGetValue(typeId, out item);
+    public IReadOnlyList<ItemDefinition> FindClass(ItemClass itemClass) => Array.AsReadOnly(Items.Where(item => item.Class == itemClass).ToArray());
+    public ItemDefinition[] FindCategory(int categoryId) => Items.Where(item => item.CategoryId == categoryId).ToArray();
+    public string GetCategoryName(int categoryId) => Categories.GetCategoryName(categoryId);
+    public ItemDefinition[] Search(string text) => string.IsNullOrWhiteSpace(text) ? Items.ToArray() : Items.Where(item =>
+        item.Name.Contains(text.Trim(), StringComparison.OrdinalIgnoreCase) || item.ScriptName.Contains(text.Trim(), StringComparison.OrdinalIgnoreCase) || item.TypeId.ToString() == text.Trim()).ToArray();
+    internal IEnumerable<Dictionary<object, object?>> GetSourceEntries(ItemClass itemClass) => _byId.Values.Where(item => item.Class == itemClass).Select(item => item.Source);
+
+    private static IEnumerable<string> ReferenceIssues(ItemCatalogStorage storage, ItemDefinition item)
+    {
+        if (item.TemplateTypeId is int template && (!storage.Records.TryGetValue(template, out var entry) || entry.Class != item.Class))
+            yield return $"Missing or incompatible template TypeID {template}.";
+        foreach (string root in new[] { "SubEffects", "EquipEffect", "PickupEffect", "RandomEffect", "EffectCleanByChance", "EffectDirty", "CookingPotIngredientResultEffect", "DamageEffects", "ExplodeEffects", "ExplodeEffectsShelter" })
+            foreach (var reference in EffectReferences(item.Source.GetValueOrDefault(root), root))
+                if (reference.Id != 0 && !storage.EffectIds.Contains(reference.Id)) yield return $"{reference.Path}: missing EffectID {reference.Id}.";
+        if (item.ReadInt("BuiltinMagazine") is int magazineId && magazineId > 0)
+        {
+            if (!storage.Records.TryGetValue(magazineId, out var magazine) || magazine.Class != ItemClass.Part ||
+                !Equals(magazine.Data.GetValueOrDefault("GameplayCategory") ?? magazine.Data.GetValueOrDefault("Category"), 9L) || magazine.Data.GetValueOrDefault("PartType") is not (2L or 12L))
+                yield return $"BuiltinMagazine: missing/incompatible magazine TypeID {magazineId}.";
+        }
+        if (item.Source.GetValueOrDefault("MagazineClassList") is List<object?> magazineClasses)
+            foreach (string magazineClass in magazineClasses.OfType<string>().Where(name => name.Length != 0))
+                if (!storage.Records.Values.Any(entry => entry.Class == ItemClass.Part && Equals(entry.Data.GetValueOrDefault("MagazineClass"), magazineClass)))
+                    yield return $"MagazineClassList: no magazine definition for class '{magazineClass}'.";
+        if (item.Class == ItemClass.Part && item.ReadInt("PartType") is (2 or 12) && item.ReadInt("AmmoClass") is int ammoClass &&
+            !storage.Records.Values.Any(entry => entry.Class == ItemClass.Ammo && Equals(entry.Data.GetValueOrDefault("AmmoClass"), (long)ammoClass)))
+            yield return $"AmmoClass: no ammunition definitions for class {ammoClass}.";
+        string profileName = item.ReadText("AttachShopBB");
+        if (profileName.Length != 0)
+        {
+            if (!storage.AttachmentProfiles.TryGetValue(profileName, out var components)) yield return $"AttachShopBB: unknown profile '{profileName}'.";
+            else foreach (int id in components.Distinct())
+                if (!storage.Records.TryGetValue(id, out var component) || component.Class != ItemClass.Part)
+                    yield return $"AttachShopBB/{profileName}: missing/incompatible component TypeID {id}.";
+        }
+        if (item.Source.GetValueOrDefault("IncompatibleItemsOnFireGrenade") is List<object?> incompatible)
+            foreach (long id in incompatible.OfType<long>())
+                if (id is < 0 or > int.MaxValue || !storage.Records.ContainsKey((int)id)) yield return $"IncompatibleItemsOnFireGrenade: missing TypeID {id}.";
+    }
+
+    private static IEnumerable<(long Id, string Path)> EffectReferences(object? value, string path)
+    {
+        if (value is Dictionary<object, object?> map)
+        {
+            foreach (var pair in map)
+            {
+                if (pair.Key is string key && (key is "Effect" or "id") && pair.Value is long id) yield return (id, path + "/" + key);
+                else foreach (var reference in EffectReferences(pair.Value, path + "/" + pair.Key)) yield return reference;
             }
         }
+        else if (value is List<object?> list)
+            for (int index = 0; index < list.Count; index++)
+                foreach (var reference in EffectReferences(list[index], path + "/" + index)) yield return reference;
+    }
 
-        private static ItemDatabase Load(
-            AssetPaths assets,
-            CancellationToken cancellationToken)
+    private void VerifyAssets(AssetPaths assets)
+    {
+        ArgumentNullException.ThrowIfNull(assets);
+        if (!assets.Root.Equals(_assets.Root, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))
+            throw new InvalidOperationException("The asset root does not match this catalog.");
+    }
+
+    public int CreateCustom(ItemClass itemClass, ItemDefinition? template, bool copy)
+    {
+        if (!Enum.IsDefined(itemClass)) throw new ArgumentOutOfRangeException(nameof(itemClass));
+        if (copy && template == null) throw new InvalidOperationException("Select an item to copy.");
+        if (template != null && (template.Class != itemClass || template.IsProtected)) throw new InvalidOperationException("Incompatible template.");
+        lock (SyncRoot)
         {
-            string directory = Path.Combine(
-                assets.Root,
-                "items");
-
-            Dictionary<int, ItemOverride> overrides =
-                ReadOverrides(directory);
-
-            var items = new Dictionary<int, ItemDefinition>();
-
-            var originals = new Dictionary<
-                int,
-                (ItemClass Class, Dictionary<object, object?> Data)>();
-
-            var warnings = new List<string>();
-
-            ItemLocalization localization = ItemLocalization.Read(
-                assets,
-                warnings,
-                cancellationToken);
-
-            string effectPath = Path.Combine(directory, "effects.pyson");
-            var carryWeightEffects = new Dictionary<long, float>();
-            if (File.Exists(effectPath))
+            var storage = ItemCatalogStorage.Read(SourceDirectory);
+            int id = checked(storage.Records.Keys.Where(value => value >= 1_000_000).DefaultIfEmpty(999_999).Max() + 1);
+            var source = template == null ? CreateBlankSource(itemClass) : ItemPropertyFields.Copy(storage.Records[template.TypeId].Data);
+            source["TypeID"] = (long)id; source["_script_name_"] = $"CUSTOM_{id}"; source["isOldItem"] = false;
+            ItemCatalogStorage.SetMetadata(source, new ItemOverride
             {
-                carryWeightEffects = CarryWeightEffects.Read(effectPath, cancellationToken);
+                CustomClass = itemClass, TemplateTypeId = template?.IsCustom == true ? template.TemplateTypeId : template?.TypeId,
+                Enabled = false, Name = copy ? $"{template!.Name} (copy)" : $"New item {id}", Description = copy ? template!.Description : null,
+                DropOnDeath = template?.DropOnDeath ?? true,
+                MaxStack = template?.MaxStack ?? (itemClass is ItemClass.Ammo or ItemClass.Explosion or ItemClass.Loot ? 1000 : 1)
+            });
+            storage.Put(itemClass, source);
+            Save(storage);
+            return id;
+        }
+    }
+
+    public void SaveChanges(AssetPaths assets, int typeId, ItemOverride itemOverride)
+    {
+        ArgumentNullException.ThrowIfNull(itemOverride);
+        VerifyAssets(assets);
+        lock (SyncRoot)
+        {
+            var storage = ItemCatalogStorage.Read(SourceDirectory);
+            ApplyChanges(storage, assets, typeId, itemOverride);
+            Save(storage);
+        }
+    }
+
+    private void ApplyChanges(ItemCatalogStorage storage, AssetPaths assets, int typeId, ItemOverride metadata)
+    {
+        var current = Define(storage, typeId);
+        if (metadata.CustomClass != (current.IsCustom ? current.Class : (ItemClass?)null) || metadata.TemplateTypeId != current.TemplateTypeId)
+            throw new InvalidOperationException("Cannot change an existing item's class or template.");
+        if (current.IsProtected && metadata.Enabled == false) throw new InvalidOperationException("Cannot disable a system item.");
+        if (metadata.MaxStack is < 1) throw new InvalidDataException("MaxStack must be positive.");
+        if (current.IsCustom && string.IsNullOrWhiteSpace(metadata.Name)) throw new InvalidDataException("Enter an item name.");
+        var data = ItemPropertyFields.Copy(ItemPropertyFields.Apply(current.Source, current.Class, current.IsCustom, metadata.Properties, assets, metadata.Enabled == false));
+        ValidateCategory(storage, data, current.Class, typeId);
+        ItemCatalogStorage.SetMetadata(data, metadata);
+        storage.Put(current.Class, data);
+        var candidate = Define(storage, typeId);
+        if (candidate.IsEnabled && (candidate.IsCustom || !current.IsEnabled)) RequireReady(candidate);
+        if (candidate.IsEnabled && candidate.Integration!.Issues.Except(current.Integration!.Issues).Any()) RequireReady(candidate);
+        if (candidate.ReferenceIssues.Except(current.ReferenceIssues).Any()) throw new InvalidDataException(string.Join("\n", candidate.ReferenceIssues));
+    }
+
+    private static void ValidateCategory(ItemCatalogStorage storage, Dictionary<object, object?> data, ItemClass itemClass, int id)
+    {
+        if (data.GetValueOrDefault("Category") is not long category || category < 0 || category > int.MaxValue || !storage.Categories.Accepts((int)category, itemClass))
+            throw new InvalidDataException($"TypeID {id}: unknown or incompatible category.");
+        if (data.TryGetValue("GameplayCategory", out object? rawGameplay) &&
+            (rawGameplay is not long gameplay || gameplay < 0 || gameplay > int.MaxValue || !storage.Categories.Accepts((int)gameplay, itemClass)))
+            throw new InvalidDataException($"TypeID {id}: unknown or incompatible gameplay category.");
+    }
+
+    private static void RequireReady(ItemDefinition item)
+    {
+        if (item.ReferenceIssues.Count != 0 || item.Integration?.IsReady == false)
+            throw new InvalidDataException($"TypeID {item.TypeId} is incomplete: " + string.Join("; ", item.ReferenceIssues.Concat(item.Integration?.Issues ?? Array.Empty<string>())));
+    }
+
+    private void Save(ItemCatalogStorage storage)
+    {
+        foreach (var record in storage.Records) ValidateCategory(storage, record.Value.Data, record.Value.Class, record.Key);
+        storage.Save();
+        Cache.Remove(_assets.Root);
+    }
+
+    public void SaveCategory(ItemCategoryDefinition category)
+    {
+        ArgumentNullException.ThrowIfNull(category);
+        lock (SyncRoot)
+        {
+            var storage = ItemCatalogStorage.Read(SourceDirectory);
+            storage.Categories = new ItemCategoryCatalog(storage.Categories.Categories.Where(value => value.Id != category.Id).Append(category));
+            foreach (var record in storage.Records) ValidateCategory(storage, record.Value.Data, record.Value.Class, record.Key);
+            Save(storage);
+        }
+    }
+
+    public void ApplyResourceMappings(AssetPaths assets, IReadOnlyDictionary<int, Dictionary<string, string>> mappings)
+    {
+        VerifyAssets(assets);
+        lock (SyncRoot)
+        {
+            var storage = ItemCatalogStorage.Read(SourceDirectory);
+            foreach (var mapping in mappings)
+            {
+                var item = Define(storage, mapping.Key);
+                var paths = item.GetEditableFields().Where(field => field.Path is "IconName" or "IconShopItem" or "ModelPath" or "OnFlorModel" || field.Path.StartsWith("ModelNames/", StringComparison.Ordinal)).Select(field => field.Path).ToHashSet();
+                if (mapping.Value.Keys.Any(path => !paths.Contains(path))) throw new InvalidDataException($"TypeID {mapping.Key}: resource mapping contains a non-resource property.");
+                ApplyChanges(storage, assets, mapping.Key, item.EditorMetadata with { Properties = mapping.Value });
             }
-            else
+            Save(storage);
+        }
+    }
+
+    public void ImportDefinitions(AssetPaths assets, ItemClass itemClass, string sourcePath)
+    {
+        VerifyAssets(assets);
+        if (!Enum.IsDefined(itemClass)) throw new ArgumentOutOfRangeException(nameof(itemClass));
+        if (TypedJson.Read(sourcePath) is not List<object?> imported) throw new InvalidDataException($"{sourcePath}: expected an array of definitions.");
+        lock (SyncRoot)
+        {
+            var storage = ItemCatalogStorage.Read(SourceDirectory);
+            var ids = new HashSet<int>();
+            var previous = new Dictionary<int, ItemDefinition>();
+            foreach (object? value in imported)
             {
-                warnings.Add($"Effects catalog missing, using item WeightModifyer values: {effectPath}");
-            }
-
-            foreach (ItemClass itemClass in Classes)
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-
-                string category =
-                    itemClass.ToString().ToUpperInvariant();
-
-                string path = Path.Combine(
-                    directory,
-                    $"{category}.pyson");
-
-                object? root = PysonLiteralReader.Read(
-                    path,
-                    cancellationToken);
-
-                if (root is not List<object?> entries)
+                if (value is not Dictionary<object, object?> data || data.GetValueOrDefault("TypeID") is not long id || id < 0 || id > int.MaxValue || !ids.Add((int)id))
+                    throw new InvalidDataException($"{sourcePath}: invalid or duplicate TypeID.");
+                if (storage.Records.TryGetValue((int)id, out var existing))
                 {
-                    throw new InvalidDataException(
-                        $"Invalid item catalog: {path}");
+                    previous[(int)id] = Define(storage, (int)id);
+                    if (!data.ContainsKey("GameplayCategory") && data.GetValueOrDefault("Category") is long importedCategory &&
+                        !Equals(existing.Data.GetValueOrDefault("Category"), importedCategory))
+                        data["GameplayCategory"] = (long)previous[(int)id].GameplayCategoryId;
+                    data = Merge(existing.Data, data);
                 }
-
-                foreach (object? entry in entries)
+                var metadata = ItemCatalogStorage.Metadata(data);
+                if (!previous.TryGetValue((int)id, out var original))
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
-
-                    if (entry is not Dictionary<object, object?> data ||
-                        !data.TryGetValue("TypeID", out object? rawId) ||
-                        rawId is not long id ||
-                        id < 0 ||
-                        id > int.MaxValue)
-                    {
-                        throw new InvalidDataException(
-                            $"Invalid TypeID in {path}");
-                    }
-
-                    if (id == 0 && itemClass != ItemClass.Weapon)
-                    {
-                        throw new InvalidDataException(
-                            $"Unexpected TypeID 0 in {path}");
-                    }
-
-                    int typeId = (int)id;
-
-                    if (!originals.TryAdd(
-                            typeId,
-                            (itemClass, data)))
-                    {
-                        throw new InvalidDataException(
-                            $"Повторный оригинальный TypeID: {typeId}");
-                    }
-
-                    overrides.TryGetValue(
-                        typeId,
-                        out ItemOverride? itemOverride);
-
-                    if (itemOverride?.CustomClass != null)
-                    {
-                        throw new InvalidDataException(
-                            $"Собственный предмет конфликтует с ID оригинала: {typeId}");
-                    }
-
-                    Dictionary<object, object?> effectiveData =
-                        ItemPropertyFields.Apply(
-                            data,
-                            itemClass,
-                            false,
-                            itemOverride?.Properties,
-                            assets);
-
-                    var definition = new ItemDefinition(
-                        typeId,
-                        itemClass,
-                        effectiveData,
-                        itemOverride,
-                        localization,
-                        carryWeightEffects);
-
-                    if (!items.TryAdd(typeId, definition))
-                    {
-                        throw new InvalidDataException(
-                            $"Duplicate item TypeID: {typeId}");
-                    }
-                }
-            }
-
-            foreach (var pair in overrides
-                         .Where(pair => pair.Value.CustomClass != null)
-                         .OrderBy(pair => pair.Key))
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-
-                int typeId = pair.Key;
-
-                ItemOverride itemOverride = pair.Value;
-
-                ItemClass itemClass = itemOverride.CustomClass!.Value;
-
-                if (typeId < 1_000_000 ||
-                    !Enum.IsDefined(typeof(ItemClass), itemClass))
-                {
-                    throw new InvalidDataException(
-                        $"Некорректный собственный предмет: {typeId}");
-                }
-
-                Dictionary<object, object?> source;
-
-                if (itemOverride.TemplateTypeId is int templateId)
-                {
-                    if (!originals.TryGetValue(
-                            templateId,
-                            out var template) ||
-                        template.Class != itemClass)
-                    {
-                        throw new InvalidDataException(
-                            $"Не найден шаблон {templateId} для предмета {typeId}.");
-                    }
-
-                    source = ItemPropertyFields.Copy(
-                        template.Data);
+                    if (id < 1_000_000) throw new InvalidDataException($"New TypeID {id} must be >= 1000000.");
+                    metadata = metadata with { CustomClass = itemClass, Enabled = metadata.Enabled ?? false };
+                    ItemCatalogStorage.SetMetadata(data, metadata);
                 }
                 else
                 {
-                    source = CreateBlankSource(itemClass);
+                    if (metadata.CustomClass != (original.IsCustom ? original.Class : (ItemClass?)null) || metadata.TemplateTypeId != original.TemplateTypeId)
+                        throw new InvalidDataException($"Cannot change class/template metadata for {id}.");
+                    if (original.IsProtected && metadata.Enabled == false) throw new InvalidDataException($"Cannot disable system item {id}.");
                 }
+                ValidateCategory(storage, data, itemClass, (int)id);
+                storage.Put(itemClass, data);
+            }
+            foreach (int id in ids)
+            {
+                var item = Define(storage, id);
+                if (item.IsEnabled && (item.IsCustom || !previous.TryGetValue(id, out var old) || !old.IsEnabled || item.Integration!.Issues.Except(old.Integration!.Issues).Any())) RequireReady(item);
+                if (previous.TryGetValue(id, out var original) && item.ReferenceIssues.Except(original.ReferenceIssues).Any()) throw new InvalidDataException($"TypeID {id}: newly unresolved references.");
+            }
+            Save(storage);
+        }
+    }
 
-                source["TypeID"] = (long)typeId;
+    private static Dictionary<object, object?> Merge(Dictionary<object, object?> previous, Dictionary<object, object?> imported)
+    {
+        var result = ItemPropertyFields.Copy(previous);
+        foreach (var pair in imported)
+            result[pair.Key] = pair.Value is Dictionary<object, object?> child && result.GetValueOrDefault(pair.Key) is Dictionary<object, object?> old
+                ? Merge(old, child) : pair.Value;
+        return result;
+    }
 
-                source["_script_name_"] = $"CUSTOM_{typeId}";
+    public static void SaveOverride(string directory, int typeId, ItemOverride itemOverride)
+    {
+        var assets = new AssetPaths(Path.GetDirectoryName(Path.GetFullPath(directory))!);
+        ReadForEditor(assets).SaveChanges(assets, typeId, itemOverride);
+    }
 
-                source["isOldItem"] = false;
+    // Compatibility API reads record metadata; legacy files are explicit migration input.
+    public static Dictionary<int, ItemOverride> ReadOverrides(string directory) => ItemCatalogStorage.Read(directory).Records.ToDictionary(pair => pair.Key, pair => ItemCatalogStorage.Metadata(pair.Value.Data));
 
-                Dictionary<object, object?> effectiveData =
-                    ItemPropertyFields.Apply(
-                        source,
-                        itemClass,
-                        true,
-                        itemOverride.Properties,
-                        assets);
+    private static Dictionary<int, ItemOverride> ReadLegacyOverrides(string directory)
+    {
+        string path = Path.Combine(directory, "overrides.json");
+        return File.Exists(path) ? JsonSerializer.Deserialize<Dictionary<int, ItemOverride>>(File.ReadAllBytes(path), ItemCatalogStorage.JsonOptions)
+            ?? throw new InvalidDataException($"{path}: invalid overrides.") : new();
+    }
 
-                var definition = new ItemDefinition(
-                    typeId,
-                    itemClass,
-                    effectiveData,
-                    itemOverride,
-                    localization,
-                    carryWeightEffects);
-
-                if (!items.TryAdd(typeId, definition))
+    public static void MigrateLegacyOverrides(AssetPaths assets)
+    {
+        lock (SyncRoot)
+        {
+            string directory = Path.Combine(assets.Root, "items");
+            var overrides = ReadLegacyOverrides(directory);
+            if (overrides.Count == 0) return;
+            string legacyPath = Path.Combine(directory, "overrides.json");
+            byte[] original = File.ReadAllBytes(legacyPath);
+            string backup = legacyPath + "." + Convert.ToHexString(SHA256.HashData(original)).ToLowerInvariant() + ".bak";
+            if (!File.Exists(backup)) File.WriteAllBytes(backup, original);
+            else if (!File.ReadAllBytes(backup).AsSpan().SequenceEqual(original)) throw new InvalidDataException($"Backup differs: {backup}");
+            var storage = ItemCatalogStorage.Read(directory);
+            var database = new ItemDatabase(assets, storage, default);
+            foreach (var pair in overrides.OrderBy(pair => pair.Key))
+            {
+                if (!storage.Records.ContainsKey(pair.Key))
                 {
-                    throw new InvalidDataException(
-                        $"Повторный TypeID: {typeId}");
-                }
-            }
-
-            foreach (int typeId in overrides.Keys)
-            {
-                if (!items.ContainsKey(typeId))
-                {
-                    warnings.Add(
-                        $"Override references unknown item {typeId}.");
-                }
-            }
-
-            int missingDescriptions = items.Values.Count(
-                item => item.IsSpawnable &&
-                        string.IsNullOrWhiteSpace(item.Description));
-
-            if (missingDescriptions > 0)
-            {
-                warnings.Add(
-                    $"Items without descriptions: {missingDescriptions}");
-            }
-
-            return new ItemDatabase(
-                directory,
-                items,
-                warnings);
-        }
-
-        public ItemDefinition Get(int typeId)
-        {
-            if (!_byId.TryGetValue(
-                    typeId,
-                    out ItemDefinition? item))
-            {
-                throw new KeyNotFoundException(
-                    $"Unknown item TypeID: {typeId}");
-            }
-
-            return item;
-        }
-
-        public bool TryGet(
-            int typeId,
-            out ItemDefinition? item)
-        {
-            return _byId.TryGetValue(typeId, out item);
-        }
-
-        public IReadOnlyList<ItemDefinition> FindClass(
-            ItemClass itemClass)
-        {
-            return _byClass.TryGetValue(
-                itemClass,
-                out ItemDefinition[]? items)
-                ? Array.AsReadOnly(items)
-                : Array.Empty<ItemDefinition>();
-        }
-
-        public ItemDefinition[] FindCategory(int categoryId)
-        {
-            return Items
-                .Where(item => item.CategoryId == categoryId)
-                .ToArray();
-        }
-
-        public ItemDefinition[] Search(string text)
-        {
-            if (string.IsNullOrWhiteSpace(text))
-            {
-                return Items.ToArray();
-            }
-
-            text = text.Trim();
-
-            return Items.Where(item =>
-                    item.Name.Contains(
-                        text,
-                        StringComparison.OrdinalIgnoreCase) ||
-                    item.ScriptName.Contains(
-                        text,
-                        StringComparison.OrdinalIgnoreCase) ||
-                    item.TypeId.ToString() == text)
-                .ToArray();
-        }
-
-        internal IEnumerable<Dictionary<object, object?>>
-            GetSourceEntries(ItemClass itemClass)
-        {
-            return _byId.Values
-                .Where(item => item.Class == itemClass)
-                .Select(item => item.Source);
-        }
-
-        private static Dictionary<object, object?> CreateBlankSource(
-            ItemClass itemClass)
-        {
-            if (itemClass is ItemClass.Weapon or ItemClass.Cloth)
-            {
-                throw new InvalidDataException(
-                    "Для оружия и одежды необходимо выбрать шаблон.");
-            }
-
-            var source = new Dictionary<object, object?>
-            {
-                ["Category"] = itemClass switch
-                {
-                    ItemClass.Ammo => 8L,
-                    ItemClass.Artifact => 37L,
-                    ItemClass.Buff => 35L,
-                    ItemClass.Explosion => 33L,
-                    _ => 42L
-                },
-
-                ["Weight"] = 0d,
-                ["Cost"] = 0L,
-                ["MaxCondition"] = 0L,
-                ["IconName"] = "",
-                ["ModelPath"] = "",
-                ["OnFlorModel"] = "",
-
-                ["ModelNames"] =
-                    new Dictionary<object, object?>()
-            };
-
-            if (itemClass == ItemClass.Buff)
-            {
-                source["CanUse"] = true;
-
-                source["PackageSize"] = 1L;
-
-                source["InconstantProperties"] =
-                    new Dictionary<object, object?>
+                    if (pair.Key < 1_000_000 || pair.Value.CustomClass is not ItemClass itemClass || !Enum.IsDefined(itemClass))
+                        throw new InvalidDataException($"Legacy override {pair.Key}: unknown item/class.");
+                    Dictionary<object, object?> source;
+                    if (pair.Value.TemplateTypeId is int template)
                     {
-                        [0L] = 1L
-                    };
-
-                source["Action_use_time"] = 0d;
-
-                source["Effect"] = new Dictionary<object, object?>
-                {
-                    [0L] = 0L
-                };
-
-                source["SubEffects"] = new List<object?>();
-            }
-
-            if (itemClass is ItemClass.Ammo or ItemClass.Explosion)
-            {
-                long damageType =
-                    itemClass == ItemClass.Ammo ? 1L : 2L;
-
-                source["Penetration"] = 0d;
-
-                source["DamageMain"] =
-                    new Dictionary<object, object?>
-                    {
-                        [damageType] = new List<object?>
-                        {
-                            0d,
-                            0d
-                        }
-                    };
-            }
-
-            return source;
-        }
-
-        public int CreateCustom(
-            ItemClass itemClass,
-            ItemDefinition? template,
-            bool copy)
-        {
-            if (!Enum.IsDefined(typeof(ItemClass), itemClass))
-            {
-                throw new ArgumentOutOfRangeException(
-                    nameof(itemClass));
-            }
-
-            bool equipment =
-                itemClass is ItemClass.Weapon or ItemClass.Cloth;
-
-            if (copy && template == null)
-            {
-                throw new InvalidOperationException(
-                    "Выберите предмет для копирования.");
-            }
-
-            if (equipment && template == null)
-            {
-                throw new InvalidOperationException(
-                    "Выберите шаблон оружия или одежды.");
-            }
-
-            if (template != null &&
-                (template.Class != itemClass ||
-                 template.TypeId <= 0 ||
-                 template.IsProtected))
-            {
-                throw new InvalidOperationException(
-                    "Выбранный предмет нельзя использовать как шаблон.");
-            }
-
-            Dictionary<int, ItemOverride> overrides =
-                ReadOverrides(SourceDirectory);
-
-            int maximum = _byId.Keys
-                .Concat(overrides.Keys)
-                .Where(id => id >= 1_000_000)
-                .DefaultIfEmpty(999_999)
-                .Max();
-
-            int typeId = checked(maximum + 1);
-
-            int? templateTypeId = template == null
-                ? null
-                : template.IsCustom
-                    ? template.TemplateTypeId
-                    : template.TypeId;
-
-            if (equipment && templateTypeId == null)
-            {
-                throw new InvalidOperationException(
-                    "У экипировки отсутствует оригинальный шаблон.");
-            }
-
-            ItemOverride? templateOverride = null;
-
-            if (template != null)
-            {
-                overrides.TryGetValue(
-                    template.TypeId,
-                    out templateOverride);
-            }
-
-            var itemOverride = new ItemOverride
-            {
-                CustomClass = itemClass,
-
-                TemplateTypeId = templateTypeId,
-
-                Enabled = false,
-
-                Name = copy
-                    ? $"{template!.Name} (копия)"
-                    : $"Новый предмет {typeId}",
-
-                Description = copy
-                    ? template!.Description
-                    : null,
-
-                DropOnDeath = template?.DropOnDeath ?? true,
-
-                MaxStack = template?.MaxStack ??
-                    (itemClass is ItemClass.Ammo or
-                        ItemClass.Explosion or
-                        ItemClass.Loot
-                        ? 1000
-                        : 1),
-
-                Properties =
-                    templateOverride?.Properties == null
-                        ? null
-                        : new Dictionary<string, string>(
-                            templateOverride.Properties,
-                            StringComparer.Ordinal)
-            };
-
-            SaveOverride(
-                SourceDirectory,
-                typeId,
-                itemOverride);
-
-            return typeId;
-        }
-
-        public void SaveChanges(
-            AssetPaths assets,
-            int typeId,
-            ItemOverride itemOverride)
-        {
-            ArgumentNullException.ThrowIfNull(assets);
-            ArgumentNullException.ThrowIfNull(itemOverride);
-
-            ItemDefinition item = Get(typeId);
-
-            if (itemOverride.CustomClass !=
-                (item.IsCustom ? item.Class : (ItemClass?)null) ||
-                itemOverride.TemplateTypeId != item.TemplateTypeId)
-            {
-                throw new InvalidOperationException(
-                    "Нельзя изменить тип или шаблон существующего предмета.");
-            }
-
-            if (item.IsProtected && itemOverride.Enabled == false)
-            {
-                throw new InvalidOperationException(
-                    "Системный предмет нельзя отключить.");
-            }
-
-            if (item.IsCustom &&
-                string.IsNullOrWhiteSpace(itemOverride.Name))
-            {
-                throw new InvalidDataException(
-                    "Введите название собственного предмета.");
-            }
-
-            Dictionary<object, object?> effectiveData =
-                ItemPropertyFields.Apply(
-                    item.Source,
-                    item.Class,
-                    item.IsCustom,
-                    itemOverride.Properties,
-                    assets);
-
-            if (item.IsCustom &&
-                itemOverride.Enabled == true)
-            {
-                string iconPath =
-                    effectiveData.TryGetValue(
-                        "IconName",
-                        out object? iconValue)
-                        ? iconValue as string ?? ""
-                        : "";
-
-                if (string.IsNullOrWhiteSpace(iconPath) ||
-                    !File.Exists(
-                        AssetPathResolver.Resolve(
-                            assets.Root,
-                            iconPath.Replace('\\', '/'))))
-                {
-                    throw new InvalidDataException(
-                        "Перед включением предмета укажите существующую DDS-иконку.");
+                        if (!storage.Records.TryGetValue(template, out var templateEntry) || templateEntry.Class != itemClass)
+                            throw new InvalidDataException($"Legacy override {pair.Key}: missing/incompatible template {template}.");
+                        source = ItemPropertyFields.Copy(templateEntry.Data);
+                    }
+                    else source = CreateBlankSource(itemClass);
+                    source["TypeID"] = (long)pair.Key; source["_script_name_"] = $"CUSTOM_{pair.Key}";
+                    ItemCatalogStorage.SetMetadata(source, pair.Value with { Enabled = false, Properties = null });
+                    storage.Put(itemClass, source);
                 }
+                database.ApplyChanges(storage, assets, pair.Key, pair.Value);
             }
-
-            SaveOverride(
-                SourceDirectory,
-                typeId,
-                itemOverride);
-        }
-
-        public static ItemDatabase ReadForEditor(
-            AssetPaths assets,
-            CancellationToken cancellationToken = default)
-        {
-            ArgumentNullException.ThrowIfNull(assets);
-
-            return Load(assets, cancellationToken);
-        }
-
-        public static void SaveOverride(
-            string directory,
-            int typeId,
-            ItemOverride itemOverride)
-        {
-            ArgumentNullException.ThrowIfNull(itemOverride);
-
-            if (typeId <= 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(typeId));
-            }
-
-            if (itemOverride.MaxStack is < 1)
-            {
-                throw new ArgumentOutOfRangeException(
-                    nameof(itemOverride.MaxStack));
-            }
-
-            Directory.CreateDirectory(directory);
-
-            Dictionary<int, ItemOverride> overrides =
-                ReadOverrides(directory);
-
-            overrides[typeId] = itemOverride;
-
-            string path = Path.Combine(
-                directory,
-                "overrides.json");
-
-            string temporaryPath = path + ".tmp";
-
-            string json = JsonSerializer.Serialize(
-                overrides,
-                new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    DefaultIgnoreCondition =
-                        System.Text.Json.Serialization
-                            .JsonIgnoreCondition.WhenWritingNull
-                });
-
-            try
-            {
-                File.WriteAllText(temporaryPath, json);
-
-                File.Move(
-                    temporaryPath,
-                    path,
-                    overwrite: true);
-            }
-            finally
-            {
-                if (File.Exists(temporaryPath))
-                {
-                    File.Delete(temporaryPath);
-                }
-            }
-        }
-
-        public static Dictionary<int, ItemOverride> ReadOverrides(
-            string directory)
-        {
-            string path = Path.Combine(
-                directory,
-                "overrides.json");
-
-            if (!File.Exists(path))
-            {
-                return new Dictionary<int, ItemOverride>();
-            }
-
-            return JsonSerializer.Deserialize<
-                Dictionary<int, ItemOverride>>(
-                    File.ReadAllText(path),
-                    new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    })
-                ?? new Dictionary<int, ItemOverride>();
+            database.Save(storage);
+            TypedJson.WriteAtomic(legacyPath, JsonSerializer.SerializeToUtf8Bytes(new Dictionary<int, ItemOverride>()));
         }
     }
 }

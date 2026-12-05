@@ -1,4 +1,5 @@
 using System.Text.Json;
+using ZoneReborn.World.Characters.Customization;
 
 namespace ZoneReborn.World.Items.Inventory
 {
@@ -26,6 +27,11 @@ namespace ZoneReborn.World.Items.Inventory
                 return WearableCategory.None;
             }
 
+            if (ItemAppearanceRules.GetGroup(definition) != null)
+            {
+                return WearableCategory.Customization;
+            }
+
             EquipmentSlot[] slots =
                 GetOriginalClothingSlots(definition);
 
@@ -50,9 +56,6 @@ namespace ZoneReborn.World.Items.Inventory
             }
 
             if (category.Equals(
-                    "Customization",
-                    StringComparison.OrdinalIgnoreCase) ||
-                category.Equals(
                     "None",
                     StringComparison.OrdinalIgnoreCase))
             {
@@ -187,7 +190,7 @@ namespace ZoneReborn.World.Items.Inventory
                 return Array.Empty<EquipmentSlot>();
             }
 
-            return slots;
+            return slots.Where(PlayerInventory.IsVisibleEquipmentSlot).ToArray();
         }
 
         public static EquipmentSlot[] GetRequiredSlots(
@@ -207,7 +210,7 @@ namespace ZoneReborn.World.Items.Inventory
                 return [target];
             }
 
-            return GetOriginalClothingSlots(definition);
+            return allowed;
         }
 
         public static bool IsWeaponSlot(

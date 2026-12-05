@@ -53,6 +53,7 @@ const equipmentSlots = [
 let textures = {};
 let inventory = null;
 let activeFilter = "All";
+let activeSubcategory = "";
 let activeCharacterTab = "equipment";
 
 const additionalClothingSlots = [
@@ -170,6 +171,7 @@ window.setInventoryTextures = function (data) {
 window.updateInventory = function (snapshot) {
     inventory = snapshot;
 
+    renderSubcategories();
     renderInventory();
 };
 
@@ -187,7 +189,7 @@ function renderInventory() {
     renderWeight();
 }
 
-function matchesFilter(item) {
+function matchesClassFilter(item) {
     if (activeFilter === "All") {
         return true;
     }
@@ -203,6 +205,33 @@ function matchesFilter(item) {
 
     return item.itemClass === activeFilter;
 }
+
+function matchesFilter(item) {
+    return matchesClassFilter(item) &&
+        (activeSubcategory === "" || String(item.categoryId) === activeSubcategory);
+}
+
+function renderSubcategories() {
+    const selector = document.getElementById("inventory-subcategory");
+    const names = new Map();
+    (inventory?.backpack || []).filter(matchesClassFilter).forEach(item => {
+        if (item.categoryId != null) {
+            names.set(String(item.categoryId), item.categoryName || `Категория ${item.categoryId}`);
+        }
+    });
+    if (!names.has(activeSubcategory)) activeSubcategory = "";
+    selector.replaceChildren(new Option("Все подкатегории", ""));
+    [...names].sort((a, b) => a[1].localeCompare(b[1], "ru")).forEach(([id, name]) => {
+        selector.add(new Option(name, id));
+    });
+    selector.value = activeSubcategory;
+}
+
+document.getElementById("inventory-subcategory").addEventListener("change", event => {
+    activeSubcategory = event.target.value;
+    hideTooltip();
+    if (inventory) renderBackpack();
+});
 
 function renderBackpack() {
     const scroll = document.getElementById(
@@ -602,6 +631,10 @@ function showTooltip(item, event) {
 
     const properties = [];
 
+    if (item.categoryName) {
+        properties.push(`Категория: ${item.categoryName}`);
+    }
+
     const module = item.moduleInfo;
     const magazine = item.magazine;
     const stats = item.weaponStats;
@@ -871,6 +904,7 @@ document.querySelectorAll("[data-filter]").forEach(button => {
         hideTooltip();
 
         if (inventory) {
+            renderSubcategories();
             renderBackpack();
         }
     });

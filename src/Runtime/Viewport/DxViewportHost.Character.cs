@@ -3,6 +3,7 @@ using Runtime.Characters;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters;
 using ZoneReborn.World.Characters.Locomotion;
+using ZoneReborn.World.Items;
 
 namespace Runtime.Viewport;
 
@@ -12,6 +13,7 @@ public sealed partial class DxViewportHost
 
     private Task<CharacterEquipmentCatalog>? _characterCatalogLoad;
     private CharacterEquipmentCatalog? _characterCatalog;
+    private ItemDatabase? _characterCatalogDatabase;
     private CharacterOutfit? _characterOutfit;
     private CharacterAsset? _characterAsset;
     private CancellationTokenSource? _characterChange;
@@ -54,6 +56,15 @@ public sealed partial class DxViewportHost
 
     public async Task<CharacterEquipmentCatalog> LoadCharacterCatalogAsync(AssetPaths assets, CancellationToken token)
     {
+        // A running session keeps its catalog snapshot. A later session observes editor saves.
+        if (_characterCatalog != null && IsPlaying) return _characterCatalog;
+        ItemDatabase database = await Task.Run(() => ItemDatabase.Read(assets, token), token);
+        if (!ReferenceEquals(_characterCatalogDatabase, database))
+        {
+            _characterCatalog = null;
+            _characterCatalogLoad = null;
+            _characterCatalogDatabase = database;
+        }
         if (_characterCatalog != null) return _characterCatalog;
         var loading = _characterCatalogLoad ??= Task.Run(() => CharacterEquipmentCatalog.Read(assets, CancellationToken.None));
         CharacterEquipmentCatalog catalog;

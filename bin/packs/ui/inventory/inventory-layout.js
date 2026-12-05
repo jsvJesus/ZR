@@ -506,20 +506,23 @@ function renderWardrobe() {
 
     wardrobe.replaceChildren();
 
-    const groups = [
-        {
-            id: "Jacket",
-            title: "Куртка"
-        },
-        {
-            id: "Pants",
-            title: "Штаны"
-        },
-        {
-            id: "Shoes",
-            title: "Обувь"
-        }
-    ];
+    const groupNames = {
+        Jacket: "Куртка",
+        Pants: "Штаны",
+        Shoes: "Обувь",
+        Head: "Голова / головной убор",
+        Hat: "Головной убор",
+        Hands: "Руки",
+        Hair: "Волосы",
+        Moustache: "Усы",
+        Beard: "Борода",
+        Eyes: "Глаза",
+        Mouth: "Рот",
+        Ears: "Уши"
+    };
+    const groups = [...new Set(
+        (inventory.appearanceOptions || []).map(item => item.group)
+    )].map(id => ({ id, title: groupNames[id] || id }));
 
     const selectedSkins = new Set(
         inventory.selectedSkinIds || []
@@ -621,10 +624,10 @@ function renderWardrobe() {
         }
 
         previous.disabled =
-            variants.length <= 1;
+            variants.length === 0 || (variants.length === 1 && selectedIndex >= 0);
 
         next.disabled =
-            variants.length <= 1;
+            variants.length === 0 || (variants.length === 1 && selectedIndex >= 0);
 
         previous.addEventListener(
             "click",

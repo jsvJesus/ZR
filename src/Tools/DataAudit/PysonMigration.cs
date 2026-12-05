@@ -73,25 +73,6 @@ namespace DataAudit
 
             foreach (PysonFileEntry file in inventory.Files)
             {
-                if (string.Equals(
-                        file.Path.Replace('\\', '/'),
-                        "sdk/scripts/common/data/items_pyson/removed.pyson",
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    entries.Add(new PysonMigrationEntry(
-                        file.Path,
-                        file.Sha256,
-                        null,
-                        null,
-                        "Excluded",
-                        "Deprecated SO item catalog."));
-
-                    Console.WriteLine(
-                        $"[Excluded] {file.Path}");
-
-                    continue;
-                }
-
                 try
                 {
                     PysonMigrationEntry entry = ConvertFile(
@@ -228,7 +209,10 @@ namespace DataAudit
             {
                 byte[] existing = File.ReadAllBytes(outputPath);
 
-                if (!existing.AsSpan().SequenceEqual(json))
+                PysonArchiveDocument? restored = JsonSerializer.Deserialize<PysonArchiveDocument>(existing, JsonOptions);
+                if (restored == null || restored.SchemaVersion != document.SchemaVersion ||
+                    restored.SourceSha256 != document.SourceSha256 || restored.SourceEncoding != document.SourceEncoding ||
+                    !AreEqual(restored.Data, document.Data))
                 {
                     throw new InvalidDataException(
                         "Existing archive differs from generated JSON. " +

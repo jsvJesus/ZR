@@ -1,0 +1,973 @@
+{
+  "IdleSoundRadius": 70.0,
+  "actions": {
+    "Angry": {
+      "sounds": [
+        "mob/bear/angry"
+      ]
+    },
+    "AttackPawL": {
+      "model_actions": {
+        "actions": [
+          "Bear_AttackPawLeft"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/bear/attack"
+      ]
+    },
+    "AttackPawR": {
+      "model_actions": {
+        "actions": [
+          "Bear_AttackPawRight"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/bear/attack"
+      ]
+    },
+    "AttackPawStand": {
+      "model_actions": {
+        "actions": [
+          "Bear_AttackPawStand"
+        ],
+        "random": true
+      }
+    },
+    "Dead": {
+      "model_actions": {
+        "actions": [
+          "Bear_Dead"
+        ],
+        "random": true
+      }
+    },
+    "Die": {
+      "model_actions": {
+        "actions": [
+          "Bear_Die"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/bear/death"
+      ]
+    },
+    "Eat": {
+      "model_actions": {
+        "actions": [
+          "Bear_Eat"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/bear/idle"
+      ]
+    },
+    "Idle": {
+      "sounds": [
+        "mob/bear/idle"
+      ]
+    },
+    "Pain": {
+      "model_actions": {
+        "actions": [
+          "Bear_Pain"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/bear/pain"
+      ]
+    },
+    "Roar": {
+      "model_actions": {
+        "actions": [
+          "Bear_Agr"
+        ],
+        "random": true
+      }
+    },
+    "Roar_Stand": {
+      "model_actions": {
+        "actions": [
+          "Bear_AgrStand"
+        ],
+        "random": true
+      },
+      "sounds": [
+        "mob/bear/stand_attack"
+      ]
+    },
+    "test_static": {}
+  },
+  "agro_range": 80.0,
+  "alltypes": [
+    "1",
+    "2",
+    "3",
+    "event_red",
+    "event_white",
+    "test_static"
+  ],
+  "assist": {
+    "friends": [
+      "bears"
+    ],
+    "radius": 10.0
+  },
+  "bleed_effect_sfx": "sfx/hits/mobs_bleeding/bleed_red_decal_bear.xml",
+  "bleed_sfx": {
+    "default": "Flesh"
+  },
+  "buchering_time": 28.0,
+  "butch_dye": [
+    "body_tint_bear"
+  ],
+  "clan": "bears",
+  "coefLevel": 35,
+  "collide_distance": 54.0,
+  "common_conditions": [
+    {
+      "criteria": "is_dead == 1",
+      "to_state": "dead"
+    }
+  ],
+  "cue_fall_node": {
+    "fall": ""
+  },
+  "cue_footstep_node": {
+    "footprint_sound": ""
+  },
+  "cues_sounds": {
+    "attack_stand": "mob/bear/stand_attack",
+    "flap": "mob/bear/flap",
+    "hit": "mob/bear/hit"
+  },
+  "death_bleed": [
+    {
+      "dispersion": 1.9,
+      "frequency": 0.5,
+      "sfx": "sfx/hits/bleed_red_decal.xml",
+      "time": 20.0
+    }
+  ],
+  "decompose_endlive_sfx": "sfx/Mob/end_live_time.xml",
+  "decompose_fade_time": 5,
+  "decompose_sfx": "sfx/Mob/decompose.xml",
+  "decompose_time": [
+    180.0,
+    240.0
+  ],
+  "default_state": "walk_around",
+  "depth_idle": 2.5,
+  "effect_hips": "NPC_Spine4",
+  "endlive_animation": [
+    "Bear_LieIn",
+    "Bear_Lie"
+  ],
+  "events": {
+    "onTakeDamage": [
+      "Pain"
+    ]
+  },
+  "experience": 0,
+  "fall_sound": "mob/bear/fall",
+  "fly_corps_sfx": "sfx/Mob/fly_corps.xml",
+  "fly_corps_time": 25.0,
+  "footsteps_sound": "mob/bear/footsteps",
+  "health": 4200,
+  "height": 2.19,
+  "height_idle": 0.98,
+  "hips_offset": [
+    0.0,
+    0.3,
+    0.0
+  ],
+  "hitbox_path": "bear/hitbox_general.xml",
+  "interaction_distance": 1.8,
+  "karma": 99,
+  "loot": "",
+  "looting_time": 10.0,
+  "looting_types": [
+    "Butchering"
+  ],
+  "lose_agro_range": 100.0,
+  "melee_distance": 3.5,
+  "melee_height": 1.5,
+  "model": "bear/bear_polar.model",
+  "model_scale": 1.5,
+  "multiplier": {
+    "EARS": 3.0,
+    "EYES": 3.0,
+    "HEAD": 2.0,
+    "HEART": 2.0,
+    "LEG_LOWER": 0.2,
+    "LEG_UPPER": 0.4,
+    "TORSO": 1.0
+  },
+  "navmesh_girth": 0.5,
+  "pitch_param": {
+    "$tuple": [
+      -60.0,
+      60.0
+    ]
+  },
+  "promenade_time": {
+    "$tuple": [
+      10.0,
+      60.0
+    ]
+  },
+  "radius_model": 0.5,
+  "roll_param": {
+    "$tuple": [
+      -20.0,
+      20.0
+    ]
+  },
+  "skills": {
+    "BEAR_MELEE_1": {
+      "__stop_movement": 0.6,
+      "actions": [
+        "AttackPawL"
+      ],
+      "cooldown": 0.2,
+      "global_cooldown": 0.9,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "TORSO",
+            "LEG_UPPER",
+            "ARM"
+          ],
+          "delay": 0.3,
+          "effect_chance": 1.0,
+          "effect_id": 274,
+          "effect_stack": 5,
+          "penetration": 240.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              75.0,
+              85.0
+            ]
+          }
+        }
+      ]
+    },
+    "BEAR_MELEE_2": {
+      "__stop_movement": 0.6,
+      "actions": [
+        "AttackPawR"
+      ],
+      "cooldown": 0.2,
+      "global_cooldown": 0.9,
+      "type": "MELEE",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "TORSO",
+            "LEG_UPPER",
+            "ARM"
+          ],
+          "delay": 0.3,
+          "effect_chance": 0.21,
+          "effect_id": 402,
+          "effect_stack": 1,
+          "penetration": 240.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              75.0,
+              85.0
+            ]
+          }
+        }
+      ]
+    },
+    "BEAR_MELEE_LETHAL": {
+      "actions": [
+        "AttackPawStand"
+      ],
+      "cast_range": 1.8,
+      "cooldown": 10.0,
+      "global_cooldown": 4.0,
+      "pitch_param": [
+        -10,
+        20
+      ],
+      "roll_param": [
+        -10,
+        10
+      ],
+      "stop_movement": 3.5,
+      "type": "DIRECT",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 1.8,
+          "penetration": 0.0,
+          "sfx": "sfx/Mob/Bear/attack_right_start_anim.xml",
+          "type": "PSY",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD",
+            "ARM",
+            "TORSO"
+          ],
+          "delay": 0.5,
+          "direct": {
+            "YPR": [
+              0.0,
+              180.0,
+              0.0
+            ],
+            "angle": 14.0,
+            "disp": [
+              0.0,
+              6.0,
+              1.3
+            ],
+            "far_plane": 7.0,
+            "near_plane": 3.5
+          },
+          "effect_chance": 0.8,
+          "effect_id": 405,
+          "effect_stack": 2,
+          "penetration": 300.0,
+          "type": "MELEE",
+          "value_damage": {
+            "$tuple": [
+              140.0,
+              200.0
+            ]
+          }
+        }
+      ]
+    },
+    "BEAR_MELEE_ROAR": {
+      "actions": [
+        "Roar"
+      ],
+      "aoe_radius": 0.0,
+      "cast_range": 4.0,
+      "cooldown": 20.0,
+      "global_cooldown": 2.0,
+      "stop_movement": 0.0,
+      "type": "DIRECT",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 0.4,
+          "direct": {
+            "YPR": [
+              0.0,
+              90,
+              0.0
+            ],
+            "angle": 10.0,
+            "disp": [
+              0.0,
+              1.0,
+              -0.8
+            ],
+            "far_plane": 4.5,
+            "near_plane": 1.0
+          },
+          "effect_chance": 0.12,
+          "effect_id": 5,
+          "effect_stack": 1,
+          "penetration": 100.0,
+          "sfx": "sfx/Mob/Bear/attack_aoe_start_anim.xml",
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 0.25,
+          "direct": {
+            "YPR": [
+              0.0,
+              90,
+              0.0
+            ],
+            "angle": 10.0,
+            "disp": [
+              0.0,
+              1.0,
+              -0.8
+            ],
+            "far_plane": 4.5,
+            "near_plane": 1.0
+          },
+          "effect_chance": 0.09,
+          "effect_id": 5,
+          "effect_stack": 1,
+          "penetration": 100.0,
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 0.25,
+          "direct": {
+            "YPR": [
+              0.0,
+              90,
+              0.0
+            ],
+            "angle": 10.0,
+            "disp": [
+              0.0,
+              1.0,
+              -0.8
+            ],
+            "far_plane": 4.5,
+            "near_plane": 1.0
+          },
+          "effect_chance": 1.0,
+          "effect_id": 274,
+          "effect_stack": 5,
+          "penetration": 100.0,
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "BEAR_MELEE_ROAR_AOE": {
+      "actions": [
+        "Roar_Stand"
+      ],
+      "aoe_radius": 0.0,
+      "cast_range": 8.0,
+      "cooldown": 20.0,
+      "global_cooldown": 4.2,
+      "stop_movement": 3.5,
+      "type": "DIRECT",
+      "waves_damage": [
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 1.1,
+          "penetration": 0.0,
+          "sfx": "sfx/Mob/Bear/attack_aoe_start_anim.xml",
+          "type": "PSY",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 1.4,
+          "direct": {
+            "YPR": "auto",
+            "angle": 89.0,
+            "disp": [
+              0.0,
+              1.8,
+              -0.5
+            ],
+            "far_plane": 10.0,
+            "near_plane": 1.0
+          },
+          "effect_chance": 0.25,
+          "effect_id": 5,
+          "effect_stack": 1,
+          "penetration": 0.0,
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 0.3,
+          "direct": {
+            "YPR": "auto",
+            "angle": 89.0,
+            "disp": [
+              0.0,
+              1.8,
+              -0.5
+            ],
+            "far_plane": 10.0,
+            "near_plane": 1.0
+          },
+          "effect_chance": 0.15,
+          "effect_id": 5,
+          "effect_stack": 2,
+          "penetration": 0.0,
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 0.3,
+          "direct": {
+            "YPR": [
+              0.0,
+              100.0,
+              0.0
+            ],
+            "angle": 89.0,
+            "disp": [
+              0.0,
+              1.8,
+              -0.5
+            ],
+            "far_plane": 10.0,
+            "near_plane": 1.0
+          },
+          "effect_chance": 0.12,
+          "effect_id": 5,
+          "effect_stack": 3,
+          "penetration": 0.0,
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "body_zones": [
+            "HEAD"
+          ],
+          "delay": 0.3,
+          "direct": {
+            "YPR": [
+              0.0,
+              100.0,
+              0.0
+            ],
+            "angle": 89.0,
+            "disp": [
+              0.0,
+              1.8,
+              -0.5
+            ],
+            "far_plane": 10.0,
+            "near_plane": 1.0
+          },
+          "effect_chance": 1.0,
+          "effect_id": 274,
+          "effect_stack": 5,
+          "penetration": 0.0,
+          "type": "EXPLOSION",
+          "value_damage": {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "skins_stiffness": 40.0,
+  "sound_pitch": 0.02,
+  "sound_volume": 0.5,
+  "states": {
+    "angry": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count == 0",
+          "to_state": "walk_around"
+        },
+        {
+          "criteria": "targets_count > 3 and health_percent <= 30",
+          "to_state": "escape"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -417.6308811560191,
+          -151.40238650960714
+        ]
+      },
+      "movement_types": [
+        "follow_target",
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Angry"
+      ],
+      "skills": {
+        "BEAR_MELEE_1": 7,
+        "BEAR_MELEE_2": 7,
+        "BEAR_MELEE_LETHAL": 3,
+        "BEAR_MELEE_ROAR": 4,
+        "BEAR_MELEE_ROAR_AOE": 2
+      },
+      "speed": {
+        "follow_target": 8.9,
+        "walk_around": [
+          4.2,
+          4.7
+        ]
+      }
+    },
+    "before_recover": {
+      "conditions": [
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        },
+        {
+          "criteria": "health_percent == 100",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          122.75877714797446,
+          -286.02833439427013
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          0.8,
+          1.5
+        ]
+      }
+    },
+    "dead": {
+      "caps": [
+        "Dead"
+      ],
+      "conditions": [
+        {
+          "criteria": "is_dead == 0",
+          "to_state": "walk_around"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          145.42147765722666,
+          188.8720167524085
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Die"
+        ],
+        "time": 1.6
+      },
+      "persistent_actions": [
+        "Dead"
+      ],
+      "pitch_param": [
+        -60,
+        60
+      ],
+      "roll_param": [
+        -60,
+        60
+      ]
+    },
+    "escape": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0  and  state_time > 10.0",
+          "to_state": "walk_around"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent > 90",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -504.38768069323805,
+          116.3516375284359
+        ]
+      },
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "escape": 5.2,
+        "follow_target": 6.0,
+        "walk_around": [
+          0.7,
+          1.7
+        ]
+      }
+    },
+    "hide_ambush": {
+      "agro_range": 20.0,
+      "conditions": [
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -455.2655274736917,
+          -300.86876539506034
+        ]
+      },
+      "persistent_actions": [
+        "Idle"
+      ]
+    },
+    "recover": {
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -197.65316999848835,
+          172.43041405965016
+        ]
+      },
+      "entering_actions": {
+        "actions": [
+          "Eat"
+        ],
+        "time": 5.3
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "persistent_effects": {
+        "418": {
+          "stacks": 20
+        }
+      },
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "test_static": {
+      "agro_range": 0.0,
+      "conditions": [],
+      "editor_pos": {
+        "$tuple": [
+          -203.3546294978812,
+          255.1407284941066
+        ]
+      },
+      "movement_types": [],
+      "persistent_actions": [
+        "test_static"
+      ],
+      "speed": {
+        "walk_around": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "walk_around": {
+      "conditions": [
+        {
+          "criteria": "targets_count == 0 and health_percent < 100",
+          "to_state": "before_recover"
+        },
+        {
+          "criteria": "targets_count > 0 and health_percent < 100  and target_distance > 75",
+          "to_state": "escape"
+        },
+        {
+          "criteria": "targets_count > 3 and health_percent <= 30",
+          "to_state": "escape"
+        },
+        {
+          "criteria": "targets_count > 0",
+          "to_state": "angry"
+        }
+      ],
+      "editor_pos": {
+        "$tuple": [
+          -188.93566044461238,
+          -75.89680437755828
+        ]
+      },
+      "movement_types": [
+        "walk_around"
+      ],
+      "persistent_actions": [
+        "Idle"
+      ],
+      "speed": {
+        "walk_around": [
+          0.8,
+          1.5
+        ]
+      }
+    }
+  },
+  "sturdiness": {
+    "EARS": {
+      "BIO": 200.0,
+      "BULLET": 50.0,
+      "COLD": 2000.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 0.0,
+      "RADIATION": 300.0,
+      "SUFFOCATION": 0.0
+    },
+    "EYES": {
+      "BIO": 200.0,
+      "BULLET": 50.0,
+      "COLD": 2000.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 0.0,
+      "RADIATION": 300.0,
+      "SUFFOCATION": 0.0
+    },
+    "HEAD": {
+      "BULLET": 200.0
+    },
+    "HEART": {
+      "BIO": 200.0,
+      "BULLET": 50.0,
+      "COLD": 2000.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 0.0,
+      "RADIATION": 300.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_LOWER": {
+      "BIO": 200.0,
+      "BULLET": 50.0,
+      "COLD": 2000.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 0.0,
+      "RADIATION": 300.0,
+      "SUFFOCATION": 0.0
+    },
+    "LEG_UPPER": {
+      "BIO": 200.0,
+      "BULLET": 50.0,
+      "COLD": 2000.0,
+      "ELECTROSTATIC": 0.0,
+      "EXPLOSION": 50.0,
+      "GRAVITATION": 0.0,
+      "INFRARED": 0.0,
+      "MELEE": 200.0,
+      "PSY": 0.0,
+      "RADIATION": 300.0,
+      "SUFFOCATION": 0.0
+    },
+    "TORSO": {
+      "BLEED": 300.0,
+      "BULLET": 0.0
+    }
+  },
+  "tints": [
+    {
+      "polar": "PolarBear"
+    }
+  ],
+  "tracker": {
+    "angularVelocity": 110.0,
+    "maxPitch": 45.0,
+    "maxYaw": 70.0,
+    "minPitch": -40.0,
+    "minYaw": -70.0,
+    "pointing_node_name": "Headtracker_point",
+    "primary_node_name": "Headtracker_primary",
+    "secondary_nodes": [
+      [
+        "NPC_Head",
+        10
+      ],
+      [
+        "NPC_Neck2",
+        4
+      ],
+      [
+        "NPC_Neck1",
+        10
+      ]
+    ]
+  },
+  "width": 1.2,
+  "width_idle": 0.7
+}

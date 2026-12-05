@@ -15,8 +15,6 @@ namespace Editor.Items
 
         private ItemDatabase? _database;
 
-        private Dictionary<int, ItemOverride> _overrides = new();
-
         private WriteableBitmap? _bitmap;
 
         private bool _busy;
@@ -156,7 +154,7 @@ namespace Editor.Items
             var browser = new Grid
             {
                 RowDefinitions =
-                    new RowDefinitions("Auto,Auto,Auto,*"),
+                    new RowDefinitions("Auto,Auto,Auto,Auto,*"),
 
                 Margin = new Thickness(0, 0, 14, 0)
             };
@@ -192,7 +190,11 @@ namespace Editor.Items
 
             browser.Children.Add(_search);
 
-            Grid.SetRow(_items, 3);
+            Control filters = BuildCatalogFilters();
+            Grid.SetRow(filters, 3);
+            browser.Children.Add(filters);
+
+            Grid.SetRow(_items, 4);
 
             browser.Children.Add(_items);
 
@@ -257,7 +259,7 @@ namespace Editor.Items
             properties.Children.Add(new Separator());
 
             properties.Children.Add(
-                Header("ITEM OVERRIDES"));
+                Header("НАСТРОЙКИ ПРЕДМЕТА"));
 
             properties.Children.Add(
                 Text("Пустое текстовое поле использует оригинальную локализацию."));
@@ -338,13 +340,9 @@ namespace Editor.Items
                     return false;
                 }
 
-                Dictionary<int, ItemOverride> overrides =
-                    ItemDatabase.ReadOverrides(
-                        database.SourceDirectory);
-
                 _database = database;
 
-                _overrides = overrides;
+                RefreshCatalogFilters();
 
                 Filter(selectedTypeId);
 
@@ -393,6 +391,7 @@ namespace Editor.Items
                 .Where(item =>
                     category == "ALL ITEMS" ||
                     item.Category == category)
+                .Where(MatchesCatalogFilters)
                 .Where(item =>
                     query.Length == 0 ||
                     item.Name.Contains(
@@ -462,6 +461,7 @@ namespace Editor.Items
             _identity.Text =
                 $"TypeID: {item.TypeId}\n" +
                 $"{item.Category} / Category ID: {item.CategoryId}\n" +
+                $"Подкатегория: {_database?.GetCategoryName(item.CategoryId)}\n" +
                 $"Script: {item.ScriptName}\n" +
                 $"Источник: {(item.IsCustom ? "Собственный" : "Stalker Online")}\n" +
                 $"Состояние: {(item.IsEnabled ? "Включён" : "Отключён")}";
@@ -481,11 +481,13 @@ namespace Editor.Items
                 $"Icon: {item.IconPath}\n\n" +
                 $"Model: {item.ModelPath}\n\n" +
                 $"Floor Model: {item.FloorModelPath}\n\n" +
-                $"Models:\n{string.Join("\n", item.ModelNames)}";
+                $"Models:\n{string.Join("\n", item.ModelNames)}\n\n" +
+                $"Готовность: {item.Integration.Status}\n" +
+                $"Слоты: {string.Join(", ", item.Integration.Slots)}\n" +
+                $"Кастомизация: {item.Integration.CustomizationGroup ?? "—"}\n" +
+                string.Join("\n", item.Integration.Issues);
 
-            _overrides.TryGetValue(
-                item.TypeId,
-                out ItemOverride? itemOverride);
+            ItemOverride itemOverride = item.EditorMetadata;
 
             _name.Text = itemOverride?.Name ?? "";
 
@@ -590,12 +592,9 @@ namespace Editor.Items
             string description =
                 _descriptionOverride.Text?.Trim() ?? "";
 
-            _overrides.TryGetValue(
-                item.TypeId,
-                out ItemOverride? previous);
+            ItemOverride previous = item.EditorMetadata;
 
-            previous ??= new ItemOverride();
-
+            SetBusy(true);
             try
             {
                 var itemOverride = previous with
@@ -619,10 +618,11 @@ namespace Editor.Items
                     ReadPropertyChanges(previous)
                 };
 
-                _database.SaveChanges(
+                ItemDatabase database = _database;
+                await Task.Run(() => database.SaveChanges(
                     _assets,
                     item.TypeId,
-                    itemOverride);
+                    itemOverride));
 
                 bool loaded = await ReloadAsync(item.TypeId);
 
@@ -630,13 +630,17 @@ namespace Editor.Items
                 {
                     _status.Text =
                         $"Предмет {item.TypeId} сохранён. " +
-                        "Для применения в игровых системах перезапустите приложение.";
+                        "Изменения применятся при следующем запуске Play Mode.";
                 }
             }
             catch (Exception exception)
             {
                 _status.Text =
                     $"Ошибка сохранения: {exception.Message}";
+            }
+            finally
+            {
+                if (!_closed) SetBusy(false);
             }
         }
 
@@ -662,6 +666,7 @@ namespace Editor.Items
                 !busy &&
                 _items.SelectedItem is ItemDefinition;
 
+            SetCatalogFiltersBusy(busy);
             UpdateCatalogControls();
         }
 

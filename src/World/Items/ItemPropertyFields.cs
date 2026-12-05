@@ -1,6 +1,7 @@
 using System.Globalization;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Scene;
+using ZoneReborn.World.Data;
 
 namespace ZoneReborn.World.Items
 {
@@ -23,7 +24,7 @@ namespace ZoneReborn.World.Items
             ItemDefinition item)
         {
             return Build(
-                    item.Source,
+                    Copy(item.Source),
                     item.Class,
                     item.IsCustom,
                     item.GetEffectName)
@@ -36,7 +37,8 @@ namespace ZoneReborn.World.Items
             ItemClass itemClass,
             bool isCustom,
             Dictionary<string, string>? changes,
-            AssetPaths assets)
+            AssetPaths assets,
+            bool allowIncompleteResources = false)
         {
             if (changes == null || changes.Count == 0)
             {
@@ -64,6 +66,8 @@ namespace ZoneReborn.World.Items
                         $"Неизвестное свойство: {change.Key}");
                 }
 
+                if (binding.Field.Value == change.Value.Trim()) continue;
+
                 object? value = ParseValue(
                     binding,
                     change.Value);
@@ -72,7 +76,8 @@ namespace ZoneReborn.World.Items
                     binding,
                     value,
                     assets,
-                    itemClass);
+                    itemClass,
+                    allowIncompleteResources);
 
                 binding.Write(value);
             }
@@ -98,6 +103,8 @@ namespace ZoneReborn.World.Items
             {
                 Dictionary<object, object?> map => Copy(map),
 
+                TypedJsonTuple tuple => new TypedJsonTuple(tuple.Select(CopyValue)),
+
                 List<object?> list =>
                     list.Select(CopyValue).ToList(),
 
@@ -112,6 +119,10 @@ namespace ZoneReborn.World.Items
             Func<int, string>? effectName)
         {
             var result = new List<Binding>();
+
+            // Display subcategories are independent from the source gameplay category.
+            if (!data.ContainsKey("GameplayCategory") && data.GetValueOrDefault("Category") is long gameplayCategory)
+                data["GameplayCategory"] = gameplayCategory;
 
             void AddScalar(
                 string key,
@@ -165,6 +176,8 @@ namespace ZoneReborn.World.Items
                 "ID подкатегории",
                 42L);
 
+            AddScalar("GameplayCategory", "Gameplay category ID", 42L);
+
             AddScalar(
                 "RepairDifficulty",
                 "Сложность ремонта",
@@ -178,6 +191,11 @@ namespace ZoneReborn.World.Items
             switch (itemClass)
             {
                 case ItemClass.Weapon:
+                    AddScalar("GunType", "Weapon type", 1L);
+                    AddScalar("weaponSlot", "Weapon slot (1/2)", 2L);
+                    AddScalar("BuiltinMagazine", "Built-in magazine TypeID (0 = detachable)", 0L);
+                    AddScalar("AttachShopBB", "Default component profile", "");
+                    AddTree("MagazineClassList", "Compatible magazine classes");
                     AddScalar(
                         "rateOfFireSM",
                         "Скорострельность (SO)",
@@ -204,6 +222,7 @@ namespace ZoneReborn.World.Items
                     break;
 
                 case ItemClass.Cloth:
+                    AddTree("SlotType", "Equipment slots (101–133)");
                     AddScalar(
                         "SupportsHeadDevice",
                         "Поддержка ПНВ и налобного фонаря",
@@ -344,11 +363,11 @@ namespace ZoneReborn.World.Items
                 "Модель предмета на земле",
                 "");
 
-            bool equipment =
-                itemClass is ItemClass.Weapon or ItemClass.Cloth;
+            AddScalar("IconShopItem", "Shop DDS icon", "");
 
-            if (!equipment || isCustom)
             {
+                if (isCustom && (!data.TryGetValue("ModelNames", out object? existingModels) || existingModels is Dictionary<object, object?> { Count: 0 }))
+                    data["ModelNames"] = new Dictionary<object, object?> { [0L] = "" };
                 AddScalar(
                     "ModelPath",
                     "Основная модель",
@@ -608,9 +627,17 @@ namespace ZoneReborn.World.Items
             Binding binding,
             object? value,
             AssetPaths assets,
-            ItemClass itemClass)
+            ItemClass itemClass,
+            bool allowIncompleteResources)
         {
             string path = binding.Field.Path;
+
+            if (path == "weaponSlot" && value is long slot && slot is not (1 or 2))
+                throw new InvalidDataException("Weapon slot must be 1 or 2.");
+            if (path == "GunType" && value is long gunType && gunType is < 1 or > 12)
+                throw new InvalidDataException("Weapon type must be between 1 and 12.");
+            if (path.StartsWith("SlotType/", StringComparison.Ordinal) && value is long clothSlot && clothSlot is < 101 or > 133)
+                throw new InvalidDataException("Clothing slot must be between 101 and 133.");
 
             if (path == "WearableCategory")
             {
@@ -662,9 +689,9 @@ namespace ZoneReborn.World.Items
                     "CanUse принимает значение 0 или 1.");
             }
 
-            if (path is "Category" &&
+            if (path is "Category" or "GameplayCategory" &&
                 value is long category &&
-                category is < 0 or > 70)
+                category is < 0 or > int.MaxValue)
             {
                 throw new InvalidDataException(
                     "ID подкатегории должен быть от 0 до 70.");
@@ -727,7 +754,7 @@ namespace ZoneReborn.World.Items
                 return;
             }
 
-            if (binding.Root == "IconName")
+            if (binding.Root is "IconName" or "IconShopItem")
             {
                 if (resource.Length == 0)
                 {
@@ -741,7 +768,7 @@ namespace ZoneReborn.World.Items
                 if (!iconPath.EndsWith(
                         ".dds",
                         StringComparison.OrdinalIgnoreCase) ||
-                    !File.Exists(iconPath))
+                    (!allowIncompleteResources && !File.Exists(iconPath)))
                 {
                     throw new InvalidDataException(
                         $"DDS-иконка не найдена: {resource}");
@@ -759,7 +786,7 @@ namespace ZoneReborn.World.Items
 
                 if (resource.Length == 0)
                 {
-                    if (equipmentModel)
+                    if (equipmentModel && !allowIncompleteResources)
                     {
                         throw new InvalidDataException(
                             "Модель экипировки не может быть пустой.");
@@ -787,7 +814,7 @@ namespace ZoneReborn.World.Items
                         assets,
                         normalized);
 
-                if (!File.Exists(modelPath))
+                if (!allowIncompleteResources && !File.Exists(modelPath))
                 {
                     throw new FileNotFoundException(
                         "Модель предмета не найдена.",

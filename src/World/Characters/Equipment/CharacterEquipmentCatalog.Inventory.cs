@@ -15,7 +15,7 @@ namespace ZoneReborn.World.Characters
             ArgumentNullException.ThrowIfNull(clothing);
             ArgumentNullException.ThrowIfNull(weapons);
 
-            ItemDatabase database = ItemDatabase.Read(_assets);
+            ItemDatabase database = _database;
 
             int[] moduleTypes = clothing
                 .Where(typeId =>

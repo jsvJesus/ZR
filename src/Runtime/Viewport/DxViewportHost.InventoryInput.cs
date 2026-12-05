@@ -85,6 +85,7 @@ namespace Runtime.Viewport
             }
 
             UpdateEquipmentChange();
+            RefreshInventoryAppearance();
 
             _renderer.InventoryCommandExecutor =
                 (inventory, command) =>
