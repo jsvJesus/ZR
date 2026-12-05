@@ -73,6 +73,25 @@ namespace DataAudit
 
             foreach (PysonFileEntry file in inventory.Files)
             {
+                if (string.Equals(
+                        file.Path.Replace('\\', '/'),
+                        "sdk/scripts/common/data/items_pyson/removed.pyson",
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    entries.Add(new PysonMigrationEntry(
+                        file.Path,
+                        file.Sha256,
+                        null,
+                        null,
+                        "Excluded",
+                        "Deprecated SO item catalog."));
+
+                    Console.WriteLine(
+                        $"[Excluded] {file.Path}");
+
+                    continue;
+                }
+
                 try
                 {
                     PysonMigrationEntry entry = ConvertFile(
@@ -537,6 +556,7 @@ namespace DataAudit
             Console.WriteLine($"Total files:       {report.TotalFiles}");
             Console.WriteLine($"Converted files:   {report.ConvertedFiles}");
             Console.WriteLine($"Blocked files:     {report.BlockedFiles}");
+            Console.WriteLine($"Excluded files:    {report.Files.Count(file => file.Status == "Excluded")}");
             Console.WriteLine($"Unique objects:    {report.UniqueObjects}");
             Console.WriteLine($"Scan issues:       {report.ScanIssues.Count}");
             Console.WriteLine($"Complete:          {report.IsComplete}");

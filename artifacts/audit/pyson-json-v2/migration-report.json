@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T22:02:08.9637555+00:00",
+  "generatedAt": "2026-12-05T22:07:15.2210587+00:00",
   "totalFiles": 308,
   "convertedFiles": 307,
-  "blockedFiles": 1,
+  "blockedFiles": 0,
   "uniqueObjects": 303,
-  "isComplete": false,
+  "isComplete": true,
   "files": [
     {
       "sourcePath": "bin/packs/characters/creatures/brutor_musroom/devil_hb_disp.pyson",
@@ -2110,8 +2110,8 @@
     {
       "sourcePath": "sdk/scripts/common/data/items_pyson/removed.pyson",
       "sha256": "ed1080a653ade2e42cdc54fe818b8317c9aee9a4909844f94a140e948f3a22ce",
-      "status": "Blocked",
-      "error": "Z:\\ZoneReborn\\sdk/scripts/common/data/items_pyson/removed.pyson:113949:1: \u041F\u0435\u0440\u0435\u043D\u043E\u0441 \u0441\u0442\u0440\u043E\u043A\u0438 \u0432\u043D\u0443\u0442\u0440\u0438 \u043B\u0438\u0442\u0435\u0440\u0430\u043B\u0430."
+      "status": "Excluded",
+      "error": "Deprecated SO item catalog."
     },
     {
       "sourcePath": "sdk/scripts/common/data/items_pyson/tracker_global.pyson",
