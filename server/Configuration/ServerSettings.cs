@@ -12,6 +12,7 @@ internal sealed class ServerSettings
     public required DataSettings Data { get; init; }
     public required WorldSettings Worlds { get; init; }
     public required DatabaseSettings Database { get; init; }
+    public AccountApiSettings AccountApi { get; init; } = new();
     public required LoggingSettings Logging { get; init; }
 
     public static ServerSettings Load(string path)
@@ -75,6 +76,7 @@ internal sealed class ServerSettings
         ArgumentNullException.ThrowIfNull(Data);
         ArgumentNullException.ThrowIfNull(Worlds);
         ArgumentNullException.ThrowIfNull(Database);
+        ArgumentNullException.ThrowIfNull(AccountApi);
         ArgumentNullException.ThrowIfNull(Logging);
 
         Require(
@@ -185,6 +187,10 @@ internal sealed class ServerSettings
         Require(
             Enum.IsDefined(Logging.MinimumLevel),
             "logging.minimumLevel is invalid.");
+
+        Require(
+            AccountApi.Port is >= 1 and <= 65535,
+            "accountApi.port is invalid.");
 
         Require(
             !string.IsNullOrWhiteSpace(Logging.Directory),

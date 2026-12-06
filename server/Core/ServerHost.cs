@@ -6,6 +6,7 @@ using Server.Networking;
 using Server.Persistence;
 using Server.Simulation;
 using Server.Persistence.Migrations;
+using Server.Accounts;
 
 namespace Server.Core;
 
@@ -108,6 +109,20 @@ internal sealed class ServerHost
             SimulationState state = new(
                 data,
                 _settings.Simulation.TickRate);
+
+            await using AccountApi? accountApi =
+                database is not null &&
+                _settings.AccountApi.Enabled
+                    ? await AccountApi.StartAsync(
+                        _settings.AccountApi,
+                        database,
+                        cancellationToken)
+                    : null;
+
+            if (accountApi is null)
+            {
+                Log.Information("Account API is disabled");
+            }
 
             using ServerTransport transport = new(
                 _settings.Network,

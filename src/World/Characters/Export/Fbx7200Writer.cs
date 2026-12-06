@@ -6,6 +6,8 @@ namespace ZoneReborn.World.Characters.Export;
 internal sealed class Fbx7200Writer : IDisposable
 {
     public DateTime CreationTime { get; } = DateTime.UtcNow;
+    // SDK 2012 stores the first timestamp-signing pass in FileId and all three in the footer.
+    public byte[] FileId => TimestampSignature(passes: 1);
     private readonly BinaryWriter _writer;
     private readonly CancellationToken _token;
     private readonly Stack<(long Start, int Properties, uint PropertyBytes, long PropertiesEnd)> _nodes = new();
@@ -106,7 +108,7 @@ internal sealed class Fbx7200Writer : IDisposable
         if (_nodes.Count != 0) throw new InvalidOperationException("Незакрытая FBX-запись.");
         if (_finished) throw new InvalidOperationException("FBX уже завершён.");
         _writer.Write(NullRecord);
-        _writer.Write(TimestampSignature());
+        _writer.Write(TimestampSignature(passes: 3));
         // FBX 7200 SDK layout: align after the signature, then a zero word and version.
         int padding = 16 - (int)(_writer.BaseStream.Position % 16);
         _writer.Write(new byte[padding]);
@@ -118,7 +120,7 @@ internal sealed class Fbx7200Writer : IDisposable
         _finished = true;
     }
 
-    private byte[] TimestampSignature()
+    private byte[] TimestampSignature(int passes)
     {
         // FBX's 16-byte timestamp signature uses SSMMHHDDffYYYYmm and chained XOR.
         var date = CreationTime;
@@ -132,7 +134,7 @@ internal sealed class Fbx7200Writer : IDisposable
         }
         var signature = Convert.FromHexString("58ABA9F06CA2D83F4D4749A3B4B2E73D");
         var key = Convert.FromHexString("E24F7B5FCDE4C86DDBD8FBD74058C678");
-        for (int pass = 0; pass < 3; pass++)
+        for (int pass = 0; pass < passes; pass++)
         {
             byte previous = 64;
             for (int i = 0; i < signature.Length; i++)

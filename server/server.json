@@ -33,6 +33,10 @@
     "commandTimeoutSeconds": 15,
     "connectionIdleTimeoutSeconds": 180
   },
+  "accountApi": {
+    "enabled": true,
+    "port": 27443
+  },
   "logging": {
     "minimumLevel": "Information",
     "directory": "logs/server",

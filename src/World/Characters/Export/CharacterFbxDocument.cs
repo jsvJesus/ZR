@@ -102,7 +102,7 @@ internal sealed partial class CharacterFbxDocument
         _file.End();
         _file.Node("Creator", "ZoneReborn Character Exporter");
         _file.End();
-        _file.Node("FileId", Guid.NewGuid().ToByteArray());
+        _file.Node("FileId", _file.FileId);
         _file.Node("CreationTime", now.ToString("yyyy-MM-dd HH:mm:ss:fff", System.Globalization.CultureInfo.InvariantCulture));
         _file.Node("Creator", "ZoneReborn Character Exporter");
         _file.Begin("GlobalSettings");
