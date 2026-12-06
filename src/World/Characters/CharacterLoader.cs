@@ -26,7 +26,7 @@ public static class CharacterLoader
     public static CharacterAsset LoadForExport(AssetPaths assets, IReadOnlyList<CharacterPartSelection> selections,
         bool includeAvatarRig = true, CancellationToken cancellationToken = default)
     {
-        var asset = Build(assets, selections, new SourceAnimation(1, new(StringComparer.Ordinal)), 1, cancellationToken);
+        var asset = Build(assets, selections, new SourceAnimation(1, new(StringComparer.Ordinal)), 1, cancellationToken, allowUntextured: true);
         return includeAvatarRig ? asset : asset with { AvatarRig = null };
     }
 
@@ -97,7 +97,8 @@ public static class CharacterLoader
             cancellationToken);
     }
 
-    private static CharacterAsset Build(AssetPaths assets, IReadOnlyList<CharacterPartSelection> selections, SourceAnimation animation, float frameRate, CancellationToken cancellationToken)
+    private static CharacterAsset Build(AssetPaths assets, IReadOnlyList<CharacterPartSelection> selections, SourceAnimation animation, float frameRate, CancellationToken cancellationToken,
+        bool allowUntextured = false)
     {
         ArgumentNullException.ThrowIfNull(assets);
         ArgumentNullException.ThrowIfNull(selections);
@@ -346,10 +347,11 @@ public static class CharacterLoader
                         int groupIndex = Convert.ToInt32(groupSection.Value);
                         if ((uint)groupIndex >= groups.Length) throw new InvalidDataException($"Invalid material group in {modelPath}.");
                         string diffuse = Diffuse(material);
-                        if (string.IsNullOrWhiteSpace(diffuse))
+                        bool hasDiffuse = !string.IsNullOrWhiteSpace(diffuse);
+                        if (!hasDiffuse && !allowUntextured)
                             throw new InvalidDataException($"Missing diffuse map for '{material.String("identifier")}' in {modelPath}.");
-                        string diffusePath = Resolve(diffuse);
-                        if (validatedTextures.Add(diffusePath)) DdsReader.Read(diffusePath);
+                        string diffusePath = hasDiffuse ? Resolve(diffuse) : "";
+                        if (hasDiffuse && validatedTextures.Add(diffusePath)) DdsReader.Read(diffusePath);
                         var group = groups[groupIndex];
                         if ((long)group.StartVertex + group.VertexCount > vertices.Length)
                             throw new InvalidDataException($"Primitive vertex range exceeds geometry in {modelPath}.");

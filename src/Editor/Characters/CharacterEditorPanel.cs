@@ -9,7 +9,7 @@ using ZoneReborn.World.Characters.Locomotion;
 
 namespace Editor.Characters;
 
-public sealed class CharacterEditorPanel : UserControl
+public sealed partial class CharacterEditorPanel : UserControl
 {
     public StackPanel BrowserContent { get; } = new() { Spacing = 8 };
     private readonly ComboBox _category = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -59,6 +59,7 @@ public sealed class CharacterEditorPanel : UserControl
         equipped.Children.Add(_reset);
         root.Children.Add(new Expander { Header = "Экипировка и оружие", IsExpanded = true, Content = equipped });
         root.Children.Add(Text("В Play: H — достать / убрать оружие. Комплект сохраняется для следующего Play."));
+        BuildExport(root);
         root.Children.Add(_status);
         Content = root;
         _catalogList.ItemTemplate = ItemTemplate(false);
@@ -257,6 +258,7 @@ public sealed class CharacterEditorPanel : UserControl
         _search.IsEnabled = !IsBusy;
         _catalogList.IsEnabled = !IsBusy;
         _equippedList.IsEnabled = !IsBusy;
+        RefreshExportState();
     }
 
     private static FuncDataTemplate<CharacterEquipmentItem> ItemTemplate(bool equipped) => new((item, _) =>

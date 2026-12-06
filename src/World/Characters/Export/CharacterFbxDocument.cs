@@ -89,7 +89,7 @@ internal sealed partial class CharacterFbxDocument
 
     private void Header()
     {
-        var now = DateTime.UtcNow;
+        var now = _file.CreationTime;
         _file.Begin("FBXHeaderExtension");
         _file.Node("FBXHeaderVersion", 1003);
         _file.Node("FBXVersion", 7200);
@@ -102,6 +102,8 @@ internal sealed partial class CharacterFbxDocument
         _file.End();
         _file.Node("Creator", "ZoneReborn Character Exporter");
         _file.End();
+        _file.Node("FileId", Guid.NewGuid().ToByteArray());
+        _file.Node("CreationTime", now.ToString("yyyy-MM-dd HH:mm:ss:fff", System.Globalization.CultureInfo.InvariantCulture));
         _file.Node("Creator", "ZoneReborn Character Exporter");
         _file.Begin("GlobalSettings");
         _file.Node("Version", 1000);
@@ -157,35 +159,24 @@ internal sealed partial class CharacterFbxDocument
 
     private void Model(long id, string name, string type, Matrix4x4 local)
     {
-        if (!Matrix4x4.Decompose(local, out var scale, out var orientation, out var position))
-            throw new InvalidDataException($"Не удалось разложить матрицу {name} для FBX.");
-        var rotation = Matrix4x4.CreateFromQuaternion(Quaternion.Normalize(orientation));
-        double y = Math.Asin(Math.Clamp(-rotation.M13, -1f, 1f));
-        bool gimbal = Math.Abs(Math.Cos(y)) < 1e-6;
-        double x = gimbal ? Math.Atan2(-rotation.M32, rotation.M22) : Math.Atan2(rotation.M23, rotation.M33);
-        double z = gimbal ? 0 : Math.Atan2(rotation.M12, rotation.M11);
-        var reconstructed = Matrix4x4.CreateScale(scale) * Matrix4x4.CreateRotationX((float)x)
-            * Matrix4x4.CreateRotationY((float)y) * Matrix4x4.CreateRotationZ((float)z) * Matrix4x4.CreateTranslation(position);
-        var originalValues = Matrix(local);
-        var reconstructedValues = Matrix(reconstructed);
-        if (originalValues.Zip(reconstructedValues).Any(pair => Math.Abs(pair.First - pair.Second) > 0.0005 * Math.Max(1, Math.Abs(pair.First))))
+        if (!FbxTransform.TryGetTrs(local, out var trs))
             throw new InvalidDataException($"Матрица {name} содержит сдвиг или деформацию, не представимую как FBX TRS.");
         const double degrees = 180 / Math.PI;
         _file.Begin("Model", id, Name(name, "Model"), type);
         _file.Node("Version", 232);
         _file.Begin("Properties70");
-        Property("Lcl Translation", "Lcl Translation", "", "A", (double)position.X, (double)position.Y, (double)position.Z);
-        Property("Lcl Rotation", "Lcl Rotation", "", "A", x * degrees, y * degrees, z * degrees);
-        Property("Lcl Scaling", "Lcl Scaling", "", "A", (double)scale.X, (double)scale.Y, (double)scale.Z);
+        Property("Lcl Translation", "Lcl Translation", "", "A", (double)trs.Position.X, (double)trs.Position.Y, (double)trs.Position.Z);
+        Property("Lcl Rotation", "Lcl Rotation", "", "A", trs.X * degrees, trs.Y * degrees, trs.Z * degrees);
+        Property("Lcl Scaling", "Lcl Scaling", "", "A", (double)trs.Scale.X, (double)trs.Scale.Y, (double)trs.Scale.Z);
         Property("RotationOrder", "enum", "", "", 0);
-        Property("RotationActive", "bool", "", "", true);
+        Property("RotationActive", "bool", "", "", 1);
         Property("InheritType", "enum", "", "", 1);
         Property("DefaultAttributeIndex", "int", "Integer", "", 0);
         Property("Visibility", "Visibility", "", "A", 1d);
         _file.End();
         _file.Node("MultiLayer", 0);
         _file.Node("MultiTake", 0);
-        _file.Node("Shading", true);
+        _file.Node("Shading", 'T');
         _file.Node("Culling", "CullingOff");
         _file.End();
     }

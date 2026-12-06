@@ -3,6 +3,8 @@ using Serilog;
 using Server.Configuration;
 using Server.Core;
 using Server.Diagnostics;
+using Server.Persistence;
+using Server.Persistence.Migrations;
 
 namespace Server;
 
@@ -26,14 +28,21 @@ internal static class Program
 
         try
         {
-            ZoneReborn.Bootstrap.ApplicationLayout.InitializeNativeSearch();
+            ZoneReborn.Bootstrap.ApplicationLayout
+                .InitializeNativeSearch();
+
             using PosixSignalRegistration? termination =
                 RegisterTerminationSignal(shutdown);
 
-            Log.Information("Server starting");
-
             string configurationPath =
-                GetConfigurationPath(args);
+                GetConfigurationPath(
+                    args,
+                    out bool migrationMode);
+
+            Log.Information(
+                migrationMode
+                    ? "Database migration mode starting"
+                    : "Server starting");
 
             ServerSettings settings =
                 ServerSettings.Load(configurationPath);
@@ -48,6 +57,13 @@ internal static class Program
                 "Configuration loaded: {Path}",
                 configurationPath);
 
+            if (migrationMode)
+            {
+                return await RunMigrationsAsync(
+                    settings,
+                    shutdown.Token);
+            }
+
             ServerHost server = new(settings);
 
             await server.RunAsync(shutdown.Token);
@@ -60,10 +76,10 @@ internal static class Program
         catch (OperationCanceledException)
             when (shutdown.IsCancellationRequested)
         {
-            Log.Information(
-                "Server startup or execution cancelled");
+            Log.Warning(
+                "Server execution cancelled");
 
-            return 0;
+            return 2;
         }
         catch (Exception exception)
         {
@@ -81,22 +97,83 @@ internal static class Program
         }
     }
 
-    private static string GetConfigurationPath(
-        string[] args)
+    private static async Task<int> RunMigrationsAsync(
+        ServerSettings settings,
+        CancellationToken cancellationToken)
     {
-        if (args.Length == 0)
+        if (!settings.Database.Enabled)
         {
-            return ZoneReborn.Bootstrap.ApplicationLayout.ConfigurationFile("server.json");
+            throw new InvalidOperationException(
+                "Database migrations require database.enabled=true.");
         }
 
-        if (args.Length == 2 &&
-            args[0] == "--config")
+        await using DatabaseConnectionFactory database = new(
+            settings.Database,
+            migrationMode: true);
+
+        Log.Information(
+            "Connecting to MariaDB: {Host}:{Port}/{Database}",
+            settings.Database.Host,
+            settings.Database.Port,
+            settings.Database.DatabaseName);
+
+        await database.VerifyConnectionAsync(
+            cancellationToken);
+
+        Log.Information(
+            "Migration database connection established successfully");
+
+        await MigrationRunner.ApplyAsync(
+            database,
+            cancellationToken);
+
+        Log.Information(
+            "Database migration mode finished successfully");
+
+        return 0;
+    }
+
+    private static string GetConfigurationPath(
+        string[] args,
+        out bool migrationMode)
+    {
+        migrationMode = false;
+
+        string? configurationPath = null;
+
+        for (int i = 0; i < args.Length; i++)
         {
-            return Path.GetFullPath(args[1]);
+            switch (args[i])
+            {
+                case "--migrate" when !migrationMode:
+                {
+                    migrationMode = true;
+
+                    break;
+                }
+
+                case "--config"
+                    when configurationPath is null &&
+                         i + 1 < args.Length &&
+                         !args[i + 1].StartsWith("--"):
+                {
+                    configurationPath =
+                        Path.GetFullPath(args[++i]);
+
+                    break;
+                }
+
+                default:
+                {
+                    throw new ArgumentException(
+                        "Usage: Server [--config <path>] [--migrate]");
+                }
+            }
         }
 
-        throw new ArgumentException(
-            "Usage: Server [--config <path>]");
+        return configurationPath
+            ?? ZoneReborn.Bootstrap.ApplicationLayout
+                .ConfigurationFile("server.json");
     }
 
     private static PosixSignalRegistration?
@@ -114,6 +191,7 @@ internal static class Program
             context =>
             {
                 context.Cancel = true;
+
                 shutdown.Cancel();
             });
     }

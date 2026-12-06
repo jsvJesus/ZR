@@ -6,13 +6,13 @@ internal sealed record FbxBone(string Name, int Parent, Matrix4x4 Local, Matrix4
 internal readonly record struct FbxInfluence(int Bone, double Weight);
 internal sealed record FbxMesh(string Name, CharacterMesh Source, Vector3[] Positions, Vector3[] Normals,
     Vector2[] Uv, Vector2[] Uv2, int[] Indices, FbxInfluence[][] Influences);
-internal sealed record CharacterFbxScene(FbxBone[] Bones, FbxMesh[] Meshes)
+internal sealed record CharacterFbxScene(FbxBone[] Bones, FbxMesh[] Meshes, string[] Warnings)
 {
     // Game space is left-handed, Y up, meters. FBX uses right-handed Y up.
     private static readonly Matrix4x4 Mirror = Matrix4x4.CreateScale(1, 1, -1);
     internal static Matrix4x4 ToFbx(Matrix4x4 matrix) => Mirror * matrix * Mirror;
 
-    public static CharacterFbxScene Prepare(CharacterAsset asset, CancellationToken token)
+    public static CharacterFbxScene Prepare(CharacterAsset asset, bool includeSkeleton, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(asset);
         if (asset.Meshes.Length == 0) throw new InvalidDataException("Нет геометрии для экспорта.");
@@ -93,7 +93,28 @@ internal sealed record CharacterFbxScene(FbxBone[] Bones, FbxMesh[] Meshes)
             meshes.Add(new($"{name}_{meshes.Count + 1}", source, positions, normals, uv, uv2, indices, influences));
         }
         if (meshes.Count == 0) throw new InvalidDataException("В модели нет треугольных поверхностей.");
-        return new(builder.Bones.Select(bone => bone with { Local = ToFbx(bone.Local), Global = ToFbx(bone.Global) }).ToArray(), meshes.ToArray());
+        var bones = builder.Bones.Select(bone => bone with { Local = ToFbx(bone.Local), Global = ToFbx(bone.Global) }).ToArray();
+        var warnings = new List<string>();
+        if (includeSkeleton)
+        {
+            var parents = bones.Select(bone => bone.Parent).ToHashSet();
+            var weighted = meshes.SelectMany(mesh => mesh.Influences).SelectMany(values => values).Select(value => value.Bone).ToHashSet();
+            for (int i = 0; i < bones.Length; i++)
+            {
+                token.ThrowIfCancellationRequested();
+                var bone = bones[i];
+                if (FbxTransform.TryGetTrs(bone.Local, out _)) continue;
+                // Some legacy weapons contain sheared, unweighted leaf sockets (TOZ HP_Pistol).
+                // Only these markers may lose shear; deforming bones and ancestors must remain exact.
+                if (weighted.Contains(i) || parents.Contains(i) || !bone.Name.Contains("HP_", StringComparison.Ordinal))
+                    throw new InvalidDataException($"Кость {bone.Name} содержит сдвиг, не представимый как FBX TRS.");
+                var local = FbxTransform.OrthogonalizeMarker(bone.Local);
+                if (!FbxTransform.TryGetTrs(local, out _)) throw new InvalidDataException($"Некорректная матрица маркера {bone.Name}.");
+                bones[i] = bone with { Local = local, Global = bone.Parent < 0 ? local : local * bones[bone.Parent].Global };
+                warnings.Add($"У недеформирующего маркера {bone.Name} убран сдвиг осей; позиция сохранена.");
+            }
+        }
+        return new(bones, meshes.ToArray(), warnings.ToArray());
     }
 
     private static bool Finite(Vector3 v) => float.IsFinite(v.X) && float.IsFinite(v.Y) && float.IsFinite(v.Z);
@@ -161,7 +182,8 @@ internal sealed record CharacterFbxScene(FbxBone[] Bones, FbxMesh[] Meshes)
                 {
                     var global = node.Local * parent.Transform;
                     int joint = Add(attachment == null ? node.Name : $"{prefix}_{node.Name}", parent.Bone, global);
-                    if (attachment == null) _canonical.Add(node.Name, joint);
+                    // Only primary-avatar joints are canonical. Different garments can
+                    // have same-named face/cloth joints with different parents and bind poses.
                     result[i] = new(joint, global);
                 }
             }

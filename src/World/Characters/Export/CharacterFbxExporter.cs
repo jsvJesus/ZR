@@ -3,7 +3,10 @@ using ZoneReborn.World.Assets;
 namespace ZoneReborn.World.Characters.Export;
 
 public sealed record CharacterFbxExportOptions(bool IncludeSkeleton = true, bool IncludeWeights = true, bool CopyTextures = true);
-public sealed record CharacterFbxExportResult(string FilePath, int Meshes, int Bones, int Vertices, int Triangles);
+public sealed record CharacterFbxExportResult(string FilePath, int Meshes, int Bones, int Vertices, int Triangles)
+{
+    public string[] Warnings { get; init; } = [];
+}
 internal sealed record FbxTexture(string AbsolutePath, string RelativePath);
 
 /// <summary>Exports a reference-pose FBX 2012 scene without modifying game resources.</summary>
@@ -21,14 +24,14 @@ public static class CharacterFbxExporter
         if (!Path.GetExtension(destination).Equals(".fbx", StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Укажите файл с расширением .fbx.", nameof(outputPath));
         EnsureOutsidePacks(assets, destination);
-        var scene = CharacterFbxScene.Prepare(asset, cancellationToken);
+        var scene = CharacterFbxScene.Prepare(asset, options.IncludeSkeleton, cancellationToken);
         string directory = Path.GetDirectoryName(destination)!;
         Directory.CreateDirectory(directory);
         string temporary = Path.Combine(directory, $".fbx-{Guid.NewGuid():N}.tmp");
         string textureFolderName = $"fbx_textures_{Guid.NewGuid():N}";
         string textureFolder = Path.Combine(directory, textureFolderName);
         var createdTextures = new List<string>();
-        bool createdFolder = false, published = false;
+        bool createdFolder = false, createdTemporary = false, published = false;
         try
         {
             var textures = new Dictionary<string, FbxTexture>(StringComparer.OrdinalIgnoreCase);
@@ -66,6 +69,7 @@ public static class CharacterFbxExporter
             }
             using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
+                createdTemporary = true;
                 using var writer = new Fbx7200Writer(stream, cancellationToken);
                 new CharacterFbxDocument(scene, options, textures, writer, cancellationToken).Write();
                 stream.Flush(flushToDisk: true);
@@ -74,11 +78,11 @@ public static class CharacterFbxExporter
             File.Move(temporary, destination, overwrite: true);
             published = true;
             return new(destination, scene.Meshes.Length, options.IncludeSkeleton ? scene.Bones.Length : 0,
-                scene.Meshes.Sum(mesh => mesh.Positions.Length), scene.Meshes.Sum(mesh => mesh.Indices.Length / 3));
+                scene.Meshes.Sum(mesh => mesh.Positions.Length), scene.Meshes.Sum(mesh => mesh.Indices.Length / 3)) { Warnings = scene.Warnings };
         }
         finally
         {
-            TryDeleteFile(temporary);
+            if (createdTemporary) TryDeleteFile(temporary);
             if (!published)
             {
                 foreach (string path in createdTextures) TryDeleteFile(path);

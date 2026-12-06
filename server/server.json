@@ -26,6 +26,7 @@
     "port": 3307,
     "databaseName": "DB_ZR_GAME",
     "connectionStringEnvironmentVariable": "SERVER_DB_CONNECTION_STRING",
+    "migrationConnectionStringEnvironmentVariable": "SERVER_DB_MIGRATION_CONNECTION_STRING",
     "minimumPoolSize": 0,
     "maximumPoolSize": 32,
     "connectionTimeoutSeconds": 10,

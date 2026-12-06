@@ -29,26 +29,33 @@
 
 ### Task 1: Reference data preparation
 
-- [ ] Add animation-free export loading and source mesh/material names.
-- [ ] Add export options and prepare compact meshes, reference skeleton, palette influences, bind vertices and normals.
-- [ ] Inspect the actual avatar, jacket, hands and attachment source formats and map them against the preparation algorithm.
+- [x] Add animation-free export loading and source mesh/material names.
+- [x] Add export options and prepare compact meshes, reference skeleton, palette influences, bind vertices and normals.
+- [x] Inspect the actual avatar, jacket, hands and attachment source formats and map them against the preparation algorithm.
 
 ### Task 2: FBX 7200 serialization
 
-- [ ] Add a binary writer using 32-bit node records and FBX 7200 footer.
-- [ ] Write global settings, definitions, models, geometry, UV1/UV2, normals, diffuse materials/textures, skeleton attributes, skin clusters and bind pose.
-- [ ] Stage output with cancellation and safe overwrite; copy textures into a unique companion folder when requested.
-- [ ] Compare the schema against the existing SDK-2012 `mask_gp7.FBX` source asset and documented version 7200.
+- [x] Add a binary writer using 32-bit node records and FBX 7200 footer.
+- [x] Write global settings, definitions, models, geometry, UV1/UV2, normals, diffuse materials/textures, skeleton attributes, skin clusters and bind pose.
+- [x] Stage output with cancellation and safe overwrite; copy textures into a unique companion folder when requested.
+- [x] Compare the schema against the existing SDK-2012 `mask_gp7.FBX` source asset and documented version 7200.
 
 ### Task 3: Editor integration and documentation
 
-- [ ] Add export controls to Character Editor, with skeleton/weights dependency and asynchronous cancellation through its existing session.
-- [ ] Support selected item, whole outfit, and a local source `.model` under characters2; no opened level is necessary for export.
-- [ ] Document Max 2012 import settings and shader/animation scope.
-- [ ] Perform static syntax parsing, whitespace checks and independent source review; record limitations without claiming runtime validation.
+- [x] Add export controls to Character Editor, with skeleton/weights dependency, dedicated cancel button and linked session/export cancellation tokens.
+- [x] Support selected item, whole outfit, and a local source `.model` under characters2; no opened level is necessary for export.
+- [x] Document Max 2012 import settings and shader/animation scope.
+- [x] Perform static syntax parsing, whitespace checks and independent source review; record limitations without claiming runtime validation.
 
 ## Execution record
 
 - Confirmed installed Autodesk 3ds Max 2012 and FBX Plug-in 2012.0 in Windows uninstall metadata.
 - Read the shipped mask_gp7.FBX as data: binary version 7200, node record format, materials, UV layer/texture connections and footer.
 - Source-data inspection confirms per-garment BlendBone inverse binds and three palette-based vertex influences.
+- Static source-data audit: 81 ordinary avatar joints, 332 clothing visuals, 5241 BlendBone offsets; no malformed matrices or non-joint BlendBone parents.
+- Independent review findings resolved in source: garment-specific name collisions, empty FBX container sentinels, timestamp-derived footer signature plus raw FileId/CreationTime, legacy FBX scalar types, stable Euler extraction near 90 degrees, explicit cancellation, and export-only support for materials without a diffuse map.
+- Ruling: only primary-avatar joints share canonical names; garment-specific joints use independent IDs and unique names. This preserves different rest transforms/parents in eyes, hats and cloth; the resulting distinct joints may have numeric name suffixes in Max.
+- Ruling: only unweighted, childless HP markers may lose affine shear, with a visible export message. Their position is preserved; exact sheared marker axes are not. Deforming bones or parents with shear are rejected when exporting a skeleton. This handles the shipped TOZ HP_Pistol marker without silently changing a skin.
+- Static syntax parsing with tree-sitter: all 10 feature C# sources parse without syntax errors. This does not prove C# type checking or runtime FBX import.
+- No tests, test applications, project builds, editor/Max runs, or exporter executions were performed. Shader baking, animation export and reverse equipment import are outside this change.
+- Implementation remains in the requested working tree. An external concurrent commit advanced HEAD during the task; unrelated server/database work was not edited by this implementation.

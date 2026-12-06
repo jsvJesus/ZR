@@ -150,6 +150,18 @@ internal sealed class ServerSettings
             "Database secret environment variable is required.");
 
         Require(
+            !string.IsNullOrWhiteSpace(
+                Database.MigrationConnectionStringEnvironmentVariable),
+            "Database migration secret environment variable is required.");
+
+        Require(
+            !string.Equals(
+                Database.ConnectionStringEnvironmentVariable,
+                Database.MigrationConnectionStringEnvironmentVariable,
+                StringComparison.OrdinalIgnoreCase),
+            "Runtime and migration database secrets must be separate.");
+
+        Require(
             Database.MinimumPoolSize <= Database.MaximumPoolSize &&
             Database.MaximumPoolSize is >= 1 and <= 256,
             "database connection pool limits are invalid.");

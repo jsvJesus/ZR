@@ -21,5 +21,8 @@
     <None Update="server.json"
           CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest" />
+
+    <EmbeddedResource Include="Persistence/Migrations/*.sql"
+                      LogicalName="Server.Migrations.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

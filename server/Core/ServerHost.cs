@@ -5,6 +5,7 @@ using Server.Data;
 using Server.Networking;
 using Server.Persistence;
 using Server.Simulation;
+using Server.Persistence.Migrations;
 
 namespace Server.Core;
 
@@ -80,6 +81,10 @@ internal sealed class ServerHost
 
                 Log.Information(
                     "MariaDB connection established successfully");
+
+                await MigrationRunner.VerifyAsync(
+                    database,
+                    cancellationToken);
 
                 Log.Information(
                     "Database connection pool: {Minimum}-{Maximum}",

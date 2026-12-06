@@ -120,7 +120,7 @@ internal sealed partial class CharacterFbxDocument
         _file.Node("TextureName", Name(name, "Texture"));
         _file.Begin("Properties70");
         Property("UVSet", "KString", "", "", "UVChannel_1");
-        Property("UseMaterial", "bool", "", "", true);
+        Property("UseMaterial", "bool", "", "", 1);
         _file.End();
         _file.Node("Media", Name(name, "Video"));
         _file.Node("FileName", texture.Path.AbsolutePath);

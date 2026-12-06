@@ -5,9 +5,10 @@ namespace ZoneReborn.World.Characters.Export;
 /// <summary>FBX 2012 binary records (32-bit offsets, uncompressed typed arrays).</summary>
 internal sealed class Fbx7200Writer : IDisposable
 {
+    public DateTime CreationTime { get; } = DateTime.UtcNow;
     private readonly BinaryWriter _writer;
     private readonly CancellationToken _token;
-    private readonly Stack<(long Start, int Properties, uint PropertyBytes, long PropertiesEnd)> _nodes = [];
+    private readonly Stack<(long Start, int Properties, uint PropertyBytes, long PropertiesEnd)> _nodes = new();
     private static readonly byte[] NullRecord = new byte[13];
     private bool _finished;
 
@@ -46,7 +47,7 @@ internal sealed class Fbx7200Writer : IDisposable
     public void End()
     {
         var node = _nodes.Pop();
-        if (_writer.BaseStream.Position > node.PropertiesEnd) _writer.Write(NullRecord);
+        if (node.Properties == 0 || _writer.BaseStream.Position > node.PropertiesEnd) _writer.Write(NullRecord);
         uint end = checked((uint)_writer.BaseStream.Position);
         _writer.BaseStream.Position = node.Start;
         _writer.Write(end);
@@ -65,9 +66,14 @@ internal sealed class Fbx7200Writer : IDisposable
                 if (!double.IsFinite(number)) throw new InvalidDataException("Неконечное число в FBX.");
                 _writer.Write((byte)'D'); _writer.Write(number); break;
             case bool flag: _writer.Write((byte)'C'); _writer.Write(flag); break;
+            case char character:
+                if (character > byte.MaxValue) throw new ArgumentException("FBX-символ должен занимать один байт.");
+                _writer.Write((byte)'C'); _writer.Write((byte)character); break;
             case string text:
                 var bytes = Encoding.UTF8.GetBytes(text);
                 _writer.Write((byte)'S'); _writer.Write(bytes.Length); _writer.Write(bytes); break;
+            case byte[] raw:
+                _writer.Write((byte)'R'); _writer.Write(raw.Length); _writer.Write(raw); break;
             case int[] array:
                 ArrayHeader('i', array.Length, sizeof(int));
                 for (int i = 0; i < array.Length; i++) { Check(i); _writer.Write(array[i]); }
@@ -100,8 +106,8 @@ internal sealed class Fbx7200Writer : IDisposable
         if (_nodes.Count != 0) throw new InvalidOperationException("Незакрытая FBX-запись.");
         if (_finished) throw new InvalidOperationException("FBX уже завершён.");
         _writer.Write(NullRecord);
-        // Standard FBX binary footer; the first marker is the SDK's opaque file ID.
-        _writer.Write(Convert.FromHexString("FABCAB00D9C1DD6DB875FD861FFE2F7B"));
+        _writer.Write(TimestampSignature());
+        // FBX 7200 SDK layout: align after the signature, then a zero word and version.
         int padding = 16 - (int)(_writer.BaseStream.Position % 16);
         _writer.Write(new byte[padding]);
         _writer.Write(0);
@@ -110,6 +116,32 @@ internal sealed class Fbx7200Writer : IDisposable
         _writer.Write(Convert.FromHexString("F85A8C6ADEF5D97EECE90CE3758F290B"));
         _writer.Flush();
         _finished = true;
+    }
+
+    private byte[] TimestampSignature()
+    {
+        // FBX's 16-byte timestamp signature uses SSMMHHDDffYYYYmm and chained XOR.
+        var date = CreationTime;
+        int[] fields = [date.Second, date.Month, date.Hour, date.Day, date.Millisecond / 10,
+            date.Year / 100, date.Year % 100, date.Minute];
+        var digits = new byte[16];
+        for (int i = 0; i < fields.Length; i++)
+        {
+            digits[i * 2] = (byte)('0' + fields[i] / 10);
+            digits[i * 2 + 1] = (byte)('0' + fields[i] % 10);
+        }
+        var signature = Convert.FromHexString("58ABA9F06CA2D83F4D4749A3B4B2E73D");
+        var key = Convert.FromHexString("E24F7B5FCDE4C86DDBD8FBD74058C678");
+        for (int pass = 0; pass < 3; pass++)
+        {
+            byte previous = 64;
+            for (int i = 0; i < signature.Length; i++)
+            {
+                signature[i] ^= (byte)(previous ^ (pass == 1 ? key[i] : digits[i]));
+                previous = signature[i];
+            }
+        }
+        return signature;
     }
 
     public void Dispose() => _writer.Dispose();

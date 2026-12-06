@@ -6,8 +6,11 @@ namespace Server.Persistence;
 internal sealed class DatabaseConnectionFactory : IAsyncDisposable
 {
     private readonly MySqlDataSource _dataSource;
+    private readonly string _schemaConnectionString;
 
-    public DatabaseConnectionFactory(DatabaseSettings settings)
+    public DatabaseConnectionFactory(
+        DatabaseSettings settings,
+        bool migrationMode = false)
     {
         ArgumentNullException.ThrowIfNull(settings);
 
@@ -17,20 +20,25 @@ internal sealed class DatabaseConnectionFactory : IAsyncDisposable
                 "Database connection is disabled.");
         }
 
-        string? connectionString = Environment.GetEnvironmentVariable(
-            settings.ConnectionStringEnvironmentVariable);
+        string variableName = migrationMode
+            ? settings.MigrationConnectionStringEnvironmentVariable
+            : settings.ConnectionStringEnvironmentVariable;
+
+        string? connectionString =
+            Environment.GetEnvironmentVariable(variableName);
 
         if (string.IsNullOrWhiteSpace(connectionString))
         {
             throw new InvalidOperationException(
-                $"Environment variable '{settings.ConnectionStringEnvironmentVariable}' is not configured.");
+                $"Environment variable '{variableName}' is not configured.");
         }
 
         MySqlConnectionStringBuilder builder;
 
         try
         {
-            builder = new MySqlConnectionStringBuilder(connectionString);
+            builder = new MySqlConnectionStringBuilder(
+                connectionString);
         }
         catch (ArgumentException)
         {
@@ -73,15 +81,31 @@ internal sealed class DatabaseConnectionFactory : IAsyncDisposable
                 "The server cannot use the database root account.");
         }
 
-        builder.Pooling = true;
+        bool isMigrationUser = string.Equals(
+            builder.UserID,
+            "game_migrator",
+            StringComparison.OrdinalIgnoreCase);
+
+        if (migrationMode != isMigrationUser)
+        {
+            throw new InvalidOperationException(
+                "Invalid database account for the selected execution mode.");
+        }
+
+        builder.Pooling = !migrationMode;
         builder.ConnectionReset = true;
 
         builder.MinimumPoolSize = settings.MinimumPoolSize;
         builder.MaximumPoolSize = settings.MaximumPoolSize;
 
-        builder.ConnectionTimeout = settings.ConnectionTimeoutSeconds;
-        builder.DefaultCommandTimeout = settings.CommandTimeoutSeconds;
-        builder.ConnectionIdleTimeout = settings.ConnectionIdleTimeoutSeconds;
+        builder.ConnectionTimeout =
+            settings.ConnectionTimeoutSeconds;
+
+        builder.DefaultCommandTimeout =
+            settings.CommandTimeoutSeconds;
+
+        builder.ConnectionIdleTimeout =
+            settings.ConnectionIdleTimeoutSeconds;
 
         builder.PersistSecurityInfo = false;
         builder.AllowLoadLocalInfile = false;
@@ -89,12 +113,37 @@ internal sealed class DatabaseConnectionFactory : IAsyncDisposable
 
         _dataSource = new MySqlDataSourceBuilder(
             builder.ConnectionString).Build();
+
+        builder.Pooling = false;
+
+        _schemaConnectionString = builder.ConnectionString;
     }
 
     public ValueTask<MySqlConnection> OpenConnectionAsync(
         CancellationToken cancellationToken = default)
     {
-        return _dataSource.OpenConnectionAsync(cancellationToken);
+        return _dataSource.OpenConnectionAsync(
+            cancellationToken);
+    }
+
+    public async Task<MySqlConnection> OpenSchemaConnectionAsync(
+        CancellationToken cancellationToken)
+    {
+        MySqlConnection connection = new(
+            _schemaConnectionString);
+
+        try
+        {
+            await connection.OpenAsync(cancellationToken);
+
+            return connection;
+        }
+        catch
+        {
+            await connection.DisposeAsync();
+
+            throw;
+        }
     }
 
     public async Task VerifyConnectionAsync(
@@ -113,7 +162,8 @@ internal sealed class DatabaseConnectionFactory : IAsyncDisposable
             object? result = await command.ExecuteScalarAsync(
                 cancellationToken);
 
-            if (result is null || Convert.ToInt32(result) != 1)
+            if (result is null ||
+                Convert.ToInt32(result) != 1)
             {
                 throw new InvalidOperationException(
                     "Database verification returned an unexpected result.");
