@@ -328,15 +328,29 @@ internal sealed class ServerData
         JsonElement element,
         string property)
     {
-        string? value =
-            element.GetProperty(property).GetString();
+        if (!element.TryGetProperty(
+                property,
+                out JsonElement value))
+        {
+            throw new InvalidDataException(
+                $"Required manifest property is missing: {property}. " +
+                "Republish server and public data packages.");
+        }
 
-        if (string.IsNullOrWhiteSpace(value))
+        if (value.ValueKind != JsonValueKind.String)
+        {
+            throw new InvalidDataException(
+                $"Invalid manifest property type: {property}");
+        }
+
+        string? result = value.GetString();
+
+        if (string.IsNullOrWhiteSpace(result))
         {
             throw new InvalidDataException(
                 $"Invalid manifest property: {property}");
         }
 
-        return value;
+        return result;
     }
 }
