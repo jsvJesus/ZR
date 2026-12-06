@@ -8,7 +8,7 @@ internal static class AccountValidation
     public const int MinimumLoginLength = 3;
     public const int MaximumLoginLength = 32;
 
-    public const int MinimumPasswordLength = 15;
+    public const int MinimumPasswordLength = 5;
     public const int MaximumPasswordLength = 128;
 
     public const int MaximumEmailLength = 254;
