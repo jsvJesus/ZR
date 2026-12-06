@@ -97,6 +97,7 @@ namespace Launcher.Views
             }
 
             ClearImage("NewsBackground");
+            ClearImage("CharacterImage");
             ClearImage("LogoImage");
             ClearImage("SignInTexture");
             ClearImage("PlayTexture");
@@ -118,17 +119,13 @@ namespace Launcher.Views
                 "NewsBackground",
                 "background.png");
 
-            bool logoLoaded = LoadImage(
+            LoadImage(
+                "CharacterImage",
+                "character.png");
+
+            LoadImage(
                 "LogoImage",
                 "logo.png");
-
-            StackPanel? logoFallback =
-                this.FindControl<StackPanel>("LogoFallback");
-
-            if (logoFallback is not null)
-            {
-                logoFallback.IsVisible = !logoLoaded;
-            }
 
             LoadImage(
                 "SignInTexture",
