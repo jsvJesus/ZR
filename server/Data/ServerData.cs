@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Serilog;
 using Server.Configuration;
+using Network.Data;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items;
 
@@ -13,18 +14,23 @@ internal sealed class ServerData
     public string PrivateDataRoot { get; }
     public string DataVersion { get; }
     public string CatalogVersion { get; }
+    public string PublicManifestSha256 { get; }
     public ItemDatabase Items { get; }
 
     private ServerData(
         string root,
         string dataVersion,
         string catalogVersion,
+        string publicManifestSha256,
         ItemDatabase items)
     {
         Root = root;
         PrivateDataRoot = Path.Combine(root, "Data");
+
         DataVersion = dataVersion;
         CatalogVersion = catalogVersion;
+        PublicManifestSha256 = publicManifestSha256;
+
         Items = items;
     }
 
@@ -72,6 +78,15 @@ internal sealed class ServerData
 
         string catalogVersion =
             ReadString(document, "catalogVersion");
+
+        string publicManifestSha256 =
+            ReadString(document, "publicManifestSha256");
+
+        if (!PublicCatalogIdentity.IsSha256(publicManifestSha256))
+        {
+            throw new InvalidDataException(
+                "Invalid public catalog manifest hash.");
+        }
 
         HashSet<string> verifiedFiles = VerifyFiles(
             root,
@@ -163,10 +178,15 @@ internal sealed class ServerData
             "Catalog initialized with {WarningCount} warnings",
             database.Warnings.Count);
 
+        Log.Information(
+            "Expected public manifest SHA-256: {Hash}",
+            publicManifestSha256);
+
         return new ServerData(
             root,
             dataVersion,
             catalogVersion,
+            publicManifestSha256,
             database);
     }
 

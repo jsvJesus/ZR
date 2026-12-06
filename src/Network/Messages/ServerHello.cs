@@ -16,4 +16,7 @@ public sealed class ServerHello
 
     [Key(3)]
     public string CatalogVersion { get; set; } = string.Empty;
+
+    [Key(4)]
+    public string PublicManifestSha256 { get; set; } = string.Empty;
 }

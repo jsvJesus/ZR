@@ -1,9 +1,14 @@
 using System.Diagnostics;
+using Network.Protocol;
 
 namespace Server.Sessions;
 
 internal sealed class NetworkSession
 {
+    private long _packetWindowTimestamp;
+
+    private int _packetsInWindow;
+
     public Guid Id { get; } = Guid.NewGuid();
 
     public int PeerId { get; }
@@ -14,13 +19,20 @@ internal sealed class NetworkSession
 
     public bool HandshakeCompleted { get; private set; }
 
+    public uint LastHeartbeatSequence { get; private set; }
+
     public NetworkSession(int peerId)
     {
         PeerId = peerId;
 
-        ConnectedTimestamp = Stopwatch.GetTimestamp();
+        ConnectedTimestamp =
+            Stopwatch.GetTimestamp();
 
-        LastActivityTimestamp = ConnectedTimestamp;
+        LastActivityTimestamp =
+            ConnectedTimestamp;
+
+        _packetWindowTimestamp =
+            ConnectedTimestamp;
     }
 
     public void CompleteHandshake()
@@ -34,6 +46,46 @@ internal sealed class NetworkSession
         HandshakeCompleted = true;
 
         Touch();
+    }
+
+    public bool TryAcceptPacket()
+    {
+        double elapsed = Stopwatch.GetElapsedTime(
+            _packetWindowTimestamp).TotalMilliseconds;
+
+        if (elapsed >= 1000)
+        {
+            _packetWindowTimestamp =
+                Stopwatch.GetTimestamp();
+
+            _packetsInWindow = 0;
+        }
+
+        if (_packetsInWindow >=
+            NetworkProtocol.MaxPacketsPerSecond)
+        {
+            return false;
+        }
+
+        _packetsInWindow++;
+
+        return true;
+    }
+
+    public bool TryAcceptHeartbeat(uint sequence)
+    {
+        if (!HandshakeCompleted ||
+            sequence == 0 ||
+            sequence <= LastHeartbeatSequence)
+        {
+            return false;
+        }
+
+        LastHeartbeatSequence = sequence;
+
+        Touch();
+
+        return true;
     }
 
     public void Touch()

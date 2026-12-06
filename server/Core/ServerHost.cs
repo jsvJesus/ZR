@@ -80,7 +80,8 @@ internal sealed class ServerHost
             using ServerTransport transport = new(
                 _settings.Network,
                 _settings.Simulation.TickRate,
-                data.CatalogVersion);
+                data.CatalogVersion,
+                data.PublicManifestSha256);
 
             transport.Start();
 

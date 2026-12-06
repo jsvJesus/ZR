@@ -1,6 +1,8 @@
 using System.Net;
+using System.Text;
 using LiteNetLib;
 using MessagePack;
+using Network.Data;
 using Network.Messages;
 using Network.Protocol;
 using Serilog;
@@ -16,6 +18,8 @@ internal sealed class ServerTransport : IDisposable
     private readonly int _tickRate;
 
     private readonly string _catalogVersion;
+
+    private readonly string _publicManifestSha256;
 
     private readonly EventBasedNetListener _listener;
 
@@ -35,13 +39,22 @@ internal sealed class ServerTransport : IDisposable
     public ServerTransport(
         NetworkSettings settings,
         int tickRate,
-        string catalogVersion)
+        string catalogVersion,
+        string publicManifestSha256)
     {
         ArgumentNullException.ThrowIfNull(settings);
+
+        if (!PublicCatalogIdentity.IsSha256(publicManifestSha256))
+        {
+            throw new ArgumentException(
+                "Invalid public manifest SHA-256.",
+                nameof(publicManifestSha256));
+        }
 
         _settings = settings;
         _tickRate = tickRate;
         _catalogVersion = catalogVersion;
+        _publicManifestSha256 = publicManifestSha256;
 
         _listener = new EventBasedNetListener();
 
@@ -51,8 +64,10 @@ internal sealed class ServerTransport : IDisposable
             UnsyncedEvents = false,
             IPv6Enabled = false,
             ChannelsCount = NetworkProtocol.ChannelCount,
+
             DisconnectTimeout =
                 NetworkProtocol.ConnectionTimeoutMilliseconds,
+
             PingInterval =
                 NetworkProtocol.PingIntervalMilliseconds
         };
@@ -78,20 +93,16 @@ internal sealed class ServerTransport : IDisposable
         if (!address.Equals(IPAddress.Loopback))
         {
             throw new InvalidOperationException(
-                "Development networking requires " +
-                "the IPv4 loopback address 127.0.0.1.");
+                "Development networking requires 127.0.0.1.");
         }
 
-        bool started = _manager.Start(
-            address,
-            IPAddress.IPv6Any,
-            _settings.Port);
-
-        if (!started)
+        if (!_manager.Start(
+                address,
+                IPAddress.IPv6Any,
+                _settings.Port))
         {
             throw new InvalidOperationException(
-                $"Failed to start UDP transport on " +
-                $"{address}:{_settings.Port}.");
+                $"Failed to start UDP on {address}:{_settings.Port}.");
         }
 
         Log.Information(
@@ -120,7 +131,7 @@ internal sealed class ServerTransport : IDisposable
 
         _manager.PollEvents();
 
-        CheckPendingHandshakes();
+        CheckSessionTimeouts();
     }
 
     private void RegisterEvents()
@@ -155,9 +166,6 @@ internal sealed class ServerTransport : IDisposable
         {
             request.Reject();
 
-            Log.Warning(
-                "Connection rejected: server is full");
-
             return;
         }
 
@@ -175,16 +183,13 @@ internal sealed class ServerTransport : IDisposable
             return;
         }
 
-        NetworkSession session = new(
-            peer.Id);
+        NetworkSession session = new(peer.Id);
 
-        _sessions.Add(
-            peer,
-            session);
+        _sessions.Add(peer, session);
 
         Log.Information(
-            "Peer connected: {PeerId}, " +
-            "Session: {SessionId}, Connections: {Count}",
+            "Peer connected: {PeerId}, Session: {SessionId}, " +
+            "Connections: {Count}",
             peer.Id,
             session.Id,
             ConnectedCount);
@@ -199,9 +204,8 @@ internal sealed class ServerTransport : IDisposable
                 out NetworkSession? session))
         {
             Log.Information(
-                "Peer disconnected: {PeerId}, " +
-                "Session: {SessionId}, Reason: {Reason}, " +
-                "Connections: {Count}",
+                "Peer disconnected: {PeerId}, Session: {SessionId}, " +
+                "Reason: {Reason}, Connections: {Count}",
                 peer.Id,
                 session.Id,
                 disconnectInfo.Reason,
@@ -224,6 +228,15 @@ internal sealed class ServerTransport : IDisposable
             return;
         }
 
+        if (!session.TryAcceptPacket())
+        {
+            RejectPeer(
+                peer,
+                "Packet rate limit exceeded.");
+
+            return;
+        }
+
         if (channel != NetworkProtocol.ReliableChannel ||
             deliveryMethod != DeliveryMethod.ReliableOrdered)
         {
@@ -235,8 +248,7 @@ internal sealed class ServerTransport : IDisposable
         }
 
         if (reader.AvailableBytes < 2 ||
-            reader.AvailableBytes >
-            NetworkProtocol.MaxPacketSize)
+            reader.AvailableBytes > NetworkProtocol.MaxPacketSize)
         {
             RejectPeer(
                 peer,
@@ -253,10 +265,28 @@ internal sealed class ServerTransport : IDisposable
             PacketType packetType =
                 PacketCodec.GetPacketType(packet);
 
+            if (!session.HandshakeCompleted &&
+                packetType != PacketType.ClientHello)
+            {
+                RejectPeer(
+                    peer,
+                    "Handshake is required.");
+
+                return;
+            }
+
             switch (packetType)
             {
                 case PacketType.ClientHello:
                     HandleClientHello(
+                        peer,
+                        session,
+                        packet);
+
+                    break;
+
+                case PacketType.HeartbeatRequest:
+                    HandleHeartbeat(
                         peer,
                         session,
                         packet);
@@ -271,17 +301,17 @@ internal sealed class ServerTransport : IDisposable
                     break;
             }
         }
-        catch (MessagePackSerializationException exception)
+        catch (MessagePackSerializationException)
         {
             RejectPeer(
                 peer,
-                $"Invalid MessagePack payload: {exception.Message}");
+                "Invalid MessagePack payload.");
         }
-        catch (InvalidDataException exception)
+        catch (InvalidDataException)
         {
             RejectPeer(
                 peer,
-                exception.Message);
+                "Invalid packet payload.");
         }
     }
 
@@ -302,29 +332,48 @@ internal sealed class ServerTransport : IDisposable
         ClientHello message =
             PacketCodec.DecodeClientHello(packet);
 
-        if (message.ProtocolVersion !=
-            NetworkProtocol.Version)
+        if (message.ProtocolVersion != NetworkProtocol.Version)
         {
             RejectPeer(
                 peer,
-                $"Protocol mismatch: {message.ProtocolVersion}");
+                "Protocol version mismatch.");
+
+            return;
+        }
+
+        if (!string.Equals(
+                message.CatalogVersion,
+                _catalogVersion,
+                StringComparison.Ordinal))
+        {
+            RejectPeer(
+                peer,
+                "Catalog version mismatch.");
+
+            return;
+        }
+
+        if (!PublicCatalogIdentity.IsSha256(
+                message.PublicManifestSha256) ||
+            !string.Equals(
+                message.PublicManifestSha256,
+                _publicManifestSha256,
+                StringComparison.OrdinalIgnoreCase))
+        {
+            RejectPeer(
+                peer,
+                "Public catalog checksum mismatch.");
 
             return;
         }
 
         ServerHello response = new()
         {
-            ProtocolVersion =
-                NetworkProtocol.Version,
-
-            SessionId =
-                session.Id.ToString("N"),
-
-            TickRate =
-                _tickRate,
-
-            CatalogVersion =
-                _catalogVersion
+            ProtocolVersion = NetworkProtocol.Version,
+            SessionId = session.Id.ToString("N"),
+            TickRate = _tickRate,
+            CatalogVersion = _catalogVersion,
+            PublicManifestSha256 = _publicManifestSha256
         };
 
         byte[] responsePacket =
@@ -332,51 +381,119 @@ internal sealed class ServerTransport : IDisposable
 
         session.CompleteHandshake();
 
-        peer.Send(
-            responsePacket,
-            NetworkProtocol.ReliableChannel,
-            DeliveryMethod.ReliableOrdered);
+        SendReliable(
+            peer,
+            responsePacket);
 
         Log.Information(
-            "Development handshake completed: " +
-            "Peer {PeerId}, Session {SessionId}, " +
-            "Ping {Ping} ms, Active sessions {Count}",
+            "Handshake accepted: Peer {PeerId}, Session {SessionId}, " +
+            "Catalog {CatalogVersion}, Active sessions {Count}",
             peer.Id,
             session.Id,
-            peer.Ping,
+            _catalogVersion,
             ActiveSessionCount);
     }
 
-    private void CheckPendingHandshakes()
+    private void HandleHeartbeat(
+        NetPeer peer,
+        NetworkSession session,
+        byte[] packet)
+    {
+        HeartbeatRequest request =
+            PacketCodec.DecodeHeartbeatRequest(packet);
+
+        if (!session.TryAcceptHeartbeat(
+                request.Sequence))
+        {
+            RejectPeer(
+                peer,
+                "Invalid heartbeat sequence.");
+
+            return;
+        }
+
+        HeartbeatResponse response = new()
+        {
+            Sequence = request.Sequence
+        };
+
+        SendReliable(
+            peer,
+            PacketCodec.Encode(response));
+
+        Log.Debug(
+            "Heartbeat: Peer {PeerId}, Sequence {Sequence}, " +
+            "Transport ping {Ping} ms",
+            peer.Id,
+            request.Sequence,
+            peer.Ping);
+    }
+
+    private void CheckSessionTimeouts()
     {
         NetPeer[] expiredPeers = _sessions
             .Where(pair =>
-                !pair.Value.HandshakeCompleted &&
-                pair.Value.GetConnectionAgeMilliseconds() >=
-                NetworkProtocol.HandshakeTimeoutMilliseconds)
+                IsSessionExpired(pair.Value))
             .Select(pair => pair.Key)
             .ToArray();
 
         foreach (NetPeer peer in expiredPeers)
         {
+            if (!_sessions.TryGetValue(
+                    peer,
+                    out NetworkSession? session))
+            {
+                continue;
+            }
+
+            string reason = session.HandshakeCompleted
+                ? "Heartbeat timeout."
+                : "Handshake timeout.";
+
             RejectPeer(
                 peer,
-                "Handshake timeout.");
+                reason);
         }
+    }
+
+    private static bool IsSessionExpired(
+        NetworkSession session)
+    {
+        if (!session.HandshakeCompleted)
+        {
+            return session.GetConnectionAgeMilliseconds() >=
+                   NetworkProtocol.HandshakeTimeoutMilliseconds;
+        }
+
+        return session.GetIdleMilliseconds() >=
+               NetworkProtocol.HeartbeatTimeoutMilliseconds;
+    }
+
+    private static void SendReliable(
+        NetPeer peer,
+        byte[] packet)
+    {
+        peer.Send(
+            packet,
+            NetworkProtocol.ReliableChannel,
+            DeliveryMethod.ReliableOrdered);
     }
 
     private void RejectPeer(
         NetPeer peer,
         string reason)
     {
-        Log.Warning(
-            "Peer {PeerId} rejected: {Reason}",
-            peer.Id,
-            reason);
-
         _sessions.Remove(peer);
 
-        peer.Disconnect();
+        Log.Warning(
+            "Peer {PeerId} rejected: {Reason}. " +
+            "Remaining connections: {Count}",
+            peer.Id,
+            reason,
+            ConnectedCount);
+
+        peer.Disconnect(
+            Encoding.UTF8.GetBytes(reason));
     }
 
     public void Dispose()
@@ -391,8 +508,7 @@ internal sealed class ServerTransport : IDisposable
         if (_manager.IsRunning)
         {
             Log.Information(
-                "Stopping UDP transport. " +
-                "Active sessions: {Count}",
+                "Stopping UDP transport. Active sessions: {Count}",
                 ActiveSessionCount);
 
             _manager.Stop();

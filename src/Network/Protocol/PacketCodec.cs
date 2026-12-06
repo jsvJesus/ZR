@@ -23,6 +23,20 @@ public static class PacketCodec
             message);
     }
 
+    public static byte[] Encode(HeartbeatRequest message)
+    {
+        return EncodePacket(
+            PacketType.HeartbeatRequest,
+            message);
+    }
+
+    public static byte[] Encode(HeartbeatResponse message)
+    {
+        return EncodePacket(
+            PacketType.HeartbeatResponse,
+            message);
+    }
+
     public static PacketType GetPacketType(
         ReadOnlySpan<byte> packet)
     {
@@ -56,6 +70,22 @@ public static class PacketCodec
             PacketType.ServerHello);
     }
 
+    public static HeartbeatRequest DecodeHeartbeatRequest(
+        ReadOnlyMemory<byte> packet)
+    {
+        return DecodePacket<HeartbeatRequest>(
+            packet,
+            PacketType.HeartbeatRequest);
+    }
+
+    public static HeartbeatResponse DecodeHeartbeatResponse(
+        ReadOnlyMemory<byte> packet)
+    {
+        return DecodePacket<HeartbeatResponse>(
+            packet,
+            PacketType.HeartbeatResponse);
+    }
+
     private static byte[] EncodePacket<T>(
         PacketType packetType,
         T message)
@@ -63,10 +93,9 @@ public static class PacketCodec
     {
         ArgumentNullException.ThrowIfNull(message);
 
-        byte[] payload =
-            MessagePackSerializer.Serialize(
-                message,
-                Options);
+        byte[] payload = MessagePackSerializer.Serialize(
+            message,
+            Options);
 
         int packetLength = checked(
             payload.Length + 1);
@@ -94,17 +123,15 @@ public static class PacketCodec
         if (actualType != expectedType)
         {
             throw new InvalidDataException(
-                $"Expected packet {expectedType}, " +
-                $"received {actualType}.");
+                $"Expected {expectedType}, received {actualType}.");
         }
 
         MessagePackReader reader = new(
             packet[1..]);
 
-        T? message =
-            MessagePackSerializer.Deserialize<T>(
-                ref reader,
-                Options);
+        T? message = MessagePackSerializer.Deserialize<T>(
+            ref reader,
+            Options);
 
         if (message == null)
         {

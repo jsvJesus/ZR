@@ -118,10 +118,40 @@ def main(root, output):
     if (item_root / "manifest.json").read_bytes() != manifest_data or (root / "docs/audit/item-integration-registry.json").read_bytes() != registry_data:
         raise ValueError("catalog or readiness evidence changed during publication")
     combined = "\n".join(audience + "/" + key + ":" + sha(value) for audience, package in [("public", public), ("server", server)] for key, value in sorted(package.items()))
-    version = sha(combined.encode("utf-8"))
-    for audience, package in [("public", public), ("server", server)]:
-        package["manifest.json"] = json_bytes({"schemaVersion": 1, "dataVersion": version, "catalogVersion": manifest["catalogVersion"], "audience": "public-display" if audience == "public" else "server", "format": "display-json-v1" if audience == "public" else "typed-json-v1", "verification": "offline static registry and data hashes; C# runtime audit not executed", "presentation": "source-label fallback; packed display localization supplied" if audience == "public" else "authoritative definitions with static readiness snapshot", "files": [{"path": key, "sha256": sha(value)} for key, value in sorted(package.items())]})
+
+    version = sha(("publication-v2\n" + combined).encode("utf-8"))
+
+        for audience, package in [("public", public), ("server", server)]:
+            package_manifest = {
+                "schemaVersion": 1,
+                "dataVersion": version,
+                "catalogVersion": manifest["catalogVersion"],
+                "audience": "public-display" if audience == "public" else "server",
+                "format": "display-json-v1" if audience == "public" else "typed-json-v1",
+                "verification": "offline static registry and data hashes; C# runtime audit not executed",
+                "presentation": (
+                    "source-label fallback; packed display localization supplied"
+                    if audience == "public"
+                    else "authoritative definitions with static readiness snapshot"
+                ),
+                "files": [
+                    {
+                        "path": key,
+                        "sha256": sha(value)
+                    }
+                    for key, value in sorted(package.items())
+                ]
+            }
+
+            if audience == "server":
+                package_manifest["publicManifestSha256"] = sha(
+                    public["manifest.json"]
+                )
+
+            package["manifest.json"] = json_bytes(package_manifest)
+
     destination = output / version
+
     if destination.exists():
         for audience, package in [("public", public), ("server", server)]:
             directory = destination / audience

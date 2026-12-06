@@ -1,7 +1,9 @@
 using System.Diagnostics;
 using System.Net;
+using System.Text;
 using LiteNetLib;
 using MessagePack;
+using Network.Data;
 using Network.Messages;
 using Network.Protocol;
 
@@ -11,25 +13,89 @@ internal static class Program
 {
     private static int Main(string[] args)
     {
+        try
+        {
+            return Run(args);
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine(exception);
+
+            return 1;
+        }
+    }
+
+    private static int Run(string[] args)
+    {
         const string host = "127.0.0.1";
 
         int port = 27015;
 
-        if (args.Length > 1 ||
-            (args.Length == 1 &&
-             (!int.TryParse(args[0], out port) ||
-              port is < 1 or > 65535)))
-        {
-            Console.Error.WriteLine(
-                "Usage: NetworkProbe [port]");
+        bool portSpecified = false;
+        bool badCatalog = false;
+        bool badProtocol = false;
+        bool noHeartbeat = false;
 
-            return 1;
+        foreach (string argument in args)
+        {
+            switch (argument)
+            {
+                case "--bad-catalog":
+                    badCatalog = true;
+                    break;
+
+                case "--bad-protocol":
+                    badProtocol = true;
+                    break;
+
+                case "--no-heartbeat":
+                    noHeartbeat = true;
+                    break;
+
+                default:
+                    if (portSpecified ||
+                        !int.TryParse(argument, out port) ||
+                        port is < 1 or > 65535)
+                    {
+                        Console.Error.WriteLine(
+                            "Usage: NetworkProbe [port] " +
+                            "[--bad-catalog] [--bad-protocol] " +
+                            "[--no-heartbeat]");
+
+                        return 1;
+                    }
+
+                    portSpecified = true;
+
+                    break;
+            }
         }
+
+        string publicDataRoot = Path.Combine(
+            AppContext.BaseDirectory,
+            "public-data");
+
+        PublicCatalogIdentity catalog =
+            PublicCatalogIdentity.Read(publicDataRoot);
+
+        Console.WriteLine(
+            $"Catalog: {catalog.CatalogVersion}");
+
+        Console.WriteLine(
+            $"Public manifest: {catalog.ManifestSha256}");
 
         bool handshakeCompleted = false;
         bool connectionFailed = false;
 
-        Stopwatch? sessionClock = null;
+        uint sequence = 0;
+
+        uint? pendingSequence = null;
+
+        long heartbeatSentTimestamp = 0;
+
+        double nextHeartbeatMilliseconds = 0;
+
+        Stopwatch sessionClock = new();
 
         NetPeer? connectedPeer = null;
 
@@ -41,8 +107,10 @@ internal static class Program
             UnsyncedEvents = false,
             IPv6Enabled = false,
             ChannelsCount = NetworkProtocol.ChannelCount,
+
             DisconnectTimeout =
                 NetworkProtocol.ConnectionTimeoutMilliseconds,
+
             PingInterval =
                 NetworkProtocol.PingIntervalMilliseconds
         };
@@ -54,17 +122,31 @@ internal static class Program
             Console.WriteLine(
                 $"Connected to {host}:{port}");
 
+            string manifestHash =
+                catalog.ManifestSha256;
+
+            if (badCatalog)
+            {
+                manifestHash =
+                    (manifestHash[0] == '0' ? "1" : "0") +
+                    manifestHash[1..];
+            }
+
             ClientHello message = new()
             {
-                ProtocolVersion =
-                    NetworkProtocol.Version
+                ProtocolVersion = badProtocol
+                    ? NetworkProtocol.Version + 1
+                    : NetworkProtocol.Version,
+
+                CatalogVersion =
+                    catalog.CatalogVersion,
+
+                PublicManifestSha256 =
+                    manifestHash
             };
 
-            byte[] packet =
-                PacketCodec.Encode(message);
-
             peer.Send(
-                packet,
+                PacketCodec.Encode(message),
                 NetworkProtocol.ReliableChannel,
                 DeliveryMethod.ReliableOrdered);
 
@@ -77,8 +159,22 @@ internal static class Program
             {
                 connectionFailed = true;
 
+                string reason =
+                    disconnectInfo.Reason.ToString();
+
+                if (disconnectInfo.Reason ==
+                    DisconnectReason.RemoteConnectionClose &&
+                    disconnectInfo.AdditionalData is
+                    {
+                        AvailableBytes: > 0 and <= 512
+                    } additionalData)
+                {
+                    reason = Encoding.UTF8.GetString(
+                        additionalData.GetRemainingBytes());
+                }
+
                 Console.WriteLine(
-                    $"Disconnected: {disconnectInfo.Reason}");
+                    $"Disconnected: {reason}");
             };
 
         listener.NetworkErrorEvent +=
@@ -95,8 +191,7 @@ internal static class Program
             {
                 try
                 {
-                    if (handshakeCompleted ||
-                        channel !=
+                    if (channel !=
                         NetworkProtocol.ReliableChannel ||
                         deliveryMethod !=
                         DeliveryMethod.ReliableOrdered ||
@@ -111,56 +206,87 @@ internal static class Program
                     byte[] packet =
                         reader.GetRemainingBytes();
 
-                    ServerHello response =
-                        PacketCodec.DecodeServerHello(packet);
+                    PacketType packetType =
+                        PacketCodec.GetPacketType(packet);
 
-                    if (response.ProtocolVersion !=
-                        NetworkProtocol.Version)
+                    switch (packetType)
                     {
-                        throw new InvalidDataException(
-                            "Server protocol mismatch.");
+                        case PacketType.ServerHello:
+                        {
+                            if (handshakeCompleted)
+                            {
+                                throw new InvalidDataException(
+                                    "Duplicate ServerHello.");
+                            }
+
+                            ServerHello response =
+                                PacketCodec.DecodeServerHello(packet);
+
+                            ValidateServerHello(
+                                response,
+                                catalog);
+
+                            handshakeCompleted = true;
+
+                            sessionClock.Start();
+
+                            Console.WriteLine();
+                            Console.WriteLine(
+                                "========== SERVER SESSION ==========");
+
+                            Console.WriteLine(
+                                $"Protocol: {response.ProtocolVersion}");
+
+                            Console.WriteLine(
+                                $"Session:  {response.SessionId}");
+
+                            Console.WriteLine(
+                                $"TickRate: {response.TickRate}");
+
+                            Console.WriteLine(
+                                $"Catalog:  {response.CatalogVersion}");
+
+                            Console.WriteLine(
+                                "====================================");
+
+                            Console.WriteLine(
+                                "Handshake completed successfully.");
+
+                            break;
+                        }
+
+                        case PacketType.HeartbeatResponse:
+                        {
+                            HeartbeatResponse response =
+                                PacketCodec.DecodeHeartbeatResponse(packet);
+
+                            if (!handshakeCompleted ||
+                                pendingSequence == null ||
+                                response.Sequence != pendingSequence.Value)
+                            {
+                                throw new InvalidDataException(
+                                    "Unexpected heartbeat response.");
+                            }
+
+                            double rtt =
+                                Stopwatch.GetElapsedTime(
+                                    heartbeatSentTimestamp)
+                                    .TotalMilliseconds;
+
+                            pendingSequence = null;
+
+                            Console.WriteLine(
+                                $"Heartbeat {response.Sequence} | " +
+                                $"RTT: {rtt:F1} ms | " +
+                                $"Transport ping: {connectedPeer?.Ping ?? 0} ms");
+
+                            break;
+                        }
+
+                        default:
+                            throw new InvalidDataException(
+                                $"Unexpected packet: {packetType}");
                     }
-
-                    if (!Guid.TryParseExact(
-                            response.SessionId,
-                            "N",
-                            out Guid sessionId) ||
-                        sessionId == Guid.Empty)
-                    {
-                        throw new InvalidDataException(
-                            "Invalid session ID.");
-                    }
-
-                    if (response.TickRate is < 1 or > 128 ||
-                        string.IsNullOrWhiteSpace(
-                            response.CatalogVersion))
-                    {
-                        throw new InvalidDataException(
-                            "Invalid server configuration.");
-                    }
-
-                    Console.WriteLine();
-                    Console.WriteLine(
-                        "========== SERVER SESSION ==========");
-
-                    Console.WriteLine(
-                        $"Protocol: {response.ProtocolVersion}");
-
-                    Console.WriteLine(
-                        $"Session:  {response.SessionId}");
-
-                    Console.WriteLine(
-                        $"TickRate: {response.TickRate}");
-
-                    Console.WriteLine(
-                        $"Catalog:  {response.CatalogVersion}");
-
-                    Console.WriteLine(
-                        "====================================");
-
-                    handshakeCompleted = true;
-
-                    sessionClock = Stopwatch.StartNew();
                 }
                 catch (MessagePackSerializationException exception)
                 {
@@ -185,10 +311,8 @@ internal static class Program
                     IPAddress.IPv6Any,
                     0))
             {
-                Console.Error.WriteLine(
+                throw new InvalidOperationException(
                     "Failed to initialize network probe.");
-
-                return 1;
             }
 
             Console.WriteLine(
@@ -205,7 +329,7 @@ internal static class Program
             while (!handshakeCompleted &&
                    !connectionFailed &&
                    connectionClock.ElapsedMilliseconds <
-                   10000)
+                   NetworkProtocol.ConnectionTimeoutMilliseconds)
             {
                 manager.PollEvents();
 
@@ -221,15 +345,57 @@ internal static class Program
             }
 
             Console.WriteLine(
-                "Handshake completed successfully.");
-
-            Console.WriteLine(
                 "Keeping session active for 30 seconds.");
 
             while (!connectionFailed &&
-                   sessionClock!.Elapsed.TotalSeconds < 30)
+                   sessionClock.Elapsed.TotalSeconds < 30)
             {
                 manager.PollEvents();
+
+                if (connectionFailed)
+                {
+                    break;
+                }
+
+                if (!noHeartbeat)
+                {
+                    if (pendingSequence != null &&
+                        Stopwatch.GetElapsedTime(
+                            heartbeatSentTimestamp).TotalMilliseconds >=
+                        NetworkProtocol.HeartbeatTimeoutMilliseconds)
+                    {
+                        Console.Error.WriteLine(
+                            "Server heartbeat timeout.");
+
+                        return 1;
+                    }
+
+                    if (pendingSequence == null &&
+                        sessionClock.Elapsed.TotalMilliseconds >=
+                        nextHeartbeatMilliseconds)
+                    {
+                        sequence++;
+
+                        HeartbeatRequest request = new()
+                        {
+                            Sequence = sequence
+                        };
+
+                        pendingSequence = sequence;
+
+                        heartbeatSentTimestamp =
+                            Stopwatch.GetTimestamp();
+
+                        connectedPeer!.Send(
+                            PacketCodec.Encode(request),
+                            NetworkProtocol.ReliableChannel,
+                            DeliveryMethod.ReliableOrdered);
+
+                        nextHeartbeatMilliseconds =
+                            sessionClock.Elapsed.TotalMilliseconds +
+                            NetworkProtocol.HeartbeatIntervalMilliseconds;
+                    }
+                }
 
                 Thread.Sleep(10);
             }
@@ -239,23 +405,92 @@ internal static class Program
                 return 1;
             }
 
-            Console.WriteLine(
-                $"Ping: {connectedPeer?.Ping ?? 0} ms");
+            if (noHeartbeat)
+            {
+                Console.Error.WriteLine(
+                    "Expected heartbeat timeout did not occur.");
+
+                return 1;
+            }
+
+            if (pendingSequence != null)
+            {
+                Stopwatch finalResponseClock =
+                    Stopwatch.StartNew();
+
+                while (pendingSequence != null &&
+                       !connectionFailed &&
+                       finalResponseClock.ElapsedMilliseconds <
+                       NetworkProtocol.HeartbeatTimeoutMilliseconds)
+                {
+                    manager.PollEvents();
+
+                    Thread.Sleep(10);
+                }
+
+                if (pendingSequence != null ||
+                    connectionFailed)
+                {
+                    Console.Error.WriteLine(
+                        "Final heartbeat was not confirmed.");
+
+                    return 1;
+                }
+            }
 
             Console.WriteLine(
                 "Network test completed successfully.");
 
             return 0;
         }
-        catch (Exception exception)
-        {
-            Console.Error.WriteLine(exception);
-
-            return 1;
-        }
         finally
         {
             manager.Stop();
+        }
+    }
+
+    private static void ValidateServerHello(
+        ServerHello response,
+        PublicCatalogIdentity catalog)
+    {
+        if (response.ProtocolVersion != NetworkProtocol.Version)
+        {
+            throw new InvalidDataException(
+                "Server protocol mismatch.");
+        }
+
+        if (!Guid.TryParseExact(
+                response.SessionId,
+                "N",
+                out Guid sessionId) ||
+            sessionId == Guid.Empty)
+        {
+            throw new InvalidDataException(
+                "Invalid session ID.");
+        }
+
+        if (response.TickRate is < 1 or > 128)
+        {
+            throw new InvalidDataException(
+                "Invalid server tick rate.");
+        }
+
+        if (!string.Equals(
+                response.CatalogVersion,
+                catalog.CatalogVersion,
+                StringComparison.Ordinal))
+        {
+            throw new InvalidDataException(
+                "Server catalog version mismatch.");
+        }
+
+        if (!string.Equals(
+                response.PublicManifestSha256,
+                catalog.ManifestSha256,
+                StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidDataException(
+                "Server public catalog checksum mismatch.");
         }
     }
 }

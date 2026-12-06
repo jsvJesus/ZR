@@ -7,4 +7,10 @@ public sealed class ClientHello
 {
     [Key(0)]
     public int ProtocolVersion { get; set; }
+
+    [Key(1)]
+    public string CatalogVersion { get; set; } = string.Empty;
+
+    [Key(2)]
+    public string PublicManifestSha256 { get; set; } = string.Empty;
 }
