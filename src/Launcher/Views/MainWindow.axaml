@@ -10,7 +10,8 @@
         WindowStartupLocation="CenterScreen"
         Background="#0D0D0B"
         Foreground="#D6D0C3"
-        FontFamily="Bahnschrift"
+        FontFamily="Segoe UI"
+        FontWeight="Normal"
         FontSize="18">
 
     <Window.Styles>
@@ -21,10 +22,11 @@
             <Setter Property="Foreground" Value="#D9D1C0" />
         </Style>
 
-        <Style Selector="TextBlock.label">
-            <Setter Property="FontSize" Value="19" />
-            <Setter Property="Foreground" Value="#D1CBBE" />
-        </Style>
+      <Style Selector="TextBlock.label">
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Foreground" Value="#D1CBBE" />
+      </Style>
 
         <Style Selector="TextBlock.muted">
             <Setter Property="FontSize" Value="16" />
@@ -58,17 +60,19 @@
             <Setter Property="Opacity" Value="0.65" />
         </Style>
 
-        <Style Selector="Button">
-            <Setter Property="FontFamily" Value="Bahnschrift" />
-            <Setter Property="Foreground" Value="#D6D0C0" />
-            <Setter Property="Background" Value="#24231D" />
-            <Setter Property="BorderBrush" Value="#504B3F" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="5" />
-            <Setter Property="Padding" Value="12,6" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-        </Style>
+      <Style Selector="Button">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="Foreground" Value="#D6D0C0" />
+        <Setter Property="Background" Value="#24231D" />
+        <Setter Property="BorderBrush" Value="#504B3F" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
 
         <Style Selector="Button:pointerover /template/ ContentPresenter">
             <Setter Property="Background" Value="#38352B" />
@@ -182,36 +186,40 @@
             <Setter Property="BorderThickness" Value="0" />
         </Style>
 
-        <Style Selector="TextBox">
-            <Setter Property="Height" Value="49" />
-            <Setter Property="MinHeight" Value="0" />
-            <Setter Property="FontSize" Value="19" />
-            <Setter Property="Background" Value="#D924241F" />
-            <Setter Property="Foreground" Value="#DCD5C7" />
-            <Setter Property="PlaceholderForeground" Value="#777468" />
-            <Setter Property="BorderBrush" Value="#575347" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="5" />
-            <Setter Property="Padding" Value="12,8" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-        </Style>
+      <Style Selector="TextBox">
+        <Setter Property="Height" Value="49" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Background" Value="#D924241F" />
+        <Setter Property="Foreground" Value="#DCD5C7" />
+        <Setter Property="PlaceholderForeground" Value="#888477" />
+        <Setter Property="BorderBrush" Value="#575347" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
 
-        <Style Selector="TextBox.compact">
-            <Setter Property="Height" Value="40" />
-            <Setter Property="FontSize" Value="17" />
-            <Setter Property="Padding" Value="10,5" />
-        </Style>
+      <Style Selector="TextBox.compact">
+        <Setter Property="Height" Value="38" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="Padding" Value="10,5" />
+      </Style>
 
         <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
             <Setter Property="Background" Value="#292820" />
             <Setter Property="BorderBrush" Value="#B29A6D" />
         </Style>
 
-        <Style Selector="ComboBox">
-            <Setter Property="Height" Value="40" />
-            <Setter Property="FontSize" Value="17" />
-            <Setter Property="HorizontalAlignment" Value="Stretch" />
-        </Style>
+      <Style Selector="ComboBox">
+        <Setter Property="Height" Value="38" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
 
         <Style Selector="ProgressBar.download">
             <Setter Property="Height" Value="13" />
@@ -227,6 +235,10 @@
             </Setter>
         </Style>
 
+      <Style Selector="TextBlock">
+        <Setter Property="FontWeight" Value="Normal" />
+      </Style>
+
     </Window.Styles>
 
     <Viewbox Stretch="Uniform">
@@ -236,110 +248,78 @@
                 ClipToBounds="True"
                 Background="#10100E">
 
-            <!-- Общий фон -->
+          <!-- Общий фон -->
 
-            <Image x:Name="CharacterImage"
-                   Canvas.Left="665"
-                   Canvas.Top="96"
-                   Width="570"
-                   Height="655"
-                   Stretch="Uniform"
-                   IsHitTestVisible="False">
+          <Image x:Name="NewsBackground"
+                 Width="1600"
+                 Height="900"
+                 Stretch="UniformToFill"
+                 IsHitTestVisible="False" />
 
-              <Image.OpacityMask>
-                <LinearGradientBrush StartPoint="0%,0%"
-                                     EndPoint="0%,100%">
+          <!-- Затемнение фона -->
 
-                  <GradientStop Color="#FFFFFFFF" Offset="0" />
-                  <GradientStop Color="#FFFFFFFF" Offset="0.72" />
-                  <GradientStop Color="#00FFFFFF" Offset="1" />
-
-                </LinearGradientBrush>
-              </Image.OpacityMask>
-
-            </Image>
-
-            <!-- Логотип -->
-
-            <Grid Canvas.Left="58"
-                  Canvas.Top="12"
-                  Width="680"
-                  Height="150"
-                  ColumnDefinitions="145,*"
-                  ColumnSpacing="18"
+          <Border Width="1600"
+                  Height="900"
                   IsHitTestVisible="False">
 
-              <Image x:Name="LogoImage"
-                     Grid.Column="0"
-                     Width="145"
-                     Height="145"
-                     Stretch="Uniform" />
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0%,0%"
+                                   EndPoint="100%,0%">
+                <GradientStop Color="#80000000" Offset="0" />
+                <GradientStop Color="#50000000" Offset="0.35" />
+                <GradientStop Color="#10000000" Offset="0.60" />
+                <GradientStop Color="#60000000" Offset="1" />
+              </LinearGradientBrush>
+            </Border.Background>
 
-              <StackPanel x:Name="LogoFallback"
-                          Grid.Column="1"
-                          Spacing="4"
-                          VerticalAlignment="Center">
+          </Border>
 
-                <TextBlock Text="ZONE REBORN"
-                           FontSize="62"
-                           FontWeight="Black"
-                           Foreground="#D6C9B3" />
+          <!-- Персонаж -->
 
-                <TextBlock Text="MULTIPLAYER SURVIVAL"
-                           FontSize="18"
-                           LetterSpacing="2"
-                           Foreground="#A49B83" />
+          <Image x:Name="CharacterImage"
+                 Canvas.Left="665"
+                 Canvas.Top="96"
+                 Width="570"
+                 Height="655"
+                 Stretch="Uniform"
+                 IsHitTestVisible="False">
 
-              </StackPanel>
+            <Image.OpacityMask>
+              <LinearGradientBrush StartPoint="0%,0%"
+                                   EndPoint="0%,100%">
+                <GradientStop Color="#FFFFFFFF" Offset="0" />
+                <GradientStop Color="#FFFFFFFF" Offset="0.72" />
+                <GradientStop Color="#00FFFFFF" Offset="1" />
+              </LinearGradientBrush>
+            </Image.OpacityMask>
 
-            </Grid>
+          </Image>
 
-            <!-- Управление окном -->
+          <!-- Логотип -->
 
-            <StackPanel Canvas.Right="14"
-                        Canvas.Top="7"
-                        Orientation="Horizontal"
-                        Spacing="8">
+          <Image x:Name="LogoImage"
+                 Canvas.Left="55"
+                 Canvas.Top="8"
+                 Width="220"
+                 Height="220"
+                 Stretch="Uniform"
+                 IsHitTestVisible="False" />
 
-                <Button Classes="chrome"
-                        ToolTip.Tip="{Binding Labels.Settings}"
-                        IsEnabled="{Binding IsIdle}"
-                        Click="OnSettingsClick">
+          <!-- Перемещение окна -->
 
-                    <TextBlock Text="⚙"
-                               FontFamily="Segoe UI Symbol"
-                               FontSize="29" />
-
-                </Button>
-
-                <Button Classes="chrome"
-                        ToolTip.Tip="{Binding Labels.Minimize}"
-                        Click="OnMinimizeClick">
-
-                    <PathIcon Width="23"
-                              Height="4"
-                              Data="M0,0 H23 V3 H0 Z" />
-
-                </Button>
-
-                <Button Classes="chrome close"
-                        ToolTip.Tip="{Binding Labels.Close}"
-                        Click="OnCloseClick">
-
-                    <PathIcon Width="22"
-                              Height="22"
-                              Data="M2,0 L11,9 L20,0 L22,2 L13,11 L22,20 L20,22 L11,13 L2,22 L0,20 L9,11 L0,2 Z" />
-
-                </Button>
-
-            </StackPanel>
+          <Border Canvas.Left="0"
+                  Canvas.Top="0"
+                  Width="1410"
+                  Height="40"
+                  Background="Transparent"
+                  PointerPressed="OnTitleBarPointerPressed" />
 
             <!-- Новости -->
 
-            <StackPanel Canvas.Left="62"
-                        Canvas.Top="180"
-                        Width="658"
-                        Spacing="14">
+          <StackPanel Canvas.Left="62"
+                      Canvas.Top="235"
+                      Width="658"
+                      Spacing="10">
 
                 <StackPanel Orientation="Horizontal"
                             Spacing="14">
@@ -433,9 +413,9 @@
 
             <!-- Социальные сети -->
 
-            <StackPanel Canvas.Left="62"
-                        Canvas.Top="586"
-                        Spacing="18">
+          <StackPanel Canvas.Left="62"
+                      Canvas.Top="635"
+                      Spacing="14">
 
                 <StackPanel Orientation="Horizontal"
                             Spacing="14">
@@ -536,13 +516,10 @@
                     </LinearGradientBrush>
                 </Border.Background>
 
-                <Grid RowDefinitions="*,1,120">
+              <Grid RowDefinitions="*,Auto">
 
-                    <ScrollViewer Grid.Row="0"
-                                  HorizontalScrollBarVisibility="Disabled"
-                                  VerticalScrollBarVisibility="Auto">
-
-                        <Grid>
+                <Grid Grid.Row="0"
+                      VerticalAlignment="Stretch">
 
                             <!-- Вход -->
 
@@ -624,26 +601,19 @@
 
                                 </StackPanel>
 
-                                <Button Classes="primary"
-                                        Margin="0,10,0,0"
-                                        Click="OnLoginClick">
+                              <Button Classes="primary"
+                                      Height="43"
+                                      HorizontalContentAlignment="Center"
+                                      VerticalContentAlignment="Center"
+                                      Click="OnRegisterClick">
 
-                                    <Grid ClipToBounds="True">
+                                <TextBlock Text="{Binding Labels.CreateAccount}"
+                                           FontSize="19"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
 
-                                        <Image x:Name="SignInTexture"
-                                               Stretch="Fill"
-                                               Opacity="0.85"
-                                               IsHitTestVisible="False" />
-
-                                        <TextBlock Text="{Binding Labels.Authorize}"
-                                                   FontSize="23"
-                                                   FontWeight="Bold"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center" />
-
-                                    </Grid>
-
-                                </Button>
+                              </Button>
 
                                 <Button Classes="link"
                                         Click="OnOpenRegistrationClick">
@@ -808,8 +778,17 @@
 
                                 <Button Classes="primary"
                                         Height="44"
-                                        Content="{Binding Labels.Save}"
-                                        Click="OnSaveSettingsClick" />
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Click="OnSaveSettingsClick">
+
+                                  <TextBlock Text="{Binding Labels.Save}"
+                                             FontSize="19"
+                                             FontWeight="SemiBold"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center" />
+
+                                </Button>
 
                                 <Button Classes="link"
                                         Content="{Binding Labels.Back}"
@@ -817,52 +796,51 @@
 
                             </StackPanel>
 
-                        </Grid>
-
-                    </ScrollViewer>
-
-                    <Border Grid.Row="1"
-                            Classes="separator" />
-
-                    <!-- Вход в игровой клиент -->
-
-                    <Button Grid.Row="2"
-                            Classes="play"
-                            IsEnabled="{Binding CanPlay}"
-                            VerticalAlignment="Bottom"
-                            Click="OnPlayClick">
-
-                        <Grid ClipToBounds="True">
-
-                            <Image x:Name="PlayTexture"
-                                   Stretch="Fill"
-                                   Opacity="0.85"
-                                   IsHitTestVisible="False" />
-
-                            <StackPanel Orientation="Horizontal"
-                                        Spacing="16"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center">
-
-                                <TextBlock Text="{Binding Labels.EnterGame}"
-                                           FontSize="34"
-                                           FontWeight="Bold"
-                                           VerticalAlignment="Center" />
-
-                                <PathIcon Width="30"
-                                          Height="26"
-                                          Foreground="#A49C80"
-                                          Data="M0,0 H7 L18,13 L7,26 H0 L11,13 Z M12,0 H19 L30,13 L19,26 H12 L23,13 Z" />
-
-                            </StackPanel>
-
-                        </Grid>
-
-                    </Button>
-
                 </Grid>
 
-            </Border>
+                <!-- Вход в игровой клиент -->
+
+                <StackPanel Grid.Row="1"
+                            IsVisible="{Binding IsGamePage}"
+                            Spacing="24"
+                            Margin="0,12,0,0">
+
+                  <Border Classes="separator" />
+
+                  <Button Classes="play"
+                          IsEnabled="{Binding CanPlay}"
+                          Click="OnPlayClick">
+
+                    <Grid ClipToBounds="True">
+
+                      <Image x:Name="PlayTexture"
+                             Stretch="Fill"
+                             Opacity="0.85"
+                             IsHitTestVisible="False" />
+
+                      <StackPanel Orientation="Horizontal"
+                                  Spacing="16"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center">
+
+                        <TextBlock Text="{Binding Labels.EnterGame}"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center" />
+
+                        <PathIcon Width="30"
+                                  Height="26"
+                                  Foreground="#A49C80"
+                                  VerticalAlignment="Center"
+                                  Data="M0,0 H7 L18,13 L7,26 H0 L11,13 Z M12,0 H19 L30,13 L19,26 H12 L23,13 Z" />
+
+                      </StackPanel>
+
+                    </Grid>
+
+                  </Button>
+
+                </StackPanel>
 
             <!-- Нижний блок загрузок -->
 

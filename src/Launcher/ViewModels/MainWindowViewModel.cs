@@ -58,6 +58,8 @@ namespace Launcher.ViewModels
         public bool IsSettings => _page == "settings";
         public bool CanPlay => IsHome && IsIdle;
 
+        public bool IsGamePage => IsLogin || IsHome;
+
         public string StatusMessage =>
             Labels.Message(_message);
 

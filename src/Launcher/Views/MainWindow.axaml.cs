@@ -125,7 +125,7 @@ namespace Launcher.Views
 
             LoadImage(
                 "LogoImage",
-                "logo.png");
+                "brand.png");
 
             LoadImage(
                 "SignInTexture",
