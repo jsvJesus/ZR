@@ -8,7 +8,7 @@ namespace Server;
 
 internal static class Program
 {
-    private static int Main(string[] args)
+    private static async Task<int> Main(string[] args)
     {
         Log.Logger =
             ServerLogging.CreateBootstrapLogger();
@@ -50,7 +50,7 @@ internal static class Program
 
             ServerHost server = new(settings);
 
-            server.Run(shutdown.Token);
+            await server.RunAsync(shutdown.Token);
 
             Log.Information(
                 "Server stopped successfully");

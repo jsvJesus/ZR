@@ -21,11 +21,16 @@
     "maxPlayersPerWorld": 100
   },
   "database": {
-    "enabled": false,
+    "enabled": true,
     "host": "127.0.0.1",
-    "port": 3305,
+    "port": 3307,
     "databaseName": "DB_ZR_GAME",
-    "connectionStringEnvironmentVariable": "SERVER_DB_CONNECTION_STRING"
+    "connectionStringEnvironmentVariable": "SERVER_DB_CONNECTION_STRING",
+    "minimumPoolSize": 0,
+    "maximumPoolSize": 32,
+    "connectionTimeoutSeconds": 10,
+    "commandTimeoutSeconds": 15,
+    "connectionIdleTimeoutSeconds": 180
   },
   "logging": {
     "minimumLevel": "Information",

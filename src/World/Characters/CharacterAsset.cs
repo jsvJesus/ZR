@@ -45,6 +45,8 @@ public sealed record CharacterMesh(
     bool Alpha
 )
 {
+    public string SourceModel { get; init; } = "";
+    public string MaterialName { get; init; } = "";
     public CharacterAttachment? Attachment { get; init; }
     public bool FirstPersonVisible { get; init; } = true;
     public Vector4 DiffuseColor { get; init; } = Vector4.One;

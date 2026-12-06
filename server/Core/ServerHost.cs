@@ -3,6 +3,7 @@ using Server.Commands;
 using Server.Configuration;
 using Server.Data;
 using Server.Networking;
+using Server.Persistence;
 using Server.Simulation;
 
 namespace Server.Core;
@@ -10,7 +11,6 @@ namespace Server.Core;
 internal sealed class ServerHost
 {
     private readonly ServerSettings _settings;
-
     private readonly ServerCommandQueue _commands;
 
     public ServerHost(ServerSettings settings)
@@ -28,7 +28,8 @@ internal sealed class ServerHost
         return _commands.TryEnqueue(command);
     }
 
-    public void Run(CancellationToken cancellationToken)
+    public async Task RunAsync(
+        CancellationToken cancellationToken)
     {
         Log.Information("Initializing server");
 
@@ -61,11 +62,37 @@ internal sealed class ServerHost
                 "Command queue capacity: {Capacity}",
                 _settings.Simulation.CommandQueueCapacity);
 
-            Log.Information(
-                "Database configuration: {Enabled}",
+            await using DatabaseConnectionFactory? database =
                 _settings.Database.Enabled
-                    ? "Enabled, not connected"
-                    : "Disabled");
+                    ? new DatabaseConnectionFactory(_settings.Database)
+                    : null;
+
+            if (database is not null)
+            {
+                Log.Information(
+                    "Connecting to MariaDB: {Host}:{Port}/{Database}",
+                    _settings.Database.Host,
+                    _settings.Database.Port,
+                    _settings.Database.DatabaseName);
+
+                await database.VerifyConnectionAsync(
+                    cancellationToken);
+
+                Log.Information(
+                    "MariaDB connection established successfully");
+
+                Log.Information(
+                    "Database connection pool: {Minimum}-{Maximum}",
+                    _settings.Database.MinimumPoolSize,
+                    _settings.Database.MaximumPoolSize);
+            }
+            else
+            {
+                Log.Warning(
+                    "Database is disabled. Running in isolated development mode");
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
 
             ServerData data = ServerData.Load(
                 _settings,

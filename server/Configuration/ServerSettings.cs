@@ -150,6 +150,27 @@ internal sealed class ServerSettings
             "Database secret environment variable is required.");
 
         Require(
+            Database.MinimumPoolSize <= Database.MaximumPoolSize &&
+            Database.MaximumPoolSize is >= 1 and <= 256,
+            "database connection pool limits are invalid.");
+
+        Require(
+            Database.ConnectionTimeoutSeconds is >= 1 and <= 120,
+            "database.connectionTimeoutSeconds is invalid.");
+
+        Require(
+            Database.CommandTimeoutSeconds is >= 1 and <= 300,
+            "database.commandTimeoutSeconds is invalid.");
+
+        Require(
+            Database.ConnectionIdleTimeoutSeconds is >= 1 and <= 3600,
+            "database.connectionIdleTimeoutSeconds is invalid.");
+
+        Require(
+            !Database.Enabled || Database.Host == "127.0.0.1",
+            "Only local development database connections are currently supported.");
+
+        Require(
             Enum.IsDefined(Logging.MinimumLevel),
             "logging.minimumLevel is invalid.");
 
@@ -205,15 +226,6 @@ internal sealed class WorldSettings
     public required string LevelsPath { get; init; }
     public required int MaxWorldInstances { get; init; }
     public required int MaxPlayersPerWorld { get; init; }
-}
-
-internal sealed class DatabaseSettings
-{
-    public required bool Enabled { get; init; }
-    public required string Host { get; init; }
-    public required int Port { get; init; }
-    public required string DatabaseName { get; init; }
-    public required string ConnectionStringEnvironmentVariable { get; init; }
 }
 
 internal sealed class LoggingSettings

@@ -22,6 +22,14 @@ public static class CharacterLoader
 
     public static CharacterAsset Load(AssetPaths assets) => Load(assets, CancellationToken.None);
 
+    /// <summary>Reads reference geometry without loading or sampling animation clips.</summary>
+    public static CharacterAsset LoadForExport(AssetPaths assets, IReadOnlyList<CharacterPartSelection> selections,
+        bool includeAvatarRig = true, CancellationToken cancellationToken = default)
+    {
+        var asset = Build(assets, selections, new SourceAnimation(1, new(StringComparer.Ordinal)), 1, cancellationToken);
+        return includeAvatarRig ? asset : asset with { AvatarRig = null };
+    }
+
     public static CharacterAsset Load(AssetPaths assets, CancellationToken cancellationToken) =>
         Load(assets, DefaultParts, cancellationToken);
 
@@ -400,6 +408,8 @@ public static class CharacterLoader
 
                         meshes.Add(new(vertices, indices.AsSpan(group.StartIndex, checked(group.TriangleCount * 3)).ToArray(), diffusePath, rig, palette, alpha)
                         {
+                            SourceModel = modelPath,
+                            MaterialName = materialIdentifier,
                             Attachment = attachment,
                             FirstPersonVisible = firstPersonVisible,
                             DiffuseColor = isScopeLens
