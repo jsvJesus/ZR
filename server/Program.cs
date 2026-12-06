@@ -26,6 +26,7 @@ internal static class Program
 
         try
         {
+            ZoneReborn.Bootstrap.ApplicationLayout.InitializeNativeSearch();
             using PosixSignalRegistration? termination =
                 RegisterTerminationSignal(shutdown);
 
@@ -85,9 +86,7 @@ internal static class Program
     {
         if (args.Length == 0)
         {
-            return Path.Combine(
-                AppContext.BaseDirectory,
-                "server.json");
+            return ZoneReborn.Bootstrap.ApplicationLayout.ConfigurationFile("server.json");
         }
 
         if (args.Length == 2 &&

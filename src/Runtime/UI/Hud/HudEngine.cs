@@ -10,6 +10,13 @@ namespace Runtime.UI.Hud
 
         public static void Initialize()
         {
+            ZoneReborn.Bootstrap.ApplicationLayout.InitializeNativeSearch();
+            InitializeCore();
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void InitializeCore()
+        {
             if (_initialized)
             {
                 return;

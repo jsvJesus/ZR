@@ -10,7 +10,7 @@ public sealed class NetworkClientSettings
 
     public static NetworkClientSettings Load()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "network-client.json");
+        string path = ZoneReborn.Bootstrap.ApplicationLayout.ConfigurationFile("network-client.json");
         NetworkClientSettings settings = JsonSerializer.Deserialize<NetworkClientSettings>(File.ReadAllBytes(path),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true, UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow })
             ?? throw new InvalidDataException("Network client configuration is empty.");
@@ -19,5 +19,5 @@ public sealed class NetworkClientSettings
         return settings;
     }
 
-    public string ResolvePublicDataRoot() => Path.GetFullPath(PublicDataRoot, AppContext.BaseDirectory);
+    public string ResolvePublicDataRoot() => Path.GetFullPath(PublicDataRoot, ZoneReborn.Bootstrap.ApplicationLayout.Root);
 }

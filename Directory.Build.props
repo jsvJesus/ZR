@@ -5,8 +5,15 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableDefaultItems>true</EnableDefaultItems>
-    <OutputPath>$(MSBuildThisFileDirectory)bin/</OutputPath>
+    <ZoneRebornBinRoot>$(MSBuildThisFileDirectory)bin/</ZoneRebornBinRoot>
+    <ZoneRebornRuntimeLayout Condition="'$(MSBuildProjectName)' == 'Client' Or '$(MSBuildProjectName)' == 'Editor' Or '$(MSBuildProjectName)' == 'Server' Or '$(MSBuildProjectName)' == 'World' Or '$(MSBuildProjectName)' == 'Runtime' Or '$(MSBuildProjectName)' == 'Network'">true</ZoneRebornRuntimeLayout>
+    <OutputPath Condition="'$(ZoneRebornRuntimeLayout)' == 'true'">$(ZoneRebornBinRoot)dll/</OutputPath>
+    <OutputPath Condition="'$(ZoneRebornRuntimeLayout)' != 'true'">$(MSBuildThisFileDirectory)artifacts/tools/$(MSBuildProjectName)/</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(ZoneRebornRuntimeLayout)' == 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)src/Shared/ApplicationLayout.cs" Link="Bootstrap/ApplicationLayout.cs" />
+  </ItemGroup>
 </Project>

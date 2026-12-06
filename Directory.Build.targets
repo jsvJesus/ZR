@@ -1,0 +1,59 @@
+<Project>
+  <!-- Keep functions with quoted arguments out of Condition expressions. -->
+  <PropertyGroup Condition="'$(ZoneRebornRuntimeLayout)' == 'true' And '$(TargetDir)' != ''">
+    <_ZoneRebornActualRuntimeDirectory>$([MSBuild]::NormalizeDirectory('$(TargetDir)'))</_ZoneRebornActualRuntimeDirectory>
+    <_ZoneRebornExpectedRuntimeDirectory>$([MSBuild]::NormalizeDirectory('$(ZoneRebornBinRoot)dll'))</_ZoneRebornExpectedRuntimeDirectory>
+    <_ZoneRebornIsRuntimeOutput Condition="'$(_ZoneRebornActualRuntimeDirectory)' == '$(_ZoneRebornExpectedRuntimeDirectory)'">true</_ZoneRebornIsRuntimeOutput>
+  </PropertyGroup>
+
+  <!-- AssignTargetPaths captures content metadata, including for transitive copies. -->
+  <Target Name="ZoneRebornKeepDevelopmentPacksAtRoot"
+          BeforeTargets="AssignTargetPaths"
+          Condition="'$(MSBuildProjectName)' == 'World' And '$(_ZoneRebornIsRuntimeOutput)' == 'true'">
+    <ItemGroup>
+      <Content Update="@(Content)" Condition="$([System.String]::Copy('%(Content.TargetPath)').StartsWith('packs/'))">
+        <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      </Content>
+    </ItemGroup>
+  </Target>
+
+  <!-- The normal SDK output stays intact in bin/dll, including deps.json,
+       runtimeconfig, native dependencies and CefSharp's subprocess/resources.
+       Only the user-facing apphost points from bin into that directory. -->
+  <Target Name="ZoneRebornPrepareRuntimeDirectory"
+          AfterTargets="Build"
+          Condition="'$(_ZoneRebornIsRuntimeOutput)' == 'true' And '$(DesignTimeBuild)' != 'true'">
+    <MakeDir Directories="$(ZoneRebornBinRoot)" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)src/Shared/runtime-layout.marker"
+          DestinationFiles="$(ZoneRebornBinRoot).zonereborn-layout"
+          SkipUnchangedFiles="true"
+          Retries="$(CopyRetryCount)"
+          RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)" />
+    <ItemGroup>
+      <!-- FMOD is supplied locally rather than by a NuGet copy target. -->
+      <_ZoneRebornLocalNative Include="$(ZoneRebornBinRoot)fmod*.dll;$(ZoneRebornBinRoot)fsbank*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ZoneRebornLocalNative)"
+          DestinationFolder="$(TargetDir)"
+          SkipUnchangedFiles="true"
+          Retries="$(CopyRetryCount)"
+          RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)" />
+  </Target>
+
+  <Target Name="ZoneRebornCreateRootLauncher"
+          AfterTargets="Build"
+          DependsOnTargets="ZoneRebornPrepareRuntimeDirectory;_GetAppHostPaths;_GetAppHostCreationConfiguration"
+          Inputs="$(TargetPath);$(AppHostSourcePath);$(MSBuildThisFileFullPath)"
+          Outputs="$(ZoneRebornBinRoot)$(AssemblyName)$(_NativeExecutableExtension)"
+          Condition="'$(_ZoneRebornIsRuntimeOutput)' == 'true' And '$(_IsExecutable)' == 'true' And '$(UseAppHost)' == 'true' And '$(DesignTimeBuild)' != 'true'">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)"
+                   AppHostDestinationPath="$(ZoneRebornBinRoot)$(AssemblyName)$(_NativeExecutableExtension)"
+                   AppBinaryName="dll/$(TargetFileName)"
+                   IntermediateAssembly="@(IntermediateAssembly-&gt;'%(FullPath)')"
+                   WindowsGraphicalUserInterface="$(_UseWindowsGraphicalUserInterface)"
+                   EnableMacOSCodeSign="$(_EnableMacOSCodeSign)"
+                   DisableCetCompat="$(_DisableCetCompat)"
+                   Retries="$(CopyRetryCount)"
+                   RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)" />
+  </Target>
+</Project>

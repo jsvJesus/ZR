@@ -12,6 +12,6 @@ public sealed class AssetPaths
 
     public AssetPaths(string root) => Root = Path.GetFullPath(root);
 
-    public static AssetPaths FromApplication() => new(Path.Combine(AppContext.BaseDirectory, "packs"));
+    public static AssetPaths FromApplication() => new(Path.Combine(ZoneReborn.Bootstrap.ApplicationLayout.Root, "packs"));
 }
 

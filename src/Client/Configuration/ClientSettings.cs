@@ -14,9 +14,7 @@ namespace Client.Configuration
 
         public static ClientSettings Load()
         {
-            string path = Path.Combine(
-                AppContext.BaseDirectory,
-                "client.json");
+            string path = ZoneReborn.Bootstrap.ApplicationLayout.ConfigurationFile("client.json");
 
             if (!File.Exists(path))
             {

@@ -65,7 +65,7 @@ internal sealed class ServerSettings
     {
         return Path.GetFullPath(
             path,
-            AppContext.BaseDirectory);
+            ZoneReborn.Bootstrap.ApplicationLayout.Root);
     }
 
     private void Validate()
