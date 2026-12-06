@@ -29,4 +29,12 @@
     <EmbeddedResource Include="Persistence/Migrations/*.sql"
                       LogicalName="Server.Migrations.%(Filename)%(Extension)" />
   </ItemGroup>
+
+  <Target Name="CopyServerConfigurationToRoot"
+          AfterTargets="ZoneRebornPrepareRuntimeDirectory"
+          Condition="'$(_ZoneRebornIsRuntimeOutput)' == 'true' And '$(DesignTimeBuild)' != 'true'">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/server.json"
+          DestinationFiles="$(ZoneRebornBinRoot)server.json"
+          SkipUnchangedFiles="true" />
+  </Target>
 </Project>

@@ -12,7 +12,7 @@ internal sealed class ServerSettings
     public required DataSettings Data { get; init; }
     public required WorldSettings Worlds { get; init; }
     public required DatabaseSettings Database { get; init; }
-    public AccountApiSettings AccountApi { get; init; } = new();
+    public required AccountApiSettings AccountApi { get; init; }
     public required LoggingSettings Logging { get; init; }
 
     public static ServerSettings Load(string path)
