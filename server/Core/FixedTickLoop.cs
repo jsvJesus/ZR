@@ -3,13 +3,8 @@ using Serilog;
 using Server.Commands;
 using Server.Configuration;
 using Server.Diagnostics;
+using Server.Networking;
 using Server.Simulation;
-
-/*
-    * Используем Stopwatch, а не DateTime.Now, чтобы изменение системных часов не влияло на серверную симуляцию.
-    * При кратковременной перегрузке сервер может выполнить до четырёх накопившихся обновлений.
-    * При более серьёзной перегрузке он отбрасывает просроченные временные интервалы и фиксирует это в статистике, не увеличивая DeltaSeconds игровых обновлений.
- */
 
 namespace Server.Core;
 
@@ -18,16 +13,19 @@ internal sealed class FixedTickLoop
     private readonly SimulationSettings _settings;
     private readonly SimulationState _state;
     private readonly ServerCommandQueue _commands;
+    private readonly ServerTransport _transport;
     private readonly TickStatistics _statistics;
 
     public FixedTickLoop(
         SimulationSettings settings,
         SimulationState state,
-        ServerCommandQueue commands)
+        ServerCommandQueue commands,
+        ServerTransport transport)
     {
         _settings = settings;
         _state = state;
         _commands = commands;
+        _transport = transport;
 
         _statistics = new TickStatistics(
             settings.TickRate,
@@ -87,6 +85,7 @@ internal sealed class FixedTickLoop
                     executedCommands);
 
                 nextTick += tickDuration;
+
                 catchUpTicks++;
 
                 now = clock.Elapsed.TotalSeconds;
@@ -103,7 +102,8 @@ internal sealed class FixedTickLoop
                     (long)Math.Floor(
                         (now - nextTick) / tickDuration) + 1);
 
-                _statistics.RecordSkippedSlots(skippedSlots);
+                _statistics.RecordSkippedSlots(
+                    skippedSlots);
 
                 nextTick += skippedSlots * tickDuration;
             }
@@ -128,6 +128,10 @@ internal sealed class FixedTickLoop
     private int ExecuteTick(
         CancellationToken cancellationToken)
     {
+        _state.EnsureSimulationThread();
+
+        _transport.Poll();
+
         _state.Advance();
 
         return _commands.ExecutePending(

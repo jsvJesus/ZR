@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../src/World/World.csproj" />
+    <ProjectReference Include="../src/Network/Network.csproj" />
   </ItemGroup>
 
   <ItemGroup>

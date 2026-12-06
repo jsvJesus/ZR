@@ -2,6 +2,7 @@ using Serilog;
 using Server.Commands;
 using Server.Configuration;
 using Server.Data;
+using Server.Networking;
 using Server.Simulation;
 
 namespace Server.Core;
@@ -76,16 +77,29 @@ internal sealed class ServerHost
                 data,
                 _settings.Simulation.TickRate);
 
+            using ServerTransport transport = new(
+                _settings.Network,
+                _settings.Simulation.TickRate,
+                data.CatalogVersion);
+
+            transport.Start();
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             FixedTickLoop tickLoop = new(
                 _settings.Simulation,
                 state,
-                _commands);
+                _commands,
+                transport);
 
             Log.Information(
                 "Server initialized successfully");
 
             Log.Information(
-                "Networking is not active at this stage");
+                "Networking is active");
+
+            Log.Information(
+                "Waiting for local development connections");
 
             Log.Information(
                 "Press Ctrl+C to stop the server");
