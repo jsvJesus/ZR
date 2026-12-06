@@ -6,6 +6,7 @@ using Server.Networking;
 using Server.Persistence;
 using Server.Simulation;
 using Server.Persistence.Migrations;
+using Server.Persistence.Repositories;
 using Server.Accounts;
 
 namespace Server.Core;
@@ -124,11 +125,18 @@ internal sealed class ServerHost
                 Log.Information("Account API is disabled");
             }
 
-            using ServerTransport transport = new(
+            GameTicketRepository? ticketRepository =
+                !_settings.Network.IsolatedDevelopment &&
+                database is not null
+                    ? new GameTicketRepository(database)
+                    : null;
+
+            await using ServerTransport transport = new(
                 _settings.Network,
                 _settings.Simulation.TickRate,
                 data.CatalogVersion,
-                data.PublicManifestSha256);
+                data.PublicManifestSha256,
+                ticketRepository);
 
             transport.Start();
 
@@ -147,7 +155,9 @@ internal sealed class ServerHost
                 "Networking is active");
 
             Log.Information(
-                "Waiting for local development connections");
+                _settings.Network.IsolatedDevelopment
+                    ? "Waiting for local development connections"
+                    : "Waiting for authenticated game connections");
 
             Log.Information(
                 "Press Ctrl+C to stop the server");

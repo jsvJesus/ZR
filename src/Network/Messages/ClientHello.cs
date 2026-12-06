@@ -14,7 +14,15 @@ public sealed class ClientHello
     [Key(2)]
     public string PublicManifestSha256 { get; set; } = string.Empty;
 
-    [Key(3)] public byte[] Nonce { get; set; } = [];
+    [Key(3)]
+    public byte[] Nonce { get; set; } = [];
 
-    [Key(4)] public bool IsolatedDevelopment { get; set; }
+    [Key(4)]
+    public bool IsolatedDevelopment { get; set; }
+
+    [Key(5)]
+    public string TicketId { get; set; } = string.Empty;
+
+    [Key(6)]
+    public byte[] EphemeralPublicKey { get; set; } = [];
 }

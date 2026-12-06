@@ -6,7 +6,7 @@ public class NetworkSessionWindow : Window
 {
     public NetworkSessionWindow()
     {
-        Title = "ZoneReborn · Network Play · изолированная сессия";
+        Title = "ZoneReborn · Network Play";
         Width = 1000;
         Height = 700;
         MinWidth = 700;

@@ -19,10 +19,15 @@ public sealed class ClientConnection : IDisposable
     private readonly int _port;
     private readonly PublicCatalogIdentity _catalog;
 
+    private readonly bool _isolatedDevelopment;
+    private readonly string _ticketId = string.Empty;
+    private byte[]? _ticketKey;
+    private ECDiffieHellman? _ephemeralKey;
+
     private NetManager? _manager;
     private NetPeer? _peer;
 
-    private byte[]? _developmentKey;
+    private byte[]? _handshakeKey;
     private byte[]? _helloPacket;
     private SessionCipher? _cipher;
     private Guid? _proposedSessionId;
@@ -78,20 +83,43 @@ public sealed class ClientConnection : IDisposable
     public ClientConnection(
         int port,
         PublicCatalogIdentity catalog,
-        bool isolatedDevelopment = false)
+        bool isolatedDevelopment = false,
+        string? gameTicket = null)
     {
         if (port is < 1 or > 65535)
         {
-            throw new ArgumentOutOfRangeException(nameof(port));
+            throw new ArgumentOutOfRangeException(
+                nameof(port));
         }
 
         ArgumentNullException.ThrowIfNull(catalog);
 
-        if (!isolatedDevelopment)
-            throw new InvalidOperationException("Only explicitly isolated development sessions are available before account authentication is implemented.");
-
         _port = port;
         _catalog = catalog;
+        _isolatedDevelopment = isolatedDevelopment;
+
+        if (isolatedDevelopment)
+        {
+            if (!string.IsNullOrEmpty(gameTicket))
+            {
+                throw new InvalidOperationException(
+                    "Development mode cannot use game tickets.");
+            }
+
+            return;
+        }
+
+        if (!GameKeyExchange.TryParseTicket(
+                gameTicket,
+                out string ticketId,
+                out byte[] secret))
+        {
+            throw new InvalidOperationException(
+                "A valid game ticket is required.");
+        }
+
+        _ticketId = ticketId;
+        _ticketKey = secret;
     }
 
     public void Start()
@@ -164,10 +192,38 @@ public sealed class ClientConnection : IDisposable
 
         SetState(ConnectionState.Connecting);
 
-        try { _developmentKey = DevelopmentKey.Read(); }
+        try
+        {
+            if (_isolatedDevelopment)
+            {
+                _handshakeKey = DevelopmentKey.Read();
+            }
+            else
+            {
+                _handshakeKey = _ticketKey
+                                ?? throw new InvalidOperationException(
+                                    "A new game ticket is required.");
+
+                _ticketKey = null;
+
+                _ephemeralKey =
+                    GameKeyExchange.Create();
+            }
+        }
         catch (InvalidOperationException exception)
         {
-            Fail(exception.Message, retryable: false);
+            Fail(
+                exception.Message,
+                retryable: false);
+
+            return;
+        }
+        catch (CryptographicException)
+        {
+            Fail(
+                "Unable to initialize game key exchange.",
+                retryable: false);
+
             return;
         }
 
@@ -250,10 +306,15 @@ public sealed class ClientConnection : IDisposable
             CatalogVersion = _catalog.CatalogVersion,
             PublicManifestSha256 = _catalog.ManifestSha256,
             Nonce = SessionAuthentication.CreateNonce(),
-            IsolatedDevelopment = true
+            IsolatedDevelopment = _isolatedDevelopment,
+            TicketId = _ticketId,
+            EphemeralPublicKey =
+                _ephemeralKey?.ExportSubjectPublicKeyInfo()
+                ?? []
         };
 
         _helloPacket = PacketCodec.Encode(message);
+
         SendReliable(_helloPacket);
     }
 
@@ -370,14 +431,52 @@ public sealed class ClientConnection : IDisposable
                 "Unexpected or duplicate ServerHello.");
         }
 
-        byte[] transcript = SessionAuthentication.Transcript(_helloPacket!, response);
-        if (!SessionAuthentication.VerifyProof(_developmentKey!, transcript, response.Proof, server: true))
-            throw new InvalidDataException($"Не удалось подтвердить ключ сервера. Запускайте сервер и редактор под одним пользователем Windows. Если задана {DevelopmentKey.EnvironmentVariable}, её значение должно совпадать у обоих процессов; для автоматического ключа уберите переменную у обоих и перезапустите их.");
-
-        if (!response.IsolatedDevelopment || response.ProtocolVersion != NetworkProtocol.Version)
+        if (response.IsolatedDevelopment !=
+                _isolatedDevelopment ||
+            response.ProtocolVersion !=
+                NetworkProtocol.Version)
         {
             throw new InvalidDataException(
-                "Server protocol version mismatch.");
+                "Server protocol or authentication mode mismatch.");
+        }
+
+        byte[] transcript =
+            SessionAuthentication.Transcript(
+                _helloPacket!,
+                response);
+
+        if (!_isolatedDevelopment)
+        {
+            byte[] sessionKey =
+                GameKeyExchange.Derive(
+                    _ephemeralKey!,
+                    response.EphemeralPublicKey,
+                    _handshakeKey!,
+                    transcript);
+
+            CryptographicOperations.ZeroMemory(
+                _handshakeKey!);
+
+            _handshakeKey = sessionKey;
+
+            _ephemeralKey!.Dispose();
+
+            _ephemeralKey = null;
+        }
+        else if (response.EphemeralPublicKey?.Length != 0)
+        {
+            throw new InvalidDataException(
+                "Invalid development handshake.");
+        }
+
+        if (!SessionAuthentication.VerifyProof(
+                _handshakeKey!,
+                transcript,
+                response.Proof,
+                server: true))
+        {
+            throw new InvalidDataException(
+                "Server authentication failed.");
         }
 
         if (!Guid.TryParseExact(
@@ -415,29 +514,70 @@ public sealed class ClientConnection : IDisposable
         }
 
         _proposedSessionId = sessionId;
+
         ServerTickRate = response.TickRate;
 
-        _cipher = new SessionCipher(_developmentKey!, transcript, client: true);
-        SendReliable(PacketCodec.Encode(new ClientAuthenticate
-        {
-            Proof = SessionAuthentication.Proof(_developmentKey!, transcript, server: false)
-        }));
-        CryptographicOperations.ZeroMemory(_developmentKey!);
-        _developmentKey = null;
+        _cipher = new SessionCipher(
+            _handshakeKey!,
+            transcript,
+            client: true);
+
+        byte[] authenticationPacket =
+            PacketCodec.Encode(new ClientAuthenticate
+            {
+                Proof = SessionAuthentication.Proof(
+                    _handshakeKey!,
+                    transcript,
+                    server: false)
+            });
+
+        CryptographicOperations.ZeroMemory(
+            _handshakeKey!);
+
+        _handshakeKey = null;
+
         _helloPacket = null;
+
         SetState(ConnectionState.Authenticating);
+
+        if (_isolatedDevelopment)
+        {
+            SendReliable(authenticationPacket);
+        }
+        else
+        {
+            SendProtected(authenticationPacket);
+        }
     }
 
-    private void HandleSessionAccepted(SessionAccepted response)
+    private void HandleSessionAccepted(
+        SessionAccepted response)
     {
-        if (!response.IsolatedDevelopment || _proposedSessionId == null ||
-            response.SessionId != _proposedSessionId.Value.ToString("N") ||
-            response.DisplayName != "Dev-" + response.SessionId[..8])
-            throw new InvalidDataException("Invalid isolated session acceptance.");
+        string expectedPrefix =
+            _isolatedDevelopment
+                ? "Dev-"
+                : "Player-";
+
+        if (response.IsolatedDevelopment !=
+            _isolatedDevelopment ||
+            _proposedSessionId is null ||
+            response.SessionId !=
+            _proposedSessionId.Value.ToString("N") ||
+            response.DisplayName !=
+            expectedPrefix + response.SessionId[..8])
+        {
+            throw new InvalidDataException(
+                "Invalid session acceptance.");
+        }
+
         SessionId = _proposedSessionId;
+
         DisplayName = response.DisplayName;
+
         ConnectedSessions = 1;
+
         ConnectionGeneration++;
+
         LastError = null;
 
         SetState(ConnectionState.Connected);
@@ -445,11 +585,32 @@ public sealed class ClientConnection : IDisposable
 
     private void HandleChatMessage(ChatMessage message)
     {
-        if (!Guid.TryParseExact(message.SessionId, "N", out Guid id) || id == Guid.Empty ||
-            message.DisplayName != "Dev-" + message.SessionId[..8] || !PacketCodec.IsValidChatText(message.Text))
-            throw new InvalidDataException("Invalid lobby message.");
-        while (_messages.Count >= NetworkProtocol.MaxHistoryMessages) _messages.Dequeue();
+        string expectedPrefix =
+            _isolatedDevelopment
+                ? "Dev-"
+                : "Player-";
+
+        if (!Guid.TryParseExact(
+                message.SessionId,
+                "N",
+                out Guid id) ||
+            id == Guid.Empty ||
+            message.DisplayName !=
+            expectedPrefix + message.SessionId[..8] ||
+            !PacketCodec.IsValidChatText(message.Text))
+        {
+            throw new InvalidDataException(
+                "Invalid lobby message.");
+        }
+
+        while (_messages.Count >=
+               NetworkProtocol.MaxHistoryMessages)
+        {
+            _messages.Dequeue();
+        }
+
         _messages.Enqueue(message);
+
         MessageRevision++;
     }
 
@@ -602,6 +763,13 @@ public sealed class ClientConnection : IDisposable
             return;
         }
 
+        if (!_isolatedDevelopment)
+        {
+            retryable = false;
+
+            reason += " Obtain a new game ticket to reconnect.";
+        }
+
         LastError = reason;
 
         ResetSession();
@@ -638,10 +806,12 @@ public sealed class ClientConnection : IDisposable
 
     private void ResetSession()
     {
+        _ephemeralKey?.Dispose();
+        _ephemeralKey = null;
         _cipher?.Dispose();
         _cipher = null;
-        if (_developmentKey != null) CryptographicOperations.ZeroMemory(_developmentKey);
-        _developmentKey = null;
+        if (_handshakeKey != null) CryptographicOperations.ZeroMemory(_handshakeKey);
+        _handshakeKey = null;
         _helloPacket = null;
         _proposedSessionId = null;
         DisplayName = null;
@@ -696,6 +866,14 @@ public sealed class ClientConnection : IDisposable
         }
 
         _disposed = true;
+
+        if (_ticketKey is not null)
+        {
+            CryptographicOperations.ZeroMemory(
+                _ticketKey);
+
+            _ticketKey = null;
+        }
 
         SetState(ConnectionState.Stopped);
 

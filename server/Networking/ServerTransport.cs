@@ -10,10 +10,11 @@ using Network.Security;
 using Serilog;
 using Server.Configuration;
 using Server.Sessions;
+using Server.Persistence.Repositories;
 
 namespace Server.Networking;
 
-internal sealed class ServerTransport : IDisposable
+internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
 {
     private readonly NetworkSettings _settings;
 
@@ -48,9 +49,19 @@ internal sealed class ServerTransport : IDisposable
         NetworkSettings settings,
         int tickRate,
         string catalogVersion,
-        string publicManifestSha256)
+        string publicManifestSha256,
+        GameTicketRepository? ticketRepository = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
+
+        if (!settings.IsolatedDevelopment &&
+            ticketRepository is null)
+        {
+            throw new InvalidOperationException(
+                "Account authentication requires a game ticket repository.");
+        }
+
+        _ticketRepository = ticketRepository;
 
         if (!PublicCatalogIdentity.IsSha256(publicManifestSha256))
         {
@@ -96,16 +107,19 @@ internal sealed class ServerTransport : IDisposable
                 "Network transport is already running.");
         }
 
-        IPAddress address = IPAddress.Parse(
-            _settings.Address);
+        IPAddress address =
+            IPAddress.Parse(_settings.Address);
 
-        if (!_settings.IsolatedDevelopment || !address.Equals(IPAddress.Loopback))
+        if (!address.Equals(IPAddress.Loopback))
         {
             throw new InvalidOperationException(
-                "Explicitly isolated development networking requires 127.0.0.1.");
+                "Only localhost networking is currently supported.");
         }
 
-        _developmentKey = DevelopmentKey.Read();
+        if (_settings.IsolatedDevelopment)
+        {
+            _developmentKey = DevelopmentKey.Read();
+        }
 
         if (!_manager.Start(
                 address,
@@ -126,7 +140,10 @@ internal sealed class ServerTransport : IDisposable
             NetworkProtocol.Version);
 
         Log.Information(
-            "Development networking: local connections only");
+            "Network authentication mode: {Mode}",
+            _settings.IsolatedDevelopment
+                ? "Isolated Development"
+                : "Account Authentication");
     }
 
     public void Poll()
@@ -141,13 +158,21 @@ internal sealed class ServerTransport : IDisposable
         }
 
         CheckSessionTimeouts();
+
+        PollAuthentication();
+
         _manager.PollEvents();
+
         CheckSessionTimeouts();
 
         if (_statusDirty && _statusRate.TryAccept())
         {
             _statusDirty = false;
-            Broadcast(PacketCodec.Encode(new LobbyStatus { ConnectedSessions = ActiveSessionCount }));
+
+            Broadcast(PacketCodec.Encode(new LobbyStatus
+            {
+                ConnectedSessions = ActiveSessionCount
+            }));
         }
     }
 
@@ -201,7 +226,9 @@ internal sealed class ServerTransport : IDisposable
             return;
         }
 
-        NetworkSession session = new(peer.Id);
+        NetworkSession session = new(
+            peer.Id,
+            _settings.IsolatedDevelopment);
 
         _sessions.Add(peer, session);
 
@@ -288,10 +315,18 @@ internal sealed class ServerTransport : IDisposable
             byte[] packet =
                 reader.GetRemainingBytes();
 
-            if (session.HandshakeCompleted)
+            if (session.Cipher is not null)
             {
-                byte[]? plaintext = session.Cipher!.Unprotect(packet, channel, deliveryMethod);
-                if (plaintext == null) return;
+                byte[]? plaintext = session.Cipher.Unprotect(
+                    packet,
+                    channel,
+                    deliveryMethod);
+
+                if (plaintext is null)
+                {
+                    return;
+                }
+
                 packet = plaintext;
             }
             else if (packet.Length > NetworkProtocol.MaxPacketSize)
@@ -312,8 +347,16 @@ internal sealed class ServerTransport : IDisposable
 
                     break;
 
-                case PacketType.ClientAuthenticate when !session.HandshakeCompleted && session.AuthenticationTranscript != null:
-                    HandleAuthentication(peer, session, PacketCodec.DecodeClientAuthenticate(packet));
+                case PacketType.ClientAuthenticate
+                    when !session.HandshakeCompleted &&
+                         session.AuthenticationTranscript is not null &&
+                         session.AuthenticationTask is null:
+
+                    HandleAuthentication(
+                        peer,
+                        session,
+                        PacketCodec.DecodeClientAuthenticate(packet));
+
                     break;
 
                 case PacketType.HeartbeatRequest when session.HandshakeCompleted:
@@ -371,10 +414,17 @@ internal sealed class ServerTransport : IDisposable
         ClientHello message =
             PacketCodec.DecodeClientHello(packet);
 
-        if (!message.IsolatedDevelopment || message.Nonce?.Length != SessionAuthentication.NonceSize ||
-            message.CatalogVersion?.Length is not (> 0 and <= 128))
+        if (message.IsolatedDevelopment !=
+                _settings.IsolatedDevelopment ||
+            message.Nonce?.Length !=
+                SessionAuthentication.NonceSize ||
+            message.CatalogVersion?.Length
+                is not (> 0 and <= 128))
         {
-            RejectPeer(peer, "Invalid isolated development handshake.");
+            RejectPeer(
+                peer,
+                "Invalid authentication mode or handshake.");
+
             return;
         }
 
@@ -421,47 +471,19 @@ internal sealed class ServerTransport : IDisposable
             CatalogVersion = _catalogVersion,
             PublicManifestSha256 = _publicManifestSha256,
             Nonce = SessionAuthentication.CreateNonce(),
-            IsolatedDevelopment = true
+            IsolatedDevelopment =
+                _settings.IsolatedDevelopment
         };
 
-        byte[] transcript = SessionAuthentication.Transcript(packet, response);
-        session.AuthenticationTranscript = transcript;
-        response.Proof = SessionAuthentication.Proof(_developmentKey!, transcript, server: true);
-
-        byte[] responsePacket =
-            PacketCodec.Encode(response);
+        PrepareAuthentication(
+            session,
+            message,
+            packet,
+            response);
 
         SendReliable(
             peer,
-            responsePacket);
-
-    }
-
-    private void HandleAuthentication(NetPeer peer, NetworkSession session, ClientAuthenticate request)
-    {
-        byte[] transcript = session.AuthenticationTranscript!;
-        if (!SessionAuthentication.VerifyProof(_developmentKey!, transcript, request.Proof, server: false))
-        {
-            RejectPeer(peer, "Session authentication failed.");
-            return;
-        }
-        session.Cipher = new SessionCipher(_developmentKey!, transcript, client: false);
-        session.CompleteHandshake();
-        SendProtected(peer, session, PacketCodec.Encode(new SessionAccepted
-        {
-            SessionId = session.Id.ToString("N"),
-            DisplayName = session.DisplayName,
-            IsolatedDevelopment = true
-        }));
-        _statusDirty = true;
-
-        Log.Information(
-            "Handshake accepted: Peer {PeerId}, Session {SessionId}, " +
-            "Catalog {CatalogVersion}, Active sessions {Count}",
-            peer.Id,
-            session.Id,
-            _catalogVersion,
-            ActiveSessionCount);
+            PacketCodec.Encode(response));
     }
 
     private void HandleHeartbeat(
@@ -604,6 +626,7 @@ internal sealed class ServerTransport : IDisposable
         }
 
         _disposed = true;
+        _authenticationShutdown.Cancel();
 
         try
         {

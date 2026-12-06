@@ -1,4 +1,5 @@
 using System.Net.Http.Headers;
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.RateLimiting;
@@ -148,13 +149,29 @@ internal static class SessionApi
             return InvalidSession();
         }
 
-        string gameTicket = SessionToken.Create();
+        Guid ticketId = Guid.NewGuid();
 
-        byte[] ticketTokenHash =
-            SessionToken.Hash(gameTicket);
+        byte[] secret = GameTicketKeys.Derive(ticketId);
+
+        string gameTicket;
+        byte[] ticketTokenHash;
+
+        try
+        {
+            gameTicket =
+                $"{ticketId:D}.{Convert.ToHexString(secret)}";
+
+            ticketTokenHash =
+                SHA256.HashData(secret);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(secret);
+        }
 
         DateTime? expiresAt =
             await sessions.CreateGameTicketAsync(
+                ticketId.ToString("D"),
                 sessionTokenHash,
                 ticketTokenHash,
                 cancellationToken);

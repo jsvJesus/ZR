@@ -12,7 +12,7 @@ public sealed class SessionCipher : IDisposable
     public const int Overhead = 28;
     private const int HeaderSize = 12;
     private const int TagSize = 16;
-    private const byte Marker = 0xA3;
+    private const byte Marker = 0xA4;
     private const ulong MaxRecords = uint.MaxValue;
     private readonly AesGcm _send;
     private readonly AesGcm _receive;
@@ -37,9 +37,19 @@ public sealed class SessionCipher : IDisposable
         }
     }
 
-    private static byte[] Derive(byte[] secret, byte[] transcript, string direction) =>
-        HKDF.DeriveKey(HashAlgorithmName.SHA256, secret, 32, transcript,
-            Encoding.UTF8.GetBytes("ZoneReborn/v3/isolated-development/" + direction));
+    private static byte[] Derive(
+        byte[] secret,
+        byte[] transcript,
+        string direction)
+    {
+        return HKDF.DeriveKey(
+            HashAlgorithmName.SHA256,
+            secret,
+            32,
+            transcript,
+            Encoding.UTF8.GetBytes(
+                "v4/session/" + direction));
+    }
 
     public byte[] Protect(byte[] plaintext, byte channel, DeliveryMethod delivery)
     {

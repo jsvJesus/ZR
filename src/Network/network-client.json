@@ -1,5 +1,5 @@
 {
   "port": 27015,
   "publicDataRoot": "public-data",
-  "isolatedDevelopment": true
+  "isolatedDevelopment": false
 }

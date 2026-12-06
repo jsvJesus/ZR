@@ -29,6 +29,20 @@ public sealed class NetworkSessionPanel : UserControl, IDisposable
     private string? _lastNetworkError;
     private bool _disposed;
 
+    private readonly TextBox _gameTicket = new()
+    {
+        PlaceholderText = "Одноразовый игровой билет",
+        PasswordChar = '*',
+        MaxLength = 101,
+        IsVisible = false
+    };
+
+    private readonly TextBlock _modeDescription = new()
+    {
+        Foreground = Brushes.Goldenrod,
+        TextWrapping = TextWrapping.Wrap
+    };
+
     public NetworkSessionPanel()
     {
         var messages = new ListBox { ItemsSource = _history, MinHeight = 160 };
@@ -47,12 +61,23 @@ public sealed class NetworkSessionPanel : UserControl, IDisposable
             Margin = new Thickness(28), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,*,Auto"), RowSpacing = 14
         };
         AddRow(layout, new TextBlock { Text = "ZoneReborn · Network Play", FontSize = 26 }, 0);
-        AddRow(layout, new TextBlock
-        {
-            Text = "Изолированная сессия разработки · без входа в аккаунт\nСетевое лобби. Персонажи и игровой мир будут подключены на следующем этапе.",
-            Foreground = Brushes.Goldenrod, TextWrapping = TextWrapping.Wrap
-        }, 1);
-        AddRow(layout, endpoint, 2);
+        AddRow(
+            layout,
+            _modeDescription,
+            1);
+
+        AddRow(
+            layout,
+            new StackPanel
+            {
+                Spacing = 8,
+                Children =
+                {
+                    endpoint,
+                    _gameTicket
+                }
+            },
+            2);
         AddRow(layout, _status, 3);
         AddRow(layout, _error, 4);
         AddRow(layout, messages, 5);
@@ -72,6 +97,14 @@ public sealed class NetworkSessionPanel : UserControl, IDisposable
         {
             _settings = NetworkClientSettings.Load();
             _port.Text = _settings.Port.ToString();
+
+            _gameTicket.IsVisible =
+                !_settings.IsolatedDevelopment;
+
+            _modeDescription.Text =
+                _settings.IsolatedDevelopment
+                    ? "Изолированная сессия разработки · без входа в аккаунт"
+                    : "Авторизация аккаунта · защищённое сетевое лобби";
         }
         catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or System.Text.Json.JsonException)
         {
@@ -88,24 +121,59 @@ public sealed class NetworkSessionPanel : UserControl, IDisposable
 
     private void Connect()
     {
-        if (_disposed) return;
+        if (_disposed)
+        {
+            return;
+        }
+
         Disconnect();
+
         try
         {
-            if (!int.TryParse(_port.Text, out int port) || port is < 1 or > 65535)
-                throw new InvalidDataException("Укажите порт сервера от 1 до 65535.");
-            _status.Text = "Проверка публичного каталога…";
-            PublicCatalogIdentity catalog = PublicCatalogIdentity.Read(_settings.ResolvePublicDataRoot());
-            _connection = new ClientConnection(port, catalog, _settings.IsolatedDevelopment);
+            if (!int.TryParse(
+                    _port.Text,
+                    out int port) ||
+                port is < 1 or > 65535)
+            {
+                throw new InvalidDataException(
+                    "Укажите порт сервера от 1 до 65535.");
+            }
+
+            string? gameTicket =
+                _settings.IsolatedDevelopment
+                    ? null
+                    : _gameTicket.Text?.Trim();
+
+            _gameTicket.Text = string.Empty;
+
+            _status.Text =
+                "Проверка публичного каталога…";
+
+            PublicCatalogIdentity catalog =
+                PublicCatalogIdentity.Read(
+                    _settings.ResolvePublicDataRoot());
+
+            _connection = new ClientConnection(
+                port,
+                catalog,
+                _settings.IsolatedDevelopment,
+                gameTicket);
+
             _connection.Start();
+
             _messageRevision = -1;
+
             _poll.Start();
+
             Refresh();
         }
         catch (Exception exception)
         {
             Disconnect();
-            _status.Text = "Подключение не выполнено";
+
+            _status.Text =
+                "Подключение не выполнено";
+
             _error.Text = exception.Message;
         }
     }
@@ -148,6 +216,7 @@ public sealed class NetworkSessionPanel : UserControl, IDisposable
         bool terminal = connection.State is ConnectionState.Failed or ConnectionState.Stopped;
         _connect.IsEnabled = terminal;
         _port.IsEnabled = terminal;
+        _gameTicket.IsEnabled = terminal;
         _disconnect.IsEnabled = !terminal;
         _send.IsEnabled = _draft.IsEnabled = connection.IsConnected;
         if (_messageRevision == connection.MessageRevision) return;
@@ -188,6 +257,7 @@ public sealed class NetworkSessionPanel : UserControl, IDisposable
         _draft.Text = string.Empty;
         _send.IsEnabled = _draft.IsEnabled = _disconnect.IsEnabled = false;
         _connect.IsEnabled = _port.IsEnabled = true;
+        _gameTicket.IsEnabled = true;
     }
 
     public void Dispose()
@@ -195,6 +265,7 @@ public sealed class NetworkSessionPanel : UserControl, IDisposable
         if (_disposed) return;
         _disposed = true;
         Disconnect();
+        _gameTicket.Text = string.Empty;
         _poll.Tick -= Poll;
     }
 }

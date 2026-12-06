@@ -1,6 +1,6 @@
 {
   "network": {
-    "isolatedDevelopment": true,
+    "isolatedDevelopment": false,
     "address": "127.0.0.1",
     "port": 27015,
     "maxConnections": 100

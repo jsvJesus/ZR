@@ -92,8 +92,13 @@ internal sealed class ServerSettings
             "network.maxConnections is invalid.");
 
         Require(
-            Network.IsolatedDevelopment && Network.Address == "127.0.0.1",
-            "Only explicitly isolated development networking on 127.0.0.1 is supported; set network.isolatedDevelopment=true.");
+            Network.Address == "127.0.0.1",
+            "Only localhost networking is currently supported.");
+
+        Require(
+            Network.IsolatedDevelopment ||
+            (Database.Enabled && AccountApi.Enabled),
+            "Account authentication requires MariaDB and Account API.");
 
         Require(
             Simulation.TickRate is >= 1 and <= 128,

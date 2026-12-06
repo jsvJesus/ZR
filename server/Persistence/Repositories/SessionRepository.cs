@@ -222,6 +222,7 @@ internal sealed class SessionRepository
     }
 
     public async Task<DateTime?> CreateGameTicketAsync(
+        string ticketId,
         byte[] sessionTokenHash,
         byte[] ticketTokenHash,
         CancellationToken cancellationToken)
@@ -232,8 +233,6 @@ internal sealed class SessionRepository
 
         await using MySqlCommand command =
             connection.CreateCommand();
-
-        string ticketId = Guid.NewGuid().ToString("D");
 
         command.CommandText = """
             INSERT INTO game_tickets

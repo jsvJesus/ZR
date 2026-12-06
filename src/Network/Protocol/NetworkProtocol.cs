@@ -2,9 +2,9 @@ namespace Network.Protocol;
 
 public static class NetworkProtocol
 {
-    public const int Version = 3;
+    public const int Version = 4;
 
-    public const string ConnectionKey = "isolated-development-v3";
+    public const string ConnectionKey = "game-transport-v4";
 
     public const int MaxPacketSize = 1024;
 

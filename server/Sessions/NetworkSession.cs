@@ -1,20 +1,44 @@
 using System.Diagnostics;
+using System.Security.Cryptography;
 using Network.Protocol;
 using Network.Security;
+using Server.Persistence.Repositories;
 
 namespace Server.Sessions;
 
 internal sealed class NetworkSession : IDisposable
 {
-    private readonly PacketRateLimiter _packets = new(NetworkProtocol.MaxPacketsPerSecond, NetworkProtocol.MaxPacketsPerSecond);
+    private readonly PacketRateLimiter _packets = new(
+        NetworkProtocol.MaxPacketsPerSecond,
+        NetworkProtocol.MaxPacketsPerSecond);
 
     public PacketRateLimiter ChatRate { get; } = new(2, 4);
 
     public byte[]? AuthenticationTranscript { get; set; }
 
+    public byte[]? HandshakeKey { get; set; }
+
+    public byte[]? TicketHash { get; set; }
+
+    public string? TicketId { get; set; }
+
     public SessionCipher? Cipher { get; set; }
 
-    public string DisplayName => "Dev-" + Id.ToString("N")[..8];
+    public GameIdentity? Identity { get; set; }
+
+    public Task<GameIdentity?>? AuthenticationTask { get; set; }
+
+    public Task<bool>? ValidationTask { get; set; }
+
+    public long LastVerifiedTimestamp { get; set; }
+
+    public bool IsolatedDevelopment { get; }
+
+    public long? AccountId => Identity?.AccountId;
+
+    public string DisplayName =>
+        (IsolatedDevelopment ? "Dev-" : "Player-") +
+        Id.ToString("N")[..8];
 
     public Guid Id { get; } = Guid.NewGuid();
 
@@ -28,34 +52,48 @@ internal sealed class NetworkSession : IDisposable
 
     public uint LastHeartbeatSequence { get; private set; }
 
-    public NetworkSession(int peerId)
+    public NetworkSession(
+        int peerId,
+        bool isolatedDevelopment)
     {
         PeerId = peerId;
+
+        IsolatedDevelopment = isolatedDevelopment;
 
         ConnectedTimestamp =
             Stopwatch.GetTimestamp();
 
         LastActivityTimestamp =
             ConnectedTimestamp;
-
     }
 
     public void CompleteHandshake()
     {
-        if (HandshakeCompleted || Cipher == null || AuthenticationTranscript == null)
+        if (HandshakeCompleted ||
+            Cipher is null ||
+            AuthenticationTranscript is null ||
+            (!IsolatedDevelopment && Identity is null))
         {
             throw new InvalidOperationException(
-                "Handshake has already completed.");
+                "Cannot complete network handshake.");
         }
 
         HandshakeCompleted = true;
 
         AuthenticationTranscript = null;
 
+        ClearHandshakeSecrets();
+
+        LastVerifiedTimestamp =
+            Stopwatch.GetTimestamp();
+
         Touch();
     }
 
-    public bool TryAcceptPacket() => _packets.TryAccept();
+    public bool TryAcceptPacket()
+    {
+        return _packets.TryAccept();
+    }
 
     public bool TryAcceptHeartbeat(uint sequence)
     {
@@ -91,11 +129,38 @@ internal sealed class NetworkSession : IDisposable
             LastActivityTimestamp).TotalMilliseconds;
     }
 
+    public void ClearHandshakeSecrets()
+    {
+        if (HandshakeKey is not null)
+        {
+            CryptographicOperations.ZeroMemory(
+                HandshakeKey);
+
+            HandshakeKey = null;
+        }
+
+        if (TicketHash is not null)
+        {
+            CryptographicOperations.ZeroMemory(
+                TicketHash);
+
+            TicketHash = null;
+        }
+    }
+
     public void Dispose()
     {
         Cipher?.Dispose();
+
         Cipher = null;
+
+        ClearHandshakeSecrets();
+
         AuthenticationTranscript = null;
+        AuthenticationTask = null;
+        ValidationTask = null;
+        Identity = null;
+
         HandshakeCompleted = false;
     }
 }

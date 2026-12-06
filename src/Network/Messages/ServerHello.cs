@@ -20,9 +20,15 @@ public sealed class ServerHello
     [Key(4)]
     public string PublicManifestSha256 { get; set; } = string.Empty;
 
-    [Key(5)] public byte[] Nonce { get; set; } = [];
+    [Key(5)]
+    public byte[] Nonce { get; set; } = [];
 
-    [Key(6)] public bool IsolatedDevelopment { get; set; }
+    [Key(6)]
+    public bool IsolatedDevelopment { get; set; }
 
-    [Key(7)] public byte[] Proof { get; set; } = [];
+    [Key(7)]
+    public byte[] Proof { get; set; } = [];
+
+    [Key(8)]
+    public byte[] EphemeralPublicKey { get; set; } = [];
 }
