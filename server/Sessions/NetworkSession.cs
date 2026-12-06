@@ -1,13 +1,20 @@
 using System.Diagnostics;
 using Network.Protocol;
+using Network.Security;
 
 namespace Server.Sessions;
 
-internal sealed class NetworkSession
+internal sealed class NetworkSession : IDisposable
 {
-    private long _packetWindowTimestamp;
+    private readonly PacketRateLimiter _packets = new(NetworkProtocol.MaxPacketsPerSecond, NetworkProtocol.MaxPacketsPerSecond);
 
-    private int _packetsInWindow;
+    public PacketRateLimiter ChatRate { get; } = new(2, 4);
+
+    public byte[]? AuthenticationTranscript { get; set; }
+
+    public SessionCipher? Cipher { get; set; }
+
+    public string DisplayName => "Dev-" + Id.ToString("N")[..8];
 
     public Guid Id { get; } = Guid.NewGuid();
 
@@ -31,13 +38,11 @@ internal sealed class NetworkSession
         LastActivityTimestamp =
             ConnectedTimestamp;
 
-        _packetWindowTimestamp =
-            ConnectedTimestamp;
     }
 
     public void CompleteHandshake()
     {
-        if (HandshakeCompleted)
+        if (HandshakeCompleted || Cipher == null || AuthenticationTranscript == null)
         {
             throw new InvalidOperationException(
                 "Handshake has already completed.");
@@ -45,32 +50,12 @@ internal sealed class NetworkSession
 
         HandshakeCompleted = true;
 
+        AuthenticationTranscript = null;
+
         Touch();
     }
 
-    public bool TryAcceptPacket()
-    {
-        double elapsed = Stopwatch.GetElapsedTime(
-            _packetWindowTimestamp).TotalMilliseconds;
-
-        if (elapsed >= 1000)
-        {
-            _packetWindowTimestamp =
-                Stopwatch.GetTimestamp();
-
-            _packetsInWindow = 0;
-        }
-
-        if (_packetsInWindow >=
-            NetworkProtocol.MaxPacketsPerSecond)
-        {
-            return false;
-        }
-
-        _packetsInWindow++;
-
-        return true;
-    }
+    public bool TryAcceptPacket() => _packets.TryAccept();
 
     public bool TryAcceptHeartbeat(uint sequence)
     {
@@ -104,5 +89,13 @@ internal sealed class NetworkSession
     {
         return Stopwatch.GetElapsedTime(
             LastActivityTimestamp).TotalMilliseconds;
+    }
+
+    public void Dispose()
+    {
+        Cipher?.Dispose();
+        Cipher = null;
+        AuthenticationTranscript = null;
+        HandshakeCompleted = false;
     }
 }

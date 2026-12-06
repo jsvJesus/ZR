@@ -90,6 +90,10 @@ internal sealed class ServerSettings
             "network.maxConnections is invalid.");
 
         Require(
+            Network.IsolatedDevelopment && Network.Address == "127.0.0.1",
+            "Only explicitly isolated development networking on 127.0.0.1 is supported; set network.isolatedDevelopment=true.");
+
+        Require(
             Simulation.TickRate is >= 1 and <= 128,
             "simulation.tickRate must be between 1 and 128.");
 
@@ -175,6 +179,8 @@ internal sealed class ServerSettings
 
 internal sealed class NetworkSettings
 {
+    public bool IsolatedDevelopment { get; init; }
+
     public required string Address { get; init; }
     public required int Port { get; init; }
     public required int MaxConnections { get; init; }

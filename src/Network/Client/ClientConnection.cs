@@ -1,11 +1,12 @@
 using System.Diagnostics;
 using System.Net;
-using System.Text;
+using System.Security.Cryptography;
 using LiteNetLib;
 using MessagePack;
 using Network.Data;
 using Network.Messages;
 using Network.Protocol;
+using Network.Security;
 
 namespace Network.Client;
 
@@ -20,6 +21,19 @@ public sealed class ClientConnection : IDisposable
 
     private NetManager? _manager;
     private NetPeer? _peer;
+
+    private byte[]? _developmentKey;
+    private byte[]? _helloPacket;
+    private SessionCipher? _cipher;
+    private Guid? _proposedSessionId;
+    private readonly PacketRateLimiter _incoming = new(64, 128);
+    private readonly PacketRateLimiter _outgoingChat = new(2, 2);
+    private readonly Queue<ChatMessage> _messages = new();
+
+    public IReadOnlyCollection<ChatMessage> Messages => _messages.ToArray();
+    public string? DisplayName { get; private set; }
+    public int ConnectedSessions { get; private set; }
+    public long MessageRevision { get; private set; }
 
     private long _stateTimestamp;
     private long _heartbeatSentTimestamp;
@@ -58,11 +72,13 @@ public sealed class ClientConnection : IDisposable
     private bool IsAttemptActive =>
         State is ConnectionState.Connecting
             or ConnectionState.Handshaking
+            or ConnectionState.Authenticating
             or ConnectionState.Connected;
 
     public ClientConnection(
         int port,
-        PublicCatalogIdentity catalog)
+        PublicCatalogIdentity catalog,
+        bool isolatedDevelopment = false)
     {
         if (port is < 1 or > 65535)
         {
@@ -70,6 +86,9 @@ public sealed class ClientConnection : IDisposable
         }
 
         ArgumentNullException.ThrowIfNull(catalog);
+
+        if (!isolatedDevelopment)
+            throw new InvalidOperationException("Only explicitly isolated development sessions are available before account authentication is implemented.");
 
         _port = port;
         _catalog = catalog;
@@ -106,7 +125,8 @@ public sealed class ClientConnection : IDisposable
 
         if (IsAttemptActive)
         {
-            _manager.PollEvents();
+            CheckTimeouts();
+            if (IsAttemptActive) _manager.PollEvents();
 
             if (IsAttemptActive)
             {
@@ -130,6 +150,7 @@ public sealed class ClientConnection : IDisposable
         NetManager manager = new(listener)
         {
             AutoRecycle = true,
+            MaxFragmentsCount = 2,
             UnsyncedEvents = false,
             IPv6Enabled = false,
             ChannelsCount = NetworkProtocol.ChannelCount,
@@ -142,6 +163,13 @@ public sealed class ClientConnection : IDisposable
         _manager = manager;
 
         SetState(ConnectionState.Connecting);
+
+        try { _developmentKey = DevelopmentKey.Read(); }
+        catch (InvalidOperationException exception)
+        {
+            Fail(exception.Message, retryable: false);
+            return;
+        }
 
         listener.PeerConnectedEvent += peer =>
         {
@@ -220,10 +248,13 @@ public sealed class ClientConnection : IDisposable
         {
             ProtocolVersion = NetworkProtocol.Version,
             CatalogVersion = _catalog.CatalogVersion,
-            PublicManifestSha256 = _catalog.ManifestSha256
+            PublicManifestSha256 = _catalog.ManifestSha256,
+            Nonce = SessionAuthentication.CreateNonce(),
+            IsolatedDevelopment = true
         };
 
-        SendReliable(PacketCodec.Encode(message));
+        _helloPacket = PacketCodec.Encode(message);
+        SendReliable(_helloPacket);
     }
 
     private void HandlePeerDisconnected(
@@ -236,49 +267,9 @@ public sealed class ClientConnection : IDisposable
             return;
         }
 
-        string reason = info.Reason.ToString();
-        bool retryable = false;
-
-        switch (info.Reason)
-        {
-            case DisconnectReason.ConnectionFailed:
-            case DisconnectReason.Timeout:
-            case DisconnectReason.HostUnreachable:
-            case DisconnectReason.NetworkUnreachable:
-            case DisconnectReason.PeerNotFound:
-            case DisconnectReason.Reconnect:
-                retryable = true;
-                break;
-
-            case DisconnectReason.RemoteConnectionClose:
-            {
-                int payloadSize =
-                    info.AdditionalData?.AvailableBytes ?? 0;
-
-                if (payloadSize == 0)
-                {
-                    reason = "Server closed the connection.";
-                    retryable = true;
-                }
-                else if (payloadSize <= NetworkProtocol.MaxPacketSize)
-                {
-                    reason = Encoding.UTF8.GetString(
-                        info.AdditionalData!.GetRemainingBytes());
-
-                    retryable =
-                        reason == "Heartbeat timeout." ||
-                        reason == "Handshake timeout.";
-                }
-                else
-                {
-                    reason = "Invalid disconnect payload.";
-                }
-
-                break;
-            }
-        }
-
-        Fail(reason, retryable);
+        // LiteNetLib's disconnect payload is not authenticated by SessionCipher.
+        // Never let its arbitrary text decide permanent authentication failure.
+        Fail($"Transport disconnected: {info.Reason}. Check server/key/catalog settings if this persists.", retryable: true);
     }
 
     private void HandleNetworkReceive(
@@ -295,6 +286,10 @@ public sealed class ClientConnection : IDisposable
 
         try
         {
+            CheckTimeouts();
+            if (!IsAttemptActive) return;
+            if (!_incoming.TryAccept())
+                throw new InvalidDataException("Server packet rate limit exceeded.");
             if (channel != NetworkProtocol.ReliableChannel ||
                 deliveryMethod != DeliveryMethod.ReliableOrdered)
             {
@@ -303,7 +298,7 @@ public sealed class ClientConnection : IDisposable
             }
 
             if (reader.AvailableBytes < 2 ||
-                reader.AvailableBytes > NetworkProtocol.MaxPacketSize)
+                reader.AvailableBytes > NetworkProtocol.MaxPacketSize + SessionCipher.Overhead)
             {
                 throw new InvalidDataException(
                     "Invalid server packet size.");
@@ -311,16 +306,41 @@ public sealed class ClientConnection : IDisposable
 
             byte[] packet = reader.GetRemainingBytes();
 
+            if (_cipher != null)
+            {
+                byte[]? plaintext = _cipher.Unprotect(packet, channel, deliveryMethod);
+                if (plaintext == null) return;
+                packet = plaintext;
+            }
+            else if (packet.Length > NetworkProtocol.MaxPacketSize)
+            {
+                throw new InvalidDataException("Invalid server handshake size.");
+            }
+
             switch (PacketCodec.GetPacketType(packet))
             {
-                case PacketType.ServerHello:
+                case PacketType.ServerHello when State == ConnectionState.Handshaking:
                     HandleServerHello(
                         PacketCodec.DecodeServerHello(packet));
                     break;
 
-                case PacketType.HeartbeatResponse:
+                case PacketType.SessionAccepted when State == ConnectionState.Authenticating:
+                    HandleSessionAccepted(PacketCodec.DecodeSessionAccepted(packet));
+                    break;
+
+                case PacketType.HeartbeatResponse when State == ConnectionState.Connected:
                     HandleHeartbeatResponse(
                         PacketCodec.DecodeHeartbeatResponse(packet));
+                    break;
+
+                case PacketType.ChatMessage when State == ConnectionState.Connected:
+                    HandleChatMessage(PacketCodec.DecodeChatMessage(packet));
+                    break;
+
+                case PacketType.LobbyStatus when State == ConnectionState.Connected:
+                    int count = PacketCodec.DecodeLobbyStatus(packet).ConnectedSessions;
+                    if (count is < 1 or > 10000) throw new InvalidDataException("Invalid lobby session count.");
+                    ConnectedSessions = count;
                     break;
 
                 default:
@@ -336,6 +356,10 @@ public sealed class ClientConnection : IDisposable
         {
             Fail(exception.Message, retryable: false);
         }
+        catch (CryptographicException)
+        {
+            Fail("Server packet authentication failed.", retryable: false);
+        }
     }
 
     private void HandleServerHello(ServerHello response)
@@ -346,7 +370,11 @@ public sealed class ClientConnection : IDisposable
                 "Unexpected or duplicate ServerHello.");
         }
 
-        if (response.ProtocolVersion != NetworkProtocol.Version)
+        byte[] transcript = SessionAuthentication.Transcript(_helloPacket!, response);
+        if (!SessionAuthentication.VerifyProof(_developmentKey!, transcript, response.Proof, server: true))
+            throw new InvalidDataException("Server authentication failed. Check the isolated development key.");
+
+        if (!response.IsolatedDevelopment || response.ProtocolVersion != NetworkProtocol.Version)
         {
             throw new InvalidDataException(
                 "Server protocol version mismatch.");
@@ -386,12 +414,51 @@ public sealed class ClientConnection : IDisposable
                 "Server catalog checksum mismatch.");
         }
 
-        SessionId = sessionId;
+        _proposedSessionId = sessionId;
         ServerTickRate = response.TickRate;
+
+        _cipher = new SessionCipher(_developmentKey!, transcript, client: true);
+        SendReliable(PacketCodec.Encode(new ClientAuthenticate
+        {
+            Proof = SessionAuthentication.Proof(_developmentKey!, transcript, server: false)
+        }));
+        CryptographicOperations.ZeroMemory(_developmentKey!);
+        _developmentKey = null;
+        _helloPacket = null;
+        SetState(ConnectionState.Authenticating);
+    }
+
+    private void HandleSessionAccepted(SessionAccepted response)
+    {
+        if (!response.IsolatedDevelopment || _proposedSessionId == null ||
+            response.SessionId != _proposedSessionId.Value.ToString("N") ||
+            response.DisplayName != "Dev-" + response.SessionId[..8])
+            throw new InvalidDataException("Invalid isolated session acceptance.");
+        SessionId = _proposedSessionId;
+        DisplayName = response.DisplayName;
+        ConnectedSessions = 1;
         ConnectionGeneration++;
         LastError = null;
 
         SetState(ConnectionState.Connected);
+    }
+
+    private void HandleChatMessage(ChatMessage message)
+    {
+        if (!Guid.TryParseExact(message.SessionId, "N", out Guid id) || id == Guid.Empty ||
+            message.DisplayName != "Dev-" + message.SessionId[..8] || !PacketCodec.IsValidChatText(message.Text))
+            throw new InvalidDataException("Invalid lobby message.");
+        while (_messages.Count >= NetworkProtocol.MaxHistoryMessages) _messages.Dequeue();
+        _messages.Enqueue(message);
+        MessageRevision++;
+    }
+
+    public bool TrySendChat(string text)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        if (!IsConnected || !PacketCodec.IsValidChatText(text) || !_outgoingChat.TryAccept()) return false;
+        SendProtected(PacketCodec.Encode(new ChatRequest { Text = text }));
+        return true;
     }
 
     private void HandleHeartbeatResponse(
@@ -419,6 +486,12 @@ public sealed class ClientConnection : IDisposable
 
     private void UpdateConnection()
     {
+        CheckTimeouts();
+        if (State == ConnectionState.Connected) UpdateHeartbeat();
+    }
+
+    private void CheckTimeouts()
+    {
         switch (State)
         {
             case ConnectionState.Connecting:
@@ -433,6 +506,7 @@ public sealed class ClientConnection : IDisposable
                 break;
 
             case ConnectionState.Handshaking:
+            case ConnectionState.Authenticating:
                 if (GetStateAgeMilliseconds() >=
                     NetworkProtocol.HandshakeTimeoutMilliseconds)
                 {
@@ -444,7 +518,9 @@ public sealed class ClientConnection : IDisposable
                 break;
 
             case ConnectionState.Connected:
-                UpdateHeartbeat();
+                if (_pendingHeartbeat != null && Stopwatch.GetElapsedTime(_heartbeatSentTimestamp).TotalMilliseconds >=
+                    NetworkProtocol.HeartbeatTimeoutMilliseconds)
+                    Fail("Server heartbeat timeout.", retryable: true);
                 break;
         }
     }
@@ -494,8 +570,11 @@ public sealed class ClientConnection : IDisposable
         _pendingHeartbeat = request.Sequence;
         _heartbeatSentTimestamp = Stopwatch.GetTimestamp();
 
-        SendReliable(PacketCodec.Encode(request));
+        SendProtected(PacketCodec.Encode(request));
     }
+
+    private void SendProtected(byte[] packet) =>
+        SendReliable(_cipher!.Protect(packet, NetworkProtocol.ReliableChannel, DeliveryMethod.ReliableOrdered));
 
     private void SendReliable(byte[] packet)
     {
@@ -552,11 +631,26 @@ public sealed class ClientConnection : IDisposable
             InitialReconnectDelayMilliseconds * (1 << exponent),
             MaxReconnectDelayMilliseconds);
 
+        ReconnectDelayMilliseconds += Random.Shared.Next(0, 251);
+
         SetState(ConnectionState.WaitingToReconnect);
     }
 
     private void ResetSession()
     {
+        _cipher?.Dispose();
+        _cipher = null;
+        if (_developmentKey != null) CryptographicOperations.ZeroMemory(_developmentKey);
+        _developmentKey = null;
+        _helloPacket = null;
+        _proposedSessionId = null;
+        DisplayName = null;
+        ConnectedSessions = 0;
+        if (_messages.Count != 0)
+        {
+            _messages.Clear();
+            MessageRevision++;
+        }
         SessionId = null;
         ServerTickRate = 0;
 
@@ -605,7 +699,7 @@ public sealed class ClientConnection : IDisposable
 
         SetState(ConnectionState.Stopped);
 
-        CloseTransport();
-        ResetSession();
+        try { CloseTransport(); }
+        finally { ResetSession(); }
     }
 }

@@ -9,6 +9,21 @@ public static class PacketCodec
         MessagePackSerializerOptions.Standard
             .WithSecurity(MessagePackSecurity.UntrustedData);
 
+    public static byte[] Encode(ClientAuthenticate message) => EncodePacket(PacketType.ClientAuthenticate, message);
+    public static byte[] Encode(SessionAccepted message) => EncodePacket(PacketType.SessionAccepted, message);
+    public static byte[] Encode(ChatRequest message) => EncodePacket(PacketType.ChatRequest, message);
+    public static byte[] Encode(ChatMessage message) => EncodePacket(PacketType.ChatMessage, message);
+    public static byte[] Encode(LobbyStatus message) => EncodePacket(PacketType.LobbyStatus, message);
+
+    public static ClientAuthenticate DecodeClientAuthenticate(ReadOnlyMemory<byte> packet) => DecodePacket<ClientAuthenticate>(packet, PacketType.ClientAuthenticate);
+    public static SessionAccepted DecodeSessionAccepted(ReadOnlyMemory<byte> packet) => DecodePacket<SessionAccepted>(packet, PacketType.SessionAccepted);
+    public static ChatRequest DecodeChatRequest(ReadOnlyMemory<byte> packet) => DecodePacket<ChatRequest>(packet, PacketType.ChatRequest);
+    public static ChatMessage DecodeChatMessage(ReadOnlyMemory<byte> packet) => DecodePacket<ChatMessage>(packet, PacketType.ChatMessage);
+    public static LobbyStatus DecodeLobbyStatus(ReadOnlyMemory<byte> packet) => DecodePacket<LobbyStatus>(packet, PacketType.LobbyStatus);
+
+    public static bool IsValidChatText(string? text) =>
+        !string.IsNullOrWhiteSpace(text) && text.Length <= NetworkProtocol.MaxChatLength && !text.Any(char.IsControl);
+
     public static byte[] Encode(ClientHello message)
     {
         return EncodePacket(

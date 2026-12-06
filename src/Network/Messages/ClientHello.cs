@@ -13,4 +13,8 @@ public sealed class ClientHello
 
     [Key(2)]
     public string PublicManifestSha256 { get; set; } = string.Empty;
+
+    [Key(3)] public byte[] Nonce { get; set; } = [];
+
+    [Key(4)] public bool IsolatedDevelopment { get; set; }
 }

@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../World/World.csproj" />
+    <ProjectReference Include="../Network/Network.csproj" />
     <ProjectReference Include="../Runtime/Runtime.csproj" />
   </ItemGroup>
 

@@ -6,5 +6,10 @@ public enum PacketType : byte
     ClientHello = 1,
     ServerHello = 2,
     HeartbeatRequest = 3,
-    HeartbeatResponse = 4
+    HeartbeatResponse = 4,
+    ClientAuthenticate = 5,
+    SessionAccepted = 6,
+    ChatRequest = 7,
+    ChatMessage = 8,
+    LobbyStatus = 9
 }

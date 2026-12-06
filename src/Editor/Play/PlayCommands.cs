@@ -7,7 +7,7 @@ namespace Editor
     {
         private async void Play_Click(object? sender, RoutedEventArgs e)
         {
-            if (CharacterPanel.IsActive ||
+            if (_networkPlayWindow != null || CharacterPanel.IsActive ||
                 Viewport.IsObjectDragging ||
                 Viewport.IsActorDragging)
             {
@@ -46,8 +46,9 @@ namespace Editor
         {
             if (_isClosing) return;
             bool active = Viewport.IsPlaying || Viewport.IsStarting;
-            PlayButton.Content = active ? "■ Stop" : "▶ Play";
-            PlayButton.IsEnabled = _level != null && _importCancellation == null && !_levelOpening;
+            PlayButton.Content = active ? "■ Stop" : "▶ Local Play";
+            PlayButton.IsEnabled = _networkPlayWindow == null && _level != null && _importCancellation == null && !_levelOpening;
+            NetworkPlayButton.IsEnabled = !active && !CharacterPanel.IsActive;
             PlayHint.Text = CharacterPanel.IsActive ? "Character Editor · ПКМ — осмотр · колесо — расстояние"
                 : Viewport.IsPlayInspecting ? "Осмотр · WASD — полёт · Space/Shift — вверх/вниз · F8 — к персонажу"
                 : active ? "WASD · Alt — шаг · Shift — спринт · Ctrl — присед · Q/E — наклон · Space — прыжок · F8 — осмотр" : "Персонаж появится на Terrain под камерой";

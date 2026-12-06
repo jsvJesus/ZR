@@ -81,6 +81,7 @@ namespace Editor
             Closed += (_, _) =>
             {
                 _isClosing = true;
+                _networkPlayWindow?.Close();
                 _importCancellation?.Cancel();
                 VegetationPanel.CancelLoading();
                 ObjectsPanel.CloseLibrary();

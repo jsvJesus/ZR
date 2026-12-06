@@ -2,11 +2,15 @@ namespace Network.Protocol;
 
 public static class NetworkProtocol
 {
-    public const int Version = 2;
+    public const int Version = 3;
 
-    public const string ConnectionKey = "development-v2";
+    public const string ConnectionKey = "isolated-development-v3";
 
-    public const int MaxPacketSize = 512;
+    public const int MaxPacketSize = 1024;
+
+    public const int MaxChatLength = 160;
+
+    public const int MaxHistoryMessages = 100;
 
     public const int ConnectionTimeoutMilliseconds = 10000;
 
@@ -18,7 +22,7 @@ public static class NetworkProtocol
 
     public const int HeartbeatTimeoutMilliseconds = 8000;
 
-    public const int MaxPacketsPerSecond = 8;
+    public const int MaxPacketsPerSecond = 32;
 
     public const byte ReliableChannel = 0;
 

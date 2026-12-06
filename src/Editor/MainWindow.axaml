@@ -69,7 +69,8 @@
           <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
             <Button x:Name="ToggleLeftButton" Classes="toolbar" Content="◧" Click="ToggleLeftPanel_Click" ToolTip.Tip="Скрыть / показать левую панель" />
             <Button x:Name="ToggleRightButton" Classes="toolbar" Content="◨" Click="ToggleRightPanel_Click" ToolTip.Tip="Скрыть / показать свойства" />
-            <Button x:Name="PlayButton" Classes="primary" Content="▶ Play" Margin="8,0,0,0" Padding="18,5" IsEnabled="False" Click="Play_Click" />
+            <Button x:Name="PlayButton" Classes="primary" Content="▶ Local Play" Margin="8,0,0,0" Padding="18,5" IsEnabled="False" Click="Play_Click" />
+            <Button x:Name="NetworkPlayButton" Classes="toolbar" Content="Network Play" Padding="14,5" Click="NetworkPlay_Click" />
           </StackPanel>
         </Grid>
       </Grid>

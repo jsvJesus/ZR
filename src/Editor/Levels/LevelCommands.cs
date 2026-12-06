@@ -28,7 +28,7 @@ public sealed partial class MainWindow
         SaveLevelMenu.IsEnabled = !locked;
         OpenToolbarButton.IsEnabled = !locked;
         SaveToolbarButton.IsEnabled = !locked;
-        PlayButton.IsEnabled = _level != null && !busy && !_levelOpening && !saving && !dragging && !CharacterPanel.IsActive;
+        PlayButton.IsEnabled = _networkPlayWindow == null && _level != null && !busy && !_levelOpening && !saving && !dragging && !CharacterPanel.IsActive;
         CharacterEditorMenu.IsEnabled = !busy && !_levelOpening && !saving && !dragging;
         LevelEditorMenu.IsEnabled = CanSwitchWorkspace;
         SceneEditorMenu.IsEnabled = CanSwitchWorkspace;

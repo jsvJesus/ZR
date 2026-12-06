@@ -9,4 +9,8 @@
     <PackageReference Include="LiteNetLib" />
     <PackageReference Include="MessagePack" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Update="network-client.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
