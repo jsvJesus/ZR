@@ -842,17 +842,21 @@
 
                 </StackPanel>
 
-            <!-- Нижний блок загрузок -->
+              </Grid>
 
-            <Border Canvas.Left="25"
-                    Canvas.Top="744"
-                    Width="1550"
-                    Height="131"
-                    Background="#D9191815"
-                    BorderBrush="#504C40"
-                    BorderThickness="1"
-                    CornerRadius="9"
-                    Padding="27,10">
+            </Border>
+
+          <!-- Нижний блок загрузок -->
+
+          <Border Canvas.Left="25"
+                  Canvas.Top="744"
+                  Width="1550"
+                  Height="131"
+                  Background="#D9191815"
+                  BorderBrush="#504C40"
+                  BorderThickness="1"
+                  CornerRadius="9"
+                  Padding="27,10">
 
                 <Grid RowDefinitions="Auto,13,1,*,Auto"
                       RowSpacing="9">
