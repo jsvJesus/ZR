@@ -124,10 +124,10 @@ public static class CatalogPublication
 
         // The same digest identifies the complete pair, including private data
         // and the readiness snapshot, without disclosing private file names.
-        string version = Hash(Encoding.UTF8.GetBytes(string.Join("\n", display.Select(file => "public/" + file.Key + ":" + Hash(file.Value))
+        string version = Hash(Encoding.UTF8.GetBytes("publication-v2\n" + string.Join("\n", display.Select(file => "public/" + file.Key + ":" + Hash(file.Value))
             .Concat(server.Select(file => "server/" + file.Key + ":" + Hash(file.Value))))));
         display.Add("manifest.json", PackageManifest(version, catalogVersion, "public-display", display));
-        server.Add("manifest.json", PackageManifest(version, catalogVersion, "server", server));
+        server.Add("manifest.json", PackageManifest(version, catalogVersion, "server", server, Hash(display["manifest.json"])));
         string destination = TypedJson.ResolveChildPath(output, version);
         if (Directory.Exists(destination))
         {
@@ -145,9 +145,22 @@ public static class CatalogPublication
         return new(version, Path.Combine(destination, "public"), Path.Combine(destination, "server"), display.Count, server.Count);
     }
 
-    private static byte[] PackageManifest(string version, string catalogVersion, string audience, SortedDictionary<string, byte[]> files) =>
-        JsonSerializer.SerializeToUtf8Bytes(new { schemaVersion = 1, dataVersion = version, catalogVersion, audience,
-            format = audience == "public-display" ? "display-json-v1" : "typed-json-v1", files = files.Select(file => new { path = file.Key, sha256 = Hash(file.Value) }) }, JsonOptions);
+    private static byte[] PackageManifest(string version, string catalogVersion, string audience, SortedDictionary<string, byte[]> files, string? publicManifestSha256 = null)
+    {
+        JsonObject manifest = new()
+        {
+            ["schemaVersion"] = 1,
+            ["dataVersion"] = version,
+            ["catalogVersion"] = catalogVersion,
+            ["audience"] = audience,
+            ["format"] = audience == "public-display" ? "display-json-v1" : "typed-json-v1",
+            ["files"] = JsonSerializer.SerializeToNode(files.Select(file => new { path = file.Key, sha256 = Hash(file.Value) }), JsonOptions)
+        };
+        if (audience == "server")
+            manifest["publicManifestSha256"] = publicManifestSha256
+                ?? throw new InvalidDataException("A server package requires the public manifest hash.");
+        return JsonSerializer.SerializeToUtf8Bytes(manifest, JsonOptions);
+    }
 
     private static byte[] ReadHash(string root, string relative, string expected)
     {

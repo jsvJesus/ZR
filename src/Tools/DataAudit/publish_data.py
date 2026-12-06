@@ -121,36 +121,36 @@ def main(root, output):
 
     version = sha(("publication-v2\n" + combined).encode("utf-8"))
 
-        for audience, package in [("public", public), ("server", server)]:
-            package_manifest = {
-                "schemaVersion": 1,
-                "dataVersion": version,
-                "catalogVersion": manifest["catalogVersion"],
-                "audience": "public-display" if audience == "public" else "server",
-                "format": "display-json-v1" if audience == "public" else "typed-json-v1",
-                "verification": "offline static registry and data hashes; C# runtime audit not executed",
-                "presentation": (
-                    "source-label fallback; packed display localization supplied"
-                    if audience == "public"
-                    else "authoritative definitions with static readiness snapshot"
-                ),
-                "files": [
-                    {
-                        "path": key,
-                        "sha256": sha(value)
-                    }
-                    for key, value in sorted(package.items())
-                ]
-            }
+    for audience, package in [("public", public), ("server", server)]:
+        package_manifest = {
+            "schemaVersion": 1,
+            "dataVersion": version,
+            "catalogVersion": manifest["catalogVersion"],
+            "audience": "public-display" if audience == "public" else "server",
+            "format": "display-json-v1" if audience == "public" else "typed-json-v1",
+            "verification": "offline static registry and data hashes; C# runtime audit not executed",
+            "presentation": (
+                "source-label fallback; packed display localization supplied"
+                if audience == "public"
+                else "authoritative definitions with static readiness snapshot"
+            ),
+            "files": [
+                {
+                    "path": key,
+                    "sha256": sha(value)
+                }
+                for key, value in sorted(package.items())
+            ]
+        }
 
-            if audience == "server":
-                package_manifest["publicManifestSha256"] = sha(
-                    public["manifest.json"]
-                )
+        if audience == "server":
+            package_manifest["publicManifestSha256"] = sha(
+                public["manifest.json"]
+            )
 
-            package["manifest.json"] = json_bytes(package_manifest)
+        package["manifest.json"] = json_bytes(package_manifest)
 
-        destination = output / version
+    destination = output / version
 
     if destination.exists():
         for audience, package in [("public", public), ("server", server)]:
