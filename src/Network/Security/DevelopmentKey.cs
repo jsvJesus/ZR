@@ -10,19 +10,24 @@ public static class DevelopmentKey
     public static byte[] Read()
     {
         string? encoded = Environment.GetEnvironmentVariable(EnvironmentVariable);
-        if (string.IsNullOrWhiteSpace(encoded) || encoded.Length > 128)
-            throw new InvalidOperationException($"Set {EnvironmentVariable} to a Base64-encoded random 32-byte development key in both server and client environments.");
+        if (string.IsNullOrEmpty(encoded))
+        {
+            if (OperatingSystem.IsWindows()) return WindowsDevelopmentKeyStore.ReadOrCreate();
+            throw new InvalidOperationException($"Задайте {EnvironmentVariable}: общий случайный ключ разработки из 32 байт в Base64. Автоматическое хранилище доступно только в Windows.");
+        }
+        if (encoded.Length > 128)
+            throw new InvalidOperationException($"{EnvironmentVariable} должен содержать случайный ключ из 32 байт в Base64.");
 
         byte[] key;
         try { key = Convert.FromBase64String(encoded); }
         catch (FormatException)
         {
-            throw new InvalidOperationException($"{EnvironmentVariable} must contain a Base64-encoded random 32-byte development key.");
+            throw new InvalidOperationException($"{EnvironmentVariable} должен содержать случайный ключ из 32 байт в Base64.");
         }
         if (key.Length != 32)
         {
             CryptographicOperations.ZeroMemory(key);
-            throw new InvalidOperationException($"{EnvironmentVariable} must decode to exactly 32 bytes.");
+            throw new InvalidOperationException($"{EnvironmentVariable} после декодирования должен содержать ровно 32 байта. Используйте одинаковый ключ у сервера и клиента либо уберите переменную у обоих для автоматического локального ключа.");
         }
         return key;
     }

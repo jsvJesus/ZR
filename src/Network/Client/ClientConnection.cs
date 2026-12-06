@@ -372,7 +372,7 @@ public sealed class ClientConnection : IDisposable
 
         byte[] transcript = SessionAuthentication.Transcript(_helloPacket!, response);
         if (!SessionAuthentication.VerifyProof(_developmentKey!, transcript, response.Proof, server: true))
-            throw new InvalidDataException("Server authentication failed. Check the isolated development key.");
+            throw new InvalidDataException($"Не удалось подтвердить ключ сервера. Запускайте сервер и редактор под одним пользователем Windows. Если задана {DevelopmentKey.EnvironmentVariable}, её значение должно совпадать у обоих процессов; для автоматического ключа уберите переменную у обоих и перезапустите их.");
 
         if (!response.IsolatedDevelopment || response.ProtocolVersion != NetworkProtocol.Version)
         {
