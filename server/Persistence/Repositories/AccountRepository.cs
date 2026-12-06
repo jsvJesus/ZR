@@ -134,43 +134,4 @@ internal sealed class AccountRepository
             reader.GetString(1),
             (AccountStatus)reader.GetByte(2));
     }
-
-    public async Task<bool> UpdateLastLoginAsync(
-        long accountId,
-        string expectedPasswordHash,
-        CancellationToken cancellationToken)
-    {
-        await using MySqlConnection connection =
-            await _database.OpenConnectionAsync(
-                cancellationToken);
-
-        await using MySqlCommand command =
-            connection.CreateCommand();
-
-        command.CommandText = """
-            UPDATE accounts
-            SET last_login_at = UTC_TIMESTAMP(6)
-            WHERE id = @accountId
-                AND status = @activeStatus
-                AND password_hash = @passwordHash;
-            """;
-
-        command.Parameters.AddWithValue(
-            "@accountId",
-            accountId);
-
-        command.Parameters.AddWithValue(
-            "@activeStatus",
-            (byte)AccountStatus.Active);
-
-        command.Parameters.AddWithValue(
-            "@passwordHash",
-            expectedPasswordHash);
-
-        int affectedRows =
-            await command.ExecuteNonQueryAsync(
-                cancellationToken);
-
-        return affectedRows == 1;
-    }
 }

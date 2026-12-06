@@ -78,7 +78,7 @@ internal sealed class AccountService
             : RegistrationResult.Unavailable;
     }
 
-    public async Task<long?> VerifyCredentialsAsync(
+    public async Task<AccountCredentials?> VerifyCredentialsAsync(
         string? login,
         string? password,
         CancellationToken cancellationToken)
@@ -117,14 +117,6 @@ internal sealed class AccountService
             return null;
         }
 
-        bool updated =
-            await _repository.UpdateLastLoginAsync(
-                credentials.Id,
-                credentials.PasswordHash,
-                cancellationToken);
-
-        return updated
-            ? credentials.Id
-            : null;
+        return credentials;
     }
 }

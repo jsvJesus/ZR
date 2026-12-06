@@ -38,6 +38,8 @@ internal sealed class AccountApi : IAsyncDisposable
 
         AccountService service = new(repository);
 
+        SessionRepository sessions = new(database);
+
         WebApplicationBuilder builder =
             WebApplication.CreateBuilder(
                 new WebApplicationOptions
@@ -76,40 +78,54 @@ internal sealed class AccountApi : IAsyncDisposable
 
         WebApplication application = builder.Build();
 
-        ConfigureMiddleware(application);
-
-        application.UseRouting();
-
-        application.UseRateLimiter();
-
-        application.MapPost(
-                "/accounts/register",
-                (RegisterRequest request,
-                    CancellationToken token) =>
-                    RegisterAsync(
-                        service,
-                        request,
-                        token))
-            .RequireRateLimiting("registration");
-
-        application.MapPost(
-                "/accounts/login",
-                (LoginRequest request,
-                    CancellationToken token) =>
-                    LoginAsync(
-                        service,
-                        request,
-                        token))
-            .RequireRateLimiting("login");
-
         try
         {
+            ConfigureMiddleware(application);
+
+            application.UseRouting();
+
+            application.UseRateLimiter();
+
+            application.MapPost(
+                    "/accounts/register",
+                    (RegisterRequest request,
+                        CancellationToken token) =>
+                        RegisterAsync(
+                            service,
+                            request,
+                            token))
+                .RequireRateLimiting("registration");
+
+            application.MapPost(
+                    "/accounts/login",
+                    (LoginRequest request,
+                        CancellationToken token) =>
+                        SessionApi.LoginAsync(
+                            service,
+                            sessions,
+                            request.Login,
+                            request.Password,
+                            token))
+                .RequireRateLimiting("login");
+
+            SessionApi.MapEndpoints(
+                application,
+                sessions);
+
             await application.StartAsync(
                 cancellationToken);
 
             Log.Information(
                 "Account API listening on https://localhost:{Port}",
                 settings.Port);
+
+            Log.Information(
+                "Account session lifetime: {Lifetime} seconds",
+                SessionRepository.SessionLifetimeSeconds);
+
+            Log.Information(
+                "Game ticket lifetime: {Lifetime} seconds",
+                SessionRepository.TicketLifetimeSeconds);
 
             return new AccountApi(application);
         }
@@ -144,10 +160,7 @@ internal sealed class AccountApi : IAsyncDisposable
                 limiter =>
                 {
                     limiter.PermitLimit = 5;
-
-                    limiter.Window =
-                        TimeSpan.FromMinutes(1);
-
+                    limiter.Window = TimeSpan.FromMinutes(1);
                     limiter.QueueLimit = 0;
                     limiter.AutoReplenishment = true;
                 });
@@ -157,10 +170,27 @@ internal sealed class AccountApi : IAsyncDisposable
                 limiter =>
                 {
                     limiter.PermitLimit = 10;
+                    limiter.Window = TimeSpan.FromMinutes(1);
+                    limiter.QueueLimit = 0;
+                    limiter.AutoReplenishment = true;
+                });
 
-                    limiter.Window =
-                        TimeSpan.FromMinutes(1);
+            options.AddFixedWindowLimiter(
+                "session",
+                limiter =>
+                {
+                    limiter.PermitLimit = 60;
+                    limiter.Window = TimeSpan.FromMinutes(1);
+                    limiter.QueueLimit = 0;
+                    limiter.AutoReplenishment = true;
+                });
 
+            options.AddFixedWindowLimiter(
+                "game-ticket",
+                limiter =>
+                {
+                    limiter.PermitLimit = 5;
+                    limiter.Window = TimeSpan.FromMinutes(1);
                     limiter.QueueLimit = 0;
                     limiter.AutoReplenishment = true;
                 });
@@ -288,35 +318,6 @@ internal sealed class AccountApi : IAsyncDisposable
             _ => Results.StatusCode(
                 StatusCodes.Status500InternalServerError)
         };
-    }
-
-    private static async Task<IResult> LoginAsync(
-        AccountService service,
-        LoginRequest request,
-        CancellationToken cancellationToken)
-    {
-        long? accountId =
-            await service.VerifyCredentialsAsync(
-                request.Login,
-                request.Password,
-                cancellationToken);
-
-        if (!accountId.HasValue)
-        {
-            return Results.Json(
-                new
-                {
-                    code = "invalid_credentials"
-                },
-                statusCode:
-                    StatusCodes.Status401Unauthorized);
-        }
-
-        return Results.Ok(
-            new
-            {
-                code = "credentials_verified"
-            });
     }
 
     public async ValueTask DisposeAsync()
