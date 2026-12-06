@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
@@ -44,6 +45,7 @@ namespace Launcher.Views
             AvaloniaXamlLoader.Load(this);
 
             _viewModel = new MainWindowViewModel();
+            _viewModel.PropertyChanged += OnViewModelPropertyChanged;
 
             DataContext = _viewModel;
 
@@ -59,6 +61,9 @@ namespace Launcher.Views
 
             LoadLauncherImages();
             LoadContent();
+            WireActionButtons();
+            UpdatePasswordIcon(false);
+            UpdateAllActionButtons();
         }
 
         private async void OnOpened(
@@ -72,6 +77,8 @@ namespace Launcher.Views
             {
                 await _viewModel.RefreshStatusAsync();
             }
+
+            UpdateAllActionButtons();
         }
 
         private void OnClosed(
@@ -81,8 +88,8 @@ namespace Launcher.Views
             _closed = true;
 
             _sessionTimer.Stop();
-
             _sessionTimer.Tick -= OnSessionTimerTick;
+            _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
 
             ClearPasswords();
 
@@ -99,8 +106,6 @@ namespace Launcher.Views
             ClearImage("NewsBackground");
             ClearImage("CharacterImage");
             ClearImage("LogoImage");
-            ClearImage("SignInTexture");
-            ClearImage("PlayTexture");
             ClearImage("DiscordIcon");
             ClearImage("TelegramIcon");
             ClearImage("YouTubeIcon");
@@ -111,6 +116,107 @@ namespace Launcher.Views
             }
 
             _bitmaps.Clear();
+        }
+
+        private void OnViewModelPropertyChanged(
+            object? sender,
+            PropertyChangedEventArgs e)
+        {
+            Dispatcher.UIThread.Post(UpdateAllActionButtons);
+        }
+
+        private void WireActionButtons()
+        {
+            WireActionButton("LoginActionButton");
+            WireActionButton("RegisterActionButton");
+            WireActionButton("SaveSettingsActionButton");
+            WireActionButton("PlayActionButton");
+        }
+
+        private void WireActionButton(string name)
+        {
+            Button? button =
+                this.FindControl<Button>(name);
+
+            if (button is null)
+            {
+                return;
+            }
+
+            button.PointerEntered += OnActionButtonPointerChanged;
+            button.PointerExited += OnActionButtonPointerChanged;
+        }
+
+        private void OnActionButtonPointerChanged(
+            object? sender,
+            PointerEventArgs e)
+        {
+            UpdateAllActionButtons();
+        }
+
+        private void UpdateAllActionButtons()
+        {
+            UpdateActionButton(
+                "LoginActionButton",
+                "LoginButton");
+
+            UpdateActionButton(
+                "RegisterActionButton",
+                "RegisterButton");
+
+            UpdateActionButton(
+                "SaveSettingsActionButton",
+                "SaveSettingsButton");
+
+            UpdateActionButton(
+                "PlayActionButton",
+                "PlayButton");
+        }
+
+        private void UpdateActionButton(
+            string buttonName,
+            string prefix)
+        {
+            Button? button =
+                this.FindControl<Button>(buttonName);
+
+            if (button is null)
+            {
+                return;
+            }
+
+            Image? active =
+                this.FindControl<Image>(
+                    prefix + "Active");
+
+            Image? inactive =
+                this.FindControl<Image>(
+                    prefix + "Inactive");
+
+            Image? disabled =
+                this.FindControl<Image>(
+                    prefix + "Disabled");
+
+            bool enabled = button.IsEnabled;
+            bool activeState =
+                enabled &&
+                button.IsPointerOver;
+
+            if (active is not null)
+            {
+                active.IsVisible = activeState;
+            }
+
+            if (inactive is not null)
+            {
+                inactive.IsVisible =
+                    enabled && !activeState;
+            }
+
+            if (disabled is not null)
+            {
+                disabled.IsVisible = !enabled;
+            }
         }
 
         private void LoadLauncherImages()
@@ -128,14 +234,6 @@ namespace Launcher.Views
                 "brand.png");
 
             LoadImage(
-                "SignInTexture",
-                "signin.png");
-
-            LoadImage(
-                "PlayTexture",
-                "play.png");
-
-            LoadImage(
                 "DiscordIcon",
                 "social/discord.png");
 
@@ -146,6 +244,33 @@ namespace Launcher.Views
             LoadImage(
                 "YouTubeIcon",
                 "social/youtube.png");
+
+            LoadButtonTextures(
+                "LoginButton");
+
+            LoadButtonTextures(
+                "RegisterButton");
+
+            LoadButtonTextures(
+                "SaveSettingsButton");
+
+            LoadButtonTextures(
+                "PlayButton");
+        }
+
+        private void LoadButtonTextures(string prefix)
+        {
+            SetImageSource(
+                prefix + "Active",
+                LoadBitmap("buttons/active.png"));
+
+            SetImageSource(
+                prefix + "Inactive",
+                LoadBitmap("buttons/inactive.png"));
+
+            SetImageSource(
+                prefix + "Disabled",
+                LoadBitmap("buttons/disabled.png"));
         }
 
         private Bitmap? LoadBitmap(string relativePath)
@@ -199,6 +324,19 @@ namespace Launcher.Views
             image.Source = bitmap;
 
             return bitmap is not null;
+        }
+
+        private void SetImageSource(
+            string controlName,
+            Bitmap? bitmap)
+        {
+            Image? image =
+                this.FindControl<Image>(controlName);
+
+            if (image is not null)
+            {
+                image.Source = bitmap;
+            }
         }
 
         private void ClearImage(string controlName)
@@ -295,11 +433,6 @@ namespace Launcher.Views
             {
                 foreach (LauncherNewsEntry entry in entries.Take(30))
                 {
-                    if (entry is null)
-                    {
-                        continue;
-                    }
-
                     string title = english
                         ? entry.TitleEn
                         : entry.TitleRu;
@@ -348,7 +481,6 @@ namespace Launcher.Views
             }
 
             newsList.ItemsSource = cards;
-
             newsEmpty.IsVisible = cards.Count == 0;
         }
 
@@ -379,7 +511,6 @@ namespace Launcher.Views
             }
 
             button.Tag = uri;
-
             button.IsEnabled = true;
         }
 
@@ -495,7 +626,6 @@ namespace Launcher.Views
             if (_viewModel.IsSettings)
             {
                 _viewModel.BackFromSettings();
-
                 return;
             }
 
@@ -514,7 +644,6 @@ namespace Launcher.Views
             RoutedEventArgs e)
         {
             ClearPasswords();
-
             _viewModel.Navigate("register");
         }
 
@@ -523,7 +652,6 @@ namespace Launcher.Views
             RoutedEventArgs e)
         {
             ClearPasswords();
-
             _viewModel.Navigate("login");
         }
 
@@ -536,11 +664,8 @@ namespace Launcher.Views
                 return;
             }
 
-            string login = GetInput(
-                "LoginInput");
-
-            string password = GetInput(
-                "LoginPasswordInput");
+            string login = GetInput("LoginInput");
+            string password = GetInput("LoginPasswordInput");
 
             ClearPasswords();
 
@@ -558,17 +683,10 @@ namespace Launcher.Views
                 return;
             }
 
-            string login = GetInput(
-                "RegisterLoginInput");
-
-            string email = GetInput(
-                "RegisterEmailInput");
-
-            string password = GetInput(
-                "RegisterPasswordInput");
-
-            string confirmation = GetInput(
-                "ConfirmPasswordInput");
+            string login = GetInput("RegisterLoginInput");
+            string email = GetInput("RegisterEmailInput");
+            string password = GetInput("RegisterPasswordInput");
+            string confirmation = GetInput("ConfirmPasswordInput");
 
             ClearPasswords();
 
@@ -589,7 +707,6 @@ namespace Launcher.Views
                 login.Trim());
 
             ClearInput("RegisterLoginInput");
-
             ClearInput("RegisterEmailInput");
 
             this.FindControl<TextBox>(
@@ -601,7 +718,6 @@ namespace Launcher.Views
             RoutedEventArgs e)
         {
             ClearPasswords();
-
             await _viewModel.LogoutAsync();
         }
 
