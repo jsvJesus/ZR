@@ -35,6 +35,7 @@ internal static class Program
         bool badCatalog = false;
         bool badProtocol = false;
         bool noHeartbeat = false;
+        bool reconnect = false;
 
         foreach (string argument in args)
         {
@@ -52,6 +53,10 @@ internal static class Program
                     noHeartbeat = true;
                     break;
 
+                case "--reconnect":
+                    reconnect = true;
+                    break;
+
                 default:
                     if (portSpecified ||
                         !int.TryParse(argument, out port) ||
@@ -60,7 +65,7 @@ internal static class Program
                         Console.Error.WriteLine(
                             "Usage: NetworkProbe [port] " +
                             "[--bad-catalog] [--bad-protocol] " +
-                            "[--no-heartbeat]");
+                            "[--no-heartbeat] [--reconnect]");
 
                         return 1;
                     }
@@ -83,6 +88,21 @@ internal static class Program
 
         Console.WriteLine(
             $"Public manifest: {catalog.ManifestSha256}");
+
+        if (reconnect)
+        {
+            if (badCatalog || badProtocol || noHeartbeat)
+            {
+                Console.Error.WriteLine(
+                    "--reconnect cannot be combined with negative test options.");
+
+                return 1;
+            }
+
+            return ReconnectProbe.Run(
+                port,
+                catalog);
+        }
 
         bool handshakeCompleted = false;
         bool connectionFailed = false;
