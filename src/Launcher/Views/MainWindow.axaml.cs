@@ -1,8 +1,11 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Launcher.ViewModels;
+using ZoneReborn.Bootstrap;
 
 namespace Launcher.Views
 {
@@ -11,6 +14,8 @@ namespace Launcher.Views
         private readonly MainWindowViewModel _viewModel;
 
         private readonly DispatcherTimer _sessionTimer;
+
+        private Bitmap? _background;
 
         public MainWindow()
         {
@@ -28,8 +33,9 @@ namespace Launcher.Views
             _sessionTimer.Tick += OnSessionTimerTick;
 
             Opened += OnOpened;
-
             Closed += OnClosed;
+
+            LoadBackground();
         }
 
         private async void OnOpened(
@@ -56,6 +62,52 @@ namespace Launcher.Views
             ClearPasswords();
 
             _viewModel.Dispose();
+
+            Image? background =
+                this.FindControl<Image>("NewsBackground");
+
+            if (background is not null)
+            {
+                background.Source = null;
+            }
+
+            _background?.Dispose();
+            _background = null;
+        }
+
+        private void LoadBackground()
+        {
+            string path = Path.Combine(
+                ApplicationLayout.Root,
+                "packs",
+                "ui",
+                "launcher",
+                "background.png");
+
+            if (!File.Exists(path))
+            {
+                return;
+            }
+
+            Image? background =
+                this.FindControl<Image>("NewsBackground");
+
+            if (background is null)
+            {
+                return;
+            }
+
+            try
+            {
+                _background = new Bitmap(path);
+
+                background.Source = _background;
+            }
+            catch (Exception)
+            {
+                _background?.Dispose();
+                _background = null;
+            }
         }
 
         private void OnSessionTimerTick(
@@ -65,18 +117,74 @@ namespace Launcher.Views
             _viewModel.CheckSessionExpiration();
         }
 
-        private void OnNavigateClick(
+        private void OnTitleBarPointerPressed(
+            object? sender,
+            PointerPressedEventArgs e)
+        {
+            if (e.GetCurrentPoint(this)
+                .Properties.IsLeftButtonPressed)
+            {
+                BeginMoveDrag(e);
+            }
+        }
+
+        private void OnMinimizeClick(
             object? sender,
             RoutedEventArgs e)
         {
-            if (sender is not Button { Tag: string page })
+            WindowState = WindowState.Minimized;
+        }
+
+        private void OnCloseClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void OnSettingsClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            if (!_viewModel.IsIdle)
             {
                 return;
             }
 
             ClearPasswords();
 
-            _viewModel.Navigate(page);
+            if (_viewModel.IsSettings)
+            {
+                _viewModel.BackFromSettings();
+                return;
+            }
+
+            _viewModel.Navigate("settings");
+        }
+
+        private void OnBackFromSettingsClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            _viewModel.BackFromSettings();
+        }
+
+        private void OnOpenRegistrationClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            ClearPasswords();
+
+            _viewModel.Navigate("register");
+        }
+
+        private void OnBackToLoginClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            ClearPasswords();
+
+            _viewModel.Navigate("login");
         }
 
         private async void OnLoginClick(
@@ -108,17 +216,17 @@ namespace Launcher.Views
                 return;
             }
 
-            string login =
-                GetInput("RegisterLoginInput");
+            string login = GetInput(
+                "RegisterLoginInput");
 
-            string email =
-                GetInput("RegisterEmailInput");
+            string email = GetInput(
+                "RegisterEmailInput");
 
-            string password =
-                GetInput("RegisterPasswordInput");
+            string password = GetInput(
+                "RegisterPasswordInput");
 
-            string confirmation =
-                GetInput("ConfirmPasswordInput");
+            string confirmation = GetInput(
+                "ConfirmPasswordInput");
 
             ClearPasswords();
 
@@ -127,20 +235,19 @@ namespace Launcher.Views
                 email,
                 password,
                 confirmation);
-        }
 
-        private async void OnRefreshStatusClick(
-            object? sender,
-            RoutedEventArgs e)
-        {
-            await _viewModel.RefreshStatusAsync();
-        }
+            if (_viewModel.IsLogin)
+            {
+                SetInput(
+                    "LoginInput",
+                    login.Trim());
 
-        private async void OnRefreshAccountClick(
-            object? sender,
-            RoutedEventArgs e)
-        {
-            await _viewModel.RefreshAccountAsync();
+                ClearInput("RegisterLoginInput");
+                ClearInput("RegisterEmailInput");
+
+                this.FindControl<TextBox>(
+                    "LoginPasswordInput")?.Focus();
+            }
         }
 
         private async void OnLogoutClick(
@@ -152,11 +259,25 @@ namespace Launcher.Views
             await _viewModel.LogoutAsync();
         }
 
+        private async void OnRefreshStatusClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            await _viewModel.RefreshStatusAsync();
+        }
+
         private async void OnSaveSettingsClick(
             object? sender,
             RoutedEventArgs e)
         {
             await _viewModel.SaveSettingsAsync();
+        }
+
+        private void OnPlayClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            _viewModel.RequestGameLaunch();
         }
 
         private void OnCancelClick(
@@ -172,22 +293,30 @@ namespace Launcher.Views
                    ?? string.Empty;
         }
 
-        private void ClearInput(string name)
+        private void SetInput(
+            string name,
+            string value)
         {
-            TextBox? input = this.FindControl<TextBox>(name);
+            TextBox? input =
+                this.FindControl<TextBox>(name);
 
             if (input is not null)
             {
-                input.Text = string.Empty;
+                input.Text = value;
             }
+        }
+
+        private void ClearInput(string name)
+        {
+            SetInput(
+                name,
+                string.Empty);
         }
 
         private void ClearPasswords()
         {
             ClearInput("LoginPasswordInput");
-
             ClearInput("RegisterPasswordInput");
-
             ClearInput("ConfirmPasswordInput");
         }
     }

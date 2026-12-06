@@ -150,6 +150,61 @@ namespace Launcher.ViewModels
                 "Новости и объявления не обязательны для входа в игру.",
                 "News and announcements are not required to enter the game.");
 
+        public string Authorization =>
+            Pick("АВТОРИЗАЦИЯ", "AUTHORIZATION");
+
+        public string Registration =>
+            Pick("РЕГИСТРАЦИЯ", "REGISTRATION");
+
+        public string Authorize =>
+            Pick("Авторизоваться", "Sign in");
+
+        public string EnterGame =>
+            Pick("ВОЙТИ В ИГРУ", "ENTER GAME");
+
+        public string Welcome =>
+            Pick("Добро пожаловать", "Welcome");
+
+        public string SwitchAccount =>
+            Pick("Сменить аккаунт", "Switch account");
+
+        public string BackToLogin =>
+            Pick("Вернуться к авторизации", "Back to sign in");
+
+        public string Back =>
+            Pick("Назад", "Back");
+
+        public string SocialNetworks =>
+            Pick(
+                "МЫ В СОЦИАЛЬНЫХ СЕТЯХ",
+                "FOLLOW US");
+
+        public string SocialUnavailable =>
+            Pick(
+                "Ссылки на социальные сети пока не настроены.",
+                "Social media links have not been configured.");
+
+        public string NewsAndAnnouncements =>
+            Pick(
+                "НОВОСТИ И ОБЪЯВЛЕНИЯ",
+                "NEWS AND ANNOUNCEMENTS");
+
+        public string Downloads =>
+            Pick(
+                "Загрузка и обновление ресурсов",
+                "Downloads and resource updates");
+
+        public string DownloadsDeferred =>
+            Pick(
+                "Загрузка не выполняется",
+                "No active downloads");
+
+        public string Minimize =>
+            Pick("Свернуть", "Minimize");
+
+        public string Close =>
+            Pick("Закрыть", "Close");
+
         public string Message(string code)
         {
             return code switch
@@ -269,6 +324,10 @@ namespace Launcher.ViewModels
                 "local_error" => Pick(
                     "Не удалось выполнить операцию.",
                     "The operation could not be completed."),
+
+                "play_deferred" => Pick(
+                    "Авторизация выполнена. Запуск клиента будет подключён на этапе 4.7.",
+                    "Authorization completed. Game launch will be enabled in stage 4.7."),
 
                 _ => Pick(
                     "Неизвестная ошибка.",

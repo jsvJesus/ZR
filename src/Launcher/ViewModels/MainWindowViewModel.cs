@@ -23,7 +23,9 @@ namespace Launcher.ViewModels
 
         private CancellationTokenSource? _operation;
 
-        private string _page = "home";
+        private string _page = "login";
+
+        private string _returnPage = "login";
 
         private string _message = "ready";
 
@@ -50,17 +52,11 @@ namespace Launcher.ViewModels
         public bool CanManageAccount =>
             IsIdle && IsAuthenticated;
 
-        public bool IsHome => _page == "home";
-
+        public bool IsHome => _page == "home" && IsAuthenticated;
         public bool IsLogin => _page == "login";
-
         public bool IsRegister => _page == "register";
-
-        public bool IsAccount => _page == "account";
-
-        public bool IsNews => _page == "news";
-
         public bool IsSettings => _page == "settings";
+        public bool CanPlay => IsHome && IsIdle;
 
         public string StatusMessage =>
             Labels.Message(_message);
@@ -138,18 +134,71 @@ namespace Launcher.ViewModels
                 return;
             }
 
-            if (page is not (
-                "home" or
-                "login" or
-                "register" or
-                "account" or
-                "news" or
-                "settings"))
+            switch (page)
+            {
+                case "settings":
+                    if (_page != "settings")
+                    {
+                        _returnPage = _page;
+                        _page = "settings";
+                    }
+
+                    break;
+
+                case "login":
+                    _page = IsAuthenticated
+                        ? "home"
+                        : "login";
+
+                    break;
+
+                case "register":
+                    _page = IsAuthenticated
+                        ? "home"
+                        : "register";
+
+                    break;
+
+                case "home":
+                    _page = IsAuthenticated
+                        ? "home"
+                        : "login";
+
+                    break;
+
+                default:
+                    return;
+            }
+
+            Notify();
+        }
+
+        public void BackFromSettings()
+        {
+            if (_disposed || IsBusy || !IsSettings)
             {
                 return;
             }
 
-            _page = page;
+            _page = IsAuthenticated
+                ? "home"
+                : _returnPage == "register"
+                    ? "register"
+                    : "login";
+
+            Notify();
+        }
+
+        public void RequestGameLaunch()
+        {
+            CheckSessionExpiration();
+
+            if (_disposed || !CanPlay)
+            {
+                return;
+            }
+
+            _message = "play_deferred";
 
             Notify();
         }
