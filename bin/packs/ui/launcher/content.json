@@ -1,0 +1,33 @@
+{
+  "social": {
+    "discord": "",
+    "telegram": "",
+    "youtube": ""
+  },
+  "news": [
+    {
+      "titleRu": "Разработка игрового лаунчера",
+      "titleEn": "Game Launcher Development",
+      "descriptionRu": "Новый интерфейс, авторизация и подготовка к запуску игрового клиента.",
+      "descriptionEn": "New interface, authentication and game client launch preparation.",
+      "date": "2026-12-07",
+      "image": "locations"
+    },
+    {
+      "titleRu": "Сетевая система",
+      "titleEn": "Multiplayer Networking",
+      "descriptionRu": "Разработка серверного подключения и поддержки Radmin VPN.",
+      "descriptionEn": "Server connectivity and Radmin VPN support.",
+      "date": "2026-12-07",
+      "image": "city"
+    },
+    {
+      "titleRu": "Система игровых аккаунтов",
+      "titleEn": "Account System",
+      "descriptionRu": "Регистрация, авторизация и серверное хранение аккаунтов.",
+      "descriptionEn": "Registration, authentication and server-side account storage.",
+      "date": "2026-12-07",
+      "image": "changelog"
+    }
+  ]
+}

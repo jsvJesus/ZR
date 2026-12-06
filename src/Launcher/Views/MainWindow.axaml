@@ -3,614 +3,997 @@
         x:Class="Launcher.Views.MainWindow"
         x:CompileBindings="False"
         Title="ZoneReborn — Launcher"
-        Width="1100"
+        Width="1280"
         Height="720"
         CanResize="False"
         WindowDecorations="None"
         WindowStartupLocation="CenterScreen"
-        Background="#101210"
-        Foreground="#D6D7CE">
+        Background="#0D0D0B"
+        Foreground="#D6D0C3"
+        FontFamily="Bahnschrift"
+        FontSize="18">
 
     <Window.Styles>
 
-        <Style Selector="TextBlock.heading">
-            <Setter Property="FontSize" Value="23" />
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="27" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="#D3D4C3" />
+            <Setter Property="Foreground" Value="#D9D1C0" />
+        </Style>
+
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="Foreground" Value="#D1CBBE" />
         </Style>
 
         <Style Selector="TextBlock.muted">
-            <Setter Property="Foreground" Value="#8D9385" />
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="#A49F92" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
-        <Style Selector="TextBlock.field">
-            <Setter Property="Foreground" Value="#A5A797" />
-            <Setter Property="FontSize" Value="13" />
+        <Style Selector="TextBlock.server">
+            <Setter Property="Foreground" Value="#ADA99C" />
+        </Style>
+
+        <Style Selector="TextBlock.server.online">
+            <Setter Property="Foreground" Value="#A8BD70" />
+        </Style>
+
+        <Style Selector="TextBlock.server.offline">
+            <Setter Property="Foreground" Value="#C87965" />
+        </Style>
+
+        <Style Selector="Border.accent">
+            <Setter Property="Width" Value="4" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Background" Value="#E5AA61" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="BoxShadow" Value="0 0 12 2 #70D58D3D" />
+        </Style>
+
+        <Style Selector="Border.separator">
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Background" Value="#504C40" />
+            <Setter Property="Opacity" Value="0.65" />
         </Style>
 
         <Style Selector="Button">
-            <Setter Property="CornerRadius" Value="2" />
-            <Setter Property="MinHeight" Value="38" />
-            <Setter Property="Padding" Value="14,8" />
-            <Setter Property="Background" Value="#30352C" />
-            <Setter Property="Foreground" Value="#D6D8CC" />
-            <Setter Property="BorderBrush" Value="#41473A" />
+            <Setter Property="FontFamily" Value="Bahnschrift" />
+            <Setter Property="Foreground" Value="#D6D0C0" />
+            <Setter Property="Background" Value="#24231D" />
+            <Setter Property="BorderBrush" Value="#504B3F" />
             <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Padding" Value="12,6" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#38352B" />
+            <Setter Property="BorderBrush" Value="#81765C" />
+            <Setter Property="Foreground" Value="#F1E7D2" />
         </Style>
 
         <Style Selector="Button.chrome">
             <Setter Property="Width" Value="44" />
-            <Setter Property="Height" Value="40" />
+            <Setter Property="Height" Value="44" />
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="#999C8B" />
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="#928875" />
+            <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+            <Setter Property="FontSize" Value="29" />
         </Style>
 
         <Style Selector="Button.chrome:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#30352B" />
-            <Setter Property="Foreground" Value="#E4E6DA" />
+            <Setter Property="Background" Value="#40382C" />
+            <Setter Property="Foreground" Value="#F4E7CE" />
         </Style>
 
         <Style Selector="Button.close:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#783D35" />
+            <Setter Property="Background" Value="#692D28" />
             <Setter Property="Foreground" Value="#FFFFFF" />
         </Style>
 
         <Style Selector="Button.primary">
-            <Setter Property="Background" Value="#656B46" />
-            <Setter Property="BorderBrush" Value="#858D5C" />
-            <Setter Property="Foreground" Value="#E5E7DC" />
-            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="54" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="23" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#F2ECDD" />
+            <Setter Property="Background" Value="#494D32" />
+            <Setter Property="BorderBrush" Value="#8D8860" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         </Style>
 
         <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#7A8255" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="Background" Value="#686C43" />
+            <Setter Property="BorderBrush" Value="#C3B783" />
+        </Style>
+
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#333822" />
         </Style>
 
         <Style Selector="Button.play">
-            <Setter Property="Background" Value="#71352D" />
-            <Setter Property="BorderBrush" Value="#93483C" />
-            <Setter Property="Foreground" Value="#E0DAD1" />
-            <Setter Property="Height" Value="58" />
-            <Setter Property="FontSize" Value="21" />
+            <Setter Property="Height" Value="86" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="34" />
             <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Background" Value="#414032" />
+            <Setter Property="BorderBrush" Value="#77705A" />
+            <Setter Property="Foreground" Value="#E5DFD0" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         </Style>
 
         <Style Selector="Button.play:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#98483B" />
+            <Setter Property="Background" Value="#666045" />
+            <Setter Property="BorderBrush" Value="#C0B186" />
             <Setter Property="Foreground" Value="#FFFFFF" />
         </Style>
 
         <Style Selector="Button.play:disabled /template/ ContentPresenter">
-            <Setter Property="Background" Value="#292D27" />
-            <Setter Property="BorderBrush" Value="#353A31" />
-            <Setter Property="Foreground" Value="#646A5E" />
+            <Setter Property="Background" Value="#27271F" />
+            <Setter Property="BorderBrush" Value="#4D493A" />
+            <Setter Property="Foreground" Value="#A9A18E" />
+            <Setter Property="Opacity" Value="0.78" />
         </Style>
 
         <Style Selector="Button.link">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="#B4AA8B" />
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="#D9B779" />
+            <Setter Property="FontSize" Value="18" />
             <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
 
+        <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#FFE0A5" />
+        </Style>
+
+        <Style Selector="Button.social">
+            <Setter Property="Width" Value="174" />
+            <Setter Property="Height" Value="46" />
+            <Setter Property="Background" Value="#C92A2923" />
+            <Setter Property="BorderBrush" Value="#595548" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="Padding" Value="10,4" />
+        </Style>
+
+        <Style Selector="Button.social:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="#B52A2923" />
+            <Setter Property="BorderBrush" Value="#4D493D" />
+            <Setter Property="Foreground" Value="#AAA597" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
+
+        <Style Selector="Button.eye">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
         <Style Selector="TextBox">
-            <Setter Property="MinHeight" Value="38" />
-            <Setter Property="Background" Value="#20231D" />
-            <Setter Property="Foreground" Value="#D9DCD0" />
-            <Setter Property="BorderBrush" Value="#41463A" />
+            <Setter Property="Height" Value="49" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="Background" Value="#D924241F" />
+            <Setter Property="Foreground" Value="#DCD5C7" />
+            <Setter Property="PlaceholderForeground" Value="#777468" />
+            <Setter Property="BorderBrush" Value="#575347" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="2" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="TextBox.compact">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#292820" />
+            <Setter Property="BorderBrush" Value="#B29A6D" />
         </Style>
 
         <Style Selector="ComboBox">
-            <Setter Property="MinHeight" Value="38" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="FontSize" Value="17" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
         </Style>
 
-        <Style Selector="ProgressBar">
-            <Setter Property="Foreground" Value="#89945F" />
-            <Setter Property="Background" Value="#33392F" />
+        <Style Selector="ProgressBar.download">
+            <Setter Property="Height" Value="13" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="#333129" />
+            <Setter Property="Foreground">
+                <LinearGradientBrush StartPoint="0%,0%"
+                                     EndPoint="0%,100%">
+                    <GradientStop Color="#FFD18D" Offset="0" />
+                    <GradientStop Color="#E4A050" Offset="0.45" />
+                    <GradientStop Color="#A85D24" Offset="1" />
+                </LinearGradientBrush>
+            </Setter>
         </Style>
 
     </Window.Styles>
 
-    <Border BorderBrush="#34372E"
-            BorderThickness="1">
+    <Viewbox Stretch="Uniform">
 
-        <Grid RowDefinitions="46,*,118">
+        <Canvas Width="1600"
+                Height="900"
+                ClipToBounds="True"
+                Background="#10100E">
+
+            <!-- Общий фон -->
+
+            <Image x:Name="NewsBackground"
+                   Width="1600"
+                   Height="900"
+                   Stretch="Fill"
+                   IsHitTestVisible="False" />
+
+            <!-- Логотип -->
+
+            <Grid Canvas.Left="73"
+                  Canvas.Top="36"
+                  Width="560"
+                  Height="112"
+                  IsHitTestVisible="False">
+
+                <StackPanel x:Name="LogoFallback"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="ZONE REBORN"
+                               FontSize="76"
+                               FontWeight="Black"
+                               Foreground="#D6C9B3" />
+
+                    <TextBlock Text="MULTIPLAYER SURVIVAL"
+                               FontSize="20"
+                               LetterSpacing="2"
+                               Foreground="#938B74" />
+
+                </StackPanel>
+
+                <Image x:Name="LogoImage"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Left" />
+
+            </Grid>
+
+            <!-- Область перемещения окна -->
+
+            <Border Canvas.Left="0"
+                    Canvas.Top="0"
+                    Width="1410"
+                    Height="36"
+                    Background="Transparent"
+                    PointerPressed="OnTitleBarPointerPressed" />
 
             <!-- Управление окном -->
 
-            <Border Grid.Row="0"
-                    Background="#181A16"
-                    BorderBrush="#32362D"
-                    BorderThickness="0,0,0,1">
+            <StackPanel Canvas.Right="14"
+                        Canvas.Top="7"
+                        Orientation="Horizontal"
+                        Spacing="8">
 
-                <Grid ColumnDefinitions="Auto,*">
+                <Button Classes="chrome"
+                        ToolTip.Tip="{Binding Labels.Settings}"
+                        IsEnabled="{Binding IsIdle}"
+                        Click="OnSettingsClick">
 
-                    <StackPanel Orientation="Horizontal"
-                                Spacing="2"
-                                Margin="8,0">
+                    <TextBlock Text="⚙"
+                               FontFamily="Segoe UI Symbol"
+                               FontSize="29" />
 
-                        <Button Classes="chrome"
-                                Content="⚙"
-                                ToolTip.Tip="{Binding Labels.Settings}"
-                                IsEnabled="{Binding IsIdle}"
-                                Click="OnSettingsClick" />
+                </Button>
 
-                        <Button Classes="chrome"
-                                Content="−"
-                                ToolTip.Tip="{Binding Labels.Minimize}"
-                                Click="OnMinimizeClick" />
+                <Button Classes="chrome"
+                        ToolTip.Tip="{Binding Labels.Minimize}"
+                        Click="OnMinimizeClick">
 
-                        <Button Classes="chrome close"
-                                Content="×"
-                                ToolTip.Tip="{Binding Labels.Close}"
-                                Click="OnCloseClick" />
+                    <PathIcon Width="23"
+                              Height="4"
+                              Data="M0,0 H23 V3 H0 Z" />
 
-                    </StackPanel>
+                </Button>
 
-                    <Border Grid.Column="1"
-                            Background="Transparent"
-                            PointerPressed="OnTitleBarPointerPressed">
+                <Button Classes="chrome close"
+                        ToolTip.Tip="{Binding Labels.Close}"
+                        Click="OnCloseClick">
 
-                        <TextBlock Text="GAME LAUNCHER"
-                                   Foreground="#747A6D"
-                                   FontSize="11"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   Margin="0,0,22,0" />
+                    <PathIcon Width="22"
+                              Height="22"
+                              Data="M2,0 L11,9 L20,0 L22,2 L13,11 L22,20 L20,22 L11,13 L2,22 L0,20 L9,11 L0,2 Z" />
 
-                    </Border>
+                </Button>
+
+            </StackPanel>
+
+            <!-- Новости -->
+
+            <StackPanel Canvas.Left="62"
+                        Canvas.Top="180"
+                        Width="658"
+                        Spacing="14">
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="14">
+
+                    <Border Classes="accent" />
+
+                    <TextBlock Classes="section"
+                               Text="{Binding Labels.NewsAndAnnouncements}" />
+
+                </StackPanel>
+
+                <Border Classes="separator" />
+
+                <Grid Height="318">
+
+                    <TextBlock x:Name="NewsEmpty"
+                               Classes="muted"
+                               Text="{Binding Labels.NewsUnavailable}"
+                               Margin="0,8,0,0" />
+
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+
+                        <ItemsControl x:Name="NewsList">
+
+                            <ItemsControl.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel Margin="0,0,0,10"
+                                                Spacing="10">
+
+                                        <Grid Height="84"
+                                              ColumnDefinitions="164,*,Auto"
+                                              ColumnSpacing="18">
+
+                                            <Border BorderBrush="#4D483D"
+                                                    BorderThickness="1"
+                                                    CornerRadius="5"
+                                                    Background="#24231E"
+                                                    ClipToBounds="True">
+
+                                                <Image Source="{Binding Thumbnail}"
+                                                       Stretch="UniformToFill" />
+
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1"
+                                                        Spacing="5"
+                                                        VerticalAlignment="Center">
+
+                                                <TextBlock Text="{Binding Title}"
+                                                           FontSize="21"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#E0D8C9"
+                                                           TextWrapping="Wrap"
+                                                           MaxLines="2" />
+
+                                                <TextBlock Text="{Binding Description}"
+                                                           FontSize="16"
+                                                           Foreground="#B6AFA2"
+                                                           TextWrapping="Wrap"
+                                                           MaxLines="3" />
+
+                                            </StackPanel>
+
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding Date}"
+                                                       FontSize="15"
+                                                       Foreground="#A8A295"
+                                                       VerticalAlignment="Top"
+                                                       Margin="0,6,0,0" />
+
+                                        </Grid>
+
+                                        <Border Classes="separator" />
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+
+                    </ScrollViewer>
 
                 </Grid>
-            </Border>
 
-            <!-- Основные колонки -->
+            </StackPanel>
 
-            <Grid Grid.Row="1"
-                  ColumnDefinitions="*,390">
+            <!-- Социальные сети -->
 
-                <!-- Левая колонка: новости -->
+            <StackPanel Canvas.Left="62"
+                        Canvas.Top="586"
+                        Spacing="18">
 
-                <Border Grid.Column="0"
-                        ClipToBounds="True">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="14">
 
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0%,0%"
-                                             EndPoint="100%,100%">
+                    <Border Classes="accent" />
 
-                            <GradientStop Color="#30362A"
-                                          Offset="0" />
+                    <TextBlock Classes="section"
+                               Text="{Binding Labels.SocialNetworks}" />
 
-                            <GradientStop Color="#1B2019"
-                                          Offset="0.5" />
+                </StackPanel>
 
-                            <GradientStop Color="#101310"
-                                          Offset="1" />
+                <StackPanel Orientation="Horizontal"
+                            Spacing="15">
 
-                        </LinearGradientBrush>
-                    </Border.Background>
+                    <Button x:Name="DiscordButton"
+                            Classes="social"
+                            IsEnabled="False"
+                            Click="OnSocialClick">
 
-                    <Grid>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="15">
 
-                        <Image x:Name="NewsBackground"
-                               Stretch="UniformToFill"
-                               Opacity="0.5"
-                               IsHitTestVisible="False" />
+                            <Image x:Name="DiscordIcon"
+                                   Width="30"
+                                   Height="25"
+                                   Stretch="Uniform" />
 
-                        <Border Background="#50000000"
-                                IsHitTestVisible="False" />
+                            <TextBlock Text="Discord"
+                                       VerticalAlignment="Center" />
 
-                        <Grid RowDefinitions="Auto,*,Auto"
-                              Margin="32,26">
+                        </StackPanel>
 
-                            <!-- Логотип -->
+                    </Button>
 
-                            <StackPanel Grid.Row="0"
-                                        Spacing="0">
+                    <Button x:Name="TelegramButton"
+                            Classes="social"
+                            IsEnabled="False"
+                            Click="OnSocialClick">
 
-                                <TextBlock Text="ZONE REBORN"
-                                           FontSize="51"
-                                           FontWeight="Black"
-                                           Foreground="#D2D0BC" />
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="15">
 
-                                <TextBlock Text="MULTIPLAYER SURVIVAL"
-                                           FontSize="12"
-                                           Foreground="#9A9D89" />
+                            <Image x:Name="TelegramIcon"
+                                   Width="30"
+                                   Height="25"
+                                   Stretch="Uniform" />
+
+                            <TextBlock Text="Telegram"
+                                       VerticalAlignment="Center" />
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <Button x:Name="YouTubeButton"
+                            Classes="social"
+                            IsEnabled="False"
+                            Click="OnSocialClick">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="15">
+
+                            <Image x:Name="YouTubeIcon"
+                                   Width="30"
+                                   Height="25"
+                                   Stretch="Uniform" />
+
+                            <TextBlock Text="YouTube"
+                                       VerticalAlignment="Center" />
+
+                        </StackPanel>
+
+                    </Button>
+
+                </StackPanel>
+
+            </StackPanel>
+
+            <!-- Панель авторизации -->
+
+            <Border Canvas.Left="1078"
+                    Canvas.Top="113"
+                    Width="494"
+                    Height="585"
+                    CornerRadius="10"
+                    BorderThickness="1.5"
+                    BorderBrush="#5C5749"
+                    Padding="36,25,28,28">
+
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%"
+                                         EndPoint="100%,100%">
+
+                        <GradientStop Color="#D91B1A17" Offset="0" />
+                        <GradientStop Color="#E60E0E0C" Offset="0.55" />
+                        <GradientStop Color="#E6171613" Offset="1" />
+
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid RowDefinitions="*,1,120">
+
+                    <ScrollViewer Grid.Row="0"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+
+                        <Grid>
+
+                            <!-- Вход -->
+
+                            <StackPanel IsVisible="{Binding IsLogin}"
+                                        IsEnabled="{Binding CanSignIn}"
+                                        Spacing="20">
+
+                                <StackPanel Orientation="Horizontal"
+                                            Spacing="14"
+                                            Margin="0,0,0,4">
+
+                                    <Border Classes="accent" />
+
+                                    <TextBlock Text="{Binding Labels.Authorization}"
+                                               Classes="section" />
+
+                                </StackPanel>
+
+                                <StackPanel Spacing="6">
+
+                                    <TextBlock Classes="label"
+                                               Text="{Binding Labels.LoginName}" />
+
+                                    <TextBox x:Name="LoginInput"
+                                             MaxLength="32"
+                                             PlaceholderText="{Binding Labels.UsernamePlaceholder}">
+
+                                        <TextBox.InnerLeftContent>
+
+                                            <PathIcon Width="22"
+                                                      Height="22"
+                                                      Foreground="#827E70"
+                                                      Margin="18,0,10,0"
+                                                      Data="M12,11 A5,5 0 1 0 12,1 A5,5 0 1 0 12,11 M2,23 C2,16 6,13 12,13 C18,13 22,16 22,23 Z" />
+
+                                        </TextBox.InnerLeftContent>
+
+                                    </TextBox>
+
+                                </StackPanel>
+
+                                <StackPanel Spacing="6">
+
+                                    <TextBlock Classes="label"
+                                               Text="{Binding Labels.Password}" />
+
+                                    <TextBox x:Name="LoginPasswordInput"
+                                             PasswordChar="●"
+                                             MaxLength="256"
+                                             PlaceholderText="{Binding Labels.PasswordPlaceholder}">
+
+                                        <TextBox.InnerLeftContent>
+
+                                            <PathIcon Width="22"
+                                                      Height="24"
+                                                      Foreground="#938D7D"
+                                                      Margin="18,0,10,0"
+                                                      Data="M5,9 V6 A7,7 0 0 1 19,6 V9 H22 V23 H2 V9 Z M8,9 H16 V6 A4,4 0 0 0 8,6 Z M5,12 V20 H19 V12 Z M11,14 H13 V18 H11 Z" />
+
+                                        </TextBox.InnerLeftContent>
+
+                                        <TextBox.InnerRightContent>
+
+                                            <Button Classes="eye"
+                                                    ToolTip.Tip="{Binding Labels.ShowPassword}"
+                                                    Click="OnTogglePasswordClick">
+
+                                                <PathIcon x:Name="PasswordEyeIcon"
+                                                          Width="25"
+                                                          Height="20"
+                                                          Foreground="#A49C87"
+                                                          Data="M0,10 C6,1 18,1 24,10 C18,19 6,19 0,10 Z M4,10 C8,4 16,4 20,10 C16,16 8,16 4,10 Z M12,7 A3,3 0 1 0 12,13 A3,3 0 1 0 12,7 Z M1,20 L23,0 L25,2 L3,22 Z" />
+
+                                            </Button>
+
+                                        </TextBox.InnerRightContent>
+
+                                    </TextBox>
+
+                                </StackPanel>
+
+                                <Button Classes="primary"
+                                        Margin="0,10,0,0"
+                                        Click="OnLoginClick">
+
+                                    <Grid ClipToBounds="True">
+
+                                        <Image x:Name="SignInTexture"
+                                               Stretch="Fill"
+                                               Opacity="0.85"
+                                               IsHitTestVisible="False" />
+
+                                        <TextBlock Text="{Binding Labels.Authorize}"
+                                                   FontSize="23"
+                                                   FontWeight="Bold"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+
+                                    </Grid>
+
+                                </Button>
+
+                                <Button Classes="link"
+                                        Click="OnOpenRegistrationClick">
+
+                                    <TextBlock Text="{Binding Labels.CreateAccount}"
+                                               TextDecorations="Underline" />
+
+                                </Button>
 
                             </StackPanel>
 
-                            <!-- Новости -->
+                            <!-- Регистрация -->
 
-                            <ScrollViewer Grid.Row="1"
-                                          Margin="0,34,0,18"
-                                          HorizontalScrollBarVisibility="Disabled">
-
-                                <StackPanel Spacing="16">
-
-                                    <TextBlock Text="{Binding Labels.NewsAndAnnouncements}"
-                                               FontSize="16"
-                                               FontWeight="SemiBold"
-                                               Foreground="#C3B693" />
-
-                                    <Border Height="1"
-                                            Background="#474A3B" />
-
-                                    <TextBlock Text="{Binding Labels.NewsUnavailable}"
-                                               Classes="muted" />
-
-                                </StackPanel>
-
-                            </ScrollViewer>
-
-                            <!-- Социальные сети -->
-
-                            <StackPanel Grid.Row="2"
-                                        Spacing="10">
-
-                                <TextBlock Text="{Binding Labels.SocialNetworks}"
-                                           Foreground="#B7AC8E"
-                                           FontSize="13"
-                                           FontWeight="SemiBold" />
+                            <StackPanel IsVisible="{Binding IsRegister}"
+                                        IsEnabled="{Binding CanSignIn}"
+                                        Spacing="8">
 
                                 <StackPanel Orientation="Horizontal"
-                                            Spacing="7">
+                                            Spacing="14"
+                                            Margin="0,0,0,6">
 
-                                    <Button Content="Discord"
-                                            IsEnabled="False" />
+                                    <Border Classes="accent" />
 
-                                    <Button Content="Telegram"
-                                            IsEnabled="False" />
-
-                                    <Button Content="YouTube"
-                                            IsEnabled="False" />
+                                    <TextBlock Text="{Binding Labels.Registration}"
+                                               Classes="section" />
 
                                 </StackPanel>
 
-                                <TextBlock Text="{Binding Labels.SocialUnavailable}"
-                                           Classes="muted" />
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.LoginName}" />
+
+                                <TextBox x:Name="RegisterLoginInput"
+                                         Classes="compact"
+                                         MaxLength="32"
+                                         PlaceholderText="{Binding Labels.UsernamePlaceholder}" />
+
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.Email}" />
+
+                                <TextBox x:Name="RegisterEmailInput"
+                                         Classes="compact"
+                                         MaxLength="254"
+                                         PlaceholderText="{Binding Labels.EmailPlaceholder}" />
+
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.Password}" />
+
+                                <TextBox x:Name="RegisterPasswordInput"
+                                         Classes="compact"
+                                         PasswordChar="●"
+                                         MaxLength="256"
+                                         PlaceholderText="{Binding Labels.PasswordPlaceholder}" />
+
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.ConfirmPassword}" />
+
+                                <TextBox x:Name="ConfirmPasswordInput"
+                                         Classes="compact"
+                                         PasswordChar="●"
+                                         MaxLength="256"
+                                         PlaceholderText="{Binding Labels.ConfirmPasswordPlaceholder}" />
+
+                                <Button Classes="primary"
+                                        Height="43"
+                                        Content="{Binding Labels.CreateAccount}"
+                                        Click="OnRegisterClick" />
+
+                                <Button Classes="link"
+                                        Content="{Binding Labels.BackToLogin}"
+                                        Click="OnBackToLoginClick" />
+
+                            </StackPanel>
+
+                            <!-- Авторизованный игрок -->
+
+                            <StackPanel IsVisible="{Binding IsHome}"
+                                        VerticalAlignment="Center"
+                                        Spacing="20">
+
+                                <PathIcon Width="64"
+                                          Height="64"
+                                          Foreground="#A6AB7A"
+                                          HorizontalAlignment="Center"
+                                          Data="M12,11 A5,5 0 1 0 12,1 A5,5 0 1 0 12,11 M2,23 C2,16 6,13 12,13 C18,13 22,16 22,23 Z" />
+
+                                <TextBlock Text="{Binding Labels.Welcome}"
+                                           FontSize="20"
+                                           Foreground="#A69E89"
+                                           TextAlignment="Center" />
+
+                                <TextBlock Text="{Binding AccountLogin}"
+                                           FontSize="34"
+                                           FontWeight="Bold"
+                                           Foreground="#DED6C3"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap" />
+
+                                <TextBlock Text="{Binding Labels.SignedIn}"
+                                           Foreground="#A8BD70"
+                                           FontSize="18"
+                                           TextAlignment="Center" />
+
+                                <Button Classes="link"
+                                        Content="{Binding Labels.SwitchAccount}"
+                                        IsEnabled="{Binding CanManageAccount}"
+                                        Click="OnLogoutClick" />
+
+                            </StackPanel>
+
+                            <!-- Настройки -->
+
+                            <StackPanel IsVisible="{Binding IsSettings}"
+                                        IsEnabled="{Binding IsIdle}"
+                                        Spacing="9">
+
+                                <StackPanel Orientation="Horizontal"
+                                            Spacing="14"
+                                            Margin="0,0,0,8">
+
+                                    <Border Classes="accent" />
+
+                                    <TextBlock Text="{Binding Labels.Settings}"
+                                               Classes="section" />
+
+                                </StackPanel>
+
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.Language}" />
+
+                                <ComboBox SelectedIndex="{Binding DraftLanguage, Mode=TwoWay}">
+
+                                    <ComboBoxItem Content="Русский" />
+
+                                    <ComboBoxItem Content="English" />
+
+                                </ComboBox>
+
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.ApiAddress}" />
+
+                                <TextBox Classes="compact"
+                                         Text="{Binding DraftApiAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.ServerAddress}" />
+
+                                <TextBox Classes="compact"
+                                         Text="{Binding DraftGameHost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.ServerPort}" />
+
+                                <TextBox Classes="compact"
+                                         MaxLength="5"
+                                         Text="{Binding DraftGamePort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                <TextBlock Classes="label"
+                                           Text="{Binding Labels.InstallationPath}" />
+
+                                <TextBox Classes="compact"
+                                         Text="{Binding DraftInstallationPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                <Button Classes="primary"
+                                        Height="44"
+                                        Content="{Binding Labels.Save}"
+                                        Click="OnSaveSettingsClick" />
+
+                                <Button Classes="link"
+                                        Content="{Binding Labels.Back}"
+                                        Click="OnBackFromSettingsClick" />
 
                             </StackPanel>
 
                         </Grid>
 
-                    </Grid>
+                    </ScrollViewer>
 
-                </Border>
+                    <Border Grid.Row="1"
+                            Classes="separator" />
 
-                <!-- Правая колонка -->
+                    <!-- Вход в игровой клиент -->
 
-                <Border Grid.Column="1"
-                        Background="#151814"
-                        BorderBrush="#34392F"
-                        BorderThickness="1,0,0,0"
-                        Padding="28,20">
+                    <Button Grid.Row="2"
+                            Classes="play"
+                            IsEnabled="{Binding CanPlay}"
+                            VerticalAlignment="Bottom"
+                            Click="OnPlayClick">
 
-                    <Grid RowDefinitions="*,Auto">
+                        <Grid ClipToBounds="True">
 
-                        <ScrollViewer Grid.Row="0"
-                                      HorizontalScrollBarVisibility="Disabled"
-                                      VerticalScrollBarVisibility="Auto">
+                            <Image x:Name="PlayTexture"
+                                   Stretch="Fill"
+                                   Opacity="0.85"
+                                   IsHitTestVisible="False" />
 
-                            <Grid>
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="16"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
 
-                                <!-- Авторизация -->
+                                <TextBlock Text="{Binding Labels.EnterGame}"
+                                           FontSize="34"
+                                           FontWeight="Bold"
+                                           VerticalAlignment="Center" />
 
-                                <StackPanel IsVisible="{Binding IsLogin}"
-                                            IsEnabled="{Binding CanSignIn}"
-                                            Spacing="12"
-                                            VerticalAlignment="Center">
+                                <PathIcon Width="30"
+                                          Height="26"
+                                          Foreground="#A49C80"
+                                          Data="M0,0 H7 L18,13 L7,26 H0 L11,13 Z M12,0 H19 L30,13 L19,26 H12 L23,13 Z" />
 
-                                    <TextBlock Text="{Binding Labels.Authorization}"
-                                               Classes="heading"
-                                               Margin="0,0,0,12" />
+                            </StackPanel>
 
-                                    <TextBlock Text="{Binding Labels.LoginName}"
-                                               Classes="field" />
+                        </Grid>
 
-                                    <TextBox x:Name="LoginInput"
-                                             MaxLength="32" />
-
-                                    <TextBlock Text="{Binding Labels.Password}"
-                                               Classes="field" />
-
-                                    <TextBox x:Name="LoginPasswordInput"
-                                             PasswordChar="●"
-                                             MaxLength="256" />
-
-                                    <Button Classes="primary"
-                                            Content="{Binding Labels.Authorize}"
-                                            Margin="0,10,0,0"
-                                            Click="OnLoginClick" />
-
-                                    <Button Classes="link"
-                                            Content="{Binding Labels.CreateAccount}"
-                                            Click="OnOpenRegistrationClick" />
-
-                                </StackPanel>
-
-                                <!-- Регистрация -->
-
-                                <StackPanel IsVisible="{Binding IsRegister}"
-                                            IsEnabled="{Binding CanSignIn}"
-                                            Spacing="8"
-                                            VerticalAlignment="Center">
-
-                                    <TextBlock Text="{Binding Labels.Registration}"
-                                               Classes="heading"
-                                               Margin="0,0,0,6" />
-
-                                    <TextBlock Text="{Binding Labels.LoginName}"
-                                               Classes="field" />
-
-                                    <TextBox x:Name="RegisterLoginInput"
-                                             MaxLength="32" />
-
-                                    <TextBlock Text="{Binding Labels.Email}"
-                                               Classes="field" />
-
-                                    <TextBox x:Name="RegisterEmailInput"
-                                             MaxLength="254" />
-
-                                    <TextBlock Text="{Binding Labels.Password}"
-                                               Classes="field" />
-
-                                    <TextBox x:Name="RegisterPasswordInput"
-                                             PasswordChar="●"
-                                             MaxLength="256" />
-
-                                    <TextBlock Text="{Binding Labels.ConfirmPassword}"
-                                               Classes="field" />
-
-                                    <TextBox x:Name="ConfirmPasswordInput"
-                                             PasswordChar="●"
-                                             MaxLength="256" />
-
-                                    <Button Classes="primary"
-                                            Content="{Binding Labels.CreateAccount}"
-                                            Margin="0,8,0,0"
-                                            Click="OnRegisterClick" />
-
-                                    <Button Classes="link"
-                                            Content="{Binding Labels.BackToLogin}"
-                                            Click="OnBackToLoginClick" />
-
-                                </StackPanel>
-
-                                <!-- Успешная авторизация -->
-
-                                <StackPanel IsVisible="{Binding IsHome}"
-                                            Spacing="16"
-                                            VerticalAlignment="Center">
-
-                                    <TextBlock Text="{Binding Labels.Welcome}"
-                                               Foreground="#999F8B"
-                                               FontSize="15"
-                                               TextAlignment="Center" />
-
-                                    <TextBlock Text="{Binding AccountLogin}"
-                                               FontSize="29"
-                                               FontWeight="Bold"
-                                               Foreground="#D0D9B4"
-                                               TextAlignment="Center"
-                                               TextWrapping="Wrap" />
-
-                                    <Border Background="#252E21"
-                                            BorderBrush="#3E5134"
-                                            BorderThickness="1"
-                                            Padding="12"
-                                            CornerRadius="2">
-
-                                        <TextBlock Text="{Binding Labels.SignedIn}"
-                                                   Foreground="#A7C58B"
-                                                   TextAlignment="Center" />
-
-                                    </Border>
-
-                                    <Button Classes="link"
-                                            Content="{Binding Labels.SwitchAccount}"
-                                            IsEnabled="{Binding CanManageAccount}"
-                                            Click="OnLogoutClick" />
-
-                                </StackPanel>
-
-                                <!-- Настройки -->
-
-                                <StackPanel IsVisible="{Binding IsSettings}"
-                                            IsEnabled="{Binding IsIdle}"
-                                            Spacing="9">
-
-                                    <TextBlock Text="{Binding Labels.Settings}"
-                                               Classes="heading"
-                                               Margin="0,0,0,8" />
-
-                                    <TextBlock Text="{Binding Labels.Language}"
-                                               Classes="field" />
-
-                                    <ComboBox SelectedIndex="{Binding DraftLanguage, Mode=TwoWay}">
-
-                                        <ComboBoxItem Content="Русский" />
-
-                                        <ComboBoxItem Content="English" />
-
-                                    </ComboBox>
-
-                                    <TextBlock Text="{Binding Labels.ApiAddress}"
-                                               Classes="field" />
-
-                                    <TextBox Text="{Binding DraftApiAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-                                    <TextBlock Text="{Binding Labels.ServerAddress}"
-                                               Classes="field" />
-
-                                    <TextBox Text="{Binding DraftGameHost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-                                    <TextBlock Text="{Binding Labels.ServerPort}"
-                                               Classes="field" />
-
-                                    <TextBox Text="{Binding DraftGamePort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                             MaxLength="5" />
-
-                                    <TextBlock Text="{Binding Labels.InstallationPath}"
-                                               Classes="field" />
-
-                                    <TextBox Text="{Binding DraftInstallationPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-                                    <Button Classes="primary"
-                                            Content="{Binding Labels.Save}"
-                                            Margin="0,8,0,0"
-                                            Click="OnSaveSettingsClick" />
-
-                                    <Button Classes="link"
-                                            Content="{Binding Labels.Back}"
-                                            Click="OnBackFromSettingsClick" />
-
-                                </StackPanel>
-
-                            </Grid>
-
-                        </ScrollViewer>
-
-                        <!-- Запуск игры -->
-
-                        <Button Grid.Row="1"
-                                Classes="play"
-                                Content="{Binding Labels.EnterGame}"
-                                IsEnabled="{Binding CanPlay}"
-                                Margin="0,18,0,0"
-                                Click="OnPlayClick" />
-
-                    </Grid>
-
-                </Border>
-
-            </Grid>
-
-            <!-- Общая нижняя панель -->
-
-            <Border Grid.Row="2"
-                    Background="#191D17"
-                    BorderBrush="#363C31"
-                    BorderThickness="0,1,0,0"
-                    Padding="24,12">
-
-                <Grid RowDefinitions="Auto,8,*,Auto"
-                      RowSpacing="5">
-
-                    <!-- Статус загрузки -->
-
-                    <Grid Grid.Row="0"
-                          ColumnDefinitions="*,Auto">
-
-                        <TextBlock Text="{Binding Labels.Downloads}"
-                                   Foreground="#B4B7A5"
-                                   FontSize="12" />
-
-                        <TextBlock Grid.Column="1"
-                                   Text="{Binding Labels.DownloadsDeferred}"
-                                   Classes="muted" />
-
-                    </Grid>
-
-                    <ProgressBar Grid.Row="1"
-                                 Minimum="0"
-                                 Maximum="100"
-                                 Value="0"
-                                 Height="5"
-                                 VerticalAlignment="Center" />
-
-                    <!-- Сообщения и отмена -->
-
-                    <Grid Grid.Row="2"
-                          ColumnDefinitions="*,Auto,Auto"
-                          ColumnSpacing="12">
-
-                        <TextBlock Text="{Binding StatusMessage}"
-                                   Foreground="#B5BBA7"
-                                   FontSize="12"
-                                   TextWrapping="Wrap"
-                                   VerticalAlignment="Center" />
-
-                        <ProgressBar Grid.Column="1"
-                                     Width="100"
-                                     Height="4"
-                                     IsIndeterminate="True"
-                                     IsVisible="{Binding IsBusy}"
-                                     VerticalAlignment="Center" />
-
-                        <Button Grid.Column="2"
-                                Content="{Binding Labels.Cancel}"
-                                IsVisible="{Binding IsBusy}"
-                                MinHeight="24"
-                                Padding="10,3"
-                                FontSize="11"
-                                Click="OnCancelClick" />
-
-                    </Grid>
-
-                    <!-- Статус API и версия клиента -->
-
-                    <Grid Grid.Row="3"
-                          ColumnDefinitions="Auto,Auto,*,Auto"
-                          ColumnSpacing="10">
-
-                        <StackPanel Orientation="Horizontal"
-                                    Spacing="6"
-                                    VerticalAlignment="Center">
-
-                            <TextBlock Text="{Binding Labels.ServerStatus}"
-                                       Classes="muted" />
-
-                            <TextBlock Text="{Binding ServerState}"
-                                       FontSize="12"
-                                       Foreground="#AFBD98" />
-
-                        </StackPanel>
-
-                        <Button Grid.Column="1"
-                                Content="↻"
-                                ToolTip.Tip="{Binding Labels.Refresh}"
-                                IsEnabled="{Binding IsIdle}"
-                                Click="OnRefreshStatusClick"
-                                MinHeight="22"
-                                Padding="8,1"
-                                FontSize="14" />
-
-                        <StackPanel Grid.Column="3"
-                                    Orientation="Horizontal"
-                                    Spacing="6"
-                                    VerticalAlignment="Center">
-
-                            <TextBlock Text="ver."
-                                       Classes="muted" />
-
-                            <TextBlock Text="{Binding GameVersion}"
-                                       FontSize="12"
-                                       Foreground="#AAAC9B" />
-
-                        </StackPanel>
-
-                    </Grid>
+                    </Button>
 
                 </Grid>
 
             </Border>
 
-        </Grid>
+            <!-- Нижний блок загрузок -->
 
-    </Border>
+            <Border Canvas.Left="25"
+                    Canvas.Top="744"
+                    Width="1550"
+                    Height="131"
+                    Background="#D9191815"
+                    BorderBrush="#504C40"
+                    BorderThickness="1"
+                    CornerRadius="9"
+                    Padding="27,10">
+
+                <Grid RowDefinitions="Auto,13,1,*,Auto"
+                      RowSpacing="9">
+
+                    <Grid Grid.Row="0"
+                          ColumnDefinitions="*,Auto">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="16">
+
+                            <PathIcon Width="26"
+                                      Height="25"
+                                      Foreground="#B3AA96"
+                                      Data="M11,0 H15 V13 L21,7 L24,10 L13,21 L2,10 L5,7 L11,13 Z M0,20 H3 V24 H23 V20 H26 V27 H0 Z" />
+
+                            <TextBlock Text="{Binding Labels.Downloads}"
+                                       FontSize="19"
+                                       Foreground="#D2CCBF"
+                                       VerticalAlignment="Center" />
+
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding Labels.DownloadsDeferred}"
+                                   FontSize="17"
+                                   Foreground="#A69F91"
+                                   VerticalAlignment="Center" />
+
+                    </Grid>
+
+                    <ProgressBar Grid.Row="1"
+                                 Classes="download"
+                                 Minimum="0"
+                                 Maximum="100"
+                                 Value="0" />
+
+                    <Border Grid.Row="2"
+                            Classes="separator" />
+
+                    <!-- Сетевые статусы -->
+
+                    <Grid Grid.Row="3"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="16">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="12"
+                                    VerticalAlignment="Center">
+
+                            <PathIcon Width="24"
+                                      Height="24"
+                                      Foreground="#A69D89"
+                                      Data="M2,10 L10,2 A6,6 0 0 1 18,10 L14,14 L11,11 L15,7 A2,2 0 0 0 12,4 L4,12 A2,2 0 0 0 7,15 L10,12 L13,15 L9,19 A6,6 0 0 1 1,11 Z M13,9 L17,5 A6,6 0 0 1 25,13 L17,21 A6,6 0 0 1 9,13 L12,16 A2,2 0 0 0 15,18 L22,11 A2,2 0 0 0 19,8 L16,12 Z" />
+
+                            <TextBlock Text="{Binding Labels.ServerStatus}"
+                                       FontSize="17"
+                                       Foreground="#BBB4A4"
+                                       VerticalAlignment="Center" />
+
+                            <TextBlock Text="{Binding ServerState}"
+                                       Classes="server"
+                                       Classes.online="{Binding IsApiReachable}"
+                                       Classes.offline="{Binding IsApiUnavailable}"
+                                       FontSize="17"
+                                       VerticalAlignment="Center" />
+
+                            <Button Width="43"
+                                    Height="30"
+                                    MinHeight="0"
+                                    Padding="0"
+                                    Content="↻"
+                                    FontSize="23"
+                                    ToolTip.Tip="{Binding Labels.Refresh}"
+                                    IsEnabled="{Binding IsIdle}"
+                                    Click="OnRefreshStatusClick" />
+
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding StatusMessage}"
+                                   FontSize="14"
+                                   Foreground="#938C7E"
+                                   TextAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center"
+                                   ToolTip.Tip="{Binding StatusMessage}" />
+
+                        <StackPanel Grid.Column="2"
+                                    Orientation="Horizontal"
+                                    Spacing="12"
+                                    VerticalAlignment="Center">
+
+                            <TextBlock Text="ver."
+                                       FontSize="17"
+                                       Foreground="#A69F91" />
+
+                            <TextBlock Text="{Binding GameVersion}"
+                                       FontSize="17"
+                                       Foreground="#C8C0B0" />
+
+                        </StackPanel>
+
+                    </Grid>
+
+                    <StackPanel Grid.Row="4"
+                                Orientation="Horizontal"
+                                Spacing="14"
+                                IsVisible="{Binding IsBusy}"
+                                HorizontalAlignment="Center">
+
+                        <ProgressBar Width="220"
+                                     Height="4"
+                                     IsIndeterminate="True"
+                                     Foreground="#D99D57"
+                                     VerticalAlignment="Center" />
+
+                        <Button Content="{Binding Labels.Cancel}"
+                                Height="22"
+                                MinHeight="0"
+                                Padding="8,0"
+                                FontSize="12"
+                                Click="OnCancelClick" />
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+        </Canvas>
+
+    </Viewbox>
 
 </Window>

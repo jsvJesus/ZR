@@ -1,7 +1,11 @@
+using System.Diagnostics;
+using System.Globalization;
+using System.Text.Json;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Launcher.ViewModels;
@@ -11,11 +15,29 @@ namespace Launcher.Views
 {
     public sealed partial class MainWindow : Window
     {
+        private const string EyeOpen =
+            "M0,10 C6,1 18,1 24,10 C18,19 6,19 0,10 Z " +
+            "M4,10 C8,4 16,4 20,10 C16,16 8,16 4,10 Z " +
+            "M12,7 A3,3 0 1 0 12,13 A3,3 0 1 0 12,7 Z";
+
+        private const string EyeClosed =
+            EyeOpen +
+            " M1,20 L23,0 L25,2 L3,22 Z";
+
         private readonly MainWindowViewModel _viewModel;
 
         private readonly DispatcherTimer _sessionTimer;
 
-        private Bitmap? _background;
+        private readonly Dictionary<string, Bitmap> _bitmaps =
+            new(StringComparer.OrdinalIgnoreCase);
+
+        private readonly string _resourceRoot = Path.Combine(
+            ApplicationLayout.Root,
+            "packs",
+            "ui",
+            "launcher");
+
+        private bool _closed;
 
         public MainWindow()
         {
@@ -35,7 +57,8 @@ namespace Launcher.Views
             Opened += OnOpened;
             Closed += OnClosed;
 
-            LoadBackground();
+            LoadLauncherImages();
+            LoadContent();
         }
 
         private async void OnOpened(
@@ -55,6 +78,8 @@ namespace Launcher.Views
             object? sender,
             EventArgs e)
         {
+            _closed = true;
+
             _sessionTimer.Stop();
 
             _sessionTimer.Tick -= OnSessionTimerTick;
@@ -63,50 +88,367 @@ namespace Launcher.Views
 
             _viewModel.Dispose();
 
-            Image? background =
-                this.FindControl<Image>("NewsBackground");
+            ItemsControl? newsList =
+                this.FindControl<ItemsControl>("NewsList");
 
-            if (background is not null)
+            if (newsList is not null)
             {
-                background.Source = null;
+                newsList.ItemsSource = null;
             }
 
-            _background?.Dispose();
-            _background = null;
+            ClearImage("NewsBackground");
+            ClearImage("LogoImage");
+            ClearImage("SignInTexture");
+            ClearImage("PlayTexture");
+            ClearImage("DiscordIcon");
+            ClearImage("TelegramIcon");
+            ClearImage("YouTubeIcon");
+
+            foreach (Bitmap bitmap in _bitmaps.Values)
+            {
+                bitmap.Dispose();
+            }
+
+            _bitmaps.Clear();
         }
 
-        private void LoadBackground()
+        private void LoadLauncherImages()
         {
-            string path = Path.Combine(
-                ApplicationLayout.Root,
-                "packs",
-                "ui",
-                "launcher",
+            LoadImage(
+                "NewsBackground",
                 "background.png");
 
+            bool logoLoaded = LoadImage(
+                "LogoImage",
+                "logo.png");
+
+            StackPanel? logoFallback =
+                this.FindControl<StackPanel>("LogoFallback");
+
+            if (logoFallback is not null)
+            {
+                logoFallback.IsVisible = !logoLoaded;
+            }
+
+            LoadImage(
+                "SignInTexture",
+                "signin.png");
+
+            LoadImage(
+                "PlayTexture",
+                "play.png");
+
+            LoadImage(
+                "DiscordIcon",
+                "social/discord.png");
+
+            LoadImage(
+                "TelegramIcon",
+                "social/telegram.png");
+
+            LoadImage(
+                "YouTubeIcon",
+                "social/youtube.png");
+        }
+
+        private Bitmap? LoadBitmap(string relativePath)
+        {
+            if (_bitmaps.TryGetValue(
+                    relativePath,
+                    out Bitmap? existing))
+            {
+                return existing;
+            }
+
+            string path = Path.Combine(
+                _resourceRoot,
+                relativePath);
+
             if (!File.Exists(path))
+            {
+                return null;
+            }
+
+            try
+            {
+                Bitmap bitmap = new(path);
+
+                _bitmaps.Add(
+                    relativePath,
+                    bitmap);
+
+                return bitmap;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private bool LoadImage(
+            string controlName,
+            string relativePath)
+        {
+            Image? image =
+                this.FindControl<Image>(controlName);
+
+            if (image is null)
+            {
+                return false;
+            }
+
+            Bitmap? bitmap = LoadBitmap(relativePath);
+
+            image.Source = bitmap;
+
+            return bitmap is not null;
+        }
+
+        private void ClearImage(string controlName)
+        {
+            Image? image =
+                this.FindControl<Image>(controlName);
+
+            if (image is not null)
+            {
+                image.Source = null;
+            }
+        }
+
+        private void LoadContent()
+        {
+            if (_closed)
             {
                 return;
             }
 
-            Image? background =
-                this.FindControl<Image>("NewsBackground");
+            LauncherContent? content = ReadContent();
 
-            if (background is null)
+            LoadNews(content?.News);
+
+            SetSocialLink(
+                "DiscordButton",
+                content?.Social?.Discord);
+
+            SetSocialLink(
+                "TelegramButton",
+                content?.Social?.Telegram);
+
+            SetSocialLink(
+                "YouTubeButton",
+                content?.Social?.YouTube);
+        }
+
+        private LauncherContent? ReadContent()
+        {
+            string path = Path.Combine(
+                _resourceRoot,
+                "content.json");
+
+            try
+            {
+                FileInfo file = new(path);
+
+                if (!file.Exists ||
+                    file.Length > 256 * 1024)
+                {
+                    return null;
+                }
+
+                string json = File.ReadAllText(path);
+
+                return JsonSerializer.Deserialize<LauncherContent>(
+                    json,
+                    new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private void LoadNews(
+            List<LauncherNewsEntry>? entries)
+        {
+            ItemsControl? newsList =
+                this.FindControl<ItemsControl>("NewsList");
+
+            TextBlock? newsEmpty =
+                this.FindControl<TextBlock>("NewsEmpty");
+
+            if (newsList is null ||
+                newsEmpty is null)
+            {
+                return;
+            }
+
+            List<LauncherNewsCard> cards = [];
+
+            bool english =
+                _viewModel.Language == "en";
+
+            CultureInfo culture =
+                CultureInfo.GetCultureInfo(
+                    english ? "en-US" : "ru-RU");
+
+            if (entries is not null)
+            {
+                foreach (LauncherNewsEntry entry in entries.Take(30))
+                {
+                    if (entry is null)
+                    {
+                        continue;
+                    }
+
+                    string title = english
+                        ? entry.TitleEn
+                        : entry.TitleRu;
+
+                    string description = english
+                        ? entry.DescriptionEn
+                        : entry.DescriptionRu;
+
+                    if (string.IsNullOrWhiteSpace(title))
+                    {
+                        continue;
+                    }
+
+                    string? imagePath = entry.Image switch
+                    {
+                        "locations" => "news/locations.png",
+                        "city" => "news/city.png",
+                        "changelog" => "news/changelog.png",
+                        _ => null
+                    };
+
+                    Bitmap? thumbnail = imagePath is null
+                        ? null
+                        : LoadBitmap(imagePath);
+
+                    string dateText = string.Empty;
+
+                    if (DateOnly.TryParseExact(
+                            entry.Date,
+                            "yyyy-MM-dd",
+                            CultureInfo.InvariantCulture,
+                            DateTimeStyles.None,
+                            out DateOnly date))
+                    {
+                        dateText = date.ToString(
+                            "dd MMM yyyy",
+                            culture);
+                    }
+
+                    cards.Add(new LauncherNewsCard(
+                        title,
+                        description ?? string.Empty,
+                        dateText,
+                        thumbnail));
+                }
+            }
+
+            newsList.ItemsSource = cards;
+
+            newsEmpty.IsVisible = cards.Count == 0;
+        }
+
+        private void SetSocialLink(
+            string controlName,
+            string? address)
+        {
+            Button? button =
+                this.FindControl<Button>(controlName);
+
+            if (button is null)
+            {
+                return;
+            }
+
+            button.Tag = null;
+            button.IsEnabled = false;
+
+            if (!Uri.TryCreate(
+                    address,
+                    UriKind.Absolute,
+                    out Uri? uri) ||
+                uri.Scheme != Uri.UriSchemeHttps ||
+                string.IsNullOrWhiteSpace(uri.Host) ||
+                !string.IsNullOrEmpty(uri.UserInfo))
+            {
+                return;
+            }
+
+            button.Tag = uri;
+
+            button.IsEnabled = true;
+        }
+
+        private void OnSocialClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            if (sender is not Button
+                {
+                    Tag: Uri uri
+                })
+            {
+                return;
+            }
+
+            if (uri.Scheme != Uri.UriSchemeHttps)
             {
                 return;
             }
 
             try
             {
-                _background = new Bitmap(path);
-
-                background.Source = _background;
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = uri.AbsoluteUri,
+                    UseShellExecute = true
+                });
             }
-            catch (Exception)
+            catch
             {
-                _background?.Dispose();
-                _background = null;
+                ToolTip.SetTip(
+                    (Button)sender,
+                    _viewModel.Labels.Message("local_error"));
+            }
+        }
+
+        private void OnTogglePasswordClick(
+            object? sender,
+            RoutedEventArgs e)
+        {
+            TextBox? passwordInput =
+                this.FindControl<TextBox>(
+                    "LoginPasswordInput");
+
+            if (passwordInput is null)
+            {
+                return;
+            }
+
+            passwordInput.RevealPassword =
+                !passwordInput.RevealPassword;
+
+            UpdatePasswordIcon(
+                passwordInput.RevealPassword);
+        }
+
+        private void UpdatePasswordIcon(bool revealed)
+        {
+            PathIcon? icon =
+                this.FindControl<PathIcon>(
+                    "PasswordEyeIcon");
+
+            if (icon is not null)
+            {
+                icon.Data = Geometry.Parse(
+                    revealed ? EyeOpen : EyeClosed);
             }
         }
 
@@ -156,6 +498,7 @@ namespace Launcher.Views
             if (_viewModel.IsSettings)
             {
                 _viewModel.BackFromSettings();
+
                 return;
             }
 
@@ -196,9 +539,11 @@ namespace Launcher.Views
                 return;
             }
 
-            string login = GetInput("LoginInput");
+            string login = GetInput(
+                "LoginInput");
 
-            string password = GetInput("LoginPasswordInput");
+            string password = GetInput(
+                "LoginPasswordInput");
 
             ClearPasswords();
 
@@ -236,18 +581,22 @@ namespace Launcher.Views
                 password,
                 confirmation);
 
-            if (_viewModel.IsLogin)
+            if (_closed ||
+                !_viewModel.IsLogin)
             {
-                SetInput(
-                    "LoginInput",
-                    login.Trim());
-
-                ClearInput("RegisterLoginInput");
-                ClearInput("RegisterEmailInput");
-
-                this.FindControl<TextBox>(
-                    "LoginPasswordInput")?.Focus();
+                return;
             }
+
+            SetInput(
+                "LoginInput",
+                login.Trim());
+
+            ClearInput("RegisterLoginInput");
+
+            ClearInput("RegisterEmailInput");
+
+            this.FindControl<TextBox>(
+                "LoginPasswordInput")?.Focus();
         }
 
         private async void OnLogoutClick(
@@ -271,6 +620,11 @@ namespace Launcher.Views
             RoutedEventArgs e)
         {
             await _viewModel.SaveSettingsAsync();
+
+            if (!_closed)
+            {
+                LoadContent();
+            }
         }
 
         private void OnPlayClick(
@@ -318,6 +672,60 @@ namespace Launcher.Views
             ClearInput("LoginPasswordInput");
             ClearInput("RegisterPasswordInput");
             ClearInput("ConfirmPasswordInput");
+
+            TextBox? passwordInput =
+                this.FindControl<TextBox>(
+                    "LoginPasswordInput");
+
+            if (passwordInput is not null)
+            {
+                passwordInput.RevealPassword = false;
+            }
+
+            UpdatePasswordIcon(false);
         }
     }
+
+    public sealed class LauncherContent
+    {
+        public List<LauncherNewsEntry> News { get; init; } = [];
+
+        public LauncherSocialLinks Social { get; init; } = new();
+    }
+
+    public sealed class LauncherSocialLinks
+    {
+        public string? Discord { get; init; }
+
+        public string? Telegram { get; init; }
+
+        public string? YouTube { get; init; }
+    }
+
+    public sealed class LauncherNewsEntry
+    {
+        public string TitleRu { get; init; } =
+            string.Empty;
+
+        public string TitleEn { get; init; } =
+            string.Empty;
+
+        public string DescriptionRu { get; init; } =
+            string.Empty;
+
+        public string DescriptionEn { get; init; } =
+            string.Empty;
+
+        public string Date { get; init; } =
+            string.Empty;
+
+        public string Image { get; init; } =
+            string.Empty;
+    }
+
+    public sealed record LauncherNewsCard(
+        string Title,
+        string Description,
+        string Date,
+        Bitmap? Thumbnail);
 }

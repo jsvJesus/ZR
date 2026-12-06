@@ -205,6 +205,21 @@ namespace Launcher.ViewModels
         public string Close =>
             Pick("Закрыть", "Close");
 
+        public string UsernamePlaceholder =>
+            Pick("Введите логин", "Enter username");
+
+        public string PasswordPlaceholder =>
+            Pick("Введите пароль", "Enter password");
+
+        public string EmailPlaceholder =>
+            Pick("Введите почту", "Enter email");
+
+        public string ConfirmPasswordPlaceholder =>
+            Pick("Повторите пароль", "Confirm password");
+
+        public string ShowPassword =>
+            Pick("Показать или скрыть пароль", "Show or hide password");
+
         public string Message(string code)
         {
             return code switch

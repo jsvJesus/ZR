@@ -64,6 +64,15 @@ namespace Launcher.ViewModels
         public string ServerState =>
             Labels.Message(_apiStatus);
 
+        public bool IsApiReachable =>
+            _apiStatus == "reachable";
+
+        public bool IsApiUnavailable =>
+            _apiStatus == "unavailable";
+
+        public string Language =>
+            _settings.Language;
+
         public string GameVersion =>
             _gameVersion ?? Labels.VersionUnavailable;
 
