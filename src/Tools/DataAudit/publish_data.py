@@ -150,7 +150,7 @@ def main(root, output):
 
             package["manifest.json"] = json_bytes(package_manifest)
 
-    destination = output / version
+        destination = output / version
 
     if destination.exists():
         for audience, package in [("public", public), ("server", server)]:
