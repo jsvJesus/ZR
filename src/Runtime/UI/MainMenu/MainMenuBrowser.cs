@@ -15,10 +15,18 @@ namespace Runtime.UI.MainMenu
         int SkinCount,
         string? Error);
 
+    public sealed record MainMenuFrame(
+        int Width,
+        int Height,
+        byte[] Pixels);
+
     public sealed class MainMenuBrowser : IDisposable
     {
         public const int Width = 1600;
         public const int Height = 900;
+
+        public const int MaxWidth = 3840;
+        public const int MaxHeight = 2160;
 
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
@@ -27,7 +35,7 @@ namespace Runtime.UI.MainMenu
 
         private readonly ChromiumWebBrowser _browser;
 
-        private byte[]? _pendingFrame;
+        private MainMenuFrame? _pendingFrame;
 
         private MainMenuState? _publishedState;
 
@@ -172,6 +180,35 @@ namespace Runtime.UI.MainMenu
                 0) == 1;
         }
 
+        public void Resize(int width, int height)
+        {
+            if (Volatile.Read(ref _disposed) != 0)
+            {
+                return;
+            }
+
+            if (width is < 1 or > MaxWidth ||
+                height is < 1 or > MaxHeight)
+            {
+                return;
+            }
+
+            var size = new System.Drawing.Size(
+                width,
+                height);
+
+            if (_browser.Size == size)
+            {
+                return;
+            }
+
+            Interlocked.Exchange(
+                ref _pendingFrame,
+                null);
+
+            _browser.Size = size;
+        }
+
         public void MouseMove(
             int x,
             int y,
@@ -241,15 +278,21 @@ namespace Runtime.UI.MainMenu
             OnPaintEventArgs e)
         {
             if (Volatile.Read(ref _disposed) != 0 ||
-                e.IsPopup ||
-                e.Width != Width ||
-                e.Height != Height)
+                e.IsPopup)
+            {
+                return;
+            }
+
+            e.Handled = true;
+
+            if (e.Width is < 1 or > MaxWidth ||
+                e.Height is < 1 or > MaxHeight)
             {
                 return;
             }
 
             byte[] pixels = new byte[
-                Width * Height * 4];
+                e.Width * e.Height * 4];
 
             Marshal.Copy(
                 e.BufferHandle,
@@ -257,14 +300,17 @@ namespace Runtime.UI.MainMenu
                 0,
                 pixels.Length);
 
-            Interlocked.Exchange(
-                ref _pendingFrame,
+            MainMenuFrame frame = new(
+                e.Width,
+                e.Height,
                 pixels);
 
-            e.Handled = true;
+            Interlocked.Exchange(
+                ref _pendingFrame,
+                frame);
         }
 
-        public byte[]? TakeFrame()
+        public MainMenuFrame? TakeFrame()
         {
             return Interlocked.Exchange(
                 ref _pendingFrame,

@@ -21,7 +21,7 @@ namespace Client.Views.MainMenu
     {
         private readonly MainMenuBrowser _browser;
 
-        private readonly WriteableBitmap _bitmap;
+        private WriteableBitmap _bitmap;
 
         private readonly Image _image;
 
@@ -44,6 +44,9 @@ namespace Client.Views.MainMenu
 
         private int _mouseX;
         private int _mouseY;
+
+        private int _renderWidth = MainMenuBrowser.Width;
+        private int _renderHeight = MainMenuBrowser.Height;
 
         public event Action? ExitRequested;
 
@@ -73,9 +76,13 @@ namespace Client.Views.MainMenu
             _image = new Image
             {
                 Source = _bitmap,
-                Width = MainMenuBrowser.Width,
-                Height = MainMenuBrowser.Height,
-                Stretch = Stretch.Fill
+                Stretch = Stretch.Fill,
+
+                HorizontalAlignment =
+                    HorizontalAlignment.Stretch,
+
+                VerticalAlignment =
+                    VerticalAlignment.Stretch
             };
 
             _status = new TextBlock
@@ -104,13 +111,7 @@ namespace Client.Views.MainMenu
                 Background = Brushes.Black
             };
 
-            root.Children.Add(
-                new Viewbox
-                {
-                    Stretch = Stretch.Uniform,
-                    Child = _image
-                });
-
+            root.Children.Add(_image);
             root.Children.Add(_status);
 
             Content = root;
@@ -150,6 +151,57 @@ namespace Client.Views.MainMenu
 
             _timer.Tick += OnFrame;
             _timer.Start();
+        }
+
+        private void UpdateRenderSize()
+        {
+            if (Bounds.Width < 1 ||
+                Bounds.Height < 1)
+            {
+                return;
+            }
+
+            double dpi =
+                TopLevel.GetTopLevel(this)?.RenderScaling
+                ?? 1.0;
+
+            double width = Bounds.Width * dpi;
+            double height = Bounds.Height * dpi;
+
+            double scale = Math.Min(
+                1.0,
+                Math.Min(
+                    MainMenuBrowser.MaxWidth / width,
+                    MainMenuBrowser.MaxHeight / height));
+
+            int renderWidth = Math.Clamp(
+                (int)Math.Round(width * scale),
+                1,
+                MainMenuBrowser.MaxWidth);
+
+            int renderHeight = Math.Clamp(
+                (int)Math.Round(height * scale),
+                1,
+                MainMenuBrowser.MaxHeight);
+
+            if (_renderWidth == renderWidth &&
+                _renderHeight == renderHeight)
+            {
+                return;
+            }
+
+            ReleaseMouse();
+
+            _renderWidth = renderWidth;
+            _renderHeight = renderHeight;
+
+            _hasFrame = false;
+
+            _startup.Restart();
+
+            _browser.Resize(
+                _renderWidth,
+                _renderHeight);
         }
 
         internal void UpdateConnection(
@@ -192,13 +244,18 @@ namespace Client.Views.MainMenu
 
             try
             {
+                UpdateRenderSize();
+
                 _browser.Publish(_state);
 
-                byte[]? pixels = _browser.TakeFrame();
+                MainMenuFrame? frame =
+                    _browser.TakeFrame();
 
-                if (pixels is not null)
+                if (frame is not null &&
+                    frame.Width == _renderWidth &&
+                    frame.Height == _renderHeight)
                 {
-                    UploadFrame(pixels);
+                    UploadFrame(frame);
 
                     _hasFrame = true;
                 }
@@ -229,23 +286,40 @@ namespace Client.Views.MainMenu
             }
         }
 
-        private void UploadFrame(byte[] pixels)
+        private void UploadFrame(MainMenuFrame source)
         {
-            const int stride =
-                MainMenuBrowser.Width * 4;
+            int stride = source.Width * 4;
 
-            if (pixels.Length !=
-                stride * MainMenuBrowser.Height)
+            if (source.Pixels.Length !=
+                stride * source.Height)
             {
                 return;
             }
 
+            if (_bitmap.PixelSize.Width != source.Width ||
+                _bitmap.PixelSize.Height != source.Height)
+            {
+                WriteableBitmap previous = _bitmap;
+
+                _bitmap = new WriteableBitmap(
+                    new PixelSize(
+                        source.Width,
+                        source.Height),
+                    new Vector(96, 96),
+                    PixelFormat.Bgra8888,
+                    AlphaFormat.Premul);
+
+                _image.Source = _bitmap;
+
+                previous.Dispose();
+            }
+
             using (ILockedFramebuffer frame = _bitmap.Lock())
             {
-                for (int y = 0; y < MainMenuBrowser.Height; y++)
+                for (int y = 0; y < source.Height; y++)
                 {
                     Marshal.Copy(
-                        pixels,
+                        source.Pixels,
                         y * stride,
                         IntPtr.Add(
                             frame.Address,
@@ -270,19 +344,34 @@ namespace Client.Views.MainMenu
                 "Не удалось инициализировать главное меню.\nНажмите Esc для выхода.");
         }
 
-        private void UpdatePointer(
-            PointerEventArgs e)
+        private void UpdatePointer(PointerEventArgs e)
         {
             Point position = e.GetPosition(_image);
 
-            _mouseX = (int)position.X;
-            _mouseY = (int)position.Y;
+            double width = Math.Max(
+                1.0,
+                _image.Bounds.Width);
+
+            double height = Math.Max(
+                1.0,
+                _image.Bounds.Height);
+
+            _mouseX = (int)Math.Floor(
+                position.X / width * _renderWidth);
+
+            _mouseY = (int)Math.Floor(
+                position.Y / height * _renderHeight);
         }
 
         private void OnPointerMoved(
             object? sender,
             PointerEventArgs e)
         {
+            if (_disposed || !_hasFrame)
+            {
+                return;
+            }
+
             UpdatePointer(e);
 
             _browser.MouseMove(
@@ -295,6 +384,11 @@ namespace Client.Views.MainMenu
             object? sender,
             PointerPressedEventArgs e)
         {
+            if (_disposed || !_hasFrame)
+            {
+                return;
+            }
+
             if (!e.GetCurrentPoint(_image)
                     .Properties.IsLeftButtonPressed)
             {
@@ -321,18 +415,19 @@ namespace Client.Views.MainMenu
             object? sender,
             PointerReleasedEventArgs e)
         {
-            if (!_pressed)
+            if (_pressed)
             {
-                return;
+                UpdatePointer(e);
+
+                ReleaseMouse();
+
+                e.Handled = true;
             }
 
-            UpdatePointer(e);
-
-            ReleaseMouse();
-
-            e.Pointer.Capture(null);
-
-            e.Handled = true;
+            if (e.Pointer.Captured == _image)
+            {
+                e.Pointer.Capture(null);
+            }
         }
 
         private void OnPointerCaptureLost(
@@ -374,6 +469,11 @@ namespace Client.Views.MainMenu
             object? sender,
             PointerWheelEventArgs e)
         {
+            if (_disposed || !_hasFrame)
+            {
+                return;
+            }
+
             UpdatePointer(e);
 
             _browser.MouseWheel(
