@@ -534,90 +534,62 @@
 
             </StackPanel>
 
+            <!-- Социальные сети -->
+
             <StackPanel Canvas.Left="60"
                         Canvas.Top="610"
                         Spacing="16">
 
-                <StackPanel Orientation="Horizontal"
-                            Spacing="14">
-                    <Border Classes="accent" />
-                    <TextBlock Classes="section"
-                               Text="{Binding Labels.SocialNetworks}" />
-                </StackPanel>
+              <StackPanel Orientation="Horizontal"
+                          Spacing="14">
+                <Border Classes="accent" />
 
-                <StackPanel Orientation="Horizontal"
-                            Spacing="14">
+                <TextBlock Classes="section"
+                           Text="{Binding Labels.SocialNetworks}" />
+              </StackPanel>
 
-                  <Button x:Name="DiscordButton"
-                          Classes="social imageAction socialTexture"
-                          Content="Discord"
-                          AutomationProperties.Name="Discord"
-                          ToolTip.Tip="Discord"
-                          IsEnabled="False"
-                          Click="OnSocialClick" />
+              <StackPanel Orientation="Horizontal"
+                          Spacing="14">
 
-                        <StackPanel Orientation="Horizontal"
-                                    Spacing="14"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center">
+                <Button x:Name="DiscordButton"
+                        Classes="social imageAction socialTexture"
+                        Content="Discord"
+                        AutomationProperties.Name="Discord"
+                        ToolTip.Tip="Discord"
+                        IsEnabled="False"
+                        Click="OnSocialClick" />
 
-                            <Image x:Name="DiscordIcon"
-                                   Width="28"
-                                   Height="22"
-                                   Stretch="Uniform" />
+                <Button x:Name="TelegramButton"
+                        Classes="social"
+                        IsEnabled="False"
+                        Click="OnSocialClick">
 
-                            <TextBlock Text="Discord"
-                                       VerticalAlignment="Center" />
-                        </StackPanel>
+                  <StackPanel Orientation="Horizontal"
+                              Spacing="14"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
 
-                    </Button>
+                    <Image x:Name="TelegramIcon"
+                           Width="28"
+                           Height="22"
+                           Stretch="Uniform" />
 
-                    <Button x:Name="TelegramButton"
-                            Classes="social"
-                            IsEnabled="False"
-                            Click="OnSocialClick">
+                    <TextBlock Text="Telegram"
+                               VerticalAlignment="Center" />
 
-                        <StackPanel Orientation="Horizontal"
-                                    Spacing="14"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center">
+                  </StackPanel>
 
-                            <Image x:Name="TelegramIcon"
-                                   Width="28"
-                                   Height="22"
-                                   Stretch="Uniform" />
+                </Button>
 
-                            <TextBlock Text="Telegram"
-                                       VerticalAlignment="Center" />
-                        </StackPanel>
+                <Button x:Name="YouTubeButton"
+                        Classes="social imageAction socialTexture"
+                        Content="YouTube"
+                        AutomationProperties.Name="YouTube"
+                        ToolTip.Tip="YouTube"
+                        IsEnabled="False"
+                        Click="OnSocialClick" />
 
-                    </Button>
-
-                  <Button x:Name="YouTubeButton"
-                          Classes="social imageAction socialTexture"
-                          Content="YouTube"
-                          AutomationProperties.Name="YouTube"
-                          ToolTip.Tip="YouTube"
-                          IsEnabled="False"
-                          Click="OnSocialClick" />
-
-                        <StackPanel Orientation="Horizontal"
-                                    Spacing="14"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center">
-
-                            <Image x:Name="YouTubeIcon"
-                                   Width="28"
-                                   Height="22"
-                                   Stretch="Uniform" />
-
-                            <TextBlock Text="YouTube"
-                                       VerticalAlignment="Center" />
-                        </StackPanel>
-
-                    </Button>
-
-                </StackPanel>
+              </StackPanel>
 
             </StackPanel>
 
