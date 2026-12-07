@@ -132,31 +132,51 @@
         <!-- Управление окном -->
 
         <Style Selector="Button.chrome">
-            <Setter Property="Width" Value="40" />
-            <Setter Property="Height" Value="40" />
-            <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="#C4BBA8" />
-            <Setter Property="FontSize" Value="20" />
-            <Setter Property="Cursor" Value="Hand" />
+          <Setter Property="Width" Value="34" />
+          <Setter Property="Height" Value="34" />
+          <Setter Property="MinHeight" Value="0" />
+          <Setter Property="Padding" Value="0" />
+          <Setter Property="Background" Value="Transparent" />
+          <Setter Property="BorderBrush" Value="Transparent" />
+          <Setter Property="BorderThickness" Value="0" />
+          <Setter Property="CornerRadius" Value="4" />
+          <Setter Property="Foreground" Value="#C8BEA9" />
+          <Setter Property="Cursor" Value="Hand" />
+          <Setter Property="HorizontalContentAlignment" Value="Center" />
+          <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="Button.chrome PathIcon">
+          <Setter Property="Width" Value="16" />
+          <Setter Property="Height" Value="16" />
+          <Setter Property="Foreground" Value="#C8BEA9" />
+          <Setter Property="HorizontalAlignment" Value="Center" />
+          <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
 
         <Style Selector="Button.chrome:pointerover">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="#F8D497" />
-            <Setter Property="BorderBrush" Value="Transparent" />
+          <Setter Property="Background" Value="#221F19" />
+          <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="Button.chrome:pointerover PathIcon">
+          <Setter Property="Foreground" Value="#F2D39A" />
         </Style>
 
         <Style Selector="Button.chrome:pressed">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="#BA975E" />
+          <Setter Property="Background" Value="#171410" />
+        </Style>
+
+        <Style Selector="Button.chrome:pressed PathIcon">
+          <Setter Property="Foreground" Value="#B9965C" />
         </Style>
 
         <Style Selector="Button.close:pointerover">
-            <Setter Property="Foreground" Value="#E16B51" />
+          <Setter Property="Background" Value="#2D1614" />
+        </Style>
+
+        <Style Selector="Button.close:pointerover PathIcon">
+          <Setter Property="Foreground" Value="#E06D56" />
         </Style>
 
         <!-- Текстурированные кнопки -->
@@ -407,38 +427,35 @@
                    Stretch="Uniform"
                    IsHitTestVisible="False" />
 
-            <StackPanel Canvas.Left="1432"
-                        Canvas.Top="10"
+            <StackPanel Canvas.Left="1450"
+                        Canvas.Top="12"
                         Orientation="Horizontal"
-                        Spacing="8">
+                        Spacing="6">
 
-                <Button Classes="chrome"
-                        ToolTip.Tip="{Binding Labels.Settings}"
-                        IsEnabled="{Binding IsIdle}"
-                        Click="OnSettingsClick">
-                    <TextBlock Text="⚙"
-                               FontSize="20"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Center" />
-                </Button>
+              <Button Classes="chrome"
+                      ToolTip.Tip="{Binding Labels.Settings}"
+                      IsEnabled="{Binding IsIdle}"
+                      Click="OnSettingsClick">
 
-                <Button Classes="chrome"
-                        ToolTip.Tip="{Binding Labels.Minimize}"
-                        Click="OnMinimizeClick">
-                    <TextBlock Text="—"
-                               FontSize="22"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Center" />
-                </Button>
+                <PathIcon Data="M12,2.2 L14.1,2.8 L15.2,5.0 L17.5,5.5 L19.0,7.3 L18.2,9.5 L19.0,11.7 L17.5,13.5 L15.2,14.0 L14.1,16.2 L12,16.8 L9.9,16.2 L8.8,14.0 L6.5,13.5 L5.0,11.7 L5.8,9.5 L5.0,7.3 L6.5,5.5 L8.8,5.0 L9.9,2.8 Z M12,7.2 A2.3,2.3 0 1 0 12,11.8 A2.3,2.3 0 1 0 12,7.2 Z" />
 
-                <Button Classes="chrome close"
-                        ToolTip.Tip="{Binding Labels.Close}"
-                        Click="OnCloseClick">
-                    <TextBlock Text="×"
-                               FontSize="22"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Center" />
-                </Button>
+              </Button>
+
+              <Button Classes="chrome"
+                      ToolTip.Tip="{Binding Labels.Minimize}"
+                      Click="OnMinimizeClick">
+
+                <PathIcon Data="M4,11 H20 V13 H4 Z" />
+
+              </Button>
+
+              <Button Classes="chrome close"
+                      ToolTip.Tip="{Binding Labels.Close}"
+                      Click="OnCloseClick">
+
+                <PathIcon Data="M6,6 L18,18 M18,6 L6,18" />
+
+              </Button>
 
             </StackPanel>
 
