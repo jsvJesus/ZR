@@ -4,6 +4,7 @@ using Client.Configuration;
 using Client.Launch;
 using Client.Loading;
 using Client.Localization;
+using Client.Views.MainMenu;
 using Network.Client;
 using Network.Data;
 using Runtime.UI.Hud;
@@ -28,6 +29,8 @@ namespace Client.Views
         };
 
         private readonly LoadingScreen _loadingScreen;
+
+        private MainMenuView? _mainMenu;
 
         private ClientConnection? _connection;
 
@@ -290,6 +293,8 @@ namespace Client.Views
                     {
                         _connected.TrySetResult(true);
 
+                        _mainMenu?.UpdateConnection(connection);
+
                         break;
                     }
 
@@ -332,33 +337,28 @@ namespace Client.Views
         {
             if (_closed ||
                 _failure is not null ||
-                _resources is not { } resources)
+                _resources is not { } resources ||
+                _connection is not { IsConnected: true } connection)
             {
                 return;
             }
 
-            int items = resources.Items.Count;
-
-            int equipment =
-                resources.Equipment.Items.Count;
-
-            int skins =
-                resources.Skins.Skins.Count;
-
-            int meshes =
-                resources.DefaultCharacter.Meshes.Length;
-
             _loadingScreen.ShowReady(
                 ClientText.Get(
-                    $"Items: {items} | " +
-                    $"Equipment: {equipment} | " +
-                    $"Appearance options: {skins} | " +
-                    $"Character meshes: {meshes}",
+                    "Opening main menu...",
+                    "Открытие главного меню..."));
 
-                    $"Предметов: {items} | " +
-                    $"Экипировка: {equipment} | " +
-                    $"Варианты внешности: {skins} | " +
-                    $"Мешей персонажа: {meshes}"));
+            MainMenuView menu = new(resources);
+
+            menu.ExitRequested += Close;
+
+            menu.UpdateConnection(connection);
+
+            Content = menu;
+
+            _mainMenu = menu;
+
+            _loadingScreen.Dispose();
         }
 
         private void SetFailure(string message)
@@ -380,6 +380,13 @@ namespace Client.Views
             _connection = null;
 
             _resources = null;
+
+            if (_mainMenu is not null)
+            {
+                _mainMenu.ShowConnectionLost(message);
+
+                return;
+            }
 
             _loadingScreen.SetConnection(
                 ClientText.Get(
@@ -440,6 +447,15 @@ namespace Client.Views
             _loadingScreen.CloseRequested -= Close;
 
             Content = null;
+
+            if (_mainMenu is not null)
+            {
+                _mainMenu.ExitRequested -= Close;
+
+                _mainMenu.Dispose();
+
+                _mainMenu = null;
+            }
 
             _loadingScreen.Dispose();
 
