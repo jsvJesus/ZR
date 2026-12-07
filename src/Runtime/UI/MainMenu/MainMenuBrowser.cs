@@ -1,0 +1,294 @@
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using CefSharp;
+using CefSharp.OffScreen;
+using ZoneReborn.World.Assets;
+
+namespace Runtime.UI.MainMenu
+{
+    public sealed record MainMenuState(
+        string Language,
+        bool Connected,
+        int Ping,
+        int ItemCount,
+        int EquipmentCount,
+        int SkinCount,
+        string? Error);
+
+    public sealed class MainMenuBrowser : IDisposable
+    {
+        public const int Width = 1600;
+        public const int Height = 900;
+
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        };
+
+        private readonly ChromiumWebBrowser _browser;
+
+        private byte[]? _pendingFrame;
+
+        private MainMenuState? _publishedState;
+
+        private int _pageVersion;
+        private int _publishedVersion = -1;
+        private int _exitRequested;
+        private int _ready;
+        private int _disposed;
+
+        public bool IsReady =>
+            Volatile.Read(ref _ready) == 1;
+
+        public MainMenuBrowser(AssetPaths assets)
+        {
+            string path = Path.Combine(
+                assets.Root,
+                "ui",
+                "mainmenu",
+                "index.html");
+
+            if (!File.Exists(path))
+            {
+                throw new FileNotFoundException(
+                    "Main menu HTML was not found.",
+                    path);
+            }
+
+            string address = new Uri(
+                Path.GetFullPath(path)).AbsoluteUri;
+
+            _browser = new ChromiumWebBrowser(
+                address,
+                automaticallyCreateBrowser: false);
+
+            try
+            {
+                _browser.Size = new System.Drawing.Size(
+                    Width,
+                    Height);
+
+                _browser.DeviceScaleFactor = 1f;
+
+                _browser.Paint += OnPaint;
+                _browser.FrameLoadEnd += OnFrameLoadEnd;
+                _browser.JavascriptMessageReceived += OnJavascriptMessage;
+
+                _browser.CreateBrowser(
+                    browserSettings: new BrowserSettings
+                    {
+                        BackgroundColor = 0x00000000,
+                        WindowlessFrameRate = 30
+                    });
+            }
+            catch
+            {
+                Dispose();
+                throw;
+            }
+        }
+
+        private bool CanExecute =>
+            Volatile.Read(ref _disposed) == 0 &&
+            _browser.IsBrowserInitialized &&
+            _browser.CanExecuteJavascriptInMainFrame;
+
+        private void OnFrameLoadEnd(
+            object? sender,
+            FrameLoadEndEventArgs e)
+        {
+            if (e.Frame.IsMain)
+            {
+                Interlocked.Exchange(ref _ready, 0);
+                Interlocked.Increment(ref _pageVersion);
+            }
+        }
+
+        private void OnJavascriptMessage(
+            object? sender,
+            JavascriptMessageReceivedEventArgs e)
+        {
+            if (Volatile.Read(ref _disposed) != 0 ||
+                e.Message is not string message)
+            {
+                return;
+            }
+
+            switch (message)
+            {
+                case "menu:ready":
+                {
+                    Interlocked.Exchange(ref _ready, 1);
+                    break;
+                }
+
+                case "menu:exit":
+                {
+                    Interlocked.Exchange(ref _exitRequested, 1);
+                    break;
+                }
+            }
+        }
+
+        public void Publish(MainMenuState state)
+        {
+            int version = Volatile.Read(ref _pageVersion);
+
+            if (version == 0 || !CanExecute)
+            {
+                return;
+            }
+
+            if (_publishedVersion == version &&
+                _publishedState == state)
+            {
+                return;
+            }
+
+            string json = JsonSerializer.Serialize(
+                state,
+                JsonOptions);
+
+            _browser.ExecuteScriptAsync(
+                $"window.updateMainMenu?.({json});");
+
+            _publishedState = state;
+            _publishedVersion = version;
+        }
+
+        public void Back()
+        {
+            if (CanExecute)
+            {
+                _browser.ExecuteScriptAsync(
+                    "window.menuBack?.();");
+            }
+        }
+
+        public bool TakeExitRequest()
+        {
+            return Interlocked.Exchange(
+                ref _exitRequested,
+                0) == 1;
+        }
+
+        public void MouseMove(
+            int x,
+            int y,
+            bool pressed,
+            bool leave = false)
+        {
+            if (Volatile.Read(ref _disposed) != 0 ||
+                !_browser.IsBrowserInitialized)
+            {
+                return;
+            }
+
+            CefEventFlags modifiers = pressed
+                ? CefEventFlags.LeftMouseButton
+                : CefEventFlags.None;
+
+            _browser.GetBrowserHost().SendMouseMoveEvent(
+                new MouseEvent(x, y, modifiers),
+                leave);
+        }
+
+        public void MouseClick(
+            int x,
+            int y,
+            bool released)
+        {
+            if (Volatile.Read(ref _disposed) != 0 ||
+                !_browser.IsBrowserInitialized)
+            {
+                return;
+            }
+
+            CefEventFlags modifiers = released
+                ? CefEventFlags.None
+                : CefEventFlags.LeftMouseButton;
+
+            var host = _browser.GetBrowserHost();
+
+            host.SetFocus(true);
+
+            host.SendMouseClickEvent(
+                new MouseEvent(x, y, modifiers),
+                MouseButtonType.Left,
+                released,
+                1);
+        }
+
+        public void MouseWheel(
+            int x,
+            int y,
+            int delta)
+        {
+            if (Volatile.Read(ref _disposed) != 0 ||
+                !_browser.IsBrowserInitialized)
+            {
+                return;
+            }
+
+            _browser.GetBrowserHost().SendMouseWheelEvent(
+                new MouseEvent(x, y, CefEventFlags.None),
+                0,
+                delta);
+        }
+
+        private void OnPaint(
+            object? sender,
+            OnPaintEventArgs e)
+        {
+            if (Volatile.Read(ref _disposed) != 0 ||
+                e.IsPopup ||
+                e.Width != Width ||
+                e.Height != Height)
+            {
+                return;
+            }
+
+            byte[] pixels = new byte[
+                Width * Height * 4];
+
+            Marshal.Copy(
+                e.BufferHandle,
+                pixels,
+                0,
+                pixels.Length);
+
+            Interlocked.Exchange(
+                ref _pendingFrame,
+                pixels);
+
+            e.Handled = true;
+        }
+
+        public byte[]? TakeFrame()
+        {
+            return Interlocked.Exchange(
+                ref _pendingFrame,
+                null);
+        }
+
+        public void Dispose()
+        {
+            if (Interlocked.Exchange(
+                    ref _disposed,
+                    1) != 0)
+            {
+                return;
+            }
+
+            _browser.Paint -= OnPaint;
+            _browser.FrameLoadEnd -= OnFrameLoadEnd;
+            _browser.JavascriptMessageReceived -= OnJavascriptMessage;
+
+            _browser.Dispose();
+
+            Interlocked.Exchange(
+                ref _pendingFrame,
+                null);
+        }
+    }
+}

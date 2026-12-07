@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Menu</title>
+    <link rel="stylesheet" href="mainmenu.css">
+    <script src="mainmenu-localization.js" defer></script>
+    <script src="mainmenu.js" defer></script>
+</head>
+<body>
+
+<main id="menu">
+
+    <div id="scene">
+        <div class="scene-background"></div>
+        <div class="scene-shade"></div>
+
+        <img class="scene-character"
+             src="characters/armored_survivor.png"
+             alt="">
+
+        <span class="preview-label"
+              data-t="characterPreview"></span>
+    </div>
+
+    <header class="topbar">
+
+        <button class="menu-button icon-only"
+                data-page="settings"
+                data-icon="settings"
+                data-label="settings">
+            <span class="menu-icon"></span>
+        </button>
+
+        <section class="profile-panel">
+
+            <button class="avatar-button"
+                    data-page="characters"
+                    data-label="characters">
+                <img src="profile/avatar_survivor.png" alt="">
+                <span class="avatar-frame"></span>
+            </button>
+
+            <div class="profile-info">
+                <div class="character-name"
+                     data-t="noCharacter"></div>
+
+                <div class="character-level"
+                     data-t="level"></div>
+
+                <div class="experience-bar"></div>
+            </div>
+
+            <div class="currency-panel">
+
+                <div class="currency-row">
+                    <img src="currency/credits.png" alt="">
+                    <span>—</span>
+                </div>
+
+                <div class="currency-row gold">
+                    <img src="currency/gold.png" alt="">
+                    <span>—</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <button class="menu-button"
+                data-page="skills"
+                data-icon="skills">
+            <span class="menu-icon"></span>
+            <span data-t="skills"></span>
+        </button>
+
+        <button class="menu-button"
+                data-page="equipment"
+                data-icon="equipment">
+            <span class="menu-icon"></span>
+            <span data-t="equipment"></span>
+        </button>
+
+        <button class="menu-button"
+                data-page="shop"
+                data-icon="shop">
+            <span class="menu-icon"></span>
+            <span data-t="shop"></span>
+        </button>
+
+        <button class="menu-button play-button"
+                data-page="play">
+            <span data-t="play"></span>
+        </button>
+
+        <button class="menu-button"
+                data-page="clan"
+                data-icon="clan">
+            <span class="menu-icon"></span>
+            <span data-t="clan"></span>
+        </button>
+
+        <button class="menu-button"
+                data-page="workshop"
+                data-icon="workshop">
+            <span class="menu-icon"></span>
+            <span data-t="workshop"></span>
+        </button>
+
+        <button class="menu-button"
+                data-page="achievements"
+                data-icon="achievements">
+            <span class="menu-icon"></span>
+            <span data-t="achievements"></span>
+        </button>
+
+        <button class="faction-panel"
+                data-page="faction">
+
+            <span class="faction-icon"></span>
+
+            <span class="faction-info">
+                    <strong data-t="faction"></strong>
+                    <small data-t="noFaction"></small>
+                </span>
+
+        </button>
+
+        <button class="menu-button icon-only exit-button"
+                data-action="exit"
+                data-icon="exit"
+                data-label="exit">
+            <span class="menu-icon"></span>
+        </button>
+
+    </header>
+
+    <div class="server-panel">
+        <span class="server-indicator" id="server-indicator"></span>
+        <span id="server-status"></span>
+    </div>
+
+    <aside id="squad-panel" class="side-panel squad-panel">
+
+        <div class="panel-heading" data-t="squad"></div>
+
+        <button class="squad-slot"
+                data-page="squad"
+                data-label="squad">
+            <span class="plus-icon">+</span>
+        </button>
+
+    </aside>
+
+    <aside id="tasks-panel" class="side-panel tasks-panel">
+
+        <div class="panel-heading" data-t="tasks"></div>
+
+        <button class="task-button"
+                data-page="tasks">
+            <img src="icons/achievements.png" alt="">
+            <span>—</span>
+        </button>
+
+        <button class="task-button"
+                data-page="tasks">
+            <img src="icons/skull.png" alt="">
+            <span>—</span>
+        </button>
+
+        <button class="task-button"
+                data-page="tasks">
+            <img src="icons/star.png" alt="">
+            <span>—</span>
+        </button>
+
+    </aside>
+
+    <section id="page-panel" class="page-panel" hidden>
+
+        <div class="page-header">
+            <h1 id="page-title"></h1>
+
+            <button class="menu-button back-button"
+                    data-action="back">
+                <span data-t="back"></span>
+            </button>
+        </div>
+
+        <div class="page-divider"></div>
+
+        <nav id="equipment-tabs" class="equipment-tabs" hidden>
+
+            <button class="menu-button" data-tab="inventory">
+                <span data-t="inventory"></span>
+            </button>
+
+            <button class="menu-button" data-tab="equipment">
+                <span data-t="equipment"></span>
+            </button>
+
+            <button class="menu-button" data-tab="storage">
+                <span data-t="storage"></span>
+            </button>
+
+            <button class="menu-button" data-tab="customization">
+                <span data-t="customization"></span>
+            </button>
+
+        </nav>
+
+        <div class="page-content" id="page-content"></div>
+
+    </section>
+
+    <footer class="footer">
+
+        <button class="menu-button footer-button"
+                data-page="friends"
+                data-icon="friends">
+            <span class="menu-icon"></span>
+            <span data-t="friends"></span>
+        </button>
+
+        <button class="menu-button footer-button"
+                data-page="globalChat"
+                data-icon="chat">
+            <span class="menu-icon"></span>
+            <span data-t="globalChat"></span>
+        </button>
+
+        <button class="menu-button footer-button"
+                data-page="clanChat"
+                data-icon="chat">
+            <span class="menu-icon"></span>
+            <span data-t="clanChat"></span>
+        </button>
+
+        <button class="menu-button footer-button"
+                data-page="squadChat"
+                data-icon="chat">
+            <span class="menu-icon"></span>
+            <span data-t="squadChat"></span>
+        </button>
+
+        <div class="footer-space"></div>
+
+        <button class="menu-button footer-button"
+                data-page="notifications"
+                data-icon="notifications">
+            <span class="menu-icon"></span>
+            <span data-t="notifications"></span>
+        </button>
+
+    </footer>
+
+    <div id="exit-dialog" class="modal" hidden>
+
+        <section class="dialog">
+
+            <h2 data-t="exitTitle"></h2>
+
+            <p data-t="exitQuestion"></p>
+
+            <div class="dialog-actions">
+
+                <button class="menu-button"
+                        data-action="cancelExit">
+                    <span data-t="cancel"></span>
+                </button>
+
+                <button class="menu-button play-button"
+                        data-action="confirmExit">
+                    <span data-t="exit"></span>
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div id="connection-error" class="modal" hidden>
+
+        <section class="dialog">
+
+            <h2 class="error-title" data-t="connectionLost"></h2>
+
+            <p id="connection-error-message"></p>
+
+            <button class="menu-button exit-game-button"
+                    data-action="confirmExit">
+                <span data-t="exit"></span>
+            </button>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

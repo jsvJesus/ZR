@@ -1,0 +1,438 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
+using Avalonia.Threading;
+using Client.Loading;
+using Client.Localization;
+using Network.Client;
+using Runtime.UI.MainMenu;
+
+namespace Client.Views.MainMenu
+{
+    internal sealed class MainMenuView :
+        UserControl,
+        IDisposable
+    {
+        private readonly MainMenuBrowser _browser;
+
+        private readonly WriteableBitmap _bitmap;
+
+        private readonly Image _image;
+
+        private readonly TextBlock _status;
+
+        private readonly Stopwatch _startup =
+            Stopwatch.StartNew();
+
+        private readonly DispatcherTimer _timer = new()
+        {
+            Interval = TimeSpan.FromMilliseconds(33)
+        };
+
+        private MainMenuState _state;
+
+        private bool _pressed;
+        private bool _hasFrame;
+        private bool _startupFailed;
+        private bool _disposed;
+
+        private int _mouseX;
+        private int _mouseY;
+
+        public event Action? ExitRequested;
+
+        public MainMenuView(MenuResources resources)
+        {
+            Focusable = true;
+
+            Background = Brushes.Black;
+
+            _state = new MainMenuState(
+                ClientText.Language,
+                false,
+                0,
+                resources.Items.Count,
+                resources.Equipment.Items.Count,
+                resources.Skins.Skins.Count,
+                null);
+
+            _bitmap = new WriteableBitmap(
+                new PixelSize(
+                    MainMenuBrowser.Width,
+                    MainMenuBrowser.Height),
+                new Vector(96, 96),
+                PixelFormat.Bgra8888,
+                AlphaFormat.Premul);
+
+            _image = new Image
+            {
+                Source = _bitmap,
+                Width = MainMenuBrowser.Width,
+                Height = MainMenuBrowser.Height,
+                Stretch = Stretch.Fill
+            };
+
+            _status = new TextBlock
+            {
+                Text = ClientText.Get(
+                    "Initializing main menu...",
+                    "Инициализация главного меню..."),
+
+                FontSize = 20,
+
+                Foreground = Brushes.White,
+
+                HorizontalAlignment =
+                    HorizontalAlignment.Center,
+
+                VerticalAlignment =
+                    VerticalAlignment.Center,
+
+                TextAlignment = TextAlignment.Center,
+                TextWrapping = TextWrapping.Wrap,
+                IsHitTestVisible = false
+            };
+
+            Grid root = new()
+            {
+                Background = Brushes.Black
+            };
+
+            root.Children.Add(
+                new Viewbox
+                {
+                    Stretch = Stretch.Uniform,
+                    Child = _image
+                });
+
+            root.Children.Add(_status);
+
+            Content = root;
+
+            try
+            {
+                _browser = new MainMenuBrowser(
+                    resources.Assets);
+            }
+            catch
+            {
+                _image.Source = null;
+                _bitmap.Dispose();
+
+                throw;
+            }
+
+            _image.PointerMoved += OnPointerMoved;
+            _image.PointerPressed += OnPointerPressed;
+            _image.PointerReleased += OnPointerReleased;
+            _image.PointerExited += OnPointerExited;
+            _image.PointerWheelChanged += OnPointerWheel;
+            _image.PointerCaptureLost += OnPointerCaptureLost;
+
+            KeyDown += OnKeyDown;
+
+            AttachedToVisualTree += (_, _) =>
+            {
+                Dispatcher.UIThread.Post(() =>
+                {
+                    if (!_disposed)
+                    {
+                        Focus();
+                    }
+                });
+            };
+
+            _timer.Tick += OnFrame;
+            _timer.Start();
+        }
+
+        internal void UpdateConnection(
+            ClientConnection connection)
+        {
+            if (_disposed || _state.Error is not null)
+            {
+                return;
+            }
+
+            _state = _state with
+            {
+                Connected = connection.IsConnected,
+                Ping = connection.Ping
+            };
+        }
+
+        internal void ShowConnectionLost(string message)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _state = _state with
+            {
+                Connected = false,
+                Error = message
+            };
+        }
+
+        private void OnFrame(
+            object? sender,
+            EventArgs e)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            try
+            {
+                _browser.Publish(_state);
+
+                byte[]? pixels = _browser.TakeFrame();
+
+                if (pixels is not null)
+                {
+                    UploadFrame(pixels);
+
+                    _hasFrame = true;
+                }
+
+                if (_hasFrame && _browser.IsReady)
+                {
+                    _status.IsVisible = false;
+                    _startupFailed = false;
+                }
+                else if (_startup.Elapsed.TotalSeconds >= 15)
+                {
+                    ShowStartupError();
+                }
+
+                if (_browser.TakeExitRequest())
+                {
+                    ExitRequested?.Invoke();
+                }
+            }
+            catch (Exception exception)
+            {
+                Trace.TraceError(
+                    $"Main menu rendering failed: {exception}");
+
+                ShowStartupError();
+
+                _timer.Stop();
+            }
+        }
+
+        private void UploadFrame(byte[] pixels)
+        {
+            const int stride =
+                MainMenuBrowser.Width * 4;
+
+            if (pixels.Length !=
+                stride * MainMenuBrowser.Height)
+            {
+                return;
+            }
+
+            using (ILockedFramebuffer frame = _bitmap.Lock())
+            {
+                for (int y = 0; y < MainMenuBrowser.Height; y++)
+                {
+                    Marshal.Copy(
+                        pixels,
+                        y * stride,
+                        IntPtr.Add(
+                            frame.Address,
+                            y * frame.RowBytes),
+                        stride);
+                }
+            }
+
+            _image.InvalidateVisual();
+        }
+
+        private void ShowStartupError()
+        {
+            _startupFailed = true;
+
+            _status.IsVisible = true;
+
+            _status.Foreground = Brushes.IndianRed;
+
+            _status.Text = ClientText.Get(
+                "Main menu failed to initialize.\nPress Esc to exit.",
+                "Не удалось инициализировать главное меню.\nНажмите Esc для выхода.");
+        }
+
+        private void UpdatePointer(
+            PointerEventArgs e)
+        {
+            Point position = e.GetPosition(_image);
+
+            _mouseX = (int)position.X;
+            _mouseY = (int)position.Y;
+        }
+
+        private void OnPointerMoved(
+            object? sender,
+            PointerEventArgs e)
+        {
+            UpdatePointer(e);
+
+            _browser.MouseMove(
+                _mouseX,
+                _mouseY,
+                _pressed);
+        }
+
+        private void OnPointerPressed(
+            object? sender,
+            PointerPressedEventArgs e)
+        {
+            if (!e.GetCurrentPoint(_image)
+                    .Properties.IsLeftButtonPressed)
+            {
+                return;
+            }
+
+            Focus();
+
+            UpdatePointer(e);
+
+            _pressed = true;
+
+            e.Pointer.Capture(_image);
+
+            _browser.MouseClick(
+                _mouseX,
+                _mouseY,
+                released: false);
+
+            e.Handled = true;
+        }
+
+        private void OnPointerReleased(
+            object? sender,
+            PointerReleasedEventArgs e)
+        {
+            if (!_pressed)
+            {
+                return;
+            }
+
+            UpdatePointer(e);
+
+            ReleaseMouse();
+
+            e.Pointer.Capture(null);
+
+            e.Handled = true;
+        }
+
+        private void OnPointerCaptureLost(
+            object? sender,
+            PointerCaptureLostEventArgs e)
+        {
+            ReleaseMouse();
+        }
+
+        private void ReleaseMouse()
+        {
+            if (!_pressed)
+            {
+                return;
+            }
+
+            _pressed = false;
+
+            _browser.MouseClick(
+                _mouseX,
+                _mouseY,
+                released: true);
+        }
+
+        private void OnPointerExited(
+            object? sender,
+            PointerEventArgs e)
+        {
+            UpdatePointer(e);
+
+            _browser.MouseMove(
+                _mouseX,
+                _mouseY,
+                _pressed,
+                leave: true);
+        }
+
+        private void OnPointerWheel(
+            object? sender,
+            PointerWheelEventArgs e)
+        {
+            UpdatePointer(e);
+
+            _browser.MouseWheel(
+                _mouseX,
+                _mouseY,
+                (int)(e.Delta.Y * 120));
+
+            e.Handled = true;
+        }
+
+        private void OnKeyDown(
+            object? sender,
+            KeyEventArgs e)
+        {
+            if (e.Key != Key.Escape)
+            {
+                return;
+            }
+
+            if (_startupFailed)
+            {
+                ExitRequested?.Invoke();
+            }
+            else
+            {
+                _browser.Back();
+            }
+
+            e.Handled = true;
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+
+            _timer.Stop();
+            _timer.Tick -= OnFrame;
+
+            _image.PointerMoved -= OnPointerMoved;
+            _image.PointerPressed -= OnPointerPressed;
+            _image.PointerReleased -= OnPointerReleased;
+            _image.PointerExited -= OnPointerExited;
+            _image.PointerWheelChanged -= OnPointerWheel;
+            _image.PointerCaptureLost -= OnPointerCaptureLost;
+
+            KeyDown -= OnKeyDown;
+
+            _image.Source = null;
+            Content = null;
+
+            _browser.Dispose();
+            _bitmap.Dispose();
+
+            ExitRequested = null;
+        }
+    }
+}
