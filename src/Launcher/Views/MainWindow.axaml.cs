@@ -1,3 +1,4 @@
+using Avalonia;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -106,9 +107,15 @@ namespace Launcher.Views
             ClearImage("NewsBackground");
             ClearImage("CharacterImage");
             ClearImage("LogoImage");
-            ClearImage("DiscordIcon");
             ClearImage("TelegramIcon");
-            ClearImage("YouTubeIcon");
+
+            ReleaseActionButton("LoginActionButton", "LoginButton");
+            ReleaseActionButton("RegisterActionButton", "RegisterButton");
+            ReleaseActionButton("SaveSettingsActionButton", "SaveSettingsButton");
+            ReleaseActionButton("PlayActionButton", "PlayButton");
+
+            ReleaseSocialButton("DiscordButton");
+            ReleaseSocialButton("YouTubeButton");
 
             foreach (Bitmap bitmap in _bitmaps.Values)
             {
@@ -116,6 +123,39 @@ namespace Launcher.Views
             }
 
             _bitmaps.Clear();
+        }
+
+        private void ReleaseActionButton(
+            string buttonName,
+            string prefix)
+        {
+            Button? button = this.FindControl<Button>(buttonName);
+
+            if (button is not null)
+            {
+                button.PropertyChanged -= OnActionButtonPropertyChanged;
+            }
+
+            ClearImage(prefix + "Active");
+            ClearImage(prefix + "Inactive");
+            ClearImage(prefix + "Disabled");
+        }
+
+        private void ReleaseSocialButton(string buttonName)
+        {
+            Button? button = this.FindControl<Button>(buttonName);
+
+            if (button is null)
+            {
+                return;
+            }
+
+            button.PropertyChanged -= OnActionButtonPropertyChanged;
+
+            if (button.Content is Image image)
+            {
+                image.Source = null;
+            }
         }
 
         private void OnViewModelPropertyChanged(
@@ -131,31 +171,43 @@ namespace Launcher.Views
             WireActionButton("RegisterActionButton");
             WireActionButton("SaveSettingsActionButton");
             WireActionButton("PlayActionButton");
+            WireActionButton("DiscordButton");
+            WireActionButton("YouTubeButton");
         }
 
         private void WireActionButton(string name)
         {
-            Button? button =
-                this.FindControl<Button>(name);
+            Button? button = this.FindControl<Button>(name);
 
-            if (button is null)
+            if (button is not null)
+            {
+                button.PropertyChanged += OnActionButtonPropertyChanged;
+            }
+        }
+
+        private void OnActionButtonPropertyChanged(
+            object? sender,
+            AvaloniaPropertyChangedEventArgs e)
+        {
+            if (_closed)
             {
                 return;
             }
 
-            button.PointerEntered += OnActionButtonPointerChanged;
-            button.PointerExited += OnActionButtonPointerChanged;
-        }
-
-        private void OnActionButtonPointerChanged(
-            object? sender,
-            PointerEventArgs e)
-        {
-            UpdateAllActionButtons();
+            if (e.Property == InputElement.IsPointerOverProperty ||
+                e.Property == InputElement.IsEffectivelyEnabledProperty)
+            {
+                UpdateAllActionButtons();
+            }
         }
 
         private void UpdateAllActionButtons()
         {
+            if (_closed)
+            {
+                return;
+            }
+
             UpdateActionButton(
                 "LoginActionButton",
                 "LoginButton");
@@ -171,52 +223,107 @@ namespace Launcher.Views
             UpdateActionButton(
                 "PlayActionButton",
                 "PlayButton");
+
+            UpdateSocialButton(
+                "DiscordButton",
+                "ds",
+                "Discord");
+
+            UpdateSocialButton(
+                "YouTubeButton",
+                "yt",
+                "YouTube");
         }
 
         private void UpdateActionButton(
             string buttonName,
             string prefix)
         {
-            Button? button =
-                this.FindControl<Button>(buttonName);
+            Button? button = this.FindControl<Button>(buttonName);
 
             if (button is null)
             {
                 return;
             }
 
-            Image? active =
-                this.FindControl<Image>(
-                    prefix + "Active");
+            bool enabled = button.IsEffectivelyEnabled;
+            bool hovered = enabled && button.IsPointerOver;
 
-            Image? inactive =
-                this.FindControl<Image>(
-                    prefix + "Inactive");
+            SetTextureOpacity(
+                prefix + "Active",
+                hovered);
 
-            Image? disabled =
-                this.FindControl<Image>(
-                    prefix + "Disabled");
+            SetTextureOpacity(
+                prefix + "Inactive",
+                enabled && !hovered);
 
-            bool enabled = button.IsEnabled;
-            bool activeState =
-                enabled &&
+            SetTextureOpacity(
+                prefix + "Disabled",
+                !enabled);
+        }
+
+        private void SetTextureOpacity(
+            string controlName,
+            bool visible)
+        {
+            Image? image = this.FindControl<Image>(controlName);
+
+            if (image is null)
+            {
+                return;
+            }
+
+            image.IsVisible = true;
+            image.Opacity = visible ? 1.0 : 0.0;
+            image.IsHitTestVisible = false;
+        }
+
+        private void UpdateSocialButton(
+            string buttonName,
+            string texturePrefix,
+            string fallbackText)
+        {
+            Button? button = this.FindControl<Button>(buttonName);
+
+            if (button is null)
+            {
+                return;
+            }
+
+            bool hovered =
+                button.IsEffectivelyEnabled &&
                 button.IsPointerOver;
 
-            if (active is not null)
+            string state = hovered
+                ? "active"
+                : "inactive";
+
+            string path =
+                $"buttons/social/{texturePrefix}_{state}.png";
+
+            Bitmap? bitmap = LoadBitmap(path);
+
+            bitmap ??= LoadBitmap(
+                $"buttons/social/{texturePrefix}_inactive.png");
+
+            if (bitmap is null)
             {
-                active.IsVisible = activeState;
+                button.Content = fallbackText;
+                return;
             }
 
-            if (inactive is not null)
+            if (button.Content is not Image image)
             {
-                inactive.IsVisible =
-                    enabled && !activeState;
+                image = new Image
+                {
+                    Stretch = Stretch.Fill,
+                    IsHitTestVisible = false
+                };
+
+                button.Content = image;
             }
 
-            if (disabled is not null)
-            {
-                disabled.IsVisible = !enabled;
-            }
+            image.Source = bitmap;
         }
 
         private void LoadLauncherImages()
@@ -234,28 +341,19 @@ namespace Launcher.Views
                 "brand.png");
 
             LoadImage(
-                "DiscordIcon",
-                "social/discord.png");
-
-            LoadImage(
                 "TelegramIcon",
                 "social/telegram.png");
 
-            LoadImage(
-                "YouTubeIcon",
-                "social/youtube.png");
+            LoadButtonTextures("LoginButton");
+            LoadButtonTextures("RegisterButton");
+            LoadButtonTextures("SaveSettingsButton");
+            LoadButtonTextures("PlayButton");
 
-            LoadButtonTextures(
-                "LoginButton");
+            LoadBitmap("buttons/social/ds_active.png");
+            LoadBitmap("buttons/social/ds_inactive.png");
 
-            LoadButtonTextures(
-                "RegisterButton");
-
-            LoadButtonTextures(
-                "SaveSettingsButton");
-
-            LoadButtonTextures(
-                "PlayButton");
+            LoadBitmap("buttons/social/yt_active.png");
+            LoadBitmap("buttons/social/yt_inactive.png");
         }
 
         private void LoadButtonTextures(string prefix)

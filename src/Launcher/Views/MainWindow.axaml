@@ -13,7 +13,45 @@
         FontFamily="Segoe UI"
         FontSize="16">
 
-    <Window.Styles>
+  <Window.Resources>
+    <ControlTheme x:Key="LauncherButtonTheme"
+                  TargetType="Button">
+
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid>
+
+            <ContentPresenter
+              x:Name="PART_ContentPresenter"
+              Content="{TemplateBinding Content}"
+              ContentTemplate="{TemplateBinding ContentTemplate}"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              CornerRadius="{TemplateBinding CornerRadius}"
+              Padding="{TemplateBinding Padding}"
+              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+
+            <Border x:Name="FocusRing"
+                    BorderBrush="#B9A274"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    IsVisible="False"
+                    IsHitTestVisible="False" />
+
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+
+      <Style Selector="^:focus-visible /template/ Border#FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+
+    </ControlTheme>
+  </Window.Resources>
+
+  <Window.Styles>
 
         <Style Selector="TextBlock">
             <Setter Property="FontWeight" Value="Normal" />
@@ -63,6 +101,7 @@
         </Style>
 
         <Style Selector="Button">
+            <Setter Property="Theme" Value="{StaticResource LauncherButtonTheme}" />
             <Setter Property="FontFamily" Value="Segoe UI" />
             <Setter Property="FontWeight" Value="Normal" />
             <Setter Property="FontSize" Value="16" />
@@ -76,58 +115,173 @@
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
 
-        <Style Selector="Button:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#343026" />
-            <Setter Property="BorderBrush" Value="#8A7E5E" />
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#302B22" />
             <Setter Property="Foreground" Value="#F2E7D0" />
+            <Setter Property="BorderBrush" Value="#817457" />
         </Style>
+
+        <Style Selector="Button:pressed">
+            <Setter Property="Background" Value="#1B1915" />
+        </Style>
+
+        <Style Selector="Button:disabled">
+            <Setter Property="Foreground" Value="#77736A" />
+        </Style>
+
+        <!-- Управление окном -->
 
         <Style Selector="Button.chrome">
             <Setter Property="Width" Value="40" />
             <Setter Property="Height" Value="40" />
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="Background" Value="#30000000" />
-            <Setter Property="BorderBrush" Value="#00000000" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="CornerRadius" Value="4" />
-            <Setter Property="Foreground" Value="#D3C8B3" />
+            <Setter Property="Foreground" Value="#C4BBA8" />
             <Setter Property="FontSize" Value="20" />
+            <Setter Property="Cursor" Value="Hand" />
         </Style>
 
-        <Style Selector="Button.chrome:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#3A2F21" />
-            <Setter Property="Foreground" Value="#FFF2D8" />
+        <Style Selector="Button.chrome:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#F8D497" />
+            <Setter Property="BorderBrush" Value="Transparent" />
         </Style>
 
-        <Style Selector="Button.close:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#6E302A" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
+        <Style Selector="Button.chrome:pressed">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#BA975E" />
         </Style>
 
-        <Style Selector="Button.social">
-            <Setter Property="Width" Value="174" />
-            <Setter Property="Height" Value="48" />
-            <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Background" Value="#9023201B" />
-            <Setter Property="BorderBrush" Value="#585347" />
-            <Setter Property="FontSize" Value="18" />
-            <Setter Property="Padding" Value="10,4" />
+        <Style Selector="Button.close:pointerover">
+            <Setter Property="Foreground" Value="#E16B51" />
         </Style>
 
-        <Style Selector="Button.social:disabled /template/ ContentPresenter">
-            <Setter Property="Opacity" Value="0.82" />
-            <Setter Property="Foreground" Value="#AAA496" />
-        </Style>
+        <!-- Текстурированные кнопки -->
 
         <Style Selector="Button.imageAction">
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderBrush" Value="#00000000" />
+            <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Foreground" Value="#F2EBDC" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
         </Style>
+
+        <Style Selector="Button.imageAction:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="#FFF5E2" />
+        </Style>
+
+        <Style Selector="Button.imageAction:pressed">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="Button.imageAction:pressed /template/ ContentPresenter">
+            <Setter Property="Opacity" Value="0.82" />
+        </Style>
+
+        <Style Selector="Button.imageAction:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="#878176" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+
+        <!-- Текстовые ссылки -->
+
+        <Style Selector="Button.link">
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#CDB17E" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style Selector="Button.link:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="#FFE0A5" />
+        </Style>
+
+        <Style Selector="Button.link:pressed">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#A78B5D" />
+        </Style>
+
+        <Style Selector="Button.link:disabled">
+            <Setter Property="Foreground" Value="#69645A" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+
+        <!-- Социальные сети -->
+
+        <Style Selector="Button.social">
+            <Setter Property="Width" Value="174" />
+            <Setter Property="Height" Value="48" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Background" Value="#D023211C" />
+            <Setter Property="BorderBrush" Value="#585347" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style Selector="Button.social:pointerover">
+            <Setter Property="Background" Value="#D0383326" />
+            <Setter Property="Foreground" Value="#F4D9A6" />
+            <Setter Property="BorderBrush" Value="#9A865F" />
+        </Style>
+
+        <Style Selector="Button.social:disabled">
+            <Setter Property="Background" Value="#9023211C" />
+            <Setter Property="Foreground" Value="#898377" />
+            <Setter Property="BorderBrush" Value="#48443A" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+
+        <Style Selector="Button.socialTexture">
+            <Setter Property="Width" Value="174" />
+            <Setter Property="Height" Value="48" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+
+        <Style Selector="Button.socialTexture:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+
+        <Style Selector="Button.socialTexture:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+
+        <Style Selector="Button.socialTexture:disabled /template/ ContentPresenter">
+            <Setter Property="Opacity" Value="0.55" />
+        </Style>
+
+        <!-- Отображение пароля -->
 
         <Style Selector="Button.eye">
             <Setter Property="Width" Value="44" />
@@ -135,7 +289,15 @@
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style Selector="Button.eye:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="#F8D497" />
         </Style>
 
         <Style Selector="TextBox">
@@ -302,7 +464,7 @@
                                Margin="0,8,0,0" />
 
                     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
-                                  VerticalScrollBarVisibility="Auto">
+                                  VerticalScrollBarVisibility="Hidden">
 
                         <ItemsControl x:Name="NewsList">
 
@@ -386,10 +548,13 @@
                 <StackPanel Orientation="Horizontal"
                             Spacing="14">
 
-                    <Button x:Name="DiscordButton"
-                            Classes="social"
-                            IsEnabled="False"
-                            Click="OnSocialClick">
+                  <Button x:Name="DiscordButton"
+                          Classes="social imageAction socialTexture"
+                          Content="Discord"
+                          AutomationProperties.Name="Discord"
+                          ToolTip.Tip="Discord"
+                          IsEnabled="False"
+                          Click="OnSocialClick" />
 
                         <StackPanel Orientation="Horizontal"
                                     Spacing="14"
@@ -428,10 +593,13 @@
 
                     </Button>
 
-                    <Button x:Name="YouTubeButton"
-                            Classes="social"
-                            IsEnabled="False"
-                            Click="OnSocialClick">
+                  <Button x:Name="YouTubeButton"
+                          Classes="social imageAction socialTexture"
+                          Content="YouTube"
+                          AutomationProperties.Name="YouTube"
+                          ToolTip.Tip="YouTube"
+                          IsEnabled="False"
+                          Click="OnSocialClick" />
 
                         <StackPanel Orientation="Horizontal"
                                     Spacing="14"
@@ -814,11 +982,10 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center">
 
-                                    <TextBlock Text="{Binding Labels.EnterGame}"
-                                               FontSize="32"
-                                               FontWeight="Bold"
-                                               Foreground="#EFE7D7"
-                                               VerticalAlignment="Center" />
+                                  <TextBlock Text="{Binding Labels.EnterGame}"
+                                             FontSize="32"
+                                             FontWeight="Bold"
+                                             VerticalAlignment="Center" />
 
                                     <PathIcon Width="30"
                                               Height="26"
