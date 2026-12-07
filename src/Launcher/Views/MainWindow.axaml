@@ -453,7 +453,7 @@
                       ToolTip.Tip="{Binding Labels.Close}"
                       Click="OnCloseClick">
 
-                <PathIcon Data="M6,6 L18,18 M18,6 L6,18" />
+                <PathIcon Data="M2,0 L8,6 L14,0 L16,2 L10,8 L16,14 L14,16 L8,10 L2,16 L0,14 L6,8 L0,2 Z" />
 
               </Button>
 
@@ -711,11 +711,12 @@
 
                             </StackPanel>
 
-                            <Button x:Name="LoginActionButton"
-                                    Classes="imageAction"
-                                    Height="54"
-                                    IsEnabled="{Binding CanSignIn}"
-                                    Click="OnLoginClick">
+                          <Button x:Name="LoginActionButton"
+                                  Classes="imageAction"
+                                  Height="54"
+                                  Margin="0,14,0,0"
+                                  IsEnabled="{Binding CanSignIn}"
+                                  Click="OnLoginClick">
 
                                 <Grid>
 
@@ -799,6 +800,7 @@
                             <Button x:Name="RegisterActionButton"
                                     Classes="imageAction"
                                     Height="48"
+                                    Margin="0,48,0,0"
                                     IsEnabled="{Binding CanSignIn}"
                                     Click="OnRegisterClick">
 
@@ -915,6 +917,7 @@
                             <Button x:Name="SaveSettingsActionButton"
                                     Classes="imageAction"
                                     Height="48"
+                                    Margin="0,18,0,0"
                                     IsEnabled="{Binding IsIdle}"
                                     Click="OnSaveSettingsClick">
 
