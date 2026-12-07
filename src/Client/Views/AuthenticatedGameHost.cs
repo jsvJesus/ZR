@@ -1,12 +1,11 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.Threading;
 using Client.Configuration;
 using Client.Launch;
+using Client.Loading;
 using Network.Client;
 using Network.Data;
+using Runtime.UI.Hud;
 using Shared.Launch;
 
 namespace Client.Views
@@ -18,35 +17,35 @@ namespace Client.Views
         private readonly CancellationTokenSource _lifetime =
             new();
 
+        private readonly TaskCompletionSource<bool>
+            _connected = new(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+
         private readonly DispatcherTimer _poll = new()
         {
             Interval = TimeSpan.FromMilliseconds(33)
         };
 
-        private readonly TextBlock _status = new()
-        {
-            Text = "Инициализация клиента...",
-            FontSize = 20,
-            Foreground = Brushes.White,
-            TextWrapping = TextWrapping.Wrap,
-            TextAlignment = TextAlignment.Center
-        };
-
-        private readonly TextBlock _details = new()
-        {
-            FontSize = 15,
-            Foreground = Brushes.Gray,
-            TextWrapping = TextWrapping.Wrap,
-            TextAlignment = TextAlignment.Center
-        };
+        private readonly LoadingScreen _loadingScreen;
 
         private ClientConnection? _connection;
 
+        private MenuResources? _resources;
+
+        private string? _failure;
+
         private bool _startupReported;
+
+        private bool _loadingActive;
 
         private bool _closed;
 
-        public AuthenticatedGameHost(LaunchReceiver receiver)
+        internal MenuResources? Resources => _resources;
+
+        internal ClientConnection? Connection => _connection;
+
+        public AuthenticatedGameHost(
+            LaunchReceiver receiver)
         {
             _receiver = receiver;
 
@@ -58,27 +57,14 @@ namespace Client.Views
             MinWidth = 640;
             MinHeight = 480;
 
-            Background = new SolidColorBrush(
-                Color.Parse("#10110F"));
-
             WindowStartupLocation =
                 WindowStartupLocation.CenterScreen;
 
-            Content = new StackPanel
-            {
-                Margin = new Thickness(40),
+            _loadingScreen = new LoadingScreen();
 
-                Spacing = 18,
+            _loadingScreen.CloseRequested += Close;
 
-                VerticalAlignment =
-                    VerticalAlignment.Center,
-
-                Children =
-                {
-                    _status,
-                    _details
-                }
-            };
+            Content = _loadingScreen;
 
             _poll.Tick += OnPoll;
 
@@ -92,74 +78,149 @@ namespace Client.Views
         {
             Opened -= OnOpened;
 
+            _loadingActive = true;
+
             CancellationToken cancellationToken =
                 _lifetime.Token;
 
             try
             {
-                ClientSettings clientSettings =
-                    ClientSettings.Load();
-
-                Width = clientSettings.WindowWidth;
-                Height = clientSettings.WindowHeight;
-
-                NetworkClientSettings networkSettings =
-                    NetworkClientSettings.Load();
-
-                if (networkSettings.IsolatedDevelopment)
+                await LoadClientAsync(
+                    cancellationToken);
+            }
+            catch (OperationCanceledException)
+                when (_closed)
+            {
+            }
+            catch (Exception exception)
+            {
+                if (!_closed)
                 {
-                    throw new InvalidOperationException(
-                        "Account authentication requires the normal network mode.");
+                    SetFailure(
+                        _failure ??
+                        exception.Message);
+
+                    if (!_startupReported)
+                    {
+                        await ReportFailureAsync();
+                    }
                 }
-
-                LaunchRequest request =
-                    _receiver.TakeRequest();
-
-                LaunchChannel.Validate(request);
-
-                _status.Text =
-                    "Проверка публичного каталога...";
-
-                PublicCatalogIdentity catalog =
-                    await Task.Run(
-                        () => PublicCatalogIdentity.Read(
-                            networkSettings.ResolvePublicDataRoot()),
-                        cancellationToken);
-
-                cancellationToken.ThrowIfCancellationRequested();
+            }
+            finally
+            {
+                _loadingActive = false;
 
                 if (_closed)
                 {
-                    return;
+                    _lifetime.Dispose();
                 }
-
-                LaunchChannel.Validate(request);
-
-                _status.Text =
-                    "Подключение к игровому серверу...";
-
-                _connection = new ClientConnection(
-                    request.Port,
-                    catalog,
-                    isolatedDevelopment: false,
-                    gameTicket: request.GameTicket);
-
-                _connection.Start();
-
-                _poll.Start();
-            }
-            catch (OperationCanceledException)
-                when (cancellationToken.IsCancellationRequested)
-            {
-            }
-            catch
-            {
-                await FailAsync(
-                    "Не удалось инициализировать игровой клиент.");
             }
         }
 
-        private async void OnPoll(
+        private async Task LoadClientAsync(
+            CancellationToken cancellationToken)
+        {
+            Report(
+                0,
+                "Чтение настроек клиента...");
+
+            ClientSettings clientSettings =
+                ClientSettings.Load();
+
+            Width = clientSettings.WindowWidth;
+
+            Height = clientSettings.WindowHeight;
+
+            NetworkClientSettings networkSettings =
+                NetworkClientSettings.Load();
+
+            if (networkSettings.IsolatedDevelopment)
+            {
+                throw new InvalidOperationException(
+                    "Для входа через лаунчер необходим обычный сетевой режим.");
+            }
+
+            LaunchRequest request =
+                _receiver.TakeRequest();
+
+            LaunchChannel.Validate(request);
+
+            Report(
+                1,
+                "Инициализация интерфейса...");
+
+            await Dispatcher.UIThread.InvokeAsync(
+                HudEngine.Initialize,
+                DispatcherPriority.Background,
+                cancellationToken);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
+            Report(
+                2,
+                "Проверка публичного каталога...");
+
+            PublicCatalogIdentity catalog =
+                await Task.Run(
+                    () => PublicCatalogIdentity.Read(
+                        networkSettings.ResolvePublicDataRoot()),
+                    cancellationToken);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
+            LaunchChannel.Validate(request);
+
+            Report(
+                3,
+                "Подключение к игровому серверу...");
+
+            _connection = new ClientConnection(
+                request.Port,
+                catalog,
+                isolatedDevelopment: false,
+                gameTicket: request.GameTicket);
+
+            _connection.Start();
+
+            _poll.Start();
+
+            await _connected.Task.WaitAsync(
+                cancellationToken);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (_connection?.IsConnected != true)
+            {
+                throw new InvalidOperationException(
+                    "Не удалось установить игровую сессию.");
+            }
+
+            await _receiver.ReportAsync(
+                LaunchStatus.Started,
+                cancellationToken);
+
+            _startupReported = true;
+
+            _loadingScreen.SetConnection(
+                "Подключение к серверу установлено",
+                connected: true);
+
+            _resources = await MenuResources.LoadAsync(
+                Report,
+                cancellationToken);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (_connection?.IsConnected != true)
+            {
+                throw new InvalidOperationException(
+                    "Игровая сессия была потеряна.");
+            }
+
+            OnLoadingCompleted();
+        }
+
+        private void OnPoll(
             object? sender,
             EventArgs e)
         {
@@ -177,36 +238,34 @@ namespace Client.Views
                 {
                     case ConnectionState.Connecting:
                     {
-                        _status.Text =
-                            "Подключение к серверу...";
+                        Report(
+                            3,
+                            "Подключение к игровому серверу...");
 
                         break;
                     }
 
                     case ConnectionState.Handshaking:
                     {
-                        _status.Text =
-                            "Проверка сетевого протокола...";
+                        Report(
+                            3,
+                            "Проверка сетевого протокола...");
 
                         break;
                     }
 
                     case ConnectionState.Authenticating:
                     {
-                        _status.Text =
-                            "Авторизация игровой сессии...";
+                        Report(
+                            3,
+                            "Авторизация игровой сессии...");
 
                         break;
                     }
 
                     case ConnectionState.Connected:
                     {
-                        ShowConnectedState(connection);
-
-                        if (!_startupReported)
-                        {
-                            await ReportStartedAsync();
-                        }
+                        _connected.TrySetResult(true);
 
                         break;
                     }
@@ -214,7 +273,7 @@ namespace Client.Views
                     case ConnectionState.Failed:
                     case ConnectionState.Stopped:
                     {
-                        await FailAsync(
+                        SetFailure(
                             connection.LastError ??
                             "Соединение с сервером потеряно.");
 
@@ -222,92 +281,98 @@ namespace Client.Views
                     }
                 }
             }
-            catch
+            catch (Exception exception)
             {
-                await FailAsync(
-                    "Ошибка игровой сетевой сессии.");
+                SetFailure(
+                    exception.Message);
             }
         }
 
-        private void ShowConnectedState(
-            ClientConnection connection)
+        private void Report(
+            int completedSteps,
+            string message)
         {
-            _status.Text =
-                "Авторизация игрового клиента выполнена.";
-
-            _status.Foreground =
-                new SolidColorBrush(
-                    Color.Parse("#A8BD70"));
-
-            _details.Text =
-                $"Сессия: {connection.SessionId:N}\n" +
-                $"Игровой сервер: {connection.ServerTickRate} Hz\n" +
-                $"Ping: {connection.Ping} мс";
-        }
-
-        private async Task ReportStartedAsync()
-        {
-            if (_startupReported || _closed)
+            if (_closed ||
+                _failure is not null)
             {
                 return;
             }
 
-            _startupReported = true;
-
-            _poll.Stop();
-
-            try
-            {
-                await _receiver.ReportAsync(
-                    LaunchStatus.Started,
-                    _lifetime.Token);
-
-                if (!_closed)
-                {
-                    _poll.Start();
-                }
-            }
-            catch
-            {
-                if (!_closed)
-                {
-                    Close();
-                }
-            }
+            _loadingScreen.SetProgress(
+                completedSteps,
+                message);
         }
 
-        private async Task FailAsync(string message)
+        private void OnLoadingCompleted()
         {
-            if (_closed)
+            if (_closed ||
+                _failure is not null ||
+                _resources is not { } resources)
             {
                 return;
             }
+
+            int items = resources.Items.Count;
+
+            int equipment =
+                resources.Equipment.Items.Count;
+
+            int skins =
+                resources.Skins.Skins.Count;
+
+            int meshes =
+                resources.DefaultCharacter.Meshes.Length;
+
+            _loadingScreen.ShowReady(
+                $"Предметов: {items} | " +
+                $"Экипировка: {equipment} | " +
+                $"Варианты внешности: {skins} | " +
+                $"Мешей персонажа: {meshes}");
+        }
+
+        private void SetFailure(string message)
+        {
+            if (_closed ||
+                _failure is not null)
+            {
+                return;
+            }
+
+            _failure = message;
+
+            _lifetime.Cancel();
 
             _poll.Stop();
 
             _connection?.Dispose();
+
             _connection = null;
 
-            _status.Text =
-                "Ошибка подключения";
+            _resources = null;
 
-            _status.Foreground =
-                Brushes.IndianRed;
+            _loadingScreen.SetConnection(
+                "Соединение не установлено",
+                connected: false);
 
-            _details.Text = message;
+            _loadingScreen.ShowError(message);
+        }
 
-            if (_startupReported)
+        private async Task ReportFailureAsync()
+        {
+            if (_closed ||
+                _startupReported)
             {
                 return;
             }
 
-            _startupReported = true;
-
             try
             {
+                using CancellationTokenSource timeout =
+                    new(TimeSpan.FromSeconds(2));
+
                 await _receiver.ReportAsync(
                     LaunchStatus.Failed,
-                    _lifetime.Token);
+                    timeout.Token);
             }
             catch
             {
@@ -328,14 +393,27 @@ namespace Client.Views
             _lifetime.Cancel();
 
             _poll.Stop();
+
             _poll.Tick -= OnPoll;
 
             _connection?.Dispose();
+
             _connection = null;
+
+            _resources = null;
 
             _receiver.Dispose();
 
-            _lifetime.Dispose();
+            _loadingScreen.CloseRequested -= Close;
+
+            Content = null;
+
+            _loadingScreen.Dispose();
+
+            if (!_loadingActive)
+            {
+                _lifetime.Dispose();
+            }
         }
     }
 }

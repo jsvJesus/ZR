@@ -76,7 +76,10 @@ namespace Client
 
                 try
                 {
-                    HudEngine.Initialize();
+                    if (receiver is null)
+                    {
+                        HudEngine.Initialize();
+                    }
 
                     return RunApplication();
                 }
