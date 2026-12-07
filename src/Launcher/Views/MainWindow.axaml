@@ -542,10 +542,12 @@
 
               <StackPanel Orientation="Horizontal"
                           Spacing="14">
+
                 <Border Classes="accent" />
 
                 <TextBlock Classes="section"
                            Text="{Binding Labels.SocialNetworks}" />
+
               </StackPanel>
 
               <StackPanel Orientation="Horizontal"
@@ -553,41 +555,51 @@
 
                 <Button x:Name="DiscordButton"
                         Classes="social imageAction socialTexture"
-                        Content="Discord"
                         AutomationProperties.Name="Discord"
                         ToolTip.Tip="Discord"
                         IsEnabled="False"
-                        Click="OnSocialClick" />
-
-                <Button x:Name="TelegramButton"
-                        Classes="social"
-                        IsEnabled="False"
                         Click="OnSocialClick">
 
-                  <StackPanel Orientation="Horizontal"
-                              Spacing="14"
-                              HorizontalAlignment="Center"
-                              VerticalAlignment="Center">
+                  <Grid>
 
-                    <Image x:Name="TelegramIcon"
-                           Width="28"
-                           Height="22"
-                           Stretch="Uniform" />
+                    <Image x:Name="DiscordButtonTexture"
+                           Stretch="Fill"
+                           IsHitTestVisible="False" />
 
-                    <TextBlock Text="Telegram"
-                               VerticalAlignment="Center" />
+                    <TextBlock Text="Discord"
+                               FontSize="19"
+                               Margin="36,0,0,0"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False" />
 
-                  </StackPanel>
+                  </Grid>
 
                 </Button>
 
                 <Button x:Name="YouTubeButton"
                         Classes="social imageAction socialTexture"
-                        Content="YouTube"
                         AutomationProperties.Name="YouTube"
                         ToolTip.Tip="YouTube"
                         IsEnabled="False"
-                        Click="OnSocialClick" />
+                        Click="OnSocialClick">
+
+                  <Grid>
+
+                    <Image x:Name="YouTubeButtonTexture"
+                           Stretch="Fill"
+                           IsHitTestVisible="False" />
+
+                    <TextBlock Text="YouTube"
+                               FontSize="19"
+                               Margin="36,0,0,0"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False" />
+
+                  </Grid>
+
+                </Button>
 
               </StackPanel>
 
@@ -935,39 +947,28 @@
                                 IsEnabled="{Binding CanPlay}"
                                 Click="OnPlayClick">
 
-                            <Grid>
+                          <Grid>
 
-                                <Image x:Name="PlayButtonActive"
-                                       Stretch="Fill"
+                            <Image x:Name="PlayButtonActive"
+                                   Stretch="Fill"
+                                   IsHitTestVisible="False" />
+
+                            <Image x:Name="PlayButtonInactive"
+                                   Stretch="Fill"
+                                   IsHitTestVisible="False" />
+
+                            <Image x:Name="PlayButtonDisabled"
+                                   Stretch="Fill"
+                                   IsHitTestVisible="False" />
+
+                            <TextBlock Text="{Binding Labels.EnterGame}"
+                                       FontSize="32"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
                                        IsHitTestVisible="False" />
 
-                                <Image x:Name="PlayButtonInactive"
-                                       Stretch="Fill"
-                                       IsHitTestVisible="False" />
-
-                                <Image x:Name="PlayButtonDisabled"
-                                       Stretch="Fill"
-                                       IsHitTestVisible="False" />
-
-                                <StackPanel Orientation="Horizontal"
-                                            Spacing="16"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center">
-
-                                  <TextBlock Text="{Binding Labels.EnterGame}"
-                                             FontSize="32"
-                                             FontWeight="Bold"
-                                             VerticalAlignment="Center" />
-
-                                    <PathIcon Width="30"
-                                              Height="26"
-                                              Foreground="#A79E82"
-                                              VerticalAlignment="Center"
-                                              Data="M0,0 H7 L18,13 L7,26 H0 L11,13 Z M12,0 H19 L30,13 L19,26 H12 L23,13 Z" />
-
-                                </StackPanel>
-
-                            </Grid>
+                          </Grid>
 
                         </Button>
 
@@ -978,115 +979,96 @@
             </Border>
 
             <Border Canvas.Left="25"
-                    Canvas.Top="774"
-                    Width="1550"
-                    Height="101"
-                    Background="#DA171613"
-                    BorderBrush="#4E493E"
-                    BorderThickness="1"
-                    CornerRadius="9"
-                    Padding="24,10">
+                Canvas.Top="774"
+                Width="1550"
+                Height="101"
+                Background="#DA171613"
+                BorderBrush="#4E493E"
+                BorderThickness="1"
+                CornerRadius="9"
+                Padding="24,10">
 
-                <Grid RowDefinitions="Auto,12,Auto"
-                      RowSpacing="8">
+            <Grid RowDefinitions="24,13,30"
+                  RowSpacing="5">
 
-                    <Grid Grid.Row="0"
-                          ColumnDefinitions="*,Auto">
+                <Grid Grid.Row="0"
+                      ColumnDefinitions="*,Auto">
 
-                        <StackPanel Orientation="Horizontal"
-                                    Spacing="14">
+                    <TextBlock Text="{Binding Labels.Downloads}"
+                               FontSize="18"
+                               Foreground="#D5CEBF"
+                               VerticalAlignment="Center" />
 
-                            <PathIcon Width="24"
-                                      Height="24"
-                                      Foreground="#B8AF9D"
-                                      Data="M11,0 H15 V13 L21,7 L24,10 L13,21 L2,10 L5,7 L11,13 Z M0,20 H3 V24 H23 V20 H26 V27 H0 Z" />
-
-                            <TextBlock Text="{Binding Labels.Downloads}"
-                                       FontSize="18"
-                                       Foreground="#D5CEBF"
-                                       VerticalAlignment="Center" />
-
-                        </StackPanel>
-
-                        <TextBlock Grid.Column="1"
-                                   Text="{Binding Labels.DownloadsDeferred}"
-                                   FontSize="16"
-                                   Foreground="#A79F90"
-                                   VerticalAlignment="Center" />
-
-                    </Grid>
-
-                    <ProgressBar Grid.Row="1"
-                                 Classes="download"
-                                 Minimum="0"
-                                 Maximum="100"
-                                 Value="0" />
-
-                    <Grid Grid.Row="2"
-                          ColumnDefinitions="Auto,*,Auto"
-                          ColumnSpacing="16">
-
-                        <StackPanel Orientation="Horizontal"
-                                    Spacing="10"
-                                    VerticalAlignment="Center">
-
-                            <PathIcon Width="22"
-                                      Height="22"
-                                      Foreground="#AAA08E"
-                                      Data="M2,10 L10,2 A6,6 0 0 1 18,10 L14,14 L11,11 L15,7 A2,2 0 0 0 12,4 L4,12 A2,2 0 0 0 7,15 L10,12 L13,15 L9,19 A6,6 0 0 1 1,11 Z M13,9 L17,5 A6,6 0 0 1 25,13 L17,21 A6,6 0 0 1 9,13 L12,16 A2,2 0 0 0 15,18 L22,11 A2,2 0 0 0 19,8 L16,12 Z" />
-
-                            <TextBlock Text="{Binding Labels.ServerStatus}"
-                                       FontSize="16"
-                                       Foreground="#BCB3A2"
-                                       VerticalAlignment="Center" />
-
-                            <TextBlock Text="{Binding ServerState}"
-                                       Classes="server"
-                                       Classes.online="{Binding IsApiReachable}"
-                                       Classes.offline="{Binding IsApiUnavailable}"
-                                       VerticalAlignment="Center" />
-
-                            <Button Width="38"
-                                    Height="28"
-                                    MinHeight="0"
-                                    Padding="0"
-                                    Content="↻"
-                                    FontSize="20"
-                                    ToolTip.Tip="{Binding Labels.Refresh}"
-                                    IsEnabled="{Binding IsIdle}"
-                                    Click="OnRefreshStatusClick" />
-
-                        </StackPanel>
-
-                        <TextBlock Grid.Column="1"
-                                   Text="{Binding StatusMessage}"
-                                   FontSize="14"
-                                   Foreground="#978F80"
-                                   TextAlignment="Center"
-                                   TextTrimming="CharacterEllipsis"
-                                   VerticalAlignment="Center"
-                                   ToolTip.Tip="{Binding StatusMessage}" />
-
-                        <StackPanel Grid.Column="2"
-                                    Orientation="Horizontal"
-                                    Spacing="10"
-                                    VerticalAlignment="Center">
-
-                            <TextBlock Text="ver."
-                                       FontSize="16"
-                                       Foreground="#A79F90" />
-
-                            <TextBlock Text="{Binding GameVersion}"
-                                       FontSize="16"
-                                       Foreground="#CAC2B1" />
-
-                        </StackPanel>
-
-                    </Grid>
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Labels.DownloadsDeferred}"
+                               FontSize="16"
+                               Foreground="#A79F90"
+                               VerticalAlignment="Center" />
 
                 </Grid>
 
-            </Border>
+                <ProgressBar Grid.Row="1"
+                             Classes="download"
+                             Minimum="0"
+                             Maximum="100"
+                             Value="0" />
+
+                <Grid Grid.Row="2"
+                      ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="24">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="12"
+                                VerticalAlignment="Center">
+
+                        <TextBlock Text="{Binding Labels.ServerStatus}"
+                                   FontSize="16"
+                                   Foreground="#BCB3A2"
+                                   VerticalAlignment="Center" />
+
+                        <TextBlock Text="{Binding ServerState}"
+                                   Classes="server"
+                                   Classes.online="{Binding IsApiReachable}"
+                                   Classes.offline="{Binding IsApiUnavailable}"
+                                   VerticalAlignment="Center" />
+
+                        <Button Classes="link"
+                                FontSize="14"
+                                Content="{Binding Labels.Refresh}"
+                                IsEnabled="{Binding IsIdle}"
+                                Click="OnRefreshStatusClick" />
+
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding StatusMessage}"
+                               FontSize="14"
+                               Foreground="#978F80"
+                               TextAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center"
+                               ToolTip.Tip="{Binding StatusMessage}" />
+
+                    <StackPanel Grid.Column="2"
+                                Orientation="Horizontal"
+                                Spacing="10"
+                                VerticalAlignment="Center">
+
+                        <TextBlock Text="ver."
+                                   FontSize="16"
+                                   Foreground="#A79F90" />
+
+                        <TextBlock Text="{Binding GameVersion}"
+                                   FontSize="16"
+                                   Foreground="#CAC2B1" />
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Grid>
+
+        </Border>
 
         </Canvas>
 

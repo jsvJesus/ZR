@@ -107,7 +107,6 @@ namespace Launcher.Views
             ClearImage("NewsBackground");
             ClearImage("CharacterImage");
             ClearImage("LogoImage");
-            ClearImage("TelegramIcon");
 
             ReleaseActionButton("LoginActionButton", "LoginButton");
             ReleaseActionButton("RegisterActionButton", "RegisterButton");
@@ -145,17 +144,12 @@ namespace Launcher.Views
         {
             Button? button = this.FindControl<Button>(buttonName);
 
-            if (button is null)
+            if (button is not null)
             {
-                return;
+                button.PropertyChanged -= OnActionButtonPropertyChanged;
             }
 
-            button.PropertyChanged -= OnActionButtonPropertyChanged;
-
-            if (button.Content is Image image)
-            {
-                image.Source = null;
-            }
+            ClearImage(buttonName + "Texture");
         }
 
         private void OnViewModelPropertyChanged(
@@ -226,13 +220,11 @@ namespace Launcher.Views
 
             UpdateSocialButton(
                 "DiscordButton",
-                "ds",
-                "Discord");
+                "ds");
 
             UpdateSocialButton(
                 "YouTubeButton",
-                "yt",
-                "YouTube");
+                "yt");
         }
 
         private void UpdateActionButton(
@@ -280,12 +272,14 @@ namespace Launcher.Views
 
         private void UpdateSocialButton(
             string buttonName,
-            string texturePrefix,
-            string fallbackText)
+            string texturePrefix)
         {
             Button? button = this.FindControl<Button>(buttonName);
 
-            if (button is null)
+            Image? image = this.FindControl<Image>(
+                buttonName + "Texture");
+
+            if (button is null || image is null)
             {
                 return;
             }
@@ -298,51 +292,20 @@ namespace Launcher.Views
                 ? "active"
                 : "inactive";
 
-            string path =
-                $"buttons/social/{texturePrefix}_{state}.png";
-
-            Bitmap? bitmap = LoadBitmap(path);
+            Bitmap? bitmap = LoadBitmap(
+                $"buttons/social/{texturePrefix}_{state}.png");
 
             bitmap ??= LoadBitmap(
                 $"buttons/social/{texturePrefix}_inactive.png");
-
-            if (bitmap is null)
-            {
-                button.Content = fallbackText;
-                return;
-            }
-
-            if (button.Content is not Image image)
-            {
-                image = new Image
-                {
-                    Stretch = Stretch.Fill,
-                    IsHitTestVisible = false
-                };
-
-                button.Content = image;
-            }
 
             image.Source = bitmap;
         }
 
         private void LoadLauncherImages()
         {
-            LoadImage(
-                "NewsBackground",
-                "background.png");
-
-            LoadImage(
-                "CharacterImage",
-                "character.png");
-
-            LoadImage(
-                "LogoImage",
-                "brand.png");
-
-            LoadImage(
-                "TelegramIcon",
-                "social/telegram.png");
+            LoadImage("NewsBackground", "background.png");
+            LoadImage("CharacterImage", "character.png");
+            LoadImage("LogoImage", "brand.png");
 
             LoadButtonTextures("LoginButton");
             LoadButtonTextures("RegisterButton");
@@ -351,7 +314,6 @@ namespace Launcher.Views
 
             LoadBitmap("buttons/social/ds_active.png");
             LoadBitmap("buttons/social/ds_inactive.png");
-
             LoadBitmap("buttons/social/yt_active.png");
             LoadBitmap("buttons/social/yt_inactive.png");
         }
@@ -462,10 +424,6 @@ namespace Launcher.Views
             SetSocialLink(
                 "DiscordButton",
                 content?.Social?.Discord);
-
-            SetSocialLink(
-                "TelegramButton",
-                content?.Social?.Telegram);
 
             SetSocialLink(
                 "YouTubeButton",
@@ -907,8 +865,6 @@ namespace Launcher.Views
     public sealed class LauncherSocialLinks
     {
         public string? Discord { get; init; }
-
-        public string? Telegram { get; init; }
 
         public string? YouTube { get; init; }
     }
