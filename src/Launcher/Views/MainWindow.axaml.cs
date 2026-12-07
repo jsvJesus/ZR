@@ -40,6 +40,8 @@ namespace Launcher.Views
             "launcher");
 
         private bool _closed;
+        private bool _launchInProgress;
+        private bool _closeAfterLaunch;
 
         public MainWindow()
         {
@@ -58,6 +60,7 @@ namespace Launcher.Views
             _sessionTimer.Tick += OnSessionTimerTick;
 
             Opened += OnOpened;
+            Closing += OnClosing;
             Closed += OnClosed;
 
             LoadLauncherImages();
@@ -796,11 +799,52 @@ namespace Launcher.Views
             }
         }
 
-        private void OnPlayClick(
+        private async void OnPlayClick(
             object? sender,
             RoutedEventArgs e)
         {
-            _viewModel.RequestGameLaunch();
+            if (_closed ||
+                _launchInProgress ||
+                !_viewModel.CanPlay)
+            {
+                return;
+            }
+
+            _launchInProgress = true;
+
+            bool started = false;
+
+            try
+            {
+                started =
+                    await _viewModel.RequestGameLaunchAsync();
+            }
+            finally
+            {
+                _launchInProgress = false;
+
+                if (!_closed &&
+                    (started || _closeAfterLaunch))
+                {
+                    Close();
+                }
+            }
+        }
+
+        private void OnClosing(
+            object? sender,
+            WindowClosingEventArgs e)
+        {
+            if (!_launchInProgress)
+            {
+                return;
+            }
+
+            e.Cancel = true;
+
+            _closeAfterLaunch = true;
+
+            _viewModel.CancelOperation();
         }
 
         private void OnCancelClick(

@@ -12,6 +12,10 @@ namespace Launcher.Networking
 
         public string? AccessToken { get; init; }
 
+        public string? GameTicket { get; init; }
+
+        public string? TargetServer { get; init; }
+
         public long AccountId { get; init; }
 
         public string? Login { get; init; }
@@ -125,6 +129,20 @@ namespace Launcher.Networking
                 address,
                 HttpMethod.Post,
                 "accounts/logout",
+                null,
+                accessToken,
+                cancellationToken);
+        }
+
+        public Task<AccountApiResponse> CreateGameTicketAsync(
+            Uri address,
+            string accessToken,
+            CancellationToken cancellationToken)
+        {
+            return SendAsync(
+                address,
+                HttpMethod.Post,
+                "accounts/game-ticket",
                 null,
                 accessToken,
                 cancellationToken);

@@ -340,9 +340,41 @@ namespace Launcher.ViewModels
                     "Не удалось выполнить операцию.",
                     "The operation could not be completed."),
 
-                "play_deferred" => Pick(
-                    "Авторизация выполнена. Запуск клиента будет подключён на этапе 4.7.",
-                    "Authorization completed. Game launch will be enabled in stage 4.7."),
+                "game_ticket_request" => Pick(
+                    "Получение игрового тикета...",
+                    "Requesting game ticket..."),
+
+                "game_ticket_invalid" => Pick(
+                    "Игровой тикет недействителен или просрочен.",
+                    "The game ticket is invalid or expired."),
+
+                "game_starting" => Pick(
+                    "Запуск игрового клиента...",
+                    "Starting game client..."),
+
+                "game_started" => Pick(
+                    "Игровой клиент успешно запущен.",
+                    "Game client started successfully."),
+
+                "game_client_missing" => Pick(
+                    "Client.exe не найден. Проверьте путь установки.",
+                    "Client.exe was not found. Check the installation path."),
+
+                "game_already_running" => Pick(
+                    "Игровой клиент уже запущен.",
+                    "The game client is already running."),
+
+                "game_launch_failed" => Pick(
+                    "Не удалось запустить или авторизовать игровой клиент.",
+                    "Unable to start or authenticate the game client."),
+
+                "game_launch_timeout" => Pick(
+                    "Превышено время ожидания запуска клиента.",
+                    "Game client startup timed out."),
+
+                "game_host_unsupported" => Pick(
+                    "На текущем этапе поддерживается только локальный игровой сервер.",
+                    "Only a local game server is supported at this stage."),
 
                 _ => Pick(
                     "Неизвестная ошибка.",

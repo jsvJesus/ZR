@@ -30,4 +30,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../Shared/Launch/LaunchChannel.cs"
+             Link="Launch/LaunchChannel.cs" />
+    <Compile Include="..\Shared\Launch\LaunchReceiver.cs">
+      <Link>Launch\LaunchReceiver.cs</Link>
+    </Compile>
+  </ItemGroup>
 </Project>

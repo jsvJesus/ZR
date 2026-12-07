@@ -17,4 +17,12 @@
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="Avalonia.Fonts.Inter" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../Shared/Launch/LaunchChannel.cs"
+             Link="Launch/LaunchChannel.cs" />
+    <Compile Include="..\Shared\Launch\GameLaunchService.cs">
+      <Link>Launch\GameLaunchService.cs</Link>
+    </Compile>
+  </ItemGroup>
 </Project>

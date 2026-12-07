@@ -8,6 +8,8 @@ using Launcher.Authentication;
 using Launcher.Configuration;
 using Launcher.Networking;
 using Launcher.Verification;
+using Launcher.Launch;
+using Shared.Launch;
 
 namespace Launcher.ViewModels
 {
@@ -200,18 +202,161 @@ namespace Launcher.ViewModels
             Notify();
         }
 
-        public void RequestGameLaunch()
+        public async Task<bool> RequestGameLaunchAsync()
         {
             CheckSessionExpiration();
 
-            if (_disposed || !CanPlay)
+            if (_disposed ||
+                !CanPlay ||
+                _session is not { } session)
             {
-                return;
+                return false;
             }
 
-            _message = "play_deferred";
+            bool started = false;
 
-            Notify();
+            await RunAsync(async cancellationToken =>
+            {
+                if (!LaunchChannel.IsLocalHost(_settings.GameHost))
+                {
+                    _message = "game_host_unsupported";
+                    return;
+                }
+
+                string executablePath = Path.Combine(
+                    _settings.InstallationPath,
+                    "Client.exe");
+
+                if (!File.Exists(executablePath))
+                {
+                    _message = "game_client_missing";
+                    return;
+                }
+
+                if (GameLaunchService.IsClientRunning())
+                {
+                    _message = "game_already_running";
+                    return;
+                }
+
+                _message = "game_ticket_request";
+
+                Notify();
+
+                AccountApiResponse response =
+                    await _api.CreateGameTicketAsync(
+                        _settings.GetApiUri(),
+                        session.AccessToken,
+                        cancellationToken);
+
+                cancellationToken.ThrowIfCancellationRequested();
+
+                UpdateApiState(response);
+
+                if (response.StatusCode == HttpStatusCode.Unauthorized)
+                {
+                    ExpireSession();
+                    return;
+                }
+
+                if (!ReferenceEquals(_session, session) ||
+                    session.IsExpired)
+                {
+                    ExpireSession();
+                    return;
+                }
+
+                if (response.StatusCode != HttpStatusCode.OK ||
+                    response.Code != "game_ticket_created")
+                {
+                    _message = GetErrorMessage(response);
+                    return;
+                }
+
+                AccountApiPayload? payload = response.Payload;
+
+                if (payload is null ||
+                    string.IsNullOrWhiteSpace(payload.GameTicket) ||
+                    payload.TargetServer != "game-01" ||
+                    !payload.ExpiresAtUtc.HasValue)
+                {
+                    _message = "invalid_response";
+                    return;
+                }
+
+                LaunchRequest request = new(
+                    LaunchChannel.ProtocolVersion,
+                    payload.GameTicket,
+                    _settings.GameHost,
+                    _settings.GamePort,
+                    payload.ExpiresAtUtc.Value);
+
+                try
+                {
+                    LaunchChannel.Validate(request);
+                }
+                catch (InvalidDataException)
+                {
+                    _message = "game_ticket_invalid";
+                    return;
+                }
+
+                _message = "game_starting";
+
+                Notify();
+
+                GameLaunchResult result;
+
+                try
+                {
+                    result = await GameLaunchService.StartAsync(
+                        _settings.InstallationPath,
+                        request,
+                        cancellationToken);
+                }
+                catch (Exception exception) when (
+                    exception is IOException or
+                    UnauthorizedAccessException or
+                    InvalidOperationException or
+                    System.ComponentModel.Win32Exception)
+                {
+                    _message = "game_launch_failed";
+                    return;
+                }
+
+                switch (result)
+                {
+                    case GameLaunchResult.Started:
+                    {
+                        _session = null;
+                        _message = "game_started";
+
+                        started = true;
+
+                        break;
+                    }
+
+                    case GameLaunchResult.AlreadyRunning:
+                    {
+                        _message = "game_already_running";
+                        break;
+                    }
+
+                    case GameLaunchResult.TimedOut:
+                    {
+                        _message = "game_launch_timeout";
+                        break;
+                    }
+
+                    default:
+                    {
+                        _message = "game_launch_failed";
+                        break;
+                    }
+                }
+            });
+
+            return started;
         }
 
         public Task RefreshStatusAsync()
