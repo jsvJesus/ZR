@@ -92,6 +92,7 @@ internal sealed class DatabaseConnectionFactory : IAsyncDisposable
                 "Invalid database account for the selected execution mode.");
         }
 
+        builder.GuidFormat = MySqlGuidFormat.None;
         builder.Pooling = !migrationMode;
         builder.ConnectionReset = true;
 
