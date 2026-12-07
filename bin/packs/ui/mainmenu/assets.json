@@ -1,4 +1,56 @@
 {
+  "profile/ranks/rank_01.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_02.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_03.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_04.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_05.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_06.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_07.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_08.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_09.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "profile/ranks/rank_10.png": {
+    "width": 1254,
+    "height": 1254
+  },
+  "backgrounds/bunker.png": {
+    "width": 1672,
+    "height": 941
+  },
+  "characters/armored_survivor.png": {
+    "width": 1024,
+    "height": 1536
+  },
+  "profile/avatar_survivor.png": {
+    "width": 1254,
+    "height": 1254
+  },
   "panels/navigation_background.png": {
     "width": 641,
     "height": 70

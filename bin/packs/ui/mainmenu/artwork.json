@@ -1,0 +1,32 @@
+{
+  "generator": "built-in image_gen",
+  "rank_frames": {
+    "catalog": "profile/ranks/ranks.json",
+    "count": 10,
+    "lowest": "profile/ranks/rank_01.png",
+    "highest": "profile/ranks/rank_10.png",
+    "transparent_center": true
+  },
+  "assets": {
+    "profile/avatar_survivor.png": {
+      "role": "Square head-and-shoulders portrait of the menu character",
+      "source": "characters/armored_survivor.png",
+      "transparent": true,
+      "layout": "Place within the existing profile avatar frame. The helmet has a safe margin at the top; the shoulders extend to the lower edges.",
+      "prompt": "Use case: identity-preserve. Asset type: square profile avatar PNG for the same game's main menu. Input image 1 is the edit target: the armored gas-mask character already generated. Make a square tightly framed head-and-upper-shoulders avatar by cropping/reframing this exact character. Preserve the exact helmet, rectangular visor, circular respirators, weathered materials, colors and existing warm side lighting. Helmet fully inside the frame with a small safe margin at the top; shoulders visible at bottom. No gun in the square crop. Preserve actual transparent alpha around the helmet and shoulders. No new scene, no background, no UI frame, no lettering, no logos, no watermark. This should look like the same source image cropped for an avatar, not a different soldier."
+    },
+    "characters/armored_survivor.png": {
+      "role": "Full-body character cutout, separate from the bunker background and UI",
+      "transparent": true,
+      "layout": "Contain without cropping, centered above the footer. Keep the entire helmet, boots and weapon visible. Use the loaded 3D character instead when available.",
+      "prompt": "Use case: stylized-concept. Asset type: full-body transparent character cutout for a gritty post-apocalyptic game's main menu. Primary request: a single heavy armored survivor standing facing camera, complete head-to-toe including boots, holding a rugged machine gun diagonally downward across his body, barrel pointing down to viewer's right. Broad worn olive-gray plated armor over grimy military fabric, enclosing dark combat helmet and full gas mask with rectangular armored visor and circular respirator, battered metal shoulder guards, pouches, knee pads and heavy boots. One faded yellow triangular radiation warning emblem centered on chest armor. Realistic game render, believable anatomy and equipment, precise visible material wear, no stylized cartoon. Subject in relaxed idle guard stance, centered in a portrait composition with generous clear margin around head, boots and gun barrel. Warm dim amber bunker lighting from viewer's right, soft neutral frontal fill to keep details readable, restrained highlights. Actual transparent alpha background around entire silhouette including between legs and around the weapon; no scene or floor, no cast shadow, no backdrop. No text, no logos, no border, no watermark. Entire figure and weapon fully within frame, no cropping. Match the dirty charcoal and rusty amber look of an underground industrial bunker menu."
+    },
+    "backgrounds/bunker.png": {
+      "role": "Empty main menu environment, behind a separate character and UI",
+      "reference": "User-supplied main menu concept",
+      "transparent": false,
+      "layout": "Cover the viewport; keep the center foreground clear for a full-body character. Overlay the existing navigation, squad, tasks and footer assets.",
+      "prompt": "Use case: stylized-concept. Asset type: production background artwork for ZoneReborn game main menu, wide landscape 16:9, ideally 2560x1440. Input images: the first image (the full game menu screenshot) is the scene composition and atmosphere reference; the other small dark panel and orange button images are only supporting material/color references. Primary request: create JUST the empty bunker environment seen behind the character and interface in the screenshot. Eye-level fixed camera looking into a derelict underground concrete industrial bunker. Weathered brown concrete ceiling and walls, heavy rusty overhead pipes heading toward the rear, old iron bars left, rear metal bunk bed in shadow, small warm practical light/fire in the rear right, old wooden chair and industrial workbench against right wall, rubble and worn concrete floor. Center foreground floor and center room remain clear to host a separate full-body 3D character, with enough visible floor for boots and contact shadow. Match the gritty realistic Eastern European post-apocalyptic game art and muted charcoal / rusty amber palette of the reference. Dim warm practical lighting, readable middle values in central character area, darker outer edges, detailed convincing materials, restrained cinematic haze. Image must extend across full frame with no framing borders. NO character, NO people, NO weapon in foreground, NO UI, NO buttons, NO text, NO logos, NO watermark."
+    }
+  }
+}
