@@ -1,0 +1,290 @@
+{
+  "panels/navigation_background.png": {
+    "width": 641,
+    "height": 70
+  },
+  "panels/footer_background.png": {
+    "width": 644,
+    "height": 48
+  },
+  "panels/panel_small.png": {
+    "width": 246,
+    "height": 73
+  },
+  "panels/panel_hazard.png": {
+    "width": 246,
+    "height": 67
+  },
+  "panels/panel_frame.png": {
+    "width": 317,
+    "height": 160
+  },
+  "buttons/normal.png": {
+    "width": 170,
+    "height": 50
+  },
+  "buttons/hover.png": {
+    "width": 170,
+    "height": 50
+  },
+  "buttons/active.png": {
+    "width": 170,
+    "height": 50
+  },
+  "buttons/disabled.png": {
+    "width": 172,
+    "height": 50
+  },
+  "buttons/play_normal.png": {
+    "width": 235,
+    "height": 56
+  },
+  "buttons/play_hover.png": {
+    "width": 235,
+    "height": 56
+  },
+  "buttons/play_pressed.png": {
+    "width": 228,
+    "height": 56
+  },
+  "buttons/play_disabled.png": {
+    "width": 230,
+    "height": 57
+  },
+  "icons/skills.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/equipment.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/shop.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/clan.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/workshop.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/achievements.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/squad.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/friends.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/chat.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/notifications.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/settings.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/exit.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/skills_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/equipment_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/shop_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/clan_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/workshop_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/achievements_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/squad_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/friends_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/chat_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/notifications_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/settings_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/exit_active.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/star.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/rank.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/skull.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/radiation.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/shield.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/warning.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/info.png": {
+    "width": 64,
+    "height": 64
+  },
+  "icons/check.png": {
+    "width": 64,
+    "height": 64
+  },
+  "currency/credits.png": {
+    "width": 75,
+    "height": 65
+  },
+  "currency/gold.png": {
+    "width": 80,
+    "height": 63
+  },
+  "profile/avatar_frame.png": {
+    "width": 98,
+    "height": 96
+  },
+  "profile/avatar_frame_active.png": {
+    "width": 102,
+    "height": 99
+  },
+  "profile/avatar_frame_rank.png": {
+    "width": 103,
+    "height": 105
+  },
+  "profile/experience_background.png": {
+    "width": 274,
+    "height": 15
+  },
+  "profile/experience_sample.png": {
+    "width": 274,
+    "height": 16
+  },
+  "profile/experience_fill.png": {
+    "width": 169,
+    "height": 9
+  },
+  "status/green_sample.png": {
+    "width": 157,
+    "height": 13
+  },
+  "status/amber_sample.png": {
+    "width": 157,
+    "height": 15
+  },
+  "status/red_sample.png": {
+    "width": 157,
+    "height": 14
+  },
+  "slots/normal.png": {
+    "width": 65,
+    "height": 66
+  },
+  "slots/active.png": {
+    "width": 66,
+    "height": 67
+  },
+  "slots/hover.png": {
+    "width": 64,
+    "height": 67
+  },
+  "slots/locked.png": {
+    "width": 63,
+    "height": 67
+  },
+  "lists/normal.png": {
+    "width": 270,
+    "height": 28
+  },
+  "lists/dark.png": {
+    "width": 270,
+    "height": 28
+  },
+  "lists/active.png": {
+    "width": 270,
+    "height": 29
+  },
+  "decor/divider.png": {
+    "width": 239,
+    "height": 13
+  },
+  "decor/hazard_stripe.png": {
+    "width": 237,
+    "height": 15
+  },
+  "decor/vent.png": {
+    "width": 84,
+    "height": 91
+  },
+  "textures/scratched_metal.png": {
+    "width": 251,
+    "height": 136
+  },
+  "textures/dark_metal.png": {
+    "width": 236,
+    "height": 136
+  },
+  "textures/rusted_paint.png": {
+    "width": 240,
+    "height": 136
+  },
+  "textures/diamond_plate.png": {
+    "width": 241,
+    "height": 136
+  },
+  "textures/mesh.png": {
+    "width": 227,
+    "height": 136
+  },
+  "textures/radiation_stencil.png": {
+    "width": 231,
+    "height": 136
+  }
+}
