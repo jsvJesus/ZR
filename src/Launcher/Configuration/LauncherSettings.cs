@@ -5,7 +5,7 @@ namespace Launcher.Configuration
 {
     public sealed record LauncherSettings
     {
-        public string Language { get; init; } = "ru";
+        public string Language { get; init; } = "en";
 
         public string ApiAddress { get; init; } =
             "https://localhost:27443";

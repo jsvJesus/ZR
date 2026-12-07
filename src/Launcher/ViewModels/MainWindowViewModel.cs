@@ -289,7 +289,8 @@ namespace Launcher.ViewModels
                     payload.GameTicket,
                     _settings.GameHost,
                     _settings.GamePort,
-                    payload.ExpiresAtUtc.Value);
+                    payload.ExpiresAtUtc.Value,
+                    _settings.Language);
 
                 try
                 {

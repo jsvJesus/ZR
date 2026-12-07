@@ -14,23 +14,35 @@ namespace ZoneReborn.World.Items
         private readonly Dictionary<string, string> _effects =
             new(StringComparer.Ordinal);
 
+        private readonly Dictionary<string, string> _categories =
+            new(StringComparer.Ordinal);
+
+        public string Language { get; private init; } = "en";
+
         public static ItemLocalization Read(
             AssetPaths assets,
             List<string> warnings,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            string language = "ru")
         {
-            var localization = new ItemLocalization();
-
-            foreach (string language in new[]
+            var localization = new ItemLocalization
             {
-                "English",
-                "Russian"
-            })
+                Language = language == "ru"
+                    ? "ru"
+                    : "en"
+            };
+
+            string[] languages =
+                localization.Language == "ru"
+                    ? ["English", "Russian"]
+                    : ["English"];
+
+            foreach (string directoryName in languages)
             {
                 string directory = Path.Combine(
                     assets.Root,
                     "local",
-                    language);
+                    directoryName);
 
                 ReadFile(
                     Path.Combine(directory, "ItemsNames.xml"),
@@ -47,6 +59,12 @@ namespace ZoneReborn.World.Items
                 ReadFile(
                     Path.Combine(directory, "EffectDataName.xml"),
                     localization._effects,
+                    warnings,
+                    cancellationToken);
+
+                ReadFile(
+                    Path.Combine(directory, "ItemCategories.xml"),
+                    localization._categories,
                     warnings,
                     cancellationToken);
             }
@@ -95,7 +113,7 @@ namespace ZoneReborn.World.Items
                 $"ITEM_NAME_TYPE{typeId}",
                 out string? value)
                 ? value
-                : "";
+                : string.Empty;
         }
 
         public string GetDescription(int typeId)
@@ -104,7 +122,7 @@ namespace ZoneReborn.World.Items
                 $"ITEM_DESCRIPTION_TYPE{typeId}",
                 out string? value)
                 ? value
-                : "";
+                : string.Empty;
         }
 
         public string GetEffectName(int effectId)
@@ -113,7 +131,20 @@ namespace ZoneReborn.World.Items
                 $"EFFNAME_{effectId}",
                 out string? value)
                 ? value
-                : $"Эффект #{effectId}";
+                : Language == "ru"
+                    ? $"Эффект #{effectId}"
+                    : $"Effect #{effectId}";
+        }
+
+        public string GetCategoryName(
+            string key,
+            string fallback)
+        {
+            return _categories.TryGetValue(
+                key,
+                out string? value)
+                ? value
+                : fallback;
         }
     }
 }

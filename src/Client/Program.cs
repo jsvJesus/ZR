@@ -1,5 +1,6 @@
 using Avalonia;
 using Client.Launch;
+using Client.Localization;
 using Network.Client;
 using Runtime.UI.Hud;
 using Shared.Launch;
@@ -14,6 +15,8 @@ namespace Client
             using Mutex mutex = new(
                 false,
                 LaunchChannel.ClientMutexName);
+
+            ClientText.Initialize("en");
 
             bool acquired =
                 LaunchChannel.TryAcquireMutex(mutex);
@@ -36,16 +39,14 @@ namespace Client
 
                         if (!settings.IsolatedDevelopment)
                         {
-                            App.StartupError =
-                                "Запустите игру через Launcher.exe.";
+                            App.StartupError = "Launch the game using Launcher.exe.";
 
                             return RunApplication();
                         }
                     }
                     catch
                     {
-                        App.StartupError =
-                            "Не удалось прочитать сетевую конфигурацию клиента.";
+                        App.StartupError = "Unable to read the client network configuration.";
 
                         return RunApplication();
                     }
@@ -72,6 +73,8 @@ namespace Client
                     }
                 }
 
+                ClientText.Initialize(
+                    receiver?.Language ?? "en");
                 App.Launch = receiver;
 
                 try

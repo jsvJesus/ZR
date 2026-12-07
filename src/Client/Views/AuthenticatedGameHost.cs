@@ -3,6 +3,7 @@ using Avalonia.Threading;
 using Client.Configuration;
 using Client.Launch;
 using Client.Loading;
+using Client.Localization;
 using Network.Client;
 using Network.Data;
 using Runtime.UI.Hud;
@@ -122,7 +123,9 @@ namespace Client.Views
         {
             Report(
                 0,
-                "Чтение настроек клиента...");
+                ClientText.Get(
+                    "Reading client settings...",
+                    "Чтение настроек клиента..."));
 
             ClientSettings clientSettings =
                 ClientSettings.Load();
@@ -137,7 +140,9 @@ namespace Client.Views
             if (networkSettings.IsolatedDevelopment)
             {
                 throw new InvalidOperationException(
-                    "Для входа через лаунчер необходим обычный сетевой режим.");
+                    ClientText.Get(
+                        "Launcher authentication requires normal network mode.",
+                        "Для входа через лаунчер необходим обычный сетевой режим."));
             }
 
             LaunchRequest request =
@@ -147,7 +152,9 @@ namespace Client.Views
 
             Report(
                 1,
-                "Инициализация интерфейса...");
+                ClientText.Get(
+                    "Initializing user interface...",
+                    "Инициализация интерфейса..."));
 
             await Dispatcher.UIThread.InvokeAsync(
                 HudEngine.Initialize,
@@ -158,7 +165,9 @@ namespace Client.Views
 
             Report(
                 2,
-                "Проверка публичного каталога...");
+                ClientText.Get(
+                    "Checking public catalog...",
+                    "Проверка публичного каталога..."));
 
             PublicCatalogIdentity catalog =
                 await Task.Run(
@@ -172,7 +181,9 @@ namespace Client.Views
 
             Report(
                 3,
-                "Подключение к игровому серверу...");
+                ClientText.Get(
+                    "Connecting to game server...",
+                    "Подключение к игровому серверу..."));
 
             _connection = new ClientConnection(
                 request.Port,
@@ -192,7 +203,9 @@ namespace Client.Views
             if (_connection?.IsConnected != true)
             {
                 throw new InvalidOperationException(
-                    "Не удалось установить игровую сессию.");
+                    ClientText.Get(
+                        "Unable to establish a game session.",
+                        "Не удалось установить игровую сессию."));
             }
 
             await _receiver.ReportAsync(
@@ -202,7 +215,9 @@ namespace Client.Views
             _startupReported = true;
 
             _loadingScreen.SetConnection(
-                "Подключение к серверу установлено",
+                ClientText.Get(
+                    "Server connection established",
+                    "Подключение к серверу установлено"),
                 connected: true);
 
             _resources = await MenuResources.LoadAsync(
@@ -214,7 +229,9 @@ namespace Client.Views
             if (_connection?.IsConnected != true)
             {
                 throw new InvalidOperationException(
-                    "Игровая сессия была потеряна.");
+                    ClientText.Get(
+                        "Game session was lost.",
+                        "Игровая сессия была потеряна."));
             }
 
             OnLoadingCompleted();
@@ -240,7 +257,9 @@ namespace Client.Views
                     {
                         Report(
                             3,
-                            "Подключение к игровому серверу...");
+                            ClientText.Get(
+                                "Connecting to game server...",
+                                "Подключение к игровому серверу..."));
 
                         break;
                     }
@@ -249,7 +268,9 @@ namespace Client.Views
                     {
                         Report(
                             3,
-                            "Проверка сетевого протокола...");
+                            ClientText.Get(
+                                "Checking network protocol...",
+                                "Проверка сетевого протокола..."));
 
                         break;
                     }
@@ -258,7 +279,9 @@ namespace Client.Views
                     {
                         Report(
                             3,
-                            "Авторизация игровой сессии...");
+                            ClientText.Get(
+                                "Authenticating game session...",
+                                "Авторизация игровой сессии..."));
 
                         break;
                     }
@@ -275,7 +298,9 @@ namespace Client.Views
                     {
                         SetFailure(
                             connection.LastError ??
-                            "Соединение с сервером потеряно.");
+                            ClientText.Get(
+                                "Server connection lost.",
+                                "Соединение с сервером потеряно."));
 
                         break;
                     }
@@ -324,10 +349,16 @@ namespace Client.Views
                 resources.DefaultCharacter.Meshes.Length;
 
             _loadingScreen.ShowReady(
-                $"Предметов: {items} | " +
-                $"Экипировка: {equipment} | " +
-                $"Варианты внешности: {skins} | " +
-                $"Мешей персонажа: {meshes}");
+                ClientText.Get(
+                    $"Items: {items} | " +
+                    $"Equipment: {equipment} | " +
+                    $"Appearance options: {skins} | " +
+                    $"Character meshes: {meshes}",
+
+                    $"Предметов: {items} | " +
+                    $"Экипировка: {equipment} | " +
+                    $"Варианты внешности: {skins} | " +
+                    $"Мешей персонажа: {meshes}"));
         }
 
         private void SetFailure(string message)
@@ -351,7 +382,9 @@ namespace Client.Views
             _resources = null;
 
             _loadingScreen.SetConnection(
-                "Соединение не установлено",
+                ClientText.Get(
+                    "Server connection unavailable",
+                    "Соединение не установлено"),
                 connected: false);
 
             _loadingScreen.ShowError(message);

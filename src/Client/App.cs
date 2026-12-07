@@ -7,6 +7,7 @@ using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Client.Launch;
 using Client.Views;
+using Client.Localization;
 
 namespace Client
 {
@@ -53,7 +54,7 @@ namespace Client
         {
             Window window = new()
             {
-                Title = "Ошибка запуска",
+                Title = ClientText.Get("Startup error", "Ошибка запуска"),
                 Width = 480,
                 Height = 220,
                 CanResize = false,
@@ -63,7 +64,7 @@ namespace Client
 
             Button close = new()
             {
-                Content = "Закрыть",
+                Content = ClientText.Get("Close", "Закрыть"),
                 HorizontalAlignment =
                     HorizontalAlignment.Center
             };

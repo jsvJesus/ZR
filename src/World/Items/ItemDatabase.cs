@@ -25,16 +25,31 @@ public sealed partial class ItemDatabase
         AssetPaths assets,
         ItemCatalogStorage storage,
         CancellationToken cancellationToken,
-        AssetPaths? localizationAssets = null)
+        AssetPaths? localizationAssets = null,
+        string? language = null)
     {
         _assets = assets;
         SourceDirectory = storage.Directory;
-        Categories = storage.Categories;
+
         var warnings = new List<string>();
+
         _localization = ItemLocalization.Read(
             localizationAssets ?? assets,
             warnings,
-            cancellationToken);
+            cancellationToken,
+            language ?? "ru");
+
+        Categories = language is null
+            ? storage.Categories
+            : new ItemCategoryCatalog(
+                storage.Categories.Categories.Select(category =>
+                    category with
+                    {
+                        Name = _localization.GetCategoryName(
+                            category.LocalizationKey,
+                            category.Name)
+                    }));
+
         _bonuses = CarryWeightEffects.Read(storage.Effects);
         _byId = new();
         foreach (var pair in storage.Records)
@@ -61,7 +76,7 @@ public sealed partial class ItemDatabase
                 throw new InvalidDataException($"{SourceDirectory}, TypeID {id}: _editor class conflicts with catalog class.");
             var item = new ItemDefinition(id, entry.Class, entry.Data, metadata, _localization, _bonuses)
             {
-                CategoryName = storage.Categories.GetCategoryName((int)(long)entry.Data["Category"]!)
+                CategoryName = Categories.GetCategoryName( (int)(long)entry.Data["Category"]!)
             };
             item.ReferenceIssues = Array.AsReadOnly(ReferenceIssues(storage, item).ToArray());
             var integration = storage.PublishedIntegration?.GetValueOrDefault(id) ?? ItemIntegrationAudit.Inspect(item, _assets);
@@ -85,6 +100,30 @@ public sealed partial class ItemDatabase
 
     private static ItemDatabase Load(AssetPaths assets, CancellationToken cancellationToken = default) =>
         new(assets, ItemCatalogStorage.Read(Path.Combine(assets.Root, "items"), cancellationToken), cancellationToken);
+
+    public static ItemDatabase ReadForClient(
+        AssetPaths assets,
+        string language,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(assets);
+
+        lock (SyncRoot)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            ItemCatalogStorage storage =
+                ItemCatalogStorage.Read(
+                    Path.Combine(assets.Root, "items"),
+                    cancellationToken);
+
+            return new ItemDatabase(
+                assets,
+                storage,
+                cancellationToken,
+                language: language == "ru" ? "ru" : "en");
+        }
+    }
 
     public static ItemDatabase ReadForServer(
         AssetPaths assets,

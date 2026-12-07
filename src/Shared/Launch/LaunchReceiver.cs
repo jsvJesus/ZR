@@ -9,6 +9,7 @@ namespace Client.Launch
         private NamedPipeClientStream? _pipe;
 
         private LaunchRequest? _request;
+        public string Language { get; }
 
         private LaunchReceiver(
             NamedPipeClientStream pipe,
@@ -16,6 +17,8 @@ namespace Client.Launch
         {
             _pipe = pipe;
             _request = request;
+
+            Language = request.Language;
         }
 
         public static async Task<LaunchReceiver?> ReceiveAsync(

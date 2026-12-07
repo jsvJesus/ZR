@@ -20,7 +20,8 @@ namespace Shared.Launch
         string GameTicket,
         string Host,
         int Port,
-        DateTimeOffset ExpiresAtUtc)
+        DateTimeOffset ExpiresAtUtc,
+        string Language)
     {
         public override string ToString()
         {
@@ -30,7 +31,7 @@ namespace Shared.Launch
 
     internal static class LaunchChannel
     {
-        public const int ProtocolVersion = 1;
+        public const int ProtocolVersion = 2;
 
         public const string ClientMutexName =
             @"Local\ZoneReborn.Client";
@@ -85,6 +86,12 @@ namespace Shared.Launch
             {
                 throw new InvalidDataException(
                     "Game ticket has expired.");
+            }
+
+            if (request.Language is not ("en" or "ru"))
+            {
+                throw new InvalidDataException(
+                    "Unsupported client language.");
             }
 
             string? ticket = request.GameTicket;

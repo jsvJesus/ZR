@@ -28,7 +28,8 @@ namespace ZoneReborn.World.Characters.Customization
         public static SkinCatalog Read(
             ItemDatabase database,
             CharacterEquipmentCatalog characterCatalog,
-            string packsRoot)
+            string packsRoot,
+            string language = "ru")
         {
             var skins = new List<SkinDefinition>();
 
@@ -37,7 +38,7 @@ namespace ZoneReborn.World.Characters.Customization
                 database,
                 characterCatalog,
                 1,
-                "Базовая куртка",
+                language == "ru" ? "Базовая куртка" : "Basic jacket",
                 "Jacket",
                 "characters2/clothing/body/body_adidas/body_adidas.model");
 
@@ -46,7 +47,7 @@ namespace ZoneReborn.World.Characters.Customization
                 database,
                 characterCatalog,
                 2,
-                "Базовые штаны",
+                language == "ru" ? "Базовые штаны" : "Basic pants",
                 "Pants",
                 "characters2/clothing/legs/legs_adidas/legs_adidas.model");
 
@@ -55,7 +56,7 @@ namespace ZoneReborn.World.Characters.Customization
                 database,
                 characterCatalog,
                 3,
-                "Базовая обувь",
+                language == "ru" ? "Базовая обувь" : "Basic shoes",
                 "Shoes",
                 "characters2/clothing/boots/boots_adidas/boots_adidas.model");
 

@@ -46,10 +46,10 @@ public sealed partial class CharacterEquipmentCatalog
         _defaultTypes = defaultTypes;
     }
 
-    public static CharacterEquipmentCatalog Read(AssetPaths assets, CancellationToken cancellationToken = default)
+    public static CharacterEquipmentCatalog Read(AssetPaths assets, CancellationToken cancellationToken = default, ItemDatabase? database = null)
     {
         ArgumentNullException.ThrowIfNull(assets);
-        ItemDatabase database = ItemDatabase.Read(
+        database ??= ItemDatabase.Read(
             assets,
             cancellationToken);
 

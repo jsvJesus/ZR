@@ -1,3 +1,4 @@
+using Client.Localization;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters;
 using ZoneReborn.World.Characters.Customization;
@@ -38,15 +39,20 @@ namespace Client.Loading
             AssetPaths assets =
                 AssetPaths.FromApplication();
 
+            string language = ClientText.Language;
+
             cancellationToken.ThrowIfCancellationRequested();
 
             report(
                 4,
-                "Загрузка каталога предметов...");
+                ClientText.Get(
+                    "Loading item catalog...",
+                    "Загрузка каталога предметов..."));
 
             ItemDatabase items = await Task.Run(
-                () => ItemDatabase.Read(
+                () => ItemDatabase.ReadForClient(
                     assets,
+                    language,
                     cancellationToken),
                 cancellationToken);
 
@@ -54,33 +60,41 @@ namespace Client.Loading
 
             report(
                 5,
-                "Загрузка одежды и экипировки...");
+                ClientText.Get(
+                    "Loading clothing and equipment...",
+                    "Загрузка одежды и экипировки..."));
 
             CharacterEquipmentCatalog equipment =
                 await Task.Run(
                     () => CharacterEquipmentCatalog.Read(
                         assets,
-                        cancellationToken),
+                        cancellationToken,
+                        items),
                     cancellationToken);
 
             cancellationToken.ThrowIfCancellationRequested();
 
             report(
                 6,
-                "Загрузка каталога внешности...");
+                ClientText.Get(
+                    "Loading appearance catalog...",
+                    "Загрузка каталога внешности..."));
 
             SkinCatalog skins = await Task.Run(
                 () => SkinCatalog.Read(
                     items,
                     equipment,
-                    assets.Root),
+                    assets.Root,
+                    language),
                 cancellationToken);
 
             cancellationToken.ThrowIfCancellationRequested();
 
             report(
                 7,
-                "Загрузка модели и скелета персонажа...");
+                ClientText.Get(
+                    "Loading character model and skeleton...",
+                    "Загрузка модели и скелета персонажа..."));
 
             CharacterAsset defaultCharacter =
                 await Task.Run(

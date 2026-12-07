@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using ZoneReborn.World.Assets;
+using Client.Localization;
 
 namespace Client.Views
 {
@@ -17,7 +18,7 @@ namespace Client.Views
 
         private readonly TextBlock _stage = new()
         {
-            Text = "Инициализация клиента...",
+            Text = ClientText.Get("Initializing client...", "Инициализация клиента..."),
             FontSize = 18,
             Foreground = Brushes.White,
             TextWrapping = TextWrapping.Wrap
@@ -34,7 +35,7 @@ namespace Client.Views
 
         private readonly TextBlock _connection = new()
         {
-            Text = "Ожидание подключения к серверу",
+            Text = ClientText.Get("Waiting for server connection", "Ожидание подключения к серверу"),
             FontSize = 14,
             Foreground = new SolidColorBrush(
                 Color.Parse("#A6A69B"))
@@ -67,7 +68,7 @@ namespace Client.Views
 
         private readonly Button _closeButton = new()
         {
-            Content = "Закрыть игру",
+            Content = ClientText.Get("Close game", "Закрыть игру"),
             HorizontalAlignment =
                 HorizontalAlignment.Center,
             MinWidth = 200,
@@ -219,7 +220,7 @@ namespace Client.Views
                 {
                     new TextBlock
                     {
-                        Text = "ЗАГРУЗКА ИГРЫ",
+                        Text = ClientText.Get("LOADING GAME", "ЗАГРУЗКА ИГРЫ"),
                         FontSize = 23,
                         FontWeight = FontWeight.Bold,
                         Foreground = Brushes.White,
@@ -279,9 +280,7 @@ namespace Client.Views
 
         public void ShowReady(string details)
         {
-            SetProgress(
-                TotalSteps,
-                "Загрузка завершена");
+            SetProgress( TotalSteps, ClientText.Get("Loading complete", "Загрузка завершена"));
 
             _stage.Foreground =
                 new SolidColorBrush(
@@ -294,7 +293,7 @@ namespace Client.Views
 
         public void ShowError(string message)
         {
-            _stage.Text = "Ошибка загрузки";
+            _stage.Text = ClientText.Get("Loading error", "Ошибка загрузки");
 
             _stage.Foreground = Brushes.IndianRed;
 

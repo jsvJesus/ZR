@@ -162,7 +162,9 @@ namespace ZoneReborn.World.Items
             string localizedName = FirstText(
                 itemOverride?.Name,
                 localization.GetName(TypeId),
-                ReadText("nameRU"),
+                localization.Language == "ru"
+                    ? ReadText("nameRU")
+                    : ReadText("nameEN"),
                 ReadText("nameEN"),
                 ScriptName.Replace('_', ' '),
                 $"Item {TypeId}");
@@ -181,7 +183,9 @@ namespace ZoneReborn.World.Items
             Description = FirstText(
                 itemOverride?.Description,
                 localization.GetDescription(TypeId),
-                ReadText("descriptionRU"),
+                localization.Language == "ru"
+                    ? ReadText("descriptionRU")
+                    : ReadText("descriptionEN"),
                 ReadText("descriptionEN"));
 
             Weight = ReadNumber("Weight");
