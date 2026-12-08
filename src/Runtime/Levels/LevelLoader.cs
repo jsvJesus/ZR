@@ -44,11 +44,12 @@ public sealed class LevelLoader
             vegetation,
             cancellationToken);
 
-        ZoneReborn.World.Vegetation.VegetationScatterStorage.NormalizeTileAssociations(
-            vegetation,
-            level.Manifest.Terrain);
+        if (level.Manifest.HasTerrain)
+            ZoneReborn.World.Vegetation.VegetationScatterStorage.NormalizeTileAssociations(
+                vegetation,
+                level.Manifest.Terrain);
 
-        var objects = level.Manifest.Terrain.ImportedFromMesh
+        var objects = !level.Manifest.HasTerrain || level.Manifest.Terrain.ImportedFromMesh
             ? new SceneData(Assets, [], sourceName: level.Manifest.Name)
             : await Task.Run(
                 () => SourceSceneReader.Read(

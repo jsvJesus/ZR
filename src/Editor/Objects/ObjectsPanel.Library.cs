@@ -150,6 +150,8 @@ public sealed partial class ObjectsPanel
             ShowObjectPreview
         );
 
+        BuildCoordinatePlacement(root);
+
         root.Children.Add(Text(
             "ЛКМ — выбрать объект на сцене. " +
             "Ctrl+ЛКМ — поставить выбранную модель. " +
@@ -671,6 +673,10 @@ public sealed partial class ObjectsPanel
 
         _previewButton.IsEnabled =
             active && _readyAsset != null;
+
+        _coordinatePlacement.IsEnabled = active &&
+            _readyAsset != null && _level?.Objects?.CanSave == true &&
+            ReferenceEquals(_readyScene, _level.Objects);
     }
 
     private sealed record FolderEntry(

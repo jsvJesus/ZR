@@ -24,6 +24,7 @@
           <TextBlock Text="ZONE REBORN" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" Margin="0,0,20,0" />
           <Menu Grid.Column="1" Background="Transparent">
             <MenuItem Header="Файл">
+              <MenuItem x:Name="NewLevelMenu" Header="Создать пустой уровень…" Click="NewLevel_Click" />
               <MenuItem x:Name="OpenLevelMenu" Header="Открыть уровень…" Click="OpenLevel_Click" />
               <MenuItem x:Name="SaveLevelMenu" Header="Сохранить уровень" InputGesture="Ctrl+S" Click="SaveLevel_Click" />
               <Separator />
@@ -59,6 +60,7 @@
         </Grid>
         <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="8,3">
           <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button x:Name="NewLevelToolbarButton" Classes="toolbar" Content="Создать" Click="NewLevel_Click" ToolTip.Tip="Создать пустой уровень без Terrain и объектов" />
             <Button x:Name="OpenToolbarButton" Classes="toolbar" Content="Открыть" Click="OpenLevel_Click" ToolTip.Tip="Открыть уровень" />
             <Button x:Name="SaveToolbarButton" Classes="primary" Content="Сохранить" Click="SaveLevel_Click" ToolTip.Tip="Сохранить уровень · Ctrl+S" />
             <Border Width="1" Background="{DynamicResource EditorBorder}" Margin="8,5" />

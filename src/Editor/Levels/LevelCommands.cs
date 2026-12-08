@@ -23,6 +23,8 @@ public sealed partial class MainWindow
         bool dragging = Viewport.IsObjectDragging || Viewport.IsActorDragging;
         bool locked = baseLocked || dragging;
         ImportLevelMenu.IsEnabled = !locked;
+        NewLevelMenu.IsEnabled = !locked;
+        NewLevelToolbarButton.IsEnabled = !locked;
         ImportAllLevelsMenu.IsEnabled = !locked;
         OpenLevelMenu.IsEnabled = !locked;
         SaveLevelMenu.IsEnabled = !locked;

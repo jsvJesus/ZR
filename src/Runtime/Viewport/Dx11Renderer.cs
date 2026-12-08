@@ -201,20 +201,23 @@ namespace Runtime.Viewport
 
         public void SetLevel(LoadedLevel level, AssetPaths assets)
         {
-            var terrain = new TerrainRenderer(_device, _context, level, assets);
-            TreeRenderer trees;
+            var terrain = level.Manifest.HasTerrain
+                ? new TerrainRenderer(_device, _context, level, assets)
+                : null;
+            TreeRenderer? trees = null;
             try
             {
-                trees = new TreeRenderer(
-                    _device,
-                    _context,
-                    assets,
-                    level.Vegetation,
-                    terrain);
+                if (terrain != null)
+                    trees = new TreeRenderer(
+                        _device,
+                        _context,
+                        assets,
+                        level.Vegetation,
+                        terrain);
             }
             catch
             {
-                terrain.Dispose();
+                terrain?.Dispose();
                 throw;
             }
 
@@ -223,7 +226,7 @@ namespace Runtime.Viewport
             {
                 if (level.Objects != null) objects = new SceneRenderer(_device, _context, assets, level.Objects);
             }
-            catch { trees.Dispose(); terrain.Dispose(); throw; }
+            catch { trees?.Dispose(); terrain?.Dispose(); throw; }
             _context.ClearState();
             _terrain?.Dispose();
             _trees?.Dispose();
@@ -234,8 +237,8 @@ namespace Runtime.Viewport
             _objectPreview = false;
             _scene = level.Objects;
             _selectedObject = null;
-            SetRoadSurface(level);
-            SetGroundCover(level, assets);
+            SetRoadSurface(level.Manifest.HasTerrain ? level : null);
+            SetGroundCover(level.Manifest.HasTerrain ? level : null, assets);
             SetNpcLevel(level.Actors, assets);
             SetLootPreviewLevel(assets);
             ResetPostProcessHistory();

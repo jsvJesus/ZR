@@ -365,6 +365,12 @@ public sealed partial class TerrainEditorPanel : UserControl
             return;
         }
 
+        if (!_level.Manifest.HasTerrain)
+        {
+            _status.Text = "Пустая сцена без Terrain. Добавляйте модели в разделе «Объекты / Размещение».";
+            return;
+        }
+
         _status.Text =
             $"Шаг сетки: {_level.Manifest.Terrain.CellSize:G4} м. " +
             (HasPendingChanges

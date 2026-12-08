@@ -49,7 +49,7 @@ public sealed partial class TerrainSurface
         _level.Objects?.Instances.Count > 0 ||
         _hasVegetationCollision;
     public bool HasTerrainHoles => _level.TerrainDocument?.Holes.Any == true;
-    public bool Contains(float x, float z) => _level.Manifest.Terrain.Contains(x, z);
+    public bool Contains(float x, float z) => _level.Manifest.HasTerrain && _level.Manifest.Terrain.Contains(x, z);
 
     // Editing and road attachment keep using the terrain-only queries above.
     // Gameplay selects the floor beneath the feet, rather than a roof above the player.
@@ -240,7 +240,7 @@ public sealed partial class TerrainSurface
     {
         height = 0;
         var d = _level.Manifest.Terrain;
-        if (!d.Contains(x, z) || d.CellSize <= 0)
+        if (!_level.Manifest.HasTerrain || !d.Contains(x, z) || d.CellSize <= 0)
             return false;
         if (_level.TerrainDocument is { } document && !document.HasSurface(x, z)) return false;
         float sampleX = (x - d.OriginX) / d.CellSize, sampleZ = (z - d.OriginZ) / d.CellSize;

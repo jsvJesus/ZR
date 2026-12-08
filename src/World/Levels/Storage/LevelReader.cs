@@ -14,7 +14,22 @@ public static class LevelReader
         var manifest = await LevelJson.ReadAsync<LevelManifest>(manifestPath, cancellationToken);
         if (manifest.Format != "ZoneReborn.Level" || manifest.Version != 1)
             throw new InvalidDataException("Неподдерживаемый формат уровня.");
+        var camera = manifest.Camera;
+        if (camera == null || !float.IsFinite(camera.X) || !float.IsFinite(camera.Y) || !float.IsFinite(camera.Z) ||
+            !float.IsFinite(camera.Yaw) || !float.IsFinite(camera.Pitch) || !float.IsFinite(camera.Speed))
+            throw new InvalidDataException("Некорректная камера уровня.");
+
         var terrain = manifest.Terrain ?? throw new InvalidDataException("Отсутствует описание Terrain.");
+        if (!manifest.HasTerrain)
+        {
+            if (manifest.Tiles is not { Count: 0 })
+                throw new InvalidDataException("Уровень без Terrain не должен содержать тайлы земли.");
+            return new LoadedLevel(directory, manifest, [])
+            {
+                Actors = await ActorStorage.LoadAsync(directory, cancellationToken)
+            };
+        }
+
         if (terrain.TileSize != 256 || terrain.SamplesX < 256 || terrain.SamplesZ < 256 ||
             terrain.SamplesX > 32768 || terrain.SamplesZ > 32768 ||
             terrain.SamplesX % 256 != 0 || terrain.SamplesZ % 256 != 0 ||
@@ -57,10 +72,6 @@ public static class LevelReader
         }
         if (!File.Exists(AssetPathResolver.Resolve(directory, manifest.OverviewFile)))
             throw new InvalidDataException("Отсутствует обзорная геометрия Terrain.");
-        var camera = manifest.Camera;
-        if (camera == null || !float.IsFinite(camera.X) || !float.IsFinite(camera.Y) || !float.IsFinite(camera.Z) ||
-            !float.IsFinite(camera.Yaw) || !float.IsFinite(camera.Pitch) || !float.IsFinite(camera.Speed))
-            throw new InvalidDataException("Некорректная камера уровня.");
         if (!string.IsNullOrWhiteSpace(terrain.HolesFile)
             && ((long)(terrain.SamplesX - 1) * (terrain.SamplesZ - 1) > 16_777_216
                 || terrain.SamplesX - 1 > 16384 || terrain.SamplesZ - 1 > 16384))

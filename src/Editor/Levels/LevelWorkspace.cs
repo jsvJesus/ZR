@@ -27,6 +27,11 @@ public sealed class LevelWorkspace
             AssetPathResolver.Resolve(Assets.Levels, name),
             "level.json"));
 
+    public Task<string> CreateEmptyAsync(
+        string name,
+        CancellationToken cancellationToken = default) =>
+        EmptyLevelStorage.CreateAsync(Assets.Levels, name, cancellationToken);
+
     public Task<string> ImportAsync(
         string name,
         IProgress<LevelImportProgress> progress,

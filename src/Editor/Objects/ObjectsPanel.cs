@@ -362,7 +362,8 @@ namespace Editor.Objects
             try
             {
                 _followTerrain.IsChecked = Selected?.FollowTerrain == true;
-                _followTerrain.IsEnabled = editable && Selected is { } attachmentTarget && SceneData.CanFollowTerrain(attachmentTarget);
+                _followTerrain.IsEnabled = editable && _level?.Manifest.HasTerrain == true &&
+                    Selected is { } attachmentTarget && SceneData.CanFollowTerrain(attachmentTarget);
             }
             finally { _updatingTerrainAttachment = false; }
 
