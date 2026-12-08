@@ -215,7 +215,10 @@ namespace Client.Views.MainMenu
             _state = _state with
             {
                 Connected = connection.IsConnected,
-                Ping = connection.Ping
+                Ping = connection.Ping,
+                OnlinePlayers = connection.IsConnected
+                    ? connection.ConnectedSessions
+                    : null
             };
         }
 

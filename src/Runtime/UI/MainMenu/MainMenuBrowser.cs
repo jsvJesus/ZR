@@ -13,7 +13,41 @@ namespace Runtime.UI.MainMenu
         int ItemCount,
         int EquipmentCount,
         int SkinCount,
-        string? Error);
+        string? Error,
+        int? OnlinePlayers = null,
+        MainMenuPlayer? Player = null);
+
+    // Player progression is optional until an authoritative profile is received.
+    public sealed record MainMenuPlayer(
+        string? Name = null,
+        int? Level = null,
+        long? Experience = null,
+        long? ExperienceRequired = null,
+        long? Silver = null,
+        long? Gold = null,
+        long? Scrap = null,
+        string? ClanName = null,
+        MainMenuFaction? Faction = null,
+        MainMenuBattlePass? BattlePass = null,
+        MainMenuTasks? Tasks = null);
+
+    public sealed record MainMenuFaction(
+        string? Name = null,
+        string? Rank = null,
+        int? Stage = null,
+        long? Prestige = null,
+        long? PrestigeRequired = null);
+
+    public sealed record MainMenuBattlePass(
+        int? Level = null,
+        long? Experience = null,
+        long? ExperienceRequired = null);
+
+    public sealed record MainMenuTasks(
+        string? CurrentTask = null,
+        int? DailyCompleted = null,
+        int? WeeklyCompleted = null,
+        int? FactionCompleted = null);
 
     public sealed record MainMenuFrame(
         int Width,
