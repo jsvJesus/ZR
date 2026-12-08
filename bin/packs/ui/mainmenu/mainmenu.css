@@ -103,9 +103,8 @@ body.ready #menu { visibility: visible; }
 .system-actions .menu-icon { width: 1.25rem; height: 1.25rem; }
 .exit-button { border-color: #724b36; background: linear-gradient(#583222, #2e211a); }
 .exit-button:not(:disabled):hover { border-color: #b67556; background: #6a3526; }
-.server-panel { position: absolute; top: calc(var(--topbar-height) + 0.25rem); left: 50%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 16rem; padding: 0.45rem 1rem; transform: translateX(-50%); border: 1px solid var(--border); border-top: 0; background: #0e100f; font-size: 0.72rem; letter-spacing: 0.04em; z-index: 15; }
-.server-indicator, .online-dot { width: 0.35rem; height: 0.35rem; flex-shrink: 0; border-radius: 50%; background: #85735e; }
-.server-indicator.online, .online-counter.is-online .online-dot { background: var(--green); box-shadow: 0 0 5px #9aae7844; }
+.online-dot { width: 0.35rem; height: 0.35rem; flex-shrink: 0; border-radius: 50%; background: #85735e; }
+.online-counter.is-online .online-dot { background: var(--green); box-shadow: 0 0 5px #9aae7844; }
 
 /* Side columns leave the character and most of the room unobstructed. */
 .side-panel { position: absolute; top: calc(var(--topbar-height) + 7.5rem); width: 13rem; max-height: calc(100% - var(--topbar-height) - var(--footer-height) - 8.5rem); overflow-y: auto; border: 1px solid var(--border); background: var(--recess); box-shadow: var(--frame), 0 0.4rem 1rem #0006; z-index: 10; }

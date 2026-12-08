@@ -14,7 +14,7 @@
         { id: "dm", title: "DM", description: "dmDescription", icon: "skull" },
         { id: "cft", title: "CFT", description: "cftDescription", icon: "clan" }
     ];
-    let state = { language: "en", connected: false, ping: 0, onlinePlayers: null, player: null, error: null };
+    let state = { language: "en", connected: false, onlinePlayers: null, player: null, error: null };
     let currentPage = "home";
     let currentCategory = "daily";
     let selectedMode = "extraction";
@@ -118,12 +118,7 @@
         clanChat.setAttribute("aria-label", hasClan() ? `${translate("clanChat")}: ${state.player.clanName}` : translate("clanRequired"));
     }
 
-    function renderConnection() {
-        byId("server-status").textContent = state.connected
-            ? `${translate("serverOnline")}  ·  ${format(state.ping)} ${translate("pingUnit")}`
-            : translate("serverOffline");
-        byId("server-status").style.color = state.connected ? "var(--green)" : "var(--red)";
-        byId("server-indicator").classList.toggle("online", state.connected);
+    function renderOnlineCount() {
         byId("online-count").textContent = state.connected ? format(state.onlinePlayers) : "—";
         document.querySelector(".online-counter").classList.toggle("is-online", state.connected);
     }
@@ -296,7 +291,6 @@
         state = {
             language,
             connected: data.connected === true,
-            ping: number(data.ping) ?? 0,
             onlinePlayers: number(data.onlinePlayers),
             player,
             error: data.error ?? null
@@ -307,7 +301,7 @@
             renderPlayer();
             renderPage();
         }
-        renderConnection();
+        renderOnlineCount();
         if (state.error !== null) showConnectionLost(state.error);
         if (!ready) {
             ready = true;
@@ -321,5 +315,5 @@
     applyLocalization();
     renderPlayer();
     renderPage();
-    renderConnection();
+    renderOnlineCount();
 })();
