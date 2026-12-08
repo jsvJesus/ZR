@@ -1,8 +1,8 @@
 {
-  "TimeOfDay": 8.735632,
+  "TimeOfDay": 8.643678,
   "RunTimeOfDay": false,
-  "SecondsPerGameHour": 1589.3103,
-  "SunAzimuth": 99.31035,
+  "SecondsPerGameHour": 1479.885,
+  "SunAzimuth": 84.13793,
   "SunIntensity": 0.27586207,
   "AmbientIntensity": 0.50574714,
   "ToneMappingEnabled": true,

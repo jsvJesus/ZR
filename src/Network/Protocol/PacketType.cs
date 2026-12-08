@@ -11,5 +11,8 @@ public enum PacketType : byte
     SessionAccepted = 6,
     ChatRequest = 7,
     ChatMessage = 8,
-    LobbyStatus = 9
+    LobbyStatus = 9,
+    CharacterProfileRequest = 10,
+    CharacterCreateRequest = 11,
+    CharacterProfileResult = 12
 }

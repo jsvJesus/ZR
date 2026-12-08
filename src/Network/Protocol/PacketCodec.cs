@@ -14,12 +14,18 @@ public static class PacketCodec
     public static byte[] Encode(ChatRequest message) => EncodePacket(PacketType.ChatRequest, message);
     public static byte[] Encode(ChatMessage message) => EncodePacket(PacketType.ChatMessage, message);
     public static byte[] Encode(LobbyStatus message) => EncodePacket(PacketType.LobbyStatus, message);
+    public static byte[] Encode(CharacterProfileRequest message) => EncodePacket(PacketType.CharacterProfileRequest, message);
+    public static byte[] Encode(CharacterCreateRequest message) => EncodePacket(PacketType.CharacterCreateRequest, message);
+    public static byte[] Encode(CharacterProfileResult message) => EncodePacket(PacketType.CharacterProfileResult, message);
 
     public static ClientAuthenticate DecodeClientAuthenticate(ReadOnlyMemory<byte> packet) => DecodePacket<ClientAuthenticate>(packet, PacketType.ClientAuthenticate);
     public static SessionAccepted DecodeSessionAccepted(ReadOnlyMemory<byte> packet) => DecodePacket<SessionAccepted>(packet, PacketType.SessionAccepted);
     public static ChatRequest DecodeChatRequest(ReadOnlyMemory<byte> packet) => DecodePacket<ChatRequest>(packet, PacketType.ChatRequest);
     public static ChatMessage DecodeChatMessage(ReadOnlyMemory<byte> packet) => DecodePacket<ChatMessage>(packet, PacketType.ChatMessage);
     public static LobbyStatus DecodeLobbyStatus(ReadOnlyMemory<byte> packet) => DecodePacket<LobbyStatus>(packet, PacketType.LobbyStatus);
+    public static CharacterProfileRequest DecodeCharacterProfileRequest(ReadOnlyMemory<byte> packet) => DecodePacket<CharacterProfileRequest>(packet, PacketType.CharacterProfileRequest);
+    public static CharacterCreateRequest DecodeCharacterCreateRequest(ReadOnlyMemory<byte> packet) => DecodePacket<CharacterCreateRequest>(packet, PacketType.CharacterCreateRequest);
+    public static CharacterProfileResult DecodeCharacterProfileResult(ReadOnlyMemory<byte> packet) => DecodePacket<CharacterProfileResult>(packet, PacketType.CharacterProfileResult);
 
     public static bool IsValidChatText(string? text) =>
         !string.IsNullOrWhiteSpace(text) && text.Length <= NetworkProtocol.MaxChatLength && !text.Any(char.IsControl);

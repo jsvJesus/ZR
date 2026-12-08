@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Security.Cryptography;
 using Network.Protocol;
+using Network.Messages;
 using Network.Security;
 using Server.Persistence.Repositories;
 
@@ -29,6 +30,12 @@ internal sealed class NetworkSession : IDisposable
     public Task<GameIdentity?>? AuthenticationTask { get; set; }
 
     public Task<bool>? ValidationTask { get; set; }
+
+    public Task<CharacterProfileResult>? CharacterTask { get; set; }
+
+    public int LastCharacterRequestId { get; set; }
+
+    public PacketRateLimiter CharacterRate { get; } = new(1, 3);
 
     public long LastVerifiedTimestamp { get; set; }
 
@@ -159,6 +166,7 @@ internal sealed class NetworkSession : IDisposable
         AuthenticationTranscript = null;
         AuthenticationTask = null;
         ValidationTask = null;
+        CharacterTask = null;
         Identity = null;
 
         HandshakeCompleted = false;

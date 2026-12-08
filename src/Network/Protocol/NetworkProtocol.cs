@@ -2,9 +2,11 @@ namespace Network.Protocol;
 
 public static class NetworkProtocol
 {
-    public const int Version = 4;
+    public const int Version = 5;
 
-    public const string ConnectionKey = "game-transport-v4";
+    public const string ConnectionKey = "game-transport-v5";
+
+    public const int CharacterRequestTimeoutMilliseconds = 8000;
 
     public const int MaxPacketSize = 1024;
 

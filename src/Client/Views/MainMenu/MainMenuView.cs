@@ -11,11 +11,12 @@ using Avalonia.Threading;
 using Client.Loading;
 using Client.Localization;
 using Network.Client;
+using Network.Messages;
 using Runtime.UI.MainMenu;
 
 namespace Client.Views.MainMenu
 {
-    internal sealed class MainMenuView :
+    internal sealed partial class MainMenuView :
         UserControl,
         IDisposable
     {
@@ -59,6 +60,7 @@ namespace Client.Views.MainMenu
 
         public MainMenuView(MenuResources resources)
         {
+            _resources = resources;
             Focusable = true;
 
             Background = Brushes.Black;
@@ -70,7 +72,8 @@ namespace Client.Views.MainMenu
                 resources.Items.Count,
                 resources.Equipment.Items.Count,
                 resources.Skins.Skins.Count,
-                null);
+                null,
+                CreationCatalog: _creationCatalog);
 
             _bitmap = new WriteableBitmap(
                 new PixelSize(
@@ -140,7 +143,7 @@ namespace Client.Views.MainMenu
             try
             {
                 _sceneRenderer = new MainMenuSceneRenderer(
-                    resources.Assets, resources.MainMenuScene, resources.DefaultCharacter);
+                    resources.Assets, resources.MainMenuScene, character: null);
 
                 _browser = new MainMenuBrowser(
                     resources.Assets);
@@ -164,6 +167,8 @@ namespace Client.Views.MainMenu
             _image.PointerCaptureLost += OnPointerCaptureLost;
 
             KeyDown += OnKeyDown;
+            KeyUp += OnKeyUp;
+            TextInput += OnTextInput;
 
             AttachedToVisualTree += (_, _) =>
             {
@@ -248,6 +253,7 @@ namespace Client.Views.MainMenu
                     ? connection.ConnectedSessions
                     : null
             };
+            SynchronizeCharacter(connection);
         }
 
         internal void ShowConnectionLost(string message)
@@ -276,6 +282,8 @@ namespace Client.Views.MainMenu
             try
             {
                 UpdateRenderSize();
+
+                ProcessCharacterCommands();
 
                 RenderSceneFrame();
 
@@ -542,6 +550,7 @@ namespace Client.Views.MainMenu
         {
             if (e.Key != Key.Escape)
             {
+                SendKeyboardEvent(e, released: false);
                 return;
             }
 
@@ -577,6 +586,9 @@ namespace Client.Views.MainMenu
             _image.PointerCaptureLost -= OnPointerCaptureLost;
 
             KeyDown -= OnKeyDown;
+            KeyUp -= OnKeyUp;
+            TextInput -= OnTextInput;
+            CancelAppearanceBuild();
 
             _image.Source = null;
             _sceneImage.Source = null;

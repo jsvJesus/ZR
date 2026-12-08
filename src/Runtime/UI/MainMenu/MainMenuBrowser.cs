@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using CefSharp;
 using CefSharp.OffScreen;
+using Network.Messages;
 using ZoneReborn.World.Assets;
 
 namespace Runtime.UI.MainMenu
@@ -15,7 +16,15 @@ namespace Runtime.UI.MainMenu
         int SkinCount,
         string? Error,
         int? OnlinePlayers = null,
-        MainMenuPlayer? Player = null);
+        MainMenuPlayer? Player = null,
+        bool CharacterLoaded = false,
+        bool CharacterPending = false,
+        string? CharacterError = null,
+        bool PreviewBusy = false,
+        string? PreviewError = null,
+        string? PreviewKey = null,
+        long CharacterRevision = 0,
+        object? CreationCatalog = null);
 
     // Player progression is optional until an authoritative profile is received.
     public sealed record MainMenuPlayer(
@@ -78,6 +87,11 @@ namespace Runtime.UI.MainMenu
         private int _exitRequested;
         private int _ready;
         private int _disposed;
+
+        private CharacterCreateRequest? _previewRequest;
+        private CharacterCreateRequest? _createRequest;
+        private int _clearPreview;
+        private int _refreshCharacter;
 
         public bool IsReady =>
             Volatile.Read(ref _ready) == 1;
@@ -153,6 +167,35 @@ namespace Runtime.UI.MainMenu
             if (Volatile.Read(ref _disposed) != 0 ||
                 e.Message is not string message)
             {
+                return;
+            }
+
+            if (message == "menu:clearPreview")
+            {
+                Interlocked.Exchange(ref _clearPreview, 1);
+                Interlocked.Exchange(ref _previewRequest, null);
+                return;
+            }
+            if (message == "menu:refreshCharacter")
+            {
+                Interlocked.Exchange(ref _refreshCharacter, 1);
+                return;
+            }
+            bool preview = message.StartsWith("menu:preview:", StringComparison.Ordinal);
+            if (preview || message.StartsWith("menu:create:", StringComparison.Ordinal))
+            {
+                if (message.Length > 1024) return;
+                try
+                {
+                    var request = JsonSerializer.Deserialize<CharacterCreateRequest>(
+                        message[(preview ? "menu:preview:".Length : "menu:create:".Length)..], JsonOptions);
+                    if (request != null)
+                    {
+                        if (preview) Interlocked.Exchange(ref _previewRequest, request);
+                        else Interlocked.CompareExchange(ref _createRequest, request, null);
+                    }
+                }
+                catch (JsonException) { }
                 return;
             }
 
@@ -351,6 +394,38 @@ namespace Runtime.UI.MainMenu
                 null);
         }
 
+        public CharacterCreateRequest? TakeCharacterPreview() => Interlocked.Exchange(ref _previewRequest, null);
+        public CharacterCreateRequest? TakeCharacterCreate() => Interlocked.Exchange(ref _createRequest, null);
+        public bool TakePreviewClearRequest() => Interlocked.Exchange(ref _clearPreview, 0) != 0;
+        public bool TakeCharacterRefreshRequest() => Interlocked.Exchange(ref _refreshCharacter, 0) != 0;
+
+        public void SendKey(int virtualKey, bool released, bool control, bool shift, bool alt)
+        {
+            if (!CanExecute) return;
+            var modifiers = CefEventFlags.None;
+            if (control) modifiers |= CefEventFlags.ControlDown;
+            if (shift) modifiers |= CefEventFlags.ShiftDown;
+            if (alt) modifiers |= CefEventFlags.AltDown;
+            _browser.GetBrowserHost().SendKeyEvent(new KeyEvent
+            {
+                WindowsKeyCode = virtualKey,
+                Type = released ? KeyEventType.KeyUp : KeyEventType.RawKeyDown,
+                Modifiers = modifiers,
+                IsSystemKey = alt
+            });
+        }
+
+        public void SendText(string text)
+        {
+            if (!CanExecute) return;
+            foreach (char character in text)
+                _browser.GetBrowserHost().SendKeyEvent(new KeyEvent
+                {
+                    WindowsKeyCode = character,
+                    Type = KeyEventType.Char
+                });
+        }
+
         public void Dispose()
         {
             if (Interlocked.Exchange(
@@ -365,6 +440,9 @@ namespace Runtime.UI.MainMenu
             _browser.JavascriptMessageReceived -= OnJavascriptMessage;
 
             _browser.Dispose();
+
+            Interlocked.Exchange(ref _previewRequest, null);
+            Interlocked.Exchange(ref _createRequest, null);
 
             Interlocked.Exchange(
                 ref _pendingFrame,

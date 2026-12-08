@@ -11,29 +11,48 @@ public sealed class MainMenuSceneRenderer : IDisposable
     private const float FieldOfView = 1.05f;
     private readonly MainMenuScene _scene;
     private readonly Dx11Renderer _renderer;
+    private readonly AssetPaths _assets;
     private readonly FreeCamera _camera = new();
     private readonly Stopwatch _animation = Stopwatch.StartNew();
-    private readonly (float MinY, float MaxY, float Radius) _bounds;
+    private (float MinY, float MaxY, float Radius) _bounds = (0, 1.8f, 0.4f);
+    private bool _hasCharacter;
     private int _width;
     private int _height;
     private bool _disposed;
 
-    public MainMenuSceneRenderer(AssetPaths assets, MainMenuScene scene, CharacterAsset character)
+    public MainMenuSceneRenderer(AssetPaths assets, MainMenuScene scene, CharacterAsset? character)
     {
+        _assets = assets;
         _scene = scene;
         _renderer = Dx11Renderer.CreateOffscreen();
         try
         {
             _renderer.SetLevel(scene.Level, assets);
             _renderer.SetEnvironment(scene.Environment);
-            _renderer.SetIdleCharacter(assets, character, scene.PlayerPosition, scene.PlayerYaw);
-            _bounds = _renderer.GetIdleCharacterBounds();
+            SetCharacter(character);
         }
         catch
         {
             _renderer.Dispose();
             throw;
         }
+    }
+
+    public void SetCharacter(CharacterAsset? character)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        if (character == null)
+        {
+            _renderer.ClearCharacter();
+            _hasCharacter = false;
+        }
+        else
+        {
+            _renderer.SetIdleCharacter(_assets, character, _scene.PlayerPosition, _scene.PlayerYaw);
+            _bounds = _renderer.GetIdleCharacterBounds();
+            _hasCharacter = true;
+        }
+        _width = _height = 0;
     }
 
     public void Render(int width, int height, IntPtr destination, int rowBytes)
@@ -55,6 +74,7 @@ public sealed class MainMenuSceneRenderer : IDisposable
     {
         var authored = _scene.Level.Manifest.Camera;
         _camera.Restore(new(authored.X, authored.Y, authored.Z, authored.Yaw, authored.Pitch, authored.Speed));
+        if (!_hasCharacter) return;
 
         // Match the CSS bars so feet/head stay visible at both menu layout breakpoints.
         bool compact = width <= 1100;

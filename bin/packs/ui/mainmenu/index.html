@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZoneReborn</title>
     <link rel="stylesheet" href="mainmenu.css">
+    <link rel="stylesheet" href="character-creation.css">
     <script src="mainmenu-localization.js" defer></script>
+    <script src="character-creation.js" defer></script>
     <script src="mainmenu.js" defer></script>
 </head>
 <body>
@@ -78,6 +80,49 @@
         <button class="task-button" data-task-category="faction"><img src="icons/star.png" alt=""><span data-t="factionTasks"></span><strong id="faction-completed">—</strong></button>
         <div class="panel-note" data-t="tasksHint"></div>
     </aside>
+
+    <section id="character-required" class="character-required" aria-labelledby="character-required-title" hidden>
+        <h1 id="character-required-title" data-t="characterRequiredTitle"></h1>
+        <p id="character-required-message" data-t="characterRequiredMessage"></p>
+        <p id="character-load-error" class="creation-error" role="status" hidden></p>
+        <button id="start-character-creation" class="menu-button creation-primary" type="button" data-t="createCharacter"></button>
+        <button id="retry-character-profile" class="small-button" type="button" data-t="retry" hidden></button>
+    </section>
+    <form id="character-creation" class="character-creation" hidden>
+        <section class="creation-column creation-identity">
+            <h1 data-t="characterCreation"></h1>
+            <label for="creation-name" data-t="characterName"></label>
+            <input id="creation-name" type="text" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="creation-name-hint">
+            <small id="creation-name-hint" data-t="characterNameHint"></small>
+            <h2 data-t="chooseFaction"></h2>
+            <div id="creation-factions" class="creation-factions"></div>
+            <p id="creation-faction-description" class="creation-description"></p>
+            <p id="creation-faction-style" class="creation-description"></p>
+            <button id="cancel-character-creation" class="small-button" type="button" data-t="back"></button>
+        </section>
+        <div class="creation-preview-space" aria-hidden="true"></div>
+        <section class="creation-column creation-clothing">
+            <h2 data-t="starterClothing"></h2>
+            <div id="creation-presets" class="creation-presets"></div>
+            <fieldset id="creation-outfit-fields">
+                <span id="creation-torso-label" class="creation-field-title" data-t="torso"></span>
+                <div id="creation-torso" class="creation-item-options" role="group" aria-labelledby="creation-torso-label"></div>
+                <div id="creation-torso-colors" class="creation-colors" role="group" data-label="clothingColor"></div>
+                <span id="creation-legs-label" class="creation-field-title" data-t="legs"></span>
+                <div id="creation-legs" class="creation-item-options" role="group" aria-labelledby="creation-legs-label"></div>
+                <div id="creation-legs-colors" class="creation-colors" role="group" data-label="clothingColor"></div>
+                <span id="creation-boots-label" class="creation-field-title" data-t="boots"></span>
+                <div id="creation-boots" class="creation-item-options" role="group" aria-labelledby="creation-boots-label"></div>
+                <div id="creation-boots-colors" class="creation-colors" role="group" data-label="clothingColor"></div>
+            </fieldset>
+            <p class="creation-description" data-t="sharedAppearance"></p>
+            <p id="creation-preview-status" class="creation-description" role="status"></p>
+            <p id="creation-error" class="creation-error" role="status" hidden></p>
+            <button id="retry-character-preview" class="small-button" type="button" data-t="retryPreview" hidden></button>
+            <button id="creation-refresh-profile" class="small-button" type="button" data-t="retry" hidden></button>
+            <button id="submit-character-creation" class="menu-button creation-primary" type="submit" data-t="createCharacter" disabled></button>
+        </section>
+    </form>
 
     <section id="page-panel" class="page-panel" hidden>
         <div class="page-header"><h1 id="page-title"></h1><button class="small-button back-button" data-action="back"><span aria-hidden="true">←</span> <span data-t="back"></span></button></div>

@@ -213,7 +213,7 @@
     }
 
     function openPage(page) {
-        if (connectionLost || !pages.has(page) || (page === "clanChat" && !hasClan())) return;
+        if (connectionLost || !state.player || !pages.has(page) || (page === "clanChat" && !hasClan())) return;
         currentPage = page;
         renderPage();
     }
@@ -251,6 +251,7 @@
     function goBack() {
         if (connectionLost) return;
         if (!exitDialog.hidden) cancelExit();
+        else if (window.MainMenuCharacterCreation.isOpen) window.MainMenuCharacterCreation.close();
         else if (currentPage !== "home") openPage("home");
         else requestExit();
     }
@@ -293,15 +294,28 @@
             connected: data.connected === true,
             onlinePlayers: number(data.onlinePlayers),
             player,
+            characterLoaded: data.characterLoaded === true,
+            characterPending: data.characterPending === true,
+            characterError: data.characterError ?? null,
+            previewBusy: data.previewBusy === true,
+            previewError: data.previewError ?? null,
+            previewKey: data.previewKey ?? null,
+            characterRevision: data.characterRevision ?? 0,
+            creationCatalog: data.creationCatalog ?? [],
             error: data.error ?? null
         };
         if (!ready || languageChanged) applyLocalization();
         if (!hasClan() && currentPage === "clanChat") currentPage = "home";
+        if (!state.player) currentPage = "home";
         if (!ready || languageChanged || playerChanged) {
             renderPlayer();
             renderPage();
         }
         renderOnlineCount();
+        document.querySelectorAll("[data-page]").forEach(button => {
+            button.disabled = !state.player || (button.dataset.page === "clanChat" && !hasClan());
+        });
+        window.MainMenuCharacterCreation.update(state);
         if (state.error !== null) showConnectionLost(state.error);
         if (!ready) {
             ready = true;
@@ -316,4 +330,5 @@
     renderPlayer();
     renderPage();
     renderOnlineCount();
+    window.MainMenuCharacterCreation.update(state);
 })();

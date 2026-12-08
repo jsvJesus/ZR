@@ -131,12 +131,17 @@ internal sealed class ServerHost
                     ? new GameTicketRepository(database)
                     : null;
 
+            CharacterRepository? characterRepository = ticketRepository is not null
+                ? new CharacterRepository(database!)
+                : null;
+
             await using ServerTransport transport = new(
                 _settings.Network,
                 _settings.Simulation.TickRate,
                 data.CatalogVersion,
                 data.PublicManifestSha256,
-                ticketRepository);
+                ticketRepository,
+                characterRepository);
 
             transport.Start();
 

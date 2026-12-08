@@ -3,6 +3,7 @@ using System.Net;
 using System.Security.Cryptography;
 using LiteNetLib;
 using MessagePack;
+using Network.Characters;
 using Network.Data;
 using Network.Messages;
 using Network.Protocol;
@@ -39,6 +40,17 @@ public sealed class ClientConnection : IDisposable
     public string? DisplayName { get; private set; }
     public int ConnectedSessions { get; private set; }
     public long MessageRevision { get; private set; }
+
+    public CharacterProfile? Character { get; private set; }
+    public bool CharacterLoaded { get; private set; }
+    public bool CharacterRequestPending => _pendingCharacterRequest is not null;
+    public string? CharacterError { get; private set; }
+    public long CharacterRevision { get; private set; }
+
+    private int _characterRequestSequence;
+    private int? _pendingCharacterRequest;
+    private long _characterRequestTimestamp;
+    private bool _pendingCharacterCreation;
 
     private long _stateTimestamp;
     private long _heartbeatSentTimestamp;
@@ -398,6 +410,10 @@ public sealed class ClientConnection : IDisposable
                     HandleChatMessage(PacketCodec.DecodeChatMessage(packet));
                     break;
 
+                case PacketType.CharacterProfileResult when State == ConnectionState.Connected:
+                    HandleCharacterProfileResult(PacketCodec.DecodeCharacterProfileResult(packet));
+                    break;
+
                 case PacketType.LobbyStatus when State == ConnectionState.Connected:
                     int count = PacketCodec.DecodeLobbyStatus(packet).ConnectedSessions;
                     if (count is < 1 or > 10000) throw new InvalidDataException("Invalid lobby session count.");
@@ -581,6 +597,102 @@ public sealed class ClientConnection : IDisposable
         LastError = null;
 
         SetState(ConnectionState.Connected);
+
+        RequestCharacterProfile();
+    }
+
+    public bool RequestCharacterProfile()
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        if (!BeginCharacterRequest(creation: false)) return false;
+        CharacterLoaded = false;
+        SendProtected(PacketCodec.Encode(new CharacterProfileRequest { RequestId = _pendingCharacterRequest!.Value }));
+        return true;
+    }
+
+    public bool CreateCharacter(CharacterCreateRequest request)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        ArgumentNullException.ThrowIfNull(request);
+        if (!IsConnected || CharacterRequestPending || !CharacterLoaded || Character is not null) return false;
+        if (!CharacterCreationRules.TryValidate(request, out string errorCode))
+        {
+            CharacterError = errorCode;
+            CharacterRevision++;
+            return false;
+        }
+        if (!BeginCharacterRequest(creation: true)) return false;
+        SendProtected(PacketCodec.Encode(new CharacterCreateRequest
+        {
+            RequestId = _pendingCharacterRequest!.Value,
+            Name = CharacterCreationRules.NormalizeName(request.Name), FactionId = request.FactionId,
+            TorsoType = request.TorsoType, LegsType = request.LegsType, BootsType = request.BootsType,
+            TorsoColor = request.TorsoColor, LegsColor = request.LegsColor, BootsColor = request.BootsColor
+        }));
+        return true;
+    }
+
+    private bool BeginCharacterRequest(bool creation)
+    {
+        if (!IsConnected || CharacterRequestPending) return false;
+        if (_isolatedDevelopment)
+        {
+            CharacterError = "development_unavailable";
+            CharacterRevision++;
+            return false;
+        }
+        if (_characterRequestSequence == int.MaxValue)
+        {
+            CharacterError = "unavailable";
+            CharacterRevision++;
+            return false;
+        }
+        _pendingCharacterRequest = ++_characterRequestSequence;
+        _pendingCharacterCreation = creation;
+        _characterRequestTimestamp = Stopwatch.GetTimestamp();
+        CharacterError = null;
+        CharacterRevision++;
+        return true;
+    }
+
+    private void HandleCharacterProfileResult(CharacterProfileResult result)
+    {
+        // Responses from an expired request must not overwrite a later UI state.
+        if (_pendingCharacterRequest is null || result.RequestId != _pendingCharacterRequest.Value) return;
+        if (result.Success)
+        {
+            if (!string.IsNullOrEmpty(result.ErrorCode) || (_pendingCharacterCreation && result.Character is null))
+                throw new InvalidDataException("Invalid character response.");
+            if (result.Character is { } character)
+            {
+                if (character.Id <= 0 || character.Level < 1 || character.Experience < 0 ||
+                    character.Credits < 0 || character.Gold < 0 ||
+                    !CharacterCreationRules.TryValidate(new CharacterCreateRequest
+                    {
+                        Name = character.Name, FactionId = character.FactionId,
+                        TorsoType = character.TorsoType, LegsType = character.LegsType, BootsType = character.BootsType,
+                        TorsoColor = character.TorsoColor, LegsColor = character.LegsColor, BootsColor = character.BootsColor
+                    }, out _))
+                    throw new InvalidDataException("Invalid character profile.");
+            }
+            Character = result.Character;
+            CharacterLoaded = true;
+            CharacterError = null;
+        }
+        else
+        {
+            if (result.Character is not null || result.ErrorCode is not
+                ("invalid_name" or "invalid_appearance" or "name_taken" or "character_exists" or
+                 "unavailable" or "development_unavailable" or "timeout"))
+                throw new InvalidDataException("Invalid character error response.");
+            CharacterError = result.ErrorCode;
+            // A failed acknowledgement can follow a committed creation. Reload before offering another one.
+            if (_pendingCharacterCreation && result.ErrorCode is "unavailable" or "timeout" or "character_exists")
+                CharacterLoaded = false;
+        }
+        _pendingCharacterRequest = null;
+        _pendingCharacterCreation = false;
+        CharacterRevision++;
     }
 
     private void HandleChatMessage(ChatMessage message)
@@ -682,6 +794,16 @@ public sealed class ClientConnection : IDisposable
                 if (_pendingHeartbeat != null && Stopwatch.GetElapsedTime(_heartbeatSentTimestamp).TotalMilliseconds >=
                     NetworkProtocol.HeartbeatTimeoutMilliseconds)
                     Fail("Server heartbeat timeout.", retryable: true);
+                if (IsConnected && _pendingCharacterRequest is not null &&
+                    Stopwatch.GetElapsedTime(_characterRequestTimestamp).TotalMilliseconds >=
+                    NetworkProtocol.CharacterRequestTimeoutMilliseconds)
+                {
+                    if (_pendingCharacterCreation) CharacterLoaded = false;
+                    _pendingCharacterRequest = null;
+                    _pendingCharacterCreation = false;
+                    CharacterError = "timeout";
+                    CharacterRevision++;
+                }
                 break;
         }
     }
@@ -815,6 +937,13 @@ public sealed class ClientConnection : IDisposable
         _helloPacket = null;
         _proposedSessionId = null;
         DisplayName = null;
+        Character = null;
+        CharacterLoaded = false;
+        CharacterError = null;
+        _pendingCharacterRequest = null;
+        _pendingCharacterCreation = false;
+        _characterRequestTimestamp = 0;
+        CharacterRevision++;
         ConnectedSessions = 0;
         if (_messages.Count != 0)
         {

@@ -50,18 +50,20 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
         int tickRate,
         string catalogVersion,
         string publicManifestSha256,
-        GameTicketRepository? ticketRepository = null)
+        GameTicketRepository? ticketRepository = null,
+        CharacterRepository? characterRepository = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
 
         if (!settings.IsolatedDevelopment &&
-            ticketRepository is null)
+            (ticketRepository is null || characterRepository is null))
         {
             throw new InvalidOperationException(
-                "Account authentication requires a game ticket repository.");
+                "Account authentication requires game ticket and character repositories.");
         }
 
         _ticketRepository = ticketRepository;
+        _characterRepository = characterRepository;
 
         if (!PublicCatalogIdentity.IsSha256(publicManifestSha256))
         {
@@ -160,6 +162,8 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
         CheckSessionTimeouts();
 
         PollAuthentication();
+
+        PollCharacters();
 
         _manager.PollEvents();
 
@@ -369,6 +373,15 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
 
                 case PacketType.ChatRequest when session.HandshakeCompleted:
                     HandleChat(peer, session, PacketCodec.DecodeChatRequest(packet));
+                    break;
+
+                case PacketType.CharacterProfileRequest when session.HandshakeCompleted:
+                    HandleCharacterRequest(peer, session, PacketCodec.DecodeCharacterProfileRequest(packet).RequestId, null);
+                    break;
+
+                case PacketType.CharacterCreateRequest when session.HandshakeCompleted:
+                    CharacterCreateRequest creation = PacketCodec.DecodeCharacterCreateRequest(packet);
+                    HandleCharacterRequest(peer, session, creation.RequestId, creation);
                     break;
 
                 default:
