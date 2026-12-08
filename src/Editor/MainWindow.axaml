@@ -21,7 +21,6 @@
     <Border Background="{DynamicResource EditorSurface}" BorderBrush="{DynamicResource EditorBorder}" BorderThickness="0,0,0,1">
       <Grid RowDefinitions="34,44">
         <Grid ColumnDefinitions="Auto,*,Auto" Margin="14,0">
-          <TextBlock Text="ZONE REBORN" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" Margin="0,0,20,0" />
           <Menu Grid.Column="1" Background="Transparent">
             <MenuItem Header="Файл">
               <MenuItem x:Name="NewLevelMenu" Header="Создать пустой уровень…" Click="NewLevel_Click" />
@@ -193,7 +192,6 @@
     <Border Grid.Row="2" Background="{DynamicResource EditorSurface}" BorderBrush="{DynamicResource EditorBorder}" BorderThickness="0,1,0,0">
       <Grid ColumnDefinitions="*,Auto" Margin="12,0">
         <TextBlock x:Name="StatusText" Text="Редактор готов" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-        <TextBlock Grid.Column="1" Text="ZoneReborn" Classes="eyebrow" VerticalAlignment="Center" Margin="12,0,0,0" />
       </Grid>
     </Border>
   </Grid>

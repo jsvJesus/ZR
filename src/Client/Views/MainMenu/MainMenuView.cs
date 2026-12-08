@@ -21,9 +21,15 @@ namespace Client.Views.MainMenu
     {
         private readonly MainMenuBrowser _browser;
 
+        private readonly MainMenuSceneRenderer _sceneRenderer;
+
         private WriteableBitmap _bitmap;
 
+        private WriteableBitmap _sceneBitmap;
+
         private readonly Image _image;
+
+        private readonly Image _sceneImage;
 
         private readonly TextBlock _status;
 
@@ -39,6 +45,7 @@ namespace Client.Views.MainMenu
 
         private bool _pressed;
         private bool _hasFrame;
+        private bool _hasSceneFrame;
         private bool _startupFailed;
         private bool _disposed;
 
@@ -85,6 +92,19 @@ namespace Client.Views.MainMenu
                     VerticalAlignment.Stretch
             };
 
+            _sceneBitmap = new WriteableBitmap(
+                new PixelSize(MainMenuBrowser.Width, MainMenuBrowser.Height),
+                new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Opaque);
+
+            _sceneImage = new Image
+            {
+                Source = _sceneBitmap,
+                Stretch = Stretch.Fill,
+                IsHitTestVisible = false,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Stretch
+            };
+
             _status = new TextBlock
             {
                 Text = ClientText.Get(
@@ -111,6 +131,7 @@ namespace Client.Views.MainMenu
                 Background = Brushes.Black
             };
 
+            root.Children.Add(_sceneImage);
             root.Children.Add(_image);
             root.Children.Add(_status);
 
@@ -118,11 +139,17 @@ namespace Client.Views.MainMenu
 
             try
             {
+                _sceneRenderer = new MainMenuSceneRenderer(
+                    resources.Assets, resources.MainMenuScene, resources.DefaultCharacter);
+
                 _browser = new MainMenuBrowser(
                     resources.Assets);
             }
             catch
             {
+                _sceneRenderer?.Dispose();
+                _sceneImage.Source = null;
+                _sceneBitmap.Dispose();
                 _image.Source = null;
                 _bitmap.Dispose();
 
@@ -196,6 +223,7 @@ namespace Client.Views.MainMenu
             _renderHeight = renderHeight;
 
             _hasFrame = false;
+            _hasSceneFrame = false;
 
             _startup.Restart();
 
@@ -249,6 +277,8 @@ namespace Client.Views.MainMenu
             {
                 UpdateRenderSize();
 
+                RenderSceneFrame();
+
                 _browser.Publish(_state);
 
                 MainMenuFrame? frame =
@@ -263,7 +293,7 @@ namespace Client.Views.MainMenu
                     _hasFrame = true;
                 }
 
-                if (_hasFrame && _browser.IsReady)
+                if (_hasFrame && _hasSceneFrame && _browser.IsReady)
                 {
                     _status.IsVisible = false;
                     _startupFailed = false;
@@ -332,6 +362,25 @@ namespace Client.Views.MainMenu
             }
 
             _image.InvalidateVisual();
+        }
+
+        private void RenderSceneFrame()
+        {
+            if (_sceneBitmap.PixelSize.Width != _renderWidth || _sceneBitmap.PixelSize.Height != _renderHeight)
+            {
+                WriteableBitmap previous = _sceneBitmap;
+                _sceneBitmap = new WriteableBitmap(
+                    new PixelSize(_renderWidth, _renderHeight),
+                    new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Opaque);
+                _sceneImage.Source = _sceneBitmap;
+                previous.Dispose();
+            }
+            using (ILockedFramebuffer frame = _sceneBitmap.Lock())
+            {
+                _sceneRenderer.Render(_renderWidth, _renderHeight, frame.Address, frame.RowBytes);
+            }
+            _sceneImage.InvalidateVisual();
+            _hasSceneFrame = true;
         }
 
         private void ShowStartupError()
@@ -530,10 +579,13 @@ namespace Client.Views.MainMenu
             KeyDown -= OnKeyDown;
 
             _image.Source = null;
+            _sceneImage.Source = null;
             Content = null;
 
             _browser.Dispose();
+            _sceneRenderer.Dispose();
             _bitmap.Dispose();
+            _sceneBitmap.Dispose();
 
             ExitRequested = null;
         }

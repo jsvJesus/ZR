@@ -12,7 +12,7 @@ namespace Client.Views
         UserControl,
         IDisposable
     {
-        private const int TotalSteps = 8;
+        private const int TotalSteps = 9;
 
         private readonly List<Bitmap> _bitmaps = new();
 

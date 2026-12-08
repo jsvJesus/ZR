@@ -23,8 +23,7 @@ namespace ZoneReborn.World.Textures.Dds
                 }
 
                 var header = DdsHeader.Parse(headerBytes, hasExtendedHeader ? extendedHeader : ReadOnlySpan<byte>.Empty);
-                var payloadLength = stream.Length - stream.Position;
-                var alignRows = SelectRowAlignment(header, payloadLength);
+                var alignRows = SelectRowAlignment(header, stream, allowLegacyTrailer: !hasExtendedHeader);
                 var mipLevels = new DdsMipLevel[header.MipCount];
                 var width = header.Width;
                 var height = header.Height;
@@ -62,9 +61,25 @@ namespace ZoneReborn.World.Textures.Dds
             }
         }
 
-        private static bool SelectRowAlignment(DdsHeader header, long payloadLength)
+        private static bool SelectRowAlignment(DdsHeader header, Stream stream, bool allowLegacyTrailer)
         {
+            var payloadLength = stream.Length - stream.Position;
             var packedLength = GetPayloadLength(header, false);
+
+            // Legacy X-Ray SDK DXT textures can end with a single 0x01 byte after
+            // the complete declared mip chain. It is not part of any texture block.
+            if (allowLegacyTrailer && header.UncompressedLayout is null && payloadLength == packedLength + 1)
+            {
+                var payloadStart = stream.Position;
+                stream.Position = stream.Length - 1;
+                var trailer = stream.ReadByte();
+                stream.Position = payloadStart;
+                if (trailer == 0x01)
+                {
+                    payloadLength--;
+                }
+            }
+
             var alignRows = false;
             var expectedLength = packedLength;
 

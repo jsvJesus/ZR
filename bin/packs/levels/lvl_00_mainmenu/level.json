@@ -1,0 +1,42 @@
+{
+  "format": "ZoneReborn.Level",
+  "version": 1,
+  "name": "lvl_00_mainmenu",
+  "hasTerrain": false,
+  "layersFile": "",
+  "overviewFile": "",
+  "terrain": {
+    "samplesX": 0,
+    "samplesZ": 0,
+    "tileSize": 256,
+    "cellSize": 0,
+    "originX": 0,
+    "originZ": 0,
+    "heightOffset": 0,
+    "heightScale": 0,
+    "meshStep": 4,
+    "holesFile": "",
+    "paintOverviewFile": "terrain/paint-overview.bin",
+    "importedFromMesh": false,
+    "hasSourceMaterialLayout": false,
+    "sourceOffsetX": 0,
+    "sourceOffsetZ": 0,
+    "farDiffuseTexture": "",
+    "farNormalTexture": "",
+    "tilesX": 0,
+    "tilesZ": 0,
+    "worldSizeX": -0,
+    "worldSizeZ": -0,
+    "maxX": 0,
+    "maxZ": 0
+  },
+  "tiles": [],
+  "camera": {
+    "x": 2.7002747,
+    "y": 1.7773514,
+    "z": -1.2091303,
+    "yaw": -5.966996,
+    "pitch": -0.16500016,
+    "speed": 3.053408
+  }
+}

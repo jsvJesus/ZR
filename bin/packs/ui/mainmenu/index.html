@@ -11,9 +11,7 @@
 <body>
 <main id="menu">
     <div id="scene" aria-hidden="true">
-        <div class="scene-background"></div>
         <div class="scene-shade"></div>
-        <img class="scene-character" src="characters/armored_survivor.png" alt="">
     </div>
 
     <header class="topbar">
@@ -84,7 +82,7 @@
     </aside>
 
     <section id="page-panel" class="page-panel" hidden>
-        <div class="page-header"><div><span class="eyebrow">ZONEREBORN</span><h1 id="page-title"></h1></div><button class="small-button back-button" data-action="back"><span aria-hidden="true">←</span> <span data-t="back"></span></button></div>
+        <div class="page-header"><h1 id="page-title"></h1><button class="small-button back-button" data-action="back"><span aria-hidden="true">←</span> <span data-t="back"></span></button></div>
         <div class="page-content" id="page-content"></div>
     </section>
     <footer class="footer">
@@ -97,7 +95,7 @@
     </footer>
     <div id="exit-dialog" class="modal" hidden>
         <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-question">
-            <span class="eyebrow">ZONEREBORN</span><h2 id="exit-title" data-t="exitTitle"></h2><p id="exit-question" data-t="exitQuestion"></p>
+            <h2 id="exit-title" data-t="exitTitle"></h2><p id="exit-question" data-t="exitQuestion"></p>
             <div class="dialog-actions"><button class="menu-button" data-action="cancelExit"><span data-t="cancel"></span></button><button class="menu-button danger-button" data-action="confirmExit"><span data-t="exit"></span></button></div>
         </section>
     </div>

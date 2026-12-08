@@ -1,0 +1,32 @@
+{
+  "format": "ZoneReborn.SceneObjects",
+  "version": 3,
+  "level": "lvl_00_mainmenu",
+  "edits": [],
+  "added": [
+    {
+      "followTerrain": true,
+      "terrainAnchor": null,
+      "id": "added/da10f5ecfff84e30bca80df143a8eaca",
+      "model": "models2/MainMenuScene/MainMenuScene.zrmodel",
+      "world": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

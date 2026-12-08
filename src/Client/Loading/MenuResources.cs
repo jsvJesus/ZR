@@ -1,4 +1,5 @@
 using Client.Localization;
+using Runtime.UI.MainMenu;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters;
 using ZoneReborn.World.Characters.Customization;
@@ -18,18 +19,22 @@ namespace Client.Loading
 
         public CharacterAsset DefaultCharacter { get; }
 
+        public MainMenuScene MainMenuScene { get; }
+
         private MenuResources(
             AssetPaths assets,
             ItemDatabase items,
             CharacterEquipmentCatalog equipment,
             SkinCatalog skins,
-            CharacterAsset defaultCharacter)
+            CharacterAsset defaultCharacter,
+            MainMenuScene mainMenuScene)
         {
             Assets = assets;
             Items = items;
             Equipment = equipment;
             Skins = skins;
             DefaultCharacter = defaultCharacter;
+            MainMenuScene = mainMenuScene;
         }
 
         public static async Task<MenuResources> LoadAsync(
@@ -113,12 +118,25 @@ namespace Client.Loading
 
             cancellationToken.ThrowIfCancellationRequested();
 
+            report(
+                8,
+                ClientText.Get(
+                    "Loading main menu scene...",
+                    "Загрузка сцены главного меню..."));
+
+            MainMenuScene mainMenuScene = await Task.Run(
+                () => Runtime.UI.MainMenu.MainMenuScene.LoadAsync(assets, cancellationToken),
+                cancellationToken);
+
+            cancellationToken.ThrowIfCancellationRequested();
+
             return new MenuResources(
                 assets,
                 items,
                 equipment,
                 skins,
-                defaultCharacter);
+                defaultCharacter,
+                mainMenuScene);
         }
 
         public Task<CharacterAsset> BuildCharacterAsync(

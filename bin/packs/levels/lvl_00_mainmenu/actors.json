@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "actors": [
+    {
+      "id": "de19681f-3e13-43c0-b99d-17f2c30c9284",
+      "kind": "PlayerSpawn",
+      "name": "Player3DScene",
+      "enabled": true,
+      "x": 4.1958513,
+      "y": 0.49181092,
+      "z": 4.212117,
+      "yaw": -2.9147,
+      "templateId": "",
+      "npcId": 0,
+      "npcFlags": 1,
+      "npcHeadPreset": "",
+      "npcAppearance": "Civilian",
+      "npcBarterList": "",
+      "npcFactionId": 0,
+      "radius": 0.65,
+      "count": 1,
+      "respawnSeconds": 60,
+      "searchSeconds": 0,
+      "interactionModel": "",
+      "lootCategory": "LOOT",
+      "lootLocations": [],
+      "loot": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "TimeOfDay": 8.735632,
+  "RunTimeOfDay": false,
+  "SecondsPerGameHour": 1589.3103,
+  "SunAzimuth": 99.31035,
+  "SunIntensity": 0.27586207,
+  "AmbientIntensity": 0.50574714,
+  "ToneMappingEnabled": true,
+  "Exposure": 2.4609196,
+  "BloomIntensity": 0.45210728,
+  "BloomThreshold": 1.7586207,
+  "ColorGradingStrength": 0.5670498,
+  "ColorGradingPreset": "ZoneBleak",
+  "SkyDitherStrength": 1.1570882,
+  "AoEnabled": true,
+  "AoIntensity": 0.65,
+  "AoRadius": 5,
+  "AoQuality": 3,
+  "TaaEnabled": false,
+  "TaaFeedback": 0.4,
+  "TaaJitterStrength": 0,
+  "ShadowsEnabled": true,
+  "ShadowDistance": 17.279694,
+  "ShadowStrength": 1,
+  "CloudCoverage": 0.3908046,
+  "CloudSpeed": 0.3,
+  "Weather": "Cloudy",
+  "WeatherTransitionSeconds": 12,
+  "LightningEnabled": true,
+  "WindDirection": 30,
+  "WindSpeed": 2,
+  "FogDensity": 0.002,
+  "Precipitation": 1,
+  "UniformRoadWetness": false,
+  "AutoWeather": false,
+  "WeatherSeed": 13579,
+  "AutoWeatherTransitionHours": 0.05,
+  "WeatherSchedule": {
+    "Clear": {
+      "MinHours": 4,
+      "MaxHours": 12,
+      "Frequency": "Frequent"
+    },
+    "Cloudy": {
+      "MinHours": 4,
+      "MaxHours": 12,
+      "Frequency": "Frequent"
+    },
+    "Overcast": {
+      "MinHours": 4,
+      "MaxHours": 12,
+      "Frequency": "Normal"
+    },
+    "Rain": {
+      "MinHours": 2,
+      "MaxHours": 12,
+      "Frequency": "Normal"
+    },
+    "Thunderstorm": {
+      "MinHours": 2,
+      "MaxHours": 12,
+      "Frequency": "Rare"
+    },
+    "Fog": {
+      "MinHours": 2,
+      "MaxHours": 12,
+      "Frequency": "Normal"
+    }
+  },
+  "GameDay": 0,
+  "NightSeed": 24681,
+  "MoonIntensity": 1.1954023,
+  "RandomMoonPhases": true,
+  "RandomNightBrightness": true,
+  "FixedMoonPhase": "FullMoon",
+  "FixedNightBrightness": "Dim"
+}

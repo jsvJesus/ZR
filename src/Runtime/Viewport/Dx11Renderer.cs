@@ -24,7 +24,7 @@ namespace Runtime.Viewport
     {
         private Device _device = null!;
         private DeviceContext _context = null!;
-        private SwapChain _swapChain = null!;
+        private SwapChain? _swapChain;
         private RenderTargetView? _target;
         private Texture2D? _depthTexture;
         private DepthStencilView? _depthTarget;
@@ -85,12 +85,19 @@ namespace Runtime.Viewport
                 Usage = Usage.RenderTargetOutput
             };
 
-            Device.CreateWithSwapChain(
-                DriverType.Hardware,
-                DeviceCreationFlags.BgraSupport,
-                description,
-                out _device,
-                out _swapChain);
+            if (windowHandle == nint.Zero)
+            {
+                _device = new Device(DriverType.Hardware, DeviceCreationFlags.BgraSupport);
+            }
+            else
+            {
+                Device.CreateWithSwapChain(
+                    DriverType.Hardware,
+                    DeviceCreationFlags.BgraSupport,
+                    description,
+                    out _device,
+                    out _swapChain);
+            }
 
             _context = _device.ImmediateContext;
 
@@ -369,7 +376,7 @@ namespace Runtime.Viewport
             _postProcessManager?.ReleaseSizeDependentResources();
             DisposeRenderTargetResources();
 
-            _swapChain.ResizeBuffers(
+            _swapChain?.ResizeBuffers(
                 2,
                 width,
                 height,
@@ -638,7 +645,7 @@ namespace Runtime.Viewport
                 RenderInventory();
             }
 
-            _swapChain.Present(1, PresentFlags.None);
+            _swapChain?.Present(1, PresentFlags.None);
         }
 
         private static Matrix4x4 CreateViewMatrix(FreeCamera camera)

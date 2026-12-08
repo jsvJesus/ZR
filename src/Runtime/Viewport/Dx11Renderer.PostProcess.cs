@@ -73,14 +73,14 @@ namespace Runtime.Viewport
         {
             try
             {
-                using (var backBuffer =
-                    Texture2D.FromSwapChain<Texture2D>(
-                        _swapChain,
-                        0))
+                if (_swapChain == null)
                 {
-                    _backBufferTarget = new RenderTargetView(
-                        _device,
-                        backBuffer);
+                    _backBufferTarget = CreateOffscreenTarget();
+                }
+                else
+                {
+                    using var backBuffer = Texture2D.FromSwapChain<Texture2D>(_swapChain, 0);
+                    _backBufferTarget = new RenderTargetView(_device, backBuffer);
                 }
 
                 (
@@ -459,6 +459,7 @@ namespace Runtime.Viewport
 
             _backBufferTarget?.Dispose();
             _backBufferTarget = null;
+            DisposeOffscreenTargets();
         }
     }
 }
