@@ -88,19 +88,47 @@ public static class StarterAppearanceBuilder
         void AddSlot(int typeId, int slot, string colorId)
         {
             token.ThrowIfCancellationRequested();
-            CharacterEquipmentItem? item = catalog.Items.FirstOrDefault(candidate => candidate.TypeId == typeId);
-            if (item == null || item.IsWeapon || item.Slots.Length != 1 || item.Slots[0] != slot)
-                throw new InvalidDataException($"Item {typeId} is not available for clothing slot {slot}.");
-            if (colorId == null || !Colors.TryGetValue(colorId, out string? hex) ||
-                !uint.TryParse(hex.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint rgb))
-                throw new InvalidDataException($"Unknown clothing color '{colorId}'.");
 
-            var color = new Vector3((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255) / 255f;
-            foreach (string model in item.Models)
+            CharacterEquipmentItem item =
+                catalog.GetAppearanceItem(typeId, slot);
+
+            if (string.IsNullOrWhiteSpace(colorId) ||
+                !Colors.TryGetValue(colorId, out string? hex) ||
+                !uint.TryParse(
+                    hex.AsSpan(1),
+                    NumberStyles.HexNumber,
+                    CultureInfo.InvariantCulture,
+                    out uint rgb))
+            {
+                throw new InvalidDataException(
+                    $"Unknown clothing color '{colorId}' for item {typeId}.");
+            }
+
+            var color = new Vector3(
+                (rgb >> 16) & 255,
+                (rgb >> 8) & 255,
+                rgb & 255) / 255f;
+
+            foreach (string model in item.ModelNames)
             {
                 token.ThrowIfCancellationRequested();
-                if (!modelColors.TryAdd(Normalize(model), color))
-                    throw new InvalidDataException($"Clothing model '{model}' occupies multiple appearance slots.");
+
+                string normalizedModel = Normalize(model);
+
+                if (modelColors.TryGetValue(
+                        normalizedModel,
+                        out Vector3 existingColor))
+                {
+                    if (existingColor != color)
+                    {
+                        throw new InvalidDataException(
+                            $"Conflicting appearance colors for model '{model}'.");
+                    }
+
+                    continue;
+                }
+
+                modelColors.Add(normalizedModel, color);
             }
         }
     }

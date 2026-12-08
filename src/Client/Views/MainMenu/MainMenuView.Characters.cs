@@ -80,8 +80,13 @@ internal sealed partial class MainMenuView
             catch (OperationCanceledException) { _state = _state with { PreviewBusy = false }; }
             catch (Exception exception)
             {
-                Trace.TraceError($"Character appearance failed: {exception}");
-                _state = _state with { PreviewBusy = false, PreviewError = "preview_failed" };
+                LogAppearanceError(exception);
+
+                _state = _state with
+                {
+                    PreviewBusy = false,
+                    PreviewError = "preview_failed"
+                };
             }
         }
 

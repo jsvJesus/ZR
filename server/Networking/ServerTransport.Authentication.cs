@@ -316,9 +316,19 @@ internal sealed partial class ServerTransport
             }
             catch (MySqlException exception)
             {
-                Log.Warning(
-                    "Game authentication database error: {ErrorCode}",
-                    exception.Number);
+                if (exception.Number == 1142)
+                {
+                    Log.Error(
+                        "Game database permission denied. Error: {ErrorCode}. Details: {ErrorMessage}",
+                        exception.Number,
+                        exception.Message);
+                }
+                else
+                {
+                    Log.Warning(
+                        "Game database operation failed. Error: {ErrorCode}",
+                        exception.Number);
+                }
 
                 return failureResult;
             }
