@@ -14,7 +14,7 @@ public static class CharacterCreationRules
 {
     public static IReadOnlyList<CharacterFactionOptions> Factions { get; } = Array.AsReadOnly(new[]
     {
-        Options("wind", [30100, 31010], [30105], [56020, 56030], ["olive", "sand", "brown", "khaki"]),
+        Options("wind", [30100, 31010], [30105], [56020, 56010], ["olive", "sand", "brown", "khaki"]),
         Options("order", [36030, 27010], [36035, 30080], [56010, 56020], ["blue_gray", "graphite", "navy", "gray"]),
         Options("syndicate", [35010, 27520], [30060, 27525], [52040, 54810], ["black", "dark_gray", "white", "burgundy"])
     });

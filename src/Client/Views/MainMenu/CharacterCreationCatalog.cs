@@ -19,7 +19,6 @@ internal static class CharacterCreationCatalog
         [31010] = new("Штормовка", "Storm jacket"),
         [30105] = new("Мабута", "Mabuta trousers"),
         [56020] = new("Берцы", "Combat boots"),
-        [56030] = new("Кирзачи", "Kirza boots"),
         [36030] = new("Горка-1", "Gorka-1 jacket"),
         [27010] = new("M65", "M65 jacket"),
         [36035] = new("Горка-1", "Gorka-1 trousers"),
@@ -55,7 +54,7 @@ internal static class CharacterCreationCatalog
                 new CreationPreset[]
                 {
                     new(new("Турист", "Tourist"), 30100, 30105, 56020, "olive", "sand", "brown"),
-                    new(new("Скиталец", "Wanderer"), 31010, 30105, 56030, "brown", "khaki", "brown")
+                    new(new("Скиталец", "Wanderer"), 31010, 30105, 56010, "brown", "khaki", "brown")
                 }),
             "order" => (
                 new CreationText("Орден", "Order"),
