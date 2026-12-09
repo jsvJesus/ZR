@@ -61,8 +61,15 @@ namespace Client.Views
             MinWidth = 640;
             MinHeight = 480;
 
-            WindowStartupLocation =
-                WindowStartupLocation.CenterScreen;
+            CanResize = true;
+            CanMaximize = true;
+            CanMinimize = true;
+
+            WindowDecorations = WindowDecorations.Full;
+            ExtendClientAreaToDecorationsHint = false;
+
+            WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            WindowState = WindowState.Maximized;
 
             _loadingScreen = new LoadingScreen();
 
@@ -130,12 +137,7 @@ namespace Client.Views
                     "Reading client settings...",
                     "Чтение настроек клиента..."));
 
-            ClientSettings clientSettings =
-                ClientSettings.Load();
-
-            Width = clientSettings.WindowWidth;
-
-            Height = clientSettings.WindowHeight;
+            _ = ClientSettings.Load();
 
             NetworkClientSettings networkSettings =
                 NetworkClientSettings.Load();

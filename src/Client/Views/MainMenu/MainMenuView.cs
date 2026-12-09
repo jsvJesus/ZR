@@ -20,6 +20,9 @@ namespace Client.Views.MainMenu
         UserControl,
         IDisposable
     {
+        private const int MaxRenderWidth = 2560;
+        private const int MaxRenderHeight = 1440;
+
         private readonly MainMenuBrowser _browser;
 
         private readonly MainMenuSceneRenderer _sceneRenderer;
@@ -187,34 +190,39 @@ namespace Client.Views.MainMenu
 
         private void UpdateRenderSize()
         {
-            if (Bounds.Width < 1 ||
-                Bounds.Height < 1)
-            {
-                return;
-            }
+            double dpi = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1.0;
 
-            double dpi =
-                TopLevel.GetTopLevel(this)?.RenderScaling
-                ?? 1.0;
+            if (!double.IsFinite(dpi) || dpi <= 0.0)
+            {
+                dpi = 1.0;
+            }
 
             double width = Bounds.Width * dpi;
             double height = Bounds.Height * dpi;
 
+            if (!double.IsFinite(width) ||
+                !double.IsFinite(height) ||
+                width < 1.0 ||
+                height < 1.0)
+            {
+                return;
+            }
+
             double scale = Math.Min(
                 1.0,
                 Math.Min(
-                    MainMenuBrowser.MaxWidth / width,
-                    MainMenuBrowser.MaxHeight / height));
+                    MaxRenderWidth / width,
+                    MaxRenderHeight / height));
 
             int renderWidth = Math.Clamp(
                 (int)Math.Round(width * scale),
                 1,
-                MainMenuBrowser.MaxWidth);
+                MaxRenderWidth);
 
             int renderHeight = Math.Clamp(
                 (int)Math.Round(height * scale),
                 1,
-                MainMenuBrowser.MaxHeight);
+                MaxRenderHeight);
 
             if (_renderWidth == renderWidth &&
                 _renderHeight == renderHeight)
@@ -270,11 +278,23 @@ namespace Client.Views.MainMenu
             };
         }
 
-        private void OnFrame(
-            object? sender,
-            EventArgs e)
+        private void OnFrame(object? sender, EventArgs e)
         {
             if (_disposed)
+            {
+                return;
+            }
+
+            if (TopLevel.GetTopLevel(this) is Window
+                {
+                    WindowState: WindowState.Minimized
+                })
+            {
+                return;
+            }
+
+            if (Bounds.Width < 1.0 ||
+                Bounds.Height < 1.0)
             {
                 return;
             }
@@ -289,8 +309,7 @@ namespace Client.Views.MainMenu
 
                 _browser.Publish(_state);
 
-                MainMenuFrame? frame =
-                    _browser.TakeFrame();
+                MainMenuFrame? frame = _browser.TakeFrame();
 
                 if (frame is not null &&
                     frame.Width == _renderWidth &&
@@ -301,7 +320,9 @@ namespace Client.Views.MainMenu
                     _hasFrame = true;
                 }
 
-                if (_hasFrame && _hasSceneFrame && _browser.IsReady)
+                if (_hasFrame &&
+                    _hasSceneFrame &&
+                    _browser.IsReady)
                 {
                     _status.IsVisible = false;
                     _startupFailed = false;
