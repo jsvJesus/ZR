@@ -24,7 +24,9 @@ namespace Runtime.UI.MainMenu
         string? PreviewError = null,
         string? PreviewKey = null,
         long CharacterRevision = 0,
-        object? CreationCatalog = null);
+        object? CreationCatalog = null,
+        bool Connecting = false,
+        string? ConnectionNotice = null);
 
     // Player progression is optional until an authoritative profile is received.
     public sealed record MainMenuPlayer(
@@ -85,6 +87,7 @@ namespace Runtime.UI.MainMenu
         private int _pageVersion;
         private int _publishedVersion = -1;
         private int _exitRequested;
+        private int _returnToLauncherRequested;
         private int _ready;
         private int _disposed;
 
@@ -207,6 +210,15 @@ namespace Runtime.UI.MainMenu
                     break;
                 }
 
+                case "menu:returnLauncher":
+                {
+                    Interlocked.Exchange(
+                        ref _returnToLauncherRequested,
+                        1);
+
+                    break;
+                }
+
                 case "menu:exit":
                 {
                     Interlocked.Exchange(ref _exitRequested, 1);
@@ -254,6 +266,13 @@ namespace Runtime.UI.MainMenu
         {
             return Interlocked.Exchange(
                 ref _exitRequested,
+                0) == 1;
+        }
+
+        public bool TakeReturnToLauncherRequest()
+        {
+            return Interlocked.Exchange(
+                ref _returnToLauncherRequested,
                 0) == 1;
         }
 

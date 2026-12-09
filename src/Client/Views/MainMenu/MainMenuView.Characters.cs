@@ -51,33 +51,78 @@ internal sealed partial class MainMenuView
 
     private void ProcessCharacterCommands()
     {
-        if (_browser.TakeCharacterRefreshRequest() && _state.Error == null)
-            _connection?.RequestCharacterProfile();
+        if (_browser.TakeCharacterRefreshRequest() &&
+            _state.Error is null &&
+            _connection is { IsConnected: true } activeConnection)
+        {
+            activeConnection.RequestCharacterProfile();
+        }
 
-        if (_browser.TakePreviewClearRequest() && _knownCharacter == null)
+        if (_browser.TakePreviewClearRequest() &&
+            _knownCharacter is null)
         {
             CancelAppearanceBuild();
+
             _appearanceKey = null;
-            _state = _state with { PreviewBusy = false, PreviewError = null, PreviewKey = null };
+
+            _state = _state with
+            {
+                PreviewBusy = false,
+                PreviewError = null,
+                PreviewKey = null
+            };
+
             _sceneRenderer.SetCharacter(null);
         }
 
-        CharacterCreateRequest? preview = _browser.TakeCharacterPreview();
-        if (preview != null && _state.Error == null && _knownCharacter == null &&
-            _connection is { IsConnected: true, CharacterLoaded: true })
+        bool offline =
+            !_state.Connected &&
+            !_state.Connecting;
+
+        bool canPreview =
+            offline ||
+            _connection is
+            {
+                IsConnected: true,
+                CharacterLoaded: true
+            };
+
+        CharacterCreateRequest? preview =
+            _browser.TakeCharacterPreview();
+
+        if (preview is not null &&
+            _state.Error is null &&
+            _knownCharacter is null &&
+            canPreview)
+        {
             BeginAppearanceBuild(preview);
+        }
 
         if (_appearanceBuild is { IsCompleted: true } completed)
         {
             _appearanceBuild = null;
+
             _appearanceCancellation?.Dispose();
             _appearanceCancellation = null;
+
             try
             {
-                _sceneRenderer.SetCharacter(completed.GetAwaiter().GetResult());
-                _state = _state with { PreviewBusy = false, PreviewError = null };
+                _sceneRenderer.SetCharacter(
+                    completed.GetAwaiter().GetResult());
+
+                _state = _state with
+                {
+                    PreviewBusy = false,
+                    PreviewError = null
+                };
             }
-            catch (OperationCanceledException) { _state = _state with { PreviewBusy = false }; }
+            catch (OperationCanceledException)
+            {
+                _state = _state with
+                {
+                    PreviewBusy = false
+                };
+            }
             catch (Exception exception)
             {
                 LogAppearanceError(exception);
@@ -90,9 +135,23 @@ internal sealed partial class MainMenuView
             }
         }
 
-        CharacterCreateRequest? create = _browser.TakeCharacterCreate();
-        if (create != null && _appearanceKey != null && !_state.PreviewBusy && _state.PreviewError == null && _state.Error == null)
-            _connection?.CreateCharacter(create);
+        CharacterCreateRequest? create =
+            _browser.TakeCharacterCreate();
+
+        if (create is not null &&
+            _knownCharacter is null &&
+            _appearanceKey is not null &&
+            !_state.PreviewBusy &&
+            _state.PreviewError is null &&
+            _state.Error is null &&
+            _connection is
+            {
+                IsConnected: true,
+                CharacterLoaded: true
+            } connection)
+        {
+            connection.CreateCharacter(create);
+        }
     }
 
     private void BeginAppearanceBuild(CharacterCreateRequest selection)

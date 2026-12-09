@@ -17,11 +17,12 @@ namespace Shared.Launch
 
     internal sealed record LaunchRequest(
         int Version,
-        string GameTicket,
+        string? GameTicket,
         string Host,
         int Port,
         DateTimeOffset ExpiresAtUtc,
-        string Language)
+        string Language,
+        DateTimeOffset? TicketExpiresAtUtc = null)
     {
         public override string ToString()
         {
@@ -31,7 +32,7 @@ namespace Shared.Launch
 
     internal static class LaunchChannel
     {
-        public const int ProtocolVersion = 2;
+        public const int ProtocolVersion = 3;
 
         public const string ClientMutexName =
             @"Local\ZoneReborn.Client";
@@ -69,6 +70,8 @@ namespace Shared.Launch
 
         public static void Validate(LaunchRequest request)
         {
+            ArgumentNullException.ThrowIfNull(request);
+
             if (request.Version != ProtocolVersion)
             {
                 throw new InvalidDataException(
@@ -85,7 +88,7 @@ namespace Shared.Launch
             if (request.ExpiresAtUtc <= DateTimeOffset.UtcNow)
             {
                 throw new InvalidDataException(
-                    "Game ticket has expired.");
+                    "Launch request has expired.");
             }
 
             if (request.Language is not ("en" or "ru"))
@@ -94,15 +97,28 @@ namespace Shared.Launch
                     "Unsupported client language.");
             }
 
-            string? ticket = request.GameTicket;
+            if (request.GameTicket is null)
+            {
+                if (request.TicketExpiresAtUtc.HasValue)
+                {
+                    throw new InvalidDataException(
+                        "Invalid offline launch request.");
+                }
 
-            if (ticket is null ||
-                ticket.Length != 101 ||
+                return;
+            }
+
+            if (!request.TicketExpiresAtUtc.HasValue)
+            {
+                throw new InvalidDataException(
+                    "Game ticket expiration is missing.");
+            }
+
+            string ticket = request.GameTicket;
+
+            if (ticket.Length != 101 ||
                 ticket[36] != '.' ||
-                !Guid.TryParseExact(
-                    ticket[..36],
-                    "D",
-                    out Guid id) ||
+                !Guid.TryParseExact(ticket[..36], "D", out Guid id) ||
                 id == Guid.Empty)
             {
                 throw new InvalidDataException(

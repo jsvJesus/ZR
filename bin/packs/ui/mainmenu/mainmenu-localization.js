@@ -103,7 +103,16 @@ window.MainMenuLocalization = {
         exitQuestion: "Are you sure you want to exit the game?",
         cancel: "Cancel",
         connectionLost: "Connection lost",
-        connectionError: "The connection to the game server was lost."
+        connectionError: "The connection to the game server was lost.",
+        serverOffline: "Server offline",
+        serverConnecting: "Connecting...",
+        profileUnavailable: "Profile unavailable",
+        previewCharacter: "Preview character",
+        returnLauncher: "Return to launcher",
+        offlineCreationDisabled: "Server connection required",
+        offlineMenuMessage: "You are in offline mode. Character preview is available, but online features require authentication. Return to the launcher to connect.",
+        connectingMenuMessage: "Establishing a connection to the game server.",
+        offlinePreviewReady: "Character preview is ready. Your appearance will not be saved while offline.",
     },
     ru: {
         appearance: "Внешность",
@@ -207,7 +216,16 @@ window.MainMenuLocalization = {
         exitQuestion: "Вы действительно хотите выйти из игры?",
         cancel: "Отмена",
         connectionLost: "Соединение потеряно",
-        connectionError: "Соединение с игровым сервером было потеряно."
+        connectionError: "Соединение с игровым сервером было потеряно.",
+        serverOffline: "Сервер недоступен",
+        serverConnecting: "Подключение...",
+        profileUnavailable: "Профиль недоступен",
+        previewCharacter: "Предпросмотр персонажа",
+        returnLauncher: "Вернуться в лаунчер",
+        offlineCreationDisabled: "Требуется подключение",
+        offlineMenuMessage: "Вы находитесь в автономном режиме. Предпросмотр персонажа доступен, но сетевые функции требуют авторизации. Вернитесь в лаунчер для подключения.",
+        connectingMenuMessage: "Устанавливается соединение с игровым сервером.",
+        offlinePreviewReady: "Персонаж готов к просмотру. В автономном режиме внешность не сохраняется."
     }
 };
 

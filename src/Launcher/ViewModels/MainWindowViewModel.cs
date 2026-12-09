@@ -58,7 +58,7 @@ namespace Launcher.ViewModels
         public bool IsLogin => _page == "login";
         public bool IsRegister => _page == "register";
         public bool IsSettings => _page == "settings";
-        public bool CanPlay => IsHome && IsIdle;
+        public bool CanPlay => IsGamePage && IsIdle;
 
         public bool IsGamePage => IsLogin || IsHome;
 
@@ -206,9 +206,7 @@ namespace Launcher.ViewModels
         {
             CheckSessionExpiration();
 
-            if (_disposed ||
-                !CanPlay ||
-                _session is not { } session)
+            if (_disposed || !CanPlay)
             {
                 return false;
             }
@@ -239,67 +237,86 @@ namespace Launcher.ViewModels
                     return;
                 }
 
-                _message = "game_ticket_request";
+                string? gameTicket = null;
+                DateTimeOffset? ticketExpiresAtUtc = null;
 
-                Notify();
+                if (_session is { IsExpired: false } session)
+                {
+                    _message = "game_ticket_request";
 
-                AccountApiResponse response =
-                    await _api.CreateGameTicketAsync(
-                        _settings.GetApiUri(),
-                        session.AccessToken,
-                        cancellationToken);
+                    Notify();
+
+                    try
+                    {
+                        AccountApiResponse response =
+                            await _api.CreateGameTicketAsync(
+                                _settings.GetApiUri(),
+                                session.AccessToken,
+                                cancellationToken);
+
+                        cancellationToken.ThrowIfCancellationRequested();
+
+                        UpdateApiState(response);
+
+                        if (response.StatusCode == HttpStatusCode.Unauthorized)
+                        {
+                            ExpireSession();
+                        }
+                        else if (
+                            ReferenceEquals(_session, session) &&
+                            !session.IsExpired &&
+                            response.StatusCode == HttpStatusCode.OK &&
+                            response.Code == "game_ticket_created" &&
+                            response.Payload is { } payload &&
+                            !string.IsNullOrWhiteSpace(payload.GameTicket) &&
+                            payload.TargetServer == "game-01" &&
+                            payload.ExpiresAtUtc is { } expiresAt &&
+                            expiresAt > DateTimeOffset.UtcNow)
+                        {
+                            gameTicket = payload.GameTicket;
+                            ticketExpiresAtUtc = expiresAt;
+                        }
+                    }
+                    catch (HttpRequestException)
+                    {
+                        _apiStatus = "unavailable";
+                    }
+                    catch (OperationCanceledException)
+                        when (!cancellationToken.IsCancellationRequested)
+                    {
+                        _apiStatus = "unavailable";
+                    }
+                    catch (JsonException)
+                    {
+                        _apiStatus = "unavailable";
+                    }
+                }
 
                 cancellationToken.ThrowIfCancellationRequested();
 
-                UpdateApiState(response);
-
-                if (response.StatusCode == HttpStatusCode.Unauthorized)
-                {
-                    ExpireSession();
-                    return;
-                }
-
-                if (!ReferenceEquals(_session, session) ||
-                    session.IsExpired)
-                {
-                    ExpireSession();
-                    return;
-                }
-
-                if (response.StatusCode != HttpStatusCode.OK ||
-                    response.Code != "game_ticket_created")
-                {
-                    _message = GetErrorMessage(response);
-                    return;
-                }
-
-                AccountApiPayload? payload = response.Payload;
-
-                if (payload is null ||
-                    string.IsNullOrWhiteSpace(payload.GameTicket) ||
-                    payload.TargetServer != "game-01" ||
-                    !payload.ExpiresAtUtc.HasValue)
-                {
-                    _message = "invalid_response";
-                    return;
-                }
-
                 LaunchRequest request = new(
                     LaunchChannel.ProtocolVersion,
-                    payload.GameTicket,
+                    gameTicket,
                     _settings.GameHost,
                     _settings.GamePort,
-                    payload.ExpiresAtUtc.Value,
-                    _settings.Language);
+                    DateTimeOffset.UtcNow.AddMinutes(2),
+                    _settings.Language,
+                    ticketExpiresAtUtc);
 
                 try
                 {
                     LaunchChannel.Validate(request);
                 }
                 catch (InvalidDataException)
+                    when (request.GameTicket is not null)
                 {
-                    _message = "game_ticket_invalid";
-                    return;
+                    request = request with
+                    {
+                        GameTicket = null,
+                        TicketExpiresAtUtc = null
+                    };
+
+                    LaunchChannel.Validate(request);
                 }
 
                 _message = "game_starting";
@@ -331,7 +348,6 @@ namespace Launcher.ViewModels
                     {
                         _session = null;
                         _message = "game_started";
-
                         started = true;
 
                         break;

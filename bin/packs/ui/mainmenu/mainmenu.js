@@ -80,7 +80,11 @@
 
     function renderPlayer() {
         const player = state.player;
-        byId("character-name").textContent = player?.name || translate("noCharacter");
+        byId("character-name").textContent = player?.name || translate(
+            state.connected && state.characterLoaded
+                ? "noCharacter"
+                : "profileUnavailable"
+        );
         byId("character-name").title = byId("character-name").textContent;
         byId("character-level").textContent = `${translate("level")} ${format(player?.level)}`;
         byId("experience-value").textContent = pair(player?.experience, player?.experienceRequired);
@@ -119,8 +123,28 @@
     }
 
     function renderOnlineCount() {
-        byId("online-count").textContent = state.connected ? format(state.onlinePlayers) : "—";
-        document.querySelector(".online-counter").classList.toggle("is-online", state.connected);
+        const counter = document.querySelector(".online-counter");
+        const count = byId("online-count");
+        const label = counter.querySelector("[data-t]");
+
+        count.textContent = state.connected
+            ? format(state.onlinePlayers)
+            : "";
+
+        count.hidden = !state.connected;
+
+        label.textContent = state.connected
+            ? translate("online")
+            : state.connecting
+                ? translate("serverConnecting")
+                : translate("serverOffline");
+
+        counter.classList.toggle("is-online", state.connected);
+        counter.classList.toggle("is-connecting", state.connecting);
+        counter.classList.toggle(
+            "is-offline",
+            !state.connected && !state.connecting
+        );
     }
 
     function emptyState(message, image = "info") {
@@ -213,8 +237,18 @@
     }
 
     function openPage(page) {
-        if (connectionLost || !state.player || !pages.has(page) || (page === "clanChat" && !hasClan())) return;
+        if (
+            connectionLost ||
+            !state.connected ||
+            !state.player ||
+            !pages.has(page) ||
+            (page === "clanChat" && !hasClan())
+        ) {
+            return;
+        }
+
         currentPage = page;
+
         renderPage();
     }
 
@@ -278,20 +312,42 @@
                 case "cancelExit": cancelExit(); break;
                 case "confirmExit": if (!exitDialog.hidden) postMessage("menu:exit"); break;
                 case "back": openPage("home"); break;
+                case "returnLauncher":
+                    if (!state.connected && !state.connecting) {
+                        postMessage("menu:returnLauncher");
+                    }
+                    break;
             }
         }
     });
     document.addEventListener("contextmenu", event => event.preventDefault());
 
     window.updateMainMenu = function (data) {
-        if (!data || typeof data !== "object") return;
+        if (!data || typeof data !== "object") {
+            return;
+        }
+
         const language = data.language === "ru" ? "ru" : "en";
         const languageChanged = state.language !== language;
         const player = data.player ?? null;
-        const playerChanged = JSON.stringify(state.player) !== JSON.stringify(player);
+
+        const playerChanged =
+            JSON.stringify(state.player) !== JSON.stringify(player);
+
+        const connected = data.connected === true;
+        const connecting = data.connecting === true;
+
+        const connectionChanged =
+            state.connected !== connected ||
+            state.connecting !== connecting;
+
+        const characterLoadedChanged =
+            state.characterLoaded !== (data.characterLoaded === true);
+
         state = {
             language,
-            connected: data.connected === true,
+            connected,
+            connecting,
             onlinePlayers: number(data.onlinePlayers),
             player,
             characterLoaded: data.characterLoaded === true,
@@ -302,24 +358,53 @@
             previewKey: data.previewKey ?? null,
             characterRevision: data.characterRevision ?? 0,
             creationCatalog: data.creationCatalog ?? [],
+            connectionNotice: data.connectionNotice ?? null,
             error: data.error ?? null
         };
-        if (!ready || languageChanged) applyLocalization();
-        if (!hasClan() && currentPage === "clanChat") currentPage = "home";
-        if (!state.player) currentPage = "home";
-        if (!ready || languageChanged || playerChanged) {
+
+        if (!ready || languageChanged) {
+            applyLocalization();
+        }
+
+        if (!hasClan() && currentPage === "clanChat") {
+            currentPage = "home";
+        }
+
+        if (!state.connected || !state.player) {
+            currentPage = "home";
+        }
+
+        if (
+            !ready ||
+            languageChanged ||
+            playerChanged ||
+            connectionChanged ||
+            characterLoadedChanged
+        ) {
             renderPlayer();
             renderPage();
         }
+
         renderOnlineCount();
+
         document.querySelectorAll("[data-page]").forEach(button => {
-            button.disabled = !state.player || (button.dataset.page === "clanChat" && !hasClan());
+            button.disabled =
+                !state.connected ||
+                !state.player ||
+                (button.dataset.page === "clanChat" && !hasClan());
         });
+
         window.MainMenuCharacterCreation.update(state);
-        if (state.error !== null) showConnectionLost(state.error);
+
+        if (state.error !== null) {
+            showConnectionLost(state.error);
+        }
+
         if (!ready) {
             ready = true;
+
             document.body.classList.add("ready");
+
             postMessage("menu:ready");
         }
     };

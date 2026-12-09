@@ -197,3 +197,36 @@ body.ready #menu { visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
     button, .progress-fill { transition: none; }
 }
+
+.online-counter.is-offline {
+    color: #be7866;
+}
+
+.online-counter.is-offline .online-dot {
+    background: #be6857;
+    box-shadow: 0 0 5px #be685744;
+}
+
+.online-counter.is-connecting {
+    color: #c6a45e;
+}
+
+.online-counter.is-connecting .online-dot {
+    background: #c6a45e;
+    animation: connection-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes connection-pulse {
+    0%, 100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+#return-to-launcher {
+    margin-top: 0.7rem;
+    margin-left: 0.4rem;
+}
