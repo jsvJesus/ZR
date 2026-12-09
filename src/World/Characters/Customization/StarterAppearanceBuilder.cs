@@ -2,27 +2,31 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Numerics;
 using ZoneReborn.World.Assets;
+using ZoneReborn.World.Textures.Dds;
 
 namespace ZoneReborn.World.Characters.Customization;
 
 public static class StarterAppearanceBuilder
 {
     public static IReadOnlyDictionary<string, string> Colors { get; } =
-        new ReadOnlyDictionary<string, string>(new Dictionary<string, string>(StringComparer.Ordinal)
-        {
-            ["olive"] = "#74764C",
-            ["sand"] = "#B6A07A",
-            ["brown"] = "#6E5140",
-            ["khaki"] = "#87815B",
-            ["blue_gray"] = "#677780",
-            ["graphite"] = "#41474B",
-            ["navy"] = "#303E56",
-            ["gray"] = "#858888",
-            ["black"] = "#242628",
-            ["dark_gray"] = "#45474A",
-            ["white"] = "#C5C3B9",
-            ["burgundy"] = "#612F39"
-        });
+        new ReadOnlyDictionary<string, string>(
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["olive"] = "#74764C",
+                ["sand"] = "#B6A07A",
+                ["brown"] = "#6E5140",
+                ["khaki"] = "#87815B",
+
+                ["blue_gray"] = "#677780",
+                ["graphite"] = "#41474B",
+                ["navy"] = "#303E56",
+                ["gray"] = "#858888",
+
+                ["black"] = "#242628",
+                ["dark_gray"] = "#45474A",
+                ["white"] = "#C5C3B9",
+                ["burgundy"] = "#612F39"
+            });
 
     public static CharacterAsset Build(
         AssetPaths assets,
@@ -39,21 +43,45 @@ public static class StarterAppearanceBuilder
         ArgumentNullException.ThrowIfNull(assets);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(template);
+
         token.ThrowIfCancellationRequested();
 
-        var modelColors = new Dictionary<string, Vector3>(StringComparer.OrdinalIgnoreCase);
+        var modelStyles =
+            new Dictionary<string, AppearanceStyle>(
+                StringComparer.OrdinalIgnoreCase);
+
+        var camouflageSlots = new HashSet<int>();
+        var appliedCamouflageSlots = new HashSet<int>();
+
+        var camouflagePaths =
+            new Dictionary<string, string>(
+                StringComparer.Ordinal);
+
         AddSlot(torsoType, 117, torsoColor);
         AddSlot(legsType, 119, legsColor);
         AddSlot(bootsType, 123, bootsColor);
 
-        var selections = catalog.Compose(new CharacterOutfit([torsoType, legsType, bootsType]));
-        var rebuilt = CharacterLoader.Rebuild(assets, selections, template, token);
+        var selections = catalog.Compose(
+            new CharacterOutfit(
+                [torsoType, legsType, bootsType]));
+
+        var rebuilt = CharacterLoader.Rebuild(
+            assets,
+            selections,
+            template,
+            token);
+
         var meshes = new CharacterMesh[rebuilt.Meshes.Length];
+
         for (int index = 0; index < meshes.Length; index++)
         {
             token.ThrowIfCancellationRequested();
+
             CharacterMesh mesh = rebuilt.Meshes[index];
-            if (!modelColors.TryGetValue(Normalize(mesh.SourceModel), out Vector3 color) ||
+
+            if (!modelStyles.TryGetValue(
+                    Normalize(mesh.SourceModel),
+                    out AppearanceStyle style) ||
                 IsSkinMaterial(mesh.MaterialName))
             {
                 meshes[index] = mesh;
@@ -61,18 +89,66 @@ public static class StarterAppearanceBuilder
             }
 
             CharacterSurfaceMaterial surface = mesh.Surface;
-            meshes[index] = surface.ColourMaskPath != null && surface.DiffuseMaskPath != null
-                ? mesh with
+
+            if (style.Camouflage is { } camouflage)
+            {
+                if (surface.DiffuseMaskPath is null)
+                {
+                    meshes[index] = mesh;
+                    continue;
+                }
+
+                string camouflagePath =
+                    ResolveCamouflage(camouflage);
+
+                meshes[index] = mesh with
                 {
                     Surface = surface with
                     {
-                        ColourR = new Vector4(color, surface.ColourR.W),
-                        ColourG = new Vector4(color, surface.ColourG.W),
-                        ColourB = new Vector4(color, surface.ColourB.W),
-                        ColourA = new Vector4(color, surface.ColourA.W)
+                        ColourMaskPath = camouflagePath,
+
+                        ColourR = camouflage.ColourR,
+                        ColourG = camouflage.ColourG,
+                        ColourB = camouflage.ColourB,
+                        ColourA = camouflage.ColourA
                     }
-                }
-                : mesh with
+                };
+
+                appliedCamouflageSlots.Add(style.Slot);
+
+                continue;
+            }
+
+            Vector3 color = style.Color;
+
+            if (surface.ColourMaskPath is not null &&
+                surface.DiffuseMaskPath is not null)
+            {
+                meshes[index] = mesh with
+                {
+                    Surface = surface with
+                    {
+                        ColourR = new Vector4(
+                            color,
+                            surface.ColourR.W),
+
+                        ColourG = new Vector4(
+                            color,
+                            surface.ColourG.W),
+
+                        ColourB = new Vector4(
+                            color,
+                            surface.ColourB.W),
+
+                        ColourA = new Vector4(
+                            color,
+                            surface.ColourA.W)
+                    }
+                };
+            }
+            else
+            {
+                meshes[index] = mesh with
                 {
                     DiffuseColor = new Vector4(
                         mesh.DiffuseColor.X * color.X,
@@ -80,34 +156,74 @@ public static class StarterAppearanceBuilder
                         mesh.DiffuseColor.Z * color.Z,
                         mesh.DiffuseColor.W)
                 };
+            }
+        }
+
+        foreach (int slot in camouflageSlots)
+        {
+            if (!appliedCamouflageSlots.Contains(slot))
+            {
+                throw new InvalidDataException(
+                    $"Camouflage mask is unavailable for slot {slot}.");
+            }
         }
 
         token.ThrowIfCancellationRequested();
-        return rebuilt with { Meshes = meshes };
 
-        void AddSlot(int typeId, int slot, string colorId)
+        return rebuilt with
+        {
+            Meshes = meshes
+        };
+
+        void AddSlot(
+            int typeId,
+            int slot,
+            string styleId)
         {
             token.ThrowIfCancellationRequested();
 
             CharacterEquipmentItem item =
                 catalog.GetAppearanceItem(typeId, slot);
 
-            if (string.IsNullOrWhiteSpace(colorId) ||
-                !Colors.TryGetValue(colorId, out string? hex) ||
-                !uint.TryParse(
-                    hex.AsSpan(1),
-                    NumberStyles.HexNumber,
-                    CultureInfo.InvariantCulture,
-                    out uint rgb))
+            AppearanceStyle style;
+
+            if (string.IsNullOrWhiteSpace(styleId))
             {
                 throw new InvalidDataException(
-                    $"Unknown clothing color '{colorId}' for item {typeId}.");
+                    $"Appearance style is missing for item {typeId}.");
             }
 
-            var color = new Vector3(
-                (rgb >> 16) & 255,
-                (rgb >> 8) & 255,
-                rgb & 255) / 255f;
+            if (StarterCamouflageCatalog.Items.TryGetValue(
+                    styleId,
+                    out StarterCamouflage? camouflage))
+            {
+                if (slot is not (117 or 119))
+                {
+                    throw new InvalidDataException(
+                        $"Camouflage is not supported for slot {slot}.");
+                }
+
+                style = new AppearanceStyle(
+                    slot,
+                    Vector3.One,
+                    camouflage);
+
+                camouflageSlots.Add(slot);
+            }
+            else if (Colors.TryGetValue(
+                         styleId,
+                         out string? hex))
+            {
+                style = new AppearanceStyle(
+                    slot,
+                    ParseColor(hex),
+                    null);
+            }
+            else
+            {
+                throw new InvalidDataException(
+                    $"Unknown appearance style '{styleId}' for item {typeId}.");
+            }
 
             foreach (string model in item.ModelNames)
             {
@@ -115,33 +231,93 @@ public static class StarterAppearanceBuilder
 
                 string normalizedModel = Normalize(model);
 
-                if (modelColors.TryGetValue(
+                if (modelStyles.TryGetValue(
                         normalizedModel,
-                        out Vector3 existingColor))
+                        out AppearanceStyle existing))
                 {
-                    if (existingColor != color)
+                    if (existing != style)
                     {
                         throw new InvalidDataException(
-                            $"Conflicting appearance colors for model '{model}'.");
+                            $"Conflicting appearance styles for model '{model}'.");
                     }
 
                     continue;
                 }
 
-                modelColors.Add(normalizedModel, color);
+                modelStyles.Add(normalizedModel, style);
             }
+        }
+
+        string ResolveCamouflage(StarterCamouflage camouflage)
+        {
+            if (camouflagePaths.TryGetValue(
+                    camouflage.Id,
+                    out string? existing))
+            {
+                return existing;
+            }
+
+            token.ThrowIfCancellationRequested();
+
+            string path = AssetPathResolver.Resolve(
+                assets.Root,
+                camouflage.Texture);
+
+            DdsReader.Read(path);
+
+            camouflagePaths.Add(camouflage.Id, path);
+
+            return path;
         }
     }
 
-    private static string Normalize(string path) => path.Replace('\\', '/').TrimStart('/');
+    private static Vector3 ParseColor(string hex)
+    {
+        uint rgb = uint.Parse(
+            hex.AsSpan(1),
+            NumberStyles.HexNumber,
+            CultureInfo.InvariantCulture);
+
+        return new Vector3(
+            (rgb >> 16) & 255,
+            (rgb >> 8) & 255,
+            rgb & 255) / 255f;
+    }
+
+    private static string Normalize(string path)
+    {
+        return path.Replace('\\', '/').TrimStart('/');
+    }
 
     private static bool IsSkinMaterial(string material)
     {
-        // "skinned" denotes skeletal animation, so match only explicit body materials.
-        foreach (string name in new[] { "skin", "head", "face", "hand", "hands", "teeth", "mannude" })
-            if (material.Equals(name, StringComparison.OrdinalIgnoreCase) ||
-                material.StartsWith(name + "_", StringComparison.OrdinalIgnoreCase))
+        foreach (string name in new[]
+        {
+            "skin",
+            "head",
+            "face",
+            "hand",
+            "hands",
+            "teeth",
+            "mannude"
+        })
+        {
+            if (material.Equals(
+                    name,
+                    StringComparison.OrdinalIgnoreCase) ||
+                material.StartsWith(
+                    name + "_",
+                    StringComparison.OrdinalIgnoreCase))
+            {
                 return true;
+            }
+        }
+
         return false;
     }
+
+    private readonly record struct AppearanceStyle(
+        int Slot,
+        Vector3 Color,
+        StarterCamouflage? Camouflage);
 }

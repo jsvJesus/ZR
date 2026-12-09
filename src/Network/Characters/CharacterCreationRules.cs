@@ -12,38 +12,125 @@ public sealed record CharacterFactionOptions(
 
 public static class CharacterCreationRules
 {
-    public static IReadOnlyList<CharacterFactionOptions> Factions { get; } = Array.AsReadOnly(new[]
-    {
-        Options("wind", [30100, 31010], [30105], [56020, 56010], ["olive", "sand", "brown", "khaki"]),
-        Options("order", [36030, 27010], [36035, 30080], [56010, 56020], ["blue_gray", "graphite", "navy", "gray"]),
-        Options("syndicate", [35010, 27520], [30060, 27525], [52040, 54810], ["black", "dark_gray", "white", "burgundy"])
-    });
+    private static readonly IReadOnlyList<string> CamouflageIds =
+        Array.AsReadOnly(new[]
+        {
+            "camo_flora",
+            "camo_butan",
+            "camo_flecktarn",
+            "camo_digital",
+            "camo_berezka"
+        });
 
-    public static CharacterFactionOptions? FindFaction(string? id) =>
-        Factions.FirstOrDefault(faction => string.Equals(faction.Id, id, StringComparison.Ordinal));
+    public static IReadOnlyList<CharacterFactionOptions> Factions { get; } =
+        Array.AsReadOnly(new[]
+        {
+            Options(
+                "wind",
+                [30100, 31010],
+                [30105],
+                [56020, 56010],
+                ["olive", "sand", "brown", "khaki"]),
+
+            Options(
+                "order",
+                [36030, 27010],
+                [36035, 30080],
+                [56010, 56020],
+                ["blue_gray", "graphite", "navy", "gray"]),
+
+            Options(
+                "syndicate",
+                [35010, 27520],
+                [30060, 27525],
+                [52040, 54810],
+                ["black", "dark_gray", "white", "burgundy"])
+        });
+
+    public static CharacterFactionOptions? FindFaction(string? id)
+    {
+        return Factions.FirstOrDefault(
+            faction => string.Equals(
+                faction.Id,
+                id,
+                StringComparison.Ordinal));
+    }
+
+    public static IReadOnlyList<string> GetCamouflageIds(
+        string? factionId,
+        int typeId)
+    {
+        bool allowed = factionId switch
+        {
+            "wind" => typeId is 30100 or 30105,
+
+            "order" => typeId is
+                36030 or 27010 or 36035 or 30080,
+
+            _ => false
+        };
+
+        return allowed
+            ? CamouflageIds
+            : Array.Empty<string>();
+    }
 
     public static string NormalizeName(string? name)
     {
-        if (name is null || name.Length > 128) return string.Empty;
-        try { return name.Trim().Normalize(NormalizationForm.FormKC); }
-        catch (ArgumentException) { return string.Empty; }
+        if (name is null || name.Length > 128)
+        {
+            return string.Empty;
+        }
+
+        try
+        {
+            return name.Trim().Normalize(
+                NormalizationForm.FormKC);
+        }
+        catch (ArgumentException)
+        {
+            return string.Empty;
+        }
     }
 
-    public static bool TryValidate(CharacterCreateRequest request, out string errorCode)
+    public static bool TryValidate(
+        CharacterCreateRequest request,
+        out string errorCode)
     {
         ArgumentNullException.ThrowIfNull(request);
+
         string name = NormalizeName(request.Name);
-        if (name.Length is < 3 or > 24 || !char.IsLetter(name[0]) ||
-            name.Any(character => !char.IsLetterOrDigit(character) && character is not ('_' or '-')))
+
+        if (name.Length is < 3 or > 24 ||
+            !char.IsLetter(name[0]) ||
+            name.Any(character =>
+                !char.IsLetterOrDigit(character) &&
+                character is not ('_' or '-')))
         {
             errorCode = "invalid_name";
             return false;
         }
 
-        CharacterFactionOptions? faction = FindFaction(request.FactionId);
-        if (faction is null || !faction.TorsoTypes.Contains(request.TorsoType) ||
-            !faction.LegsTypes.Contains(request.LegsType) || !faction.BootsTypes.Contains(request.BootsType) ||
-            !faction.Colors.Contains(request.TorsoColor) || !faction.Colors.Contains(request.LegsColor) ||
+        CharacterFactionOptions? faction =
+            FindFaction(request.FactionId);
+
+        if (faction is null ||
+            !faction.TorsoTypes.Contains(request.TorsoType) ||
+            !faction.LegsTypes.Contains(request.LegsType) ||
+            !faction.BootsTypes.Contains(request.BootsType))
+        {
+            errorCode = "invalid_appearance";
+            return false;
+        }
+
+        if (!IsClothingStyleAllowed(
+                faction,
+                request.TorsoType,
+                request.TorsoColor) ||
+            !IsClothingStyleAllowed(
+                faction,
+                request.LegsType,
+                request.LegsColor) ||
             !faction.Colors.Contains(request.BootsColor))
         {
             errorCode = "invalid_appearance";
@@ -51,9 +138,33 @@ public static class CharacterCreationRules
         }
 
         errorCode = string.Empty;
+
         return true;
     }
 
-    private static CharacterFactionOptions Options(string id, int[] torso, int[] legs, int[] boots, string[] colors) =>
-        new(id, Array.AsReadOnly(torso), Array.AsReadOnly(legs), Array.AsReadOnly(boots), Array.AsReadOnly(colors));
+    private static bool IsClothingStyleAllowed(
+        CharacterFactionOptions faction,
+        int typeId,
+        string styleId)
+    {
+        return faction.Colors.Contains(styleId) ||
+               GetCamouflageIds(
+                   faction.Id,
+                   typeId).Contains(styleId);
+    }
+
+    private static CharacterFactionOptions Options(
+        string id,
+        int[] torso,
+        int[] legs,
+        int[] boots,
+        string[] colors)
+    {
+        return new CharacterFactionOptions(
+            id,
+            Array.AsReadOnly(torso),
+            Array.AsReadOnly(legs),
+            Array.AsReadOnly(boots),
+            Array.AsReadOnly(colors));
+    }
 }

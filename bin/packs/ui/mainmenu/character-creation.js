@@ -54,40 +54,229 @@
         byId("creation-faction-style").textContent = localized(faction?.style);
     }
     function renderClothing() {
-        if (!draft || !faction) return;
-        const presets = byId("creation-presets"); presets.replaceChildren();
-        for (const preset of faction.presets) {
-            const button = node("button", "small-button", localized(preset.name)); button.type = "button";
-            button.disabled = state.characterPending || submitted;
-            button.addEventListener("click", () => applyPreset(preset)); presets.append(button);
+        if (!draft || !faction) {
+            return;
         }
-        for (const [slot, choices] of [["torso", faction.torsos], ["legs", faction.legs], ["boots", faction.boots]]) {
-            const list = byId(`creation-${slot}`); list.replaceChildren();
+
+        const presets = byId("creation-presets");
+
+        presets.replaceChildren();
+
+        for (const preset of faction.presets) {
+            const button = node(
+                "button",
+                "small-button",
+                localized(preset.name)
+            );
+
+            button.type = "button";
+
+            button.disabled =
+                state.characterPending || submitted;
+
+            button.addEventListener("click", () => {
+                applyPreset(preset);
+            });
+
+            presets.append(button);
+        }
+
+        const slots = [
+            ["torso", faction.torsos],
+            ["legs", faction.legs],
+            ["boots", faction.boots]
+        ];
+
+        for (const [slot, choices] of slots) {
+            const typeKey = `${slot}Type`;
+            const colorKey = `${slot}Color`;
+
+            const list = byId(`creation-${slot}`);
+
+            list.replaceChildren();
+
             for (const choice of choices) {
-                const button = node("button", "creation-item", localized(choice.name)); button.type = "button";
+                const button = node(
+                    "button",
+                    "creation-item",
+                    localized(choice.name)
+                );
+
+                button.type = "button";
                 button.dataset.typeId = String(choice.typeId);
-                button.setAttribute("aria-pressed", String(draft[`${slot}Type`] === choice.typeId));
-                button.classList.toggle("is-active", draft[`${slot}Type`] === choice.typeId);
+
+                const active =
+                    draft[typeKey] === choice.typeId;
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+
+                button.classList.toggle(
+                    "is-active",
+                    active
+                );
+
                 button.addEventListener("click", () => {
-                    draft[`${slot}Type`] = choice.typeId; renderClothing(); changedAppearance();
-                    byId(`creation-${slot}`).querySelector(`[data-type-id="${choice.typeId}"]`).focus();
+                    draft[typeKey] = choice.typeId;
+
+                    const baseColorAllowed = faction.colors.some(
+                        color => color.id === draft[colorKey]
+                    );
+
+                    const camouflageAllowed =
+                        (choice.camouflages ?? []).some(
+                            camouflage =>
+                                camouflage.id === draft[colorKey]
+                        );
+
+                    if (!baseColorAllowed && !camouflageAllowed) {
+                        const preset = faction.presets.find(
+                            item => item[typeKey] === choice.typeId
+                        );
+
+                        draft[colorKey] =
+                            preset?.[colorKey] ??
+                            faction.colors[0].id;
+                    }
+
+                    renderClothing();
+                    changedAppearance();
+
+                    byId(`creation-${slot}`)
+                        .querySelector(
+                            `[data-type-id="${choice.typeId}"]`
+                        )?.focus();
                 });
+
                 list.append(button);
             }
-            const colors = byId(`creation-${slot}-colors`); colors.replaceChildren();
+
+            const colors = byId(`creation-${slot}-colors`);
+
+            colors.replaceChildren();
+
             for (const color of faction.colors) {
-                const button = node("button", "creation-swatch"); button.type = "button";
+                const button = node(
+                    "button",
+                    "creation-swatch"
+                );
+
+                button.type = "button";
                 button.dataset.colorId = color.id;
-                button.style.setProperty("--swatch", color.hex); button.title = localized(color.name);
-                button.setAttribute("aria-label", localized(color.name));
-                button.setAttribute("aria-pressed", String(draft[`${slot}Color`] === color.id));
-                button.classList.toggle("is-active", draft[`${slot}Color`] === color.id);
+
+                button.style.setProperty(
+                    "--swatch",
+                    color.hex
+                );
+
+                button.title = localized(color.name);
+
+                button.setAttribute(
+                    "aria-label",
+                    localized(color.name)
+                );
+
+                const active =
+                    draft[colorKey] === color.id;
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+
+                button.classList.toggle(
+                    "is-active",
+                    active
+                );
+
                 button.addEventListener("click", () => {
-                    draft[`${slot}Color`] = color.id; renderClothing(); changedAppearance();
-                    byId(`creation-${slot}-colors`).querySelector(`[data-color-id="${color.id}"]`).focus();
+                    draft[colorKey] = color.id;
+
+                    renderClothing();
+                    changedAppearance();
+
+                    byId(`creation-${slot}-colors`)
+                        .querySelector(
+                            `[data-color-id="${color.id}"]`
+                        )?.focus();
                 });
+
                 colors.append(button);
             }
+
+            const selectedItem = choices.find(
+                item => item.typeId === draft[typeKey]
+            );
+
+            const camouflages =
+                selectedItem?.camouflages ?? [];
+
+            if (camouflages.length === 0) {
+                continue;
+            }
+
+            const camouflagePanel = node(
+                "div",
+                "creation-camouflage-panel"
+            );
+
+            const title = node(
+                "span",
+                "creation-camouflage-title",
+                text("camouflage")
+            );
+
+            const camouflageList = node(
+                "div",
+                "creation-camouflage-options"
+            );
+
+            for (const camouflage of camouflages) {
+                const button = node(
+                    "button",
+                    "creation-camouflage",
+                    localized(camouflage.name)
+                );
+
+                button.type = "button";
+                button.dataset.colorId = camouflage.id;
+
+                const active =
+                    draft[colorKey] === camouflage.id;
+
+                button.classList.toggle(
+                    "is-active",
+                    active
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+
+                button.addEventListener("click", () => {
+                    draft[colorKey] = camouflage.id;
+
+                    renderClothing();
+                    changedAppearance();
+
+                    byId(`creation-${slot}-colors`)
+                        .querySelector(
+                            `[data-color-id="${camouflage.id}"]`
+                        )?.focus();
+                });
+
+                camouflageList.append(button);
+            }
+
+            camouflagePanel.append(
+                title,
+                camouflageList
+            );
+
+            colors.append(camouflagePanel);
         }
     }
     function refreshStatus() {

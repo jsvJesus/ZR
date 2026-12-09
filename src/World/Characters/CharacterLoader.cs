@@ -364,6 +364,17 @@ public static class CharacterLoader
                         string materialShader =
                             material.String("fx");
 
+                        if (uv2 is not null &&
+                            materialShader.Contains(
+                                "colourise_diffuse_two_masks_uv2",
+                                StringComparison.OrdinalIgnoreCase))
+                        {
+                            surface = surface with
+                            {
+                                ColourByUv2 = true
+                            };
+                        }
+
                         bool isScopeModel = selection.Model
                             .Replace('\\', '/')
                             .StartsWith(

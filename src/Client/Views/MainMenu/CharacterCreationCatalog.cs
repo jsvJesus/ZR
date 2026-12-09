@@ -4,7 +4,14 @@ using ZoneReborn.World.Characters.Customization;
 namespace Client.Views.MainMenu;
 
 internal sealed record CreationText(string Ru, string En);
-internal sealed record CreationItem(int TypeId, CreationText Name);
+internal sealed record CreationCamouflage(
+    string Id,
+    CreationText Name);
+
+internal sealed record CreationItem(
+    int TypeId,
+    CreationText Name,
+    CreationCamouflage[] Camouflages);
 internal sealed record CreationColor(string Id, string Hex, CreationText Name);
 internal sealed record CreationPreset(CreationText Name, int TorsoType, int LegsType, int BootsType,
     string TorsoColor, string LegsColor, string BootsColor);
@@ -42,6 +49,16 @@ internal static class CharacterCreationCatalog
         ["white"] = new("Белый", "White"), ["burgundy"] = new("Бордовый", "Burgundy")
     };
 
+    private static readonly Dictionary<string, CreationText> CamouflageNames =
+        new(StringComparer.Ordinal)
+        {
+            ["camo_flora"] = new("Флора", "Flora"),
+            ["camo_butan"] = new("Бутан", "Butan"),
+            ["camo_flecktarn"] = new("Флектарн", "Flecktarn"),
+            ["camo_digital"] = new("Цифра", "Digital"),
+            ["camo_berezka"] = new("Берёзка", "Berezka")
+        };
+
     public static CreationFaction[] Build() => CharacterCreationRules.Factions.Select(faction =>
     {
         var (name, description, style, presets) = faction.Id switch
@@ -78,10 +95,50 @@ internal static class CharacterCreationCatalog
                 }),
             _ => throw new InvalidOperationException("Неизвестная стартовая фракция.")
         };
-        return new CreationFaction(faction.Id, name, description, style,
-            faction.TorsoTypes.Select(id => new CreationItem(id, Items[id])).ToArray(),
-            faction.LegsTypes.Select(id => new CreationItem(id, Items[id])).ToArray(),
-            faction.BootsTypes.Select(id => new CreationItem(id, Items[id])).ToArray(),
-            faction.Colors.Select(id => new CreationColor(id, StarterAppearanceBuilder.Colors[id], Colors[id])).ToArray(), presets);
+        return new CreationFaction(
+            faction.Id,
+            name,
+            description,
+            style,
+
+            faction.TorsoTypes
+                .Select(id => CreateItem(faction.Id, id))
+                .ToArray(),
+
+            faction.LegsTypes
+                .Select(id => CreateItem(faction.Id, id))
+                .ToArray(),
+
+            faction.BootsTypes
+                .Select(id => CreateItem(faction.Id, id))
+                .ToArray(),
+
+            faction.Colors
+                .Select(id => new CreationColor(
+                    id,
+                    StarterAppearanceBuilder.Colors[id],
+                    Colors[id]))
+                .ToArray(),
+
+            presets);
     }).ToArray();
+
+    private static CreationItem CreateItem(
+        string factionId,
+        int typeId)
+    {
+        CreationCamouflage[] camouflages =
+            CharacterCreationRules.GetCamouflageIds(
+                    factionId,
+                    typeId)
+                .Select(id => new CreationCamouflage(
+                    id,
+                    CamouflageNames[id]))
+                .ToArray();
+
+        return new CreationItem(
+            typeId,
+            Items[typeId],
+            camouflages);
+    }
 }
