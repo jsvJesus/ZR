@@ -56,7 +56,6 @@ namespace Client.Views.MainMenu
         private int _renderWidth = MainMenuBrowser.Width;
         private int _renderHeight = MainMenuBrowser.Height;
 
-        public event Action? ReturnToLauncherRequested;
         public event Action? ExitRequested;
 
         public MainMenuView(MenuResources resources)
@@ -238,7 +237,8 @@ namespace Client.Views.MainMenu
                 _renderHeight);
         }
 
-        internal void UpdateConnection(ClientConnection connection)
+        internal void UpdateConnection(
+            ClientConnection connection)
         {
             if (_disposed || _state.Error is not null)
             {
@@ -248,18 +248,15 @@ namespace Client.Views.MainMenu
             _state = _state with
             {
                 Connected = connection.IsConnected,
-                Connecting = false,
-                ConnectionNotice = null,
                 Ping = connection.Ping,
                 OnlinePlayers = connection.IsConnected
                     ? connection.ConnectedSessions
                     : null
             };
-
             SynchronizeCharacter(connection);
         }
 
-        internal void ShowConnecting()
+        internal void ShowConnectionLost(string message)
         {
             if (_disposed)
             {
@@ -269,60 +266,7 @@ namespace Client.Views.MainMenu
             _state = _state with
             {
                 Connected = false,
-                Connecting = true,
-                Ping = 0,
-                OnlinePlayers = null,
-                ConnectionNotice = null
-            };
-        }
-
-        internal void ShowOffline()
-        {
-            if (_disposed)
-            {
-                return;
-            }
-
-            _connection = null;
-            _knownCharacter = null;
-
-            CancelAppearanceBuild();
-
-            _appearanceKey = null;
-
-            _sceneRenderer.SetCharacter(null);
-
-            _state = _state with
-            {
-                Connected = false,
-                Connecting = false,
-                Ping = 0,
-                OnlinePlayers = null,
-                Player = null,
-                CharacterLoaded = false,
-                CharacterPending = false,
-                CharacterError = null,
-                CharacterRevision = 0,
-                PreviewBusy = false,
-                PreviewError = null,
-                PreviewKey = null,
-                ConnectionNotice = null,
-                Error = null
-            };
-        }
-
-        internal void ShowLauncherError()
-        {
-            if (_disposed)
-            {
-                return;
-            }
-
-            _state = _state with
-            {
-                ConnectionNotice = ClientText.Get(
-                    "Unable to open Launcher.exe.",
-                    "Не удалось открыть Launcher.exe.")
+                Error = message
             };
         }
 
@@ -370,13 +314,6 @@ namespace Client.Views.MainMenu
                 if (_browser.TakeExitRequest())
                 {
                     ExitRequested?.Invoke();
-                }
-
-                if (_browser.TakeReturnToLauncherRequest() &&
-                    !_state.Connected &&
-                    !_state.Connecting)
-                {
-                    ReturnToLauncherRequested?.Invoke();
                 }
             }
             catch (Exception exception)

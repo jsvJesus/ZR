@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using Client.Configuration;
@@ -11,174 +10,161 @@ using Network.Data;
 using Runtime.UI.Hud;
 using Shared.Launch;
 
-namespace Client.Views;
-
-internal sealed class AuthenticatedGameHost : Window
+namespace Client.Views
 {
-    private readonly LaunchReceiver _receiver;
-    private readonly CancellationTokenSource _lifetime = new();
-
-    private readonly DispatcherTimer _poll = new()
+    internal sealed class AuthenticatedGameHost : Window
     {
-        Interval = TimeSpan.FromMilliseconds(33)
-    };
+        private readonly LaunchReceiver _receiver;
 
-    private readonly LoadingScreen _loadingScreen;
+        private readonly CancellationTokenSource _lifetime =
+            new();
 
-    private MainMenuView? _mainMenu;
-    private ClientConnection? _connection;
-    private MenuResources? _resources;
-    private ConnectionState? _lastNetworkState;
+        private readonly TaskCompletionSource<bool>
+            _connected = new(
+                TaskCreationOptions.RunContinuationsAsynchronously);
 
-    private string? _failure;
-    private bool _startupReported;
-    private bool _loadingActive;
-    private bool _closed;
-
-    internal MenuResources? Resources => _resources;
-    internal ClientConnection? Connection => _connection;
-
-    public AuthenticatedGameHost(LaunchReceiver receiver)
-    {
-        _receiver = receiver;
-
-        Title = "ZoneReborn";
-
-        Width = 1280;
-        Height = 720;
-
-        MinWidth = 640;
-        MinHeight = 480;
-
-        WindowStartupLocation =
-            WindowStartupLocation.CenterScreen;
-
-        _loadingScreen = new LoadingScreen();
-        _loadingScreen.CloseRequested += Close;
-
-        Content = _loadingScreen;
-
-        _poll.Tick += OnPoll;
-
-        Opened += OnOpened;
-        Closed += OnClosed;
-    }
-
-    private async void OnOpened(object? sender, EventArgs e)
-    {
-        Opened -= OnOpened;
-
-        _loadingActive = true;
-
-        try
+        private readonly DispatcherTimer _poll = new()
         {
-            await LoadClientAsync(_lifetime.Token);
+            Interval = TimeSpan.FromMilliseconds(33)
+        };
+
+        private readonly LoadingScreen _loadingScreen;
+
+        private MainMenuView? _mainMenu;
+
+        private ClientConnection? _connection;
+
+        private MenuResources? _resources;
+
+        private string? _failure;
+
+        private bool _startupReported;
+
+        private bool _loadingActive;
+
+        private bool _closed;
+
+        internal MenuResources? Resources => _resources;
+
+        internal ClientConnection? Connection => _connection;
+
+        public AuthenticatedGameHost(
+            LaunchReceiver receiver)
+        {
+            _receiver = receiver;
+
+            Title = "ZoneReborn";
+
+            Width = 1280;
+            Height = 720;
+
+            MinWidth = 640;
+            MinHeight = 480;
+
+            WindowStartupLocation =
+                WindowStartupLocation.CenterScreen;
+
+            _loadingScreen = new LoadingScreen();
+
+            _loadingScreen.CloseRequested += Close;
+
+            Content = _loadingScreen;
+
+            _poll.Tick += OnPoll;
+
+            Opened += OnOpened;
+            Closed += OnClosed;
         }
-        catch (OperationCanceledException) when (_closed)
+
+        private async void OnOpened(
+            object? sender,
+            EventArgs e)
         {
-        }
-        catch (Exception exception)
-        {
-            if (!_closed)
+            Opened -= OnOpened;
+
+            _loadingActive = true;
+
+            CancellationToken cancellationToken =
+                _lifetime.Token;
+
+            try
             {
-                SetFailure(exception.Message);
-
-                if (!_startupReported)
+                await LoadClientAsync(
+                    cancellationToken);
+            }
+            catch (OperationCanceledException)
+                when (_closed)
+            {
+            }
+            catch (Exception exception)
+            {
+                if (!_closed)
                 {
-                    await ReportFailureAsync();
+                    SetFailure(
+                        _failure ??
+                        exception.Message);
+
+                    if (!_startupReported)
+                    {
+                        await ReportFailureAsync();
+                    }
+                }
+            }
+            finally
+            {
+                _loadingActive = false;
+
+                if (_closed)
+                {
+                    _lifetime.Dispose();
                 }
             }
         }
-        finally
+
+        private async Task LoadClientAsync(
+            CancellationToken cancellationToken)
         {
-            _loadingActive = false;
+            Report(
+                0,
+                ClientText.Get(
+                    "Reading client settings...",
+                    "Чтение настроек клиента..."));
 
-            if (_closed)
-            {
-                _lifetime.Dispose();
-            }
-        }
-    }
+            ClientSettings clientSettings =
+                ClientSettings.Load();
 
-    private async Task LoadClientAsync(
-        CancellationToken cancellationToken)
-    {
-        Report(
-            0,
-            ClientText.Get(
-                "Reading client settings...",
-                "Чтение настроек клиента..."));
+            Width = clientSettings.WindowWidth;
 
-        ClientSettings clientSettings = ClientSettings.Load();
+            Height = clientSettings.WindowHeight;
 
-        Width = clientSettings.WindowWidth;
-        Height = clientSettings.WindowHeight;
-
-        LaunchRequest request = _receiver.TakeRequest();
-
-        LaunchChannel.Validate(request);
-
-        Report(
-            1,
-            ClientText.Get(
-                "Initializing user interface...",
-                "Инициализация интерфейса..."));
-
-        await Dispatcher.UIThread.InvokeAsync(
-            HudEngine.Initialize,
-            DispatcherPriority.Background,
-            cancellationToken);
-
-        cancellationToken.ThrowIfCancellationRequested();
-
-        // Application startup does not require a server connection.
-        await _receiver.ReportAsync(
-            LaunchStatus.Started,
-            cancellationToken);
-
-        _startupReported = true;
-
-        await TryStartConnectionAsync(
-            request,
-            cancellationToken);
-
-        Report(
-            3,
-            ClientText.Get(
-                "Preparing main menu...",
-                "Подготовка главного меню..."));
-
-        _resources = await MenuResources.LoadAsync(
-            Report,
-            cancellationToken);
-
-        cancellationToken.ThrowIfCancellationRequested();
-
-        OnLoadingCompleted();
-    }
-
-    private async Task TryStartConnectionAsync(
-        LaunchRequest request,
-        CancellationToken cancellationToken)
-    {
-        if (request.GameTicket is not { } ticket ||
-            request.TicketExpiresAtUtc is not { } expiresAt ||
-            expiresAt <= DateTimeOffset.UtcNow)
-        {
-            SetNetworkOffline();
-            return;
-        }
-
-        try
-        {
             NetworkClientSettings networkSettings =
                 NetworkClientSettings.Load();
 
             if (networkSettings.IsolatedDevelopment)
             {
-                SetNetworkOffline();
-                return;
+                throw new InvalidOperationException(
+                    ClientText.Get(
+                        "Launcher authentication requires normal network mode.",
+                        "Для входа через лаунчер необходим обычный сетевой режим."));
             }
+
+            LaunchRequest request =
+                _receiver.TakeRequest();
+
+            LaunchChannel.Validate(request);
+
+            Report(
+                1,
+                ClientText.Get(
+                    "Initializing user interface...",
+                    "Инициализация интерфейса..."));
+
+            await Dispatcher.UIThread.InvokeAsync(
+                HudEngine.Initialize,
+                DispatcherPriority.Background,
+                cancellationToken);
+
+            cancellationToken.ThrowIfCancellationRequested();
 
             Report(
                 2,
@@ -194,300 +180,289 @@ internal sealed class AuthenticatedGameHost : Window
 
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (expiresAt <= DateTimeOffset.UtcNow)
-            {
-                SetNetworkOffline();
-                return;
-            }
+            LaunchChannel.Validate(request);
 
-            _loadingScreen.SetConnection(
+            Report(
+                3,
                 ClientText.Get(
                     "Connecting to game server...",
-                    "Подключение к игровому серверу..."),
-                connected: false);
+                    "Подключение к игровому серверу..."));
 
             _connection = new ClientConnection(
                 request.Port,
                 catalog,
                 isolatedDevelopment: false,
-                gameTicket: ticket);
+                gameTicket: request.GameTicket);
 
             _connection.Start();
 
             _poll.Start();
-        }
-        catch (OperationCanceledException)
-            when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (Exception exception)
-        {
-            Trace.TraceWarning(
-                "Game connection initialization failed: {0}",
-                exception.GetType().Name);
 
-            SetNetworkOffline();
-        }
-    }
+            await _connected.Task.WaitAsync(
+                cancellationToken);
 
-    private void OnPoll(object? sender, EventArgs e)
-    {
-        if (_closed || _connection is not { } connection)
-        {
-            return;
-        }
+            cancellationToken.ThrowIfCancellationRequested();
 
-        try
-        {
-            connection.Poll();
-
-            ConnectionState state = connection.State;
-
-            switch (state)
+            if (_connection?.IsConnected != true)
             {
-                case ConnectionState.Connected:
-                {
-                    if (_mainMenu is not null)
-                    {
-                        _mainMenu.UpdateConnection(connection);
-                    }
-                    else if (_lastNetworkState != state)
-                    {
-                        _loadingScreen.SetConnection(
-                            ClientText.Get(
-                                "Server connection established",
-                                "Подключение к серверу установлено"),
-                            connected: true);
-                    }
-
-                    break;
-                }
-
-                case ConnectionState.Failed:
-                case ConnectionState.Stopped:
-                {
-                    SetNetworkOffline();
-                    return;
-                }
+                throw new InvalidOperationException(
+                    ClientText.Get(
+                        "Unable to establish a game session.",
+                        "Не удалось установить игровую сессию."));
             }
 
-            _lastNetworkState = state;
-        }
-        catch (Exception exception)
-        {
-            Trace.TraceWarning(
-                "Game connection polling failed: {0}",
-                exception.GetType().Name);
+            await _receiver.ReportAsync(
+                LaunchStatus.Started,
+                cancellationToken);
 
-            SetNetworkOffline();
-        }
-    }
+            _startupReported = true;
 
-    private void SetNetworkOffline()
-    {
-        _poll.Stop();
-
-        _connection?.Dispose();
-        _connection = null;
-        _lastNetworkState = null;
-
-        if (_closed)
-        {
-            return;
-        }
-
-        if (_mainMenu is not null)
-        {
-            _mainMenu.ShowOffline();
-        }
-        else
-        {
             _loadingScreen.SetConnection(
                 ClientText.Get(
-                    "Offline mode",
-                    "Автономный режим"),
-                connected: false);
-        }
-    }
+                    "Server connection established",
+                    "Подключение к серверу установлено"),
+                connected: true);
 
-    private void Report(int completedSteps, string message)
-    {
-        if (_closed || _failure is not null)
-        {
-            return;
-        }
+            _resources = await MenuResources.LoadAsync(
+                Report,
+                cancellationToken);
 
-        _loadingScreen.SetProgress(
-            completedSteps,
-            message);
-    }
+            cancellationToken.ThrowIfCancellationRequested();
 
-    private void OnLoadingCompleted()
-    {
-        if (_closed ||
-            _failure is not null ||
-            _resources is not { } resources)
-        {
-            return;
-        }
-
-        _loadingScreen.ShowReady(
-            ClientText.Get(
-                "Opening main menu...",
-                "Открытие главного меню..."));
-
-        MainMenuView menu = new(resources);
-
-        menu.ExitRequested += Close;
-        menu.ReturnToLauncherRequested += ReturnToLauncher;
-
-        _mainMenu = menu;
-
-        if (_connection is { IsConnected: true } connection)
-        {
-            menu.UpdateConnection(connection);
-        }
-        else if (_connection is not null)
-        {
-            menu.ShowConnecting();
-        }
-        else
-        {
-            menu.ShowOffline();
-        }
-
-        Content = menu;
-
-        _loadingScreen.Dispose();
-    }
-
-    private void ReturnToLauncher()
-    {
-        if (_closed ||
-            _connection is not null)
-        {
-            return;
-        }
-
-        string executablePath = Path.Combine(
-            AppContext.BaseDirectory,
-            "Launcher.exe");
-
-        if (!File.Exists(executablePath))
-        {
-            _mainMenu?.ShowLauncherError();
-            return;
-        }
-
-        try
-        {
-            ProcessStartInfo startInfo = new()
+            if (_connection?.IsConnected != true)
             {
-                FileName = executablePath,
-                WorkingDirectory = AppContext.BaseDirectory,
-                UseShellExecute = false
-            };
+                throw new InvalidOperationException(
+                    ClientText.Get(
+                        "Game session was lost.",
+                        "Игровая сессия была потеряна."));
+            }
 
-            using Process? process = Process.Start(startInfo);
+            OnLoadingCompleted();
+        }
 
-            if (process is null)
+        private void OnPoll(
+            object? sender,
+            EventArgs e)
+        {
+            if (_closed ||
+                _connection is not { } connection)
             {
-                _mainMenu?.ShowLauncherError();
                 return;
             }
 
-            Close();
-        }
-        catch (Exception exception)
-        {
-            Trace.TraceWarning(
-                "Unable to start launcher: {0}",
-                exception.GetType().Name);
+            try
+            {
+                connection.Poll();
 
-            _mainMenu?.ShowLauncherError();
-        }
-    }
+                switch (connection.State)
+                {
+                    case ConnectionState.Connecting:
+                    {
+                        Report(
+                            3,
+                            ClientText.Get(
+                                "Connecting to game server...",
+                                "Подключение к игровому серверу..."));
 
-    private void SetFailure(string message)
-    {
-        if (_closed || _failure is not null)
-        {
-            return;
-        }
+                        break;
+                    }
 
-        _failure = message;
+                    case ConnectionState.Handshaking:
+                    {
+                        Report(
+                            3,
+                            ClientText.Get(
+                                "Checking network protocol...",
+                                "Проверка сетевого протокола..."));
 
-        _lifetime.Cancel();
+                        break;
+                    }
 
-        _poll.Stop();
+                    case ConnectionState.Authenticating:
+                    {
+                        Report(
+                            3,
+                            ClientText.Get(
+                                "Authenticating game session...",
+                                "Авторизация игровой сессии..."));
 
-        _connection?.Dispose();
-        _connection = null;
-        _resources = null;
+                        break;
+                    }
 
-        _loadingScreen.ShowError(message);
-    }
+                    case ConnectionState.Connected:
+                    {
+                        _connected.TrySetResult(true);
 
-    private async Task ReportFailureAsync()
-    {
-        if (_closed || _startupReported)
-        {
-            return;
-        }
+                        _mainMenu?.UpdateConnection(connection);
 
-        try
-        {
-            using CancellationTokenSource timeout =
-                new(TimeSpan.FromSeconds(2));
+                        break;
+                    }
 
-            await _receiver.ReportAsync(
-                LaunchStatus.Failed,
-                timeout.Token);
-        }
-        catch
-        {
-        }
+                    case ConnectionState.Failed:
+                    case ConnectionState.Stopped:
+                    {
+                        SetFailure(
+                            connection.LastError ??
+                            ClientText.Get(
+                                "Server connection lost.",
+                                "Соединение с сервером потеряно."));
 
-        if (!_closed)
-        {
-            Close();
-        }
-    }
-
-    private void OnClosed(object? sender, EventArgs e)
-    {
-        _closed = true;
-
-        _lifetime.Cancel();
-
-        _poll.Stop();
-        _poll.Tick -= OnPoll;
-
-        _connection?.Dispose();
-        _connection = null;
-        _resources = null;
-
-        _receiver.Dispose();
-
-        _loadingScreen.CloseRequested -= Close;
-
-        Content = null;
-
-        if (_mainMenu is not null)
-        {
-            _mainMenu.ExitRequested -= Close;
-            _mainMenu.ReturnToLauncherRequested -= ReturnToLauncher;
-
-            _mainMenu.Dispose();
-            _mainMenu = null;
+                        break;
+                    }
+                }
+            }
+            catch (Exception exception)
+            {
+                SetFailure(
+                    exception.Message);
+            }
         }
 
-        _loadingScreen.Dispose();
-
-        if (!_loadingActive)
+        private void Report(
+            int completedSteps,
+            string message)
         {
-            _lifetime.Dispose();
+            if (_closed ||
+                _failure is not null)
+            {
+                return;
+            }
+
+            _loadingScreen.SetProgress(
+                completedSteps,
+                message);
+        }
+
+        private void OnLoadingCompleted()
+        {
+            if (_closed ||
+                _failure is not null ||
+                _resources is not { } resources ||
+                _connection is not { IsConnected: true } connection)
+            {
+                return;
+            }
+
+            _loadingScreen.ShowReady(
+                ClientText.Get(
+                    "Opening main menu...",
+                    "Открытие главного меню..."));
+
+            MainMenuView menu = new(resources);
+
+            menu.ExitRequested += Close;
+
+            menu.UpdateConnection(connection);
+
+            Content = menu;
+
+            _mainMenu = menu;
+
+            _loadingScreen.Dispose();
+        }
+
+        private void SetFailure(string message)
+        {
+            if (_closed ||
+                _failure is not null)
+            {
+                return;
+            }
+
+            _failure = message;
+
+            _lifetime.Cancel();
+
+            _poll.Stop();
+
+            _connection?.Dispose();
+
+            _connection = null;
+
+            _resources = null;
+
+            if (_mainMenu is not null)
+            {
+                _mainMenu.ShowConnectionLost(message);
+
+                return;
+            }
+
+            _loadingScreen.SetConnection(
+                ClientText.Get(
+                    "Server connection unavailable",
+                    "Соединение не установлено"),
+                connected: false);
+
+            _loadingScreen.ShowError(message);
+        }
+
+        private async Task ReportFailureAsync()
+        {
+            if (_closed ||
+                _startupReported)
+            {
+                return;
+            }
+
+            try
+            {
+                using CancellationTokenSource timeout =
+                    new(TimeSpan.FromSeconds(2));
+
+                await _receiver.ReportAsync(
+                    LaunchStatus.Failed,
+                    timeout.Token);
+            }
+            catch
+            {
+            }
+
+            if (!_closed)
+            {
+                Close();
+            }
+        }
+
+        private void OnClosed(
+            object? sender,
+            EventArgs e)
+        {
+            _closed = true;
+
+            _lifetime.Cancel();
+
+            _poll.Stop();
+
+            _poll.Tick -= OnPoll;
+
+            _connection?.Dispose();
+
+            _connection = null;
+
+            _resources = null;
+
+            _receiver.Dispose();
+
+            _loadingScreen.CloseRequested -= Close;
+
+            Content = null;
+
+            if (_mainMenu is not null)
+            {
+                _mainMenu.ExitRequested -= Close;
+
+                _mainMenu.Dispose();
+
+                _mainMenu = null;
+            }
+
+            _loadingScreen.Dispose();
+
+            if (!_loadingActive)
+            {
+                _lifetime.Dispose();
+            }
         }
     }
 }

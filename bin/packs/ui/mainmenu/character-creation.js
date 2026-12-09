@@ -12,8 +12,6 @@
     const keyOf = value => value ? [value.factionId, value.torsoType, value.legsType, value.bootsType, value.torsoColor, value.legsColor, value.bootsColor].join(":") : "";
     const normalizedName = () => input.value.trim().normalize("NFKC");
     const validName = () => /^\p{L}[\p{L}\p{N}_-]{2,23}$/u.test(normalizedName());
-    const isOffline = () => !state.connected && !state.connecting;
-    const canPreview = () => !state.player && !state.connecting && (isOffline() || state.characterLoaded);
     const errorText = code => text(`creationError_${code || "unavailable"}`);
 
     function node(tag, className, content) {
@@ -23,16 +21,9 @@
         return result;
     }
     function previewNow() {
-        clearTimeout(previewTimer);
-
-        previewTimer = null;
-
-        if (!opened || !draft || !canPreview()) {
-            return;
-        }
-
+        clearTimeout(previewTimer); previewTimer = null;
+        if (!opened || !draft || state.player || !state.connected || !state.characterLoaded) return;
         post("menu:preview:" + JSON.stringify(draft));
-
         refreshStatus();
     }
     function changedAppearance() {
@@ -101,100 +92,27 @@
     }
     function refreshStatus() {
         const busy = state.characterPending || submitted;
-        const offline = isOffline();
-
         input.disabled = busy;
-
-        byId("creation-outfit-fields").disabled =
-            busy || !canPreview();
-
+        byId("creation-outfit-fields").disabled = busy || !state.characterLoaded;
         byId("cancel-character-creation").disabled = busy;
-
-        for (const button of form.querySelectorAll(
-            ".creation-faction, .creation-presets button"
-        )) {
-            button.disabled = busy || !canPreview();
-        }
-
-        const previewReady =
-            draft &&
-            state.previewKey === keyOf(draft) &&
-            !state.previewBusy &&
-            !state.previewError &&
-            !previewTimer;
-
-        const submitButton = byId("submit-character-creation");
-
-        submitButton.disabled =
-            busy ||
-            !state.connected ||
-            !state.characterLoaded ||
-            !validName() ||
-            !previewReady;
-
-        submitButton.textContent = text(
-            offline
-                ? "offlineCreationDisabled"
-                : busy
-                    ? "creatingCharacter"
-                    : "createCharacter"
-        );
-
-        byId("creation-preview-status").textContent = text(
-            state.previewError
-                ? "previewUnavailable"
-                : previewReady
-                    ? offline
-                        ? "offlinePreviewReady"
-                        : "previewReady"
-                    : "previewLoading"
-        );
-
+        for (const button of form.querySelectorAll(".creation-faction, .creation-presets button")) button.disabled = busy;
+        const previewReady = draft && state.previewKey === keyOf(draft) && !state.previewBusy && !state.previewError && !previewTimer;
+        byId("submit-character-creation").disabled = busy || !state.connected || !state.characterLoaded || !validName() || !previewReady;
+        byId("submit-character-creation").textContent = text(busy ? "creatingCharacter" : "createCharacter");
+        byId("creation-preview-status").textContent = text(state.previewError ? "previewUnavailable" : previewReady ? "previewReady" : "previewLoading");
         const error = state.previewError || lastError;
-
         byId("creation-error").hidden = !error;
-
-        byId("creation-error").textContent =
-            error ? errorText(error) : "";
-
-        byId("retry-character-preview").hidden =
-            !state.previewError;
-
-        byId("creation-refresh-profile").hidden =
-            !state.connected ||
-            state.characterLoaded ||
-            state.characterPending;
-
-        byId("creation-refresh-profile").disabled =
-            !state.connected || state.characterPending;
+        byId("creation-error").textContent = error ? errorText(error) : "";
+        byId("retry-character-preview").hidden = !state.previewError;
+        byId("creation-refresh-profile").hidden = state.characterLoaded || state.characterPending;
+        byId("creation-refresh-profile").disabled = state.characterPending;
     }
     function open() {
-        if (
-            !canPreview() ||
-            state.characterPending ||
-            !state.creationCatalog?.length
-        ) {
-            return;
-        }
-
-        opened = true;
-
-        prompt.hidden = true;
-        form.hidden = false;
-
-        menu.classList.add("creation-open");
-
-        if (!draft) {
-            chooseFaction(state.creationCatalog[0]);
-        } else {
-            renderFactions();
-            renderClothing();
-            previewNow();
-        }
-
-        refreshStatus();
-
-        input.focus();
+        if (state.player || !state.characterLoaded || state.characterPending || !state.creationCatalog?.length) return;
+        opened = true; prompt.hidden = true; form.hidden = false; menu.classList.add("creation-open");
+        if (!draft) chooseFaction(state.creationCatalog[0]);
+        else { renderFactions(); renderClothing(); previewNow(); }
+        refreshStatus(); input.focus();
     }
     function close(accepted = false) {
         if (!accepted && (state.characterPending || submitted)) return;
@@ -216,129 +134,28 @@
         post("menu:create:" + JSON.stringify(draft)); refreshStatus();
     });
     window.MainMenuCharacterCreation = {
-        open,
-        close,
-
-        get isOpen() {
-            return opened;
-        },
-
+        open, close,
+        get isOpen() { return opened; },
         update(data) {
-            const wasPending = state.characterPending;
-            const wasOffline = isOffline();
-
-            const languageChanged =
-                previousLanguage !== data.language;
-
-            const revisionChanged =
-                state.characterRevision !== data.characterRevision;
-
-            state = data;
-
-            previousLanguage = state.language;
-
-            const offline = isOffline();
-
-            if (revisionChanged && !state.characterPending) {
-                lastError = state.characterError;
-            }
-
-            if (
-                !state.connected ||
-                (wasPending && !state.characterPending) ||
-                state.player ||
-                state.error ||
-                (
-                    submitted &&
-                    state.characterRevision > submissionRevision &&
-                    !state.characterPending
-                )
-            ) {
-                submitted = false;
-            }
-
-            if (offline) {
-                lastError = null;
-            }
-
-            if (state.player && opened) {
-                close(true);
-            }
-
-            menu.classList.toggle(
-                "requires-character",
-                !state.player
-            );
-
+            const wasPending = state.characterPending, languageChanged = previousLanguage !== data.language;
+            const revisionChanged = state.characterRevision !== data.characterRevision;
+            state = data; previousLanguage = state.language;
+            if (revisionChanged && !state.characterPending) lastError = state.characterError;
+            if (wasPending && !state.characterPending || state.player || state.error ||
+                submitted && state.characterRevision > submissionRevision && !state.characterPending) submitted = false;
+            if (state.player && opened) close(true);
+            menu.classList.toggle("requires-character", !state.player);
             prompt.hidden = !!state.player || opened;
-
-            byId("character-required-title").textContent = text(
-                offline
-                    ? "serverOffline"
-                    : state.connecting
-                        ? "serverConnecting"
-                        : state.characterLoaded
-                            ? "characterRequiredTitle"
-                            : "loadingCharacter"
-            );
-
-            byId("character-required-message").textContent =
-                state.connectionNotice || text(
-                    offline
-                        ? "offlineMenuMessage"
-                        : state.connecting
-                            ? "connectingMenuMessage"
-                            : state.characterLoaded
-                                ? "characterRequiredMessage"
-                                : "loadingCharacterMessage"
-                );
-
-            const startButton = byId("start-character-creation");
-
-            startButton.textContent = text(
-                offline
-                    ? "previewCharacter"
-                    : "createCharacter"
-            );
-
-            startButton.disabled =
-                !canPreview() ||
-                state.characterPending ||
-                !state.creationCatalog?.length;
-
-            startButton.hidden =
-                !canPreview() ||
-                !state.creationCatalog?.length;
-
-            byId("retry-character-profile").hidden =
-                !state.connected ||
-                state.characterLoaded ||
-                state.characterPending ||
-                !state.characterError;
-
-            byId("retry-character-profile").disabled =
-                !state.connected || state.characterPending;
-
-            byId("character-load-error").hidden =
-                !state.connected || !state.characterError;
-
-            byId("character-load-error").textContent =
-                state.connected && state.characterError
-                    ? errorText(state.characterError)
-                    : "";
-
-            byId("return-to-launcher").hidden = !offline;
-
+            byId("character-required-title").textContent = text(state.characterLoaded ? "characterRequiredTitle" : "loadingCharacter");
+            byId("character-required-message").textContent = text(state.characterLoaded ? "characterRequiredMessage" : "loadingCharacterMessage");
+            byId("start-character-creation").disabled = !state.connected || !state.characterLoaded || state.characterPending;
+            byId("start-character-creation").hidden = !state.characterLoaded;
+            byId("retry-character-profile").hidden = state.characterLoaded || state.characterPending || !state.characterError;
+            byId("retry-character-profile").disabled = !state.connected || state.characterPending;
+            byId("character-load-error").hidden = !state.characterError;
+            byId("character-load-error").textContent = state.characterError ? errorText(state.characterError) : "";
             if (opened) {
-                if (languageChanged) {
-                    renderFactions();
-                    renderClothing();
-                }
-
-                if (!wasOffline && offline) {
-                    previewNow();
-                }
-
+                if (languageChanged) { renderFactions(); renderClothing(); }
                 refreshStatus();
             }
         }
