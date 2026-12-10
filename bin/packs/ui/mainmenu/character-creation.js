@@ -53,13 +53,27 @@
         byId("creation-faction-description").textContent = localized(faction?.description);
         byId("creation-faction-style").textContent = localized(faction?.style);
     }
+    function readClothingStyle(value) {
+        const parts = String(value ?? "").split("+");
+
+        return {
+            color: parts[0] ?? "",
+            camouflage: parts[1] ?? ""
+        };
+    }
+    function writeClothingStyle(color, camouflage) {
+        return camouflage
+            ? `${color}+${camouflage}`
+            : color;
+    }
     function renderClothing() {
         if (!draft || !faction) {
             return;
         }
 
-        const presets = byId("creation-presets");
+        const busy = state.characterPending || submitted;
 
+        const presets = byId("creation-presets");
         presets.replaceChildren();
 
         for (const preset of faction.presets) {
@@ -70,9 +84,7 @@
             );
 
             button.type = "button";
-
-            button.disabled =
-                state.characterPending || submitted;
+            button.disabled = busy;
 
             button.addEventListener("click", () => {
                 applyPreset(preset);
@@ -92,7 +104,6 @@
             const colorKey = `${slot}Color`;
 
             const list = byId(`creation-${slot}`);
-
             list.replaceChildren();
 
             for (const choice of choices) {
@@ -103,43 +114,47 @@
                 );
 
                 button.type = "button";
+                button.disabled = busy;
                 button.dataset.typeId = String(choice.typeId);
 
                 const active =
                     draft[typeKey] === choice.typeId;
-
-                button.setAttribute(
-                    "aria-pressed",
-                    String(active)
-                );
 
                 button.classList.toggle(
                     "is-active",
                     active
                 );
 
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+
                 button.addEventListener("click", () => {
+                    const appearance =
+                        readClothingStyle(draft[colorKey]);
+
                     draft[typeKey] = choice.typeId;
 
-                    const baseColorAllowed = faction.colors.some(
-                        color => color.id === draft[colorKey]
-                    );
+                    const allowed =
+                        choice.camouflages ?? [];
 
-                    const camouflageAllowed =
-                        (choice.camouflages ?? []).some(
-                            camouflage =>
-                                camouflage.id === draft[colorKey]
-                        );
-
-                    if (!baseColorAllowed && !camouflageAllowed) {
-                        const preset = faction.presets.find(
-                            item => item[typeKey] === choice.typeId
-                        );
-
-                        draft[colorKey] =
-                            preset?.[colorKey] ??
-                            faction.colors[0].id;
+                    if (!allowed.some(
+                        item => item.id === appearance.camouflage
+                    )) {
+                        appearance.camouflage = "";
                     }
+
+                    if (!faction.colors.some(
+                        item => item.id === appearance.color
+                    )) {
+                        appearance.color = faction.colors[0].id;
+                    }
+
+                    draft[colorKey] = writeClothingStyle(
+                        appearance.color,
+                        appearance.camouflage
+                    );
 
                     renderClothing();
                     changedAppearance();
@@ -153,8 +168,10 @@
                 list.append(button);
             }
 
-            const colors = byId(`creation-${slot}-colors`);
+            const appearance =
+                readClothingStyle(draft[colorKey]);
 
+            const colors = byId(`creation-${slot}-colors`);
             colors.replaceChildren();
 
             for (const color of faction.colors) {
@@ -164,6 +181,7 @@
                 );
 
                 button.type = "button";
+                button.disabled = busy;
                 button.dataset.colorId = color.id;
 
                 button.style.setProperty(
@@ -179,20 +197,26 @@
                 );
 
                 const active =
-                    draft[colorKey] === color.id;
-
-                button.setAttribute(
-                    "aria-pressed",
-                    String(active)
-                );
+                    appearance.color === color.id;
 
                 button.classList.toggle(
                     "is-active",
                     active
                 );
 
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+
                 button.addEventListener("click", () => {
-                    draft[colorKey] = color.id;
+                    const current =
+                        readClothingStyle(draft[colorKey]);
+
+                    draft[colorKey] = writeClothingStyle(
+                        color.id,
+                        current.camouflage
+                    );
 
                     renderClothing();
                     changedAppearance();
@@ -233,7 +257,18 @@
                 "creation-camouflage-options"
             );
 
-            for (const camouflage of camouflages) {
+            const options = [
+                {
+                    id: "",
+                    name: {
+                        en: "No camouflage",
+                        ru: "Без камуфляжа"
+                    }
+                },
+                ...camouflages
+            ];
+
+            for (const camouflage of options) {
                 const button = node(
                     "button",
                     "creation-camouflage",
@@ -241,10 +276,11 @@
                 );
 
                 button.type = "button";
-                button.dataset.colorId = camouflage.id;
+                button.disabled = busy;
+                button.dataset.camouflageId = camouflage.id;
 
                 const active =
-                    draft[colorKey] === camouflage.id;
+                    appearance.camouflage === camouflage.id;
 
                 button.classList.toggle(
                     "is-active",
@@ -257,14 +293,20 @@
                 );
 
                 button.addEventListener("click", () => {
-                    draft[colorKey] = camouflage.id;
+                    const current =
+                        readClothingStyle(draft[colorKey]);
+
+                    draft[colorKey] = writeClothingStyle(
+                        current.color,
+                        camouflage.id
+                    );
 
                     renderClothing();
                     changedAppearance();
 
                     byId(`creation-${slot}-colors`)
                         .querySelector(
-                            `[data-color-id="${camouflage.id}"]`
+                            `[data-camouflage-id="${camouflage.id}"]`
                         )?.focus();
                 });
 

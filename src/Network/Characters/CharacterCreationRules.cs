@@ -150,10 +150,39 @@ public static class CharacterCreationRules
         int typeId,
         string styleId)
     {
-        return faction.Colors.Contains(styleId) ||
-               GetCamouflageIds(
-                   faction.Id,
-                   typeId).Contains(styleId);
+        if (string.IsNullOrWhiteSpace(styleId) ||
+            styleId.Length > 32)
+        {
+            return false;
+        }
+
+        if (faction.Colors.Contains(styleId))
+        {
+            return true;
+        }
+
+        IReadOnlyList<string> camouflages =
+            GetCamouflageIds(faction.Id, typeId);
+
+        // Compatibility with previously saved characters.
+        if (camouflages.Contains(styleId))
+        {
+            return true;
+        }
+
+        int separator = styleId.IndexOf('+');
+
+        if (separator <= 0 ||
+            separator >= styleId.Length - 1)
+        {
+            return false;
+        }
+
+        string colorId = styleId[..separator];
+        string camouflageId = styleId[(separator + 1)..];
+
+        return faction.Colors.Contains(colorId) &&
+               camouflages.Contains(camouflageId);
     }
 
     private static CharacterFactionOptions Options(

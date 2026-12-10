@@ -106,12 +106,14 @@ SurfaceOutput PSMain(PixelInput input)
             float4(1, 1, 1, 1)
         );
 
+        float3 backgroundTint = PatternOptions.w > 1.5? ColourA.rgb: float3(1, 1, 1);
+
         float3 tint = (
             weights.r * ColourR.rgb +
             weights.g * ColourG.rgb +
             weights.b * ColourB.rgb +
             weights.a * ColourA.rgb +
-            max(1 - total, 0)
+            backgroundTint * max(1 - total, 0)
         ) / max(total, 1);
 
         float3 coverage = saturate(

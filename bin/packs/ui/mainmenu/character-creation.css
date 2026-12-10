@@ -104,3 +104,8 @@
     opacity: 0.5;
     cursor: default;
 }
+
+.creation-camouflage[data-camouflage-id=""] {
+    grid-column: 1 / -1;
+    min-height: 2.2rem;
+}

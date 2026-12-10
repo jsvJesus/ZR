@@ -119,6 +119,35 @@ public static class StarterCamouflageCatalog
             ParseColor(alpha));
     }
 
+    public static StarterCamouflage ApplyBaseColor(
+        StarterCamouflage camouflage,
+        Vector3 baseColor)
+    {
+        baseColor = Vector3.Clamp(
+            baseColor,
+            Vector3.Zero,
+            Vector3.One);
+
+        Vector3 primary = baseColor;
+
+        Vector3 secondary = baseColor * 0.65f;
+
+        Vector3 highlight = Vector3.Lerp(
+            baseColor,
+            Vector3.One,
+            0.14f);
+
+        Vector3 shadow = baseColor * 0.38f;
+
+        return camouflage with
+        {
+            ColourR = new Vector4(primary, 1f),
+            ColourG = new Vector4(secondary, 1f),
+            ColourB = new Vector4(highlight, 1f),
+            ColourA = new Vector4(shadow, 1f)
+        };
+    }
+
     private static Vector4 ParseColor(
         string hex)
     {

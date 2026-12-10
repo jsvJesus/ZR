@@ -402,13 +402,21 @@ internal sealed partial class CharacterRenderer : IDisposable
 
             constants.PatternScaleShift = surface.PatternScaleShift;
 
+            float patternMode = 0f;
+
+            if (surface.ColourMaskPath is not null &&
+                surface.DiffuseMaskPath is not null)
+            {
+                patternMode = surface.UseCamouflageBackground
+                    ? 2f
+                    : 1f;
+            }
+
             constants.PatternOptions = new Vector4(
                 surface.PatternRotation.X,
                 surface.PatternRotation.Y,
                 surface.ColourByUv2 ? 1f : 0f,
-                surface.ColourMaskPath != null &&
-                surface.DiffuseMaskPath != null ? 1f : 0f
-            );
+                patternMode);
 
             constants.OpacityScaleShift = surface.OpacityScaleShift;
 

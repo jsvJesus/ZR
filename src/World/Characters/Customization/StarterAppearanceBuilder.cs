@@ -106,6 +106,7 @@ public static class StarterAppearanceBuilder
                     Surface = surface with
                     {
                         ColourMaskPath = camouflagePath,
+                        UseCamouflageBackground = style.HasBaseColor,
 
                         ColourR = camouflage.ColourR,
                         ColourG = camouflage.ColourG,
@@ -193,8 +194,14 @@ public static class StarterAppearanceBuilder
                     $"Appearance style is missing for item {typeId}.");
             }
 
+            int separator = styleId.IndexOf('+');
+
+            string camouflageId = separator >= 0
+                ? styleId[(separator + 1)..]
+                : styleId;
+
             if (StarterCamouflageCatalog.Items.TryGetValue(
-                    styleId,
+                    camouflageId,
                     out StarterCamouflage? camouflage))
             {
                 if (slot is not (117 or 119))
@@ -203,10 +210,32 @@ public static class StarterAppearanceBuilder
                         $"Camouflage is not supported for slot {slot}.");
                 }
 
+                Vector3 baseColor = Vector3.One;
+                bool hasBaseColor = separator >= 0;
+
+                if (hasBaseColor)
+                {
+                    string colorId = styleId[..separator];
+
+                    if (!Colors.TryGetValue(colorId, out string? baseHex))
+                    {
+                        throw new InvalidDataException(
+                            $"Unknown camouflage base color '{colorId}'.");
+                    }
+
+                    baseColor = ParseColor(baseHex);
+
+                    camouflage =
+                        StarterCamouflageCatalog.ApplyBaseColor(
+                            camouflage,
+                            baseColor);
+                }
+
                 style = new AppearanceStyle(
                     slot,
-                    Vector3.One,
-                    camouflage);
+                    baseColor,
+                    camouflage,
+                    hasBaseColor);
 
                 camouflageSlots.Add(slot);
             }
@@ -319,5 +348,6 @@ public static class StarterAppearanceBuilder
     private readonly record struct AppearanceStyle(
         int Slot,
         Vector3 Color,
-        StarterCamouflage? Camouflage);
+        StarterCamouflage? Camouflage,
+        bool HasBaseColor = false);
 }
