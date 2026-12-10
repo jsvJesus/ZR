@@ -165,6 +165,8 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
 
         PollCharacters();
 
+        PollPersistence();
+
         _manager.PollEvents();
 
         CheckSessionTimeouts();

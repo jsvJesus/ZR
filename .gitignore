@@ -122,3 +122,8 @@ appsettings.*.local.json
 !/bin/packs/data/
 !/bin/packs/data/**
 !/artifacts/audit/
+
+# Database backups
+/backups/
+/server/backups/
+*.sql.partial

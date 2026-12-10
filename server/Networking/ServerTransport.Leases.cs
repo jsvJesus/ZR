@@ -1,4 +1,5 @@
 using Serilog;
+using Server.Characters;
 using Server.Persistence.Repositories;
 using Server.Sessions;
 
@@ -27,6 +28,9 @@ namespace Server.Networking
 
             Task? character =
                 session.CharacterTask;
+
+            CharacterSaveBuffer? buffer =
+                session.SaveBuffer;
 
             Guid sessionId =
                 session.Id;
@@ -59,7 +63,8 @@ namespace Server.Networking
                     catch (Exception exception)
                     {
                         Log.Warning(
-                            "Pending session operation failed: {SessionId}, {ErrorType}",
+                            "Pending session operation failed: " +
+                            "{SessionId}, {ErrorType}",
                             sessionId,
                             exception.GetType().Name);
                     }
@@ -83,29 +88,72 @@ namespace Server.Networking
 
                     try
                     {
-                        using CancellationTokenSource timeout =
-                            new(TimeSpan.FromSeconds(4));
-
-                        bool released =
-                            await _ticketRepository!.ReleaseLeaseAsync(
-                                owner.AccountId,
-                                owner.TicketId,
-                                timeout.Token);
-
-                        if (released)
+                        if (buffer is not null &&
+                            _characterRepository is not null)
                         {
-                            Log.Information(
-                                "Game account released: Account {AccountId}, Session {SessionId}",
-                                owner.AccountId,
-                                sessionId);
+                            bool saved =
+                                await buffer.FlushAsync(
+                                    _characterRepository,
+                                    owner.TicketId);
+
+                            if (saved)
+                            {
+                                Log.Information(
+                                    "Character final save completed: " +
+                                    "Character {CharacterId}, Revision {Revision}",
+                                    buffer.Profile.Id,
+                                    buffer.Profile.Revision);
+                            }
+                            else
+                            {
+                                Log.Error(
+                                    "Character final save not confirmed: " +
+                                    "Character {CharacterId}, Revision {Revision}. " +
+                                    "Last committed database state will be restored.",
+                                    buffer.Profile.Id,
+                                    buffer.Profile.Revision);
+                            }
                         }
                     }
                     catch (Exception exception)
                     {
-                        Log.Warning(
-                            "Game account release failed: Account {AccountId}, {ErrorType}. Lease will expire automatically.",
+                        Log.Error(
+                            "Character final save failed: " +
+                            "Account {AccountId}, Error {ErrorType}",
                             owner.AccountId,
                             exception.GetType().Name);
+                    }
+                    finally
+                    {
+                        try
+                        {
+                            using CancellationTokenSource timeout =
+                                new(TimeSpan.FromSeconds(4));
+
+                            bool released =
+                                await _ticketRepository!.ReleaseLeaseAsync(
+                                    owner.AccountId,
+                                    owner.TicketId,
+                                    timeout.Token);
+
+                            if (released)
+                            {
+                                Log.Information(
+                                    "Game account released: " +
+                                    "Account {AccountId}, Session {SessionId}",
+                                    owner.AccountId,
+                                    sessionId);
+                            }
+                        }
+                        catch (Exception exception)
+                        {
+                            Log.Warning(
+                                "Game account release failed: " +
+                                "Account {AccountId}, {ErrorType}. " +
+                                "Lease will expire automatically.",
+                                owner.AccountId,
+                                exception.GetType().Name);
+                        }
                     }
                 });
 

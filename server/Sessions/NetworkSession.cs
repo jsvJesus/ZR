@@ -3,9 +3,14 @@ using System.Security.Cryptography;
 using Network.Protocol;
 using Network.Messages;
 using Network.Security;
+using Server.Characters;
 using Server.Persistence.Repositories;
 
 namespace Server.Sessions;
+
+internal sealed record CharacterLoadResult(
+    CharacterProfileResult Response,
+    CharacterPersistenceSnapshot? Snapshot);
 
 internal sealed class NetworkSession : IDisposable
 {
@@ -35,7 +40,11 @@ internal sealed class NetworkSession : IDisposable
 
     public Task<bool>? ValidationTask { get; set; }
 
-    public Task<CharacterProfileResult>? CharacterTask { get; set; }
+    public Task<CharacterLoadResult>? CharacterTask { get; set; }
+
+    public int CharacterTaskRequestId { get; set; }
+
+    public CharacterSaveBuffer? SaveBuffer { get; set; }
 
     public int LastCharacterRequestId { get; set; }
 
@@ -175,6 +184,7 @@ internal sealed class NetworkSession : IDisposable
         AuthenticationTask = null;
         ValidationTask = null;
         CharacterTask = null;
+        SaveBuffer = null;
         Identity = null;
 
         HandshakeCompleted = false;

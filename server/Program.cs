@@ -50,6 +50,14 @@ internal static class Program
                     shutdown.Token);
             }
 
+            if (args.Length > 0 &&
+                args[0] == "--autosave-test")
+            {
+                return await CharacterAutoSaveProbe.RunAsync(
+                    args,
+                    shutdown.Token);
+            }
+
             string configurationPath =
                 GetConfigurationPath(
                     args,

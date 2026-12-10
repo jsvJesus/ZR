@@ -43,8 +43,11 @@ namespace Server.Networking
             }
 
             if (session.AccountId is not { } accountId ||
+                session.Identity is not { } identity ||
                 _characterRepository is null ||
                 session.CharacterTask is not null ||
+                session.SaveBuffer?.IsSaving == true ||
+                session.SaveBuffer?.Failed == true ||
                 _databaseTasks.Count >= MaxDatabaseTasks ||
                 !session.CharacterRate.TryAccept())
             {
@@ -71,7 +74,16 @@ namespace Server.Networking
                 return;
             }
 
-            GameIdentity identity = session.Identity!;
+            ServerPlayerProfile? cachedProfile =
+                session.SaveBuffer?.Profile;
+
+            CharacterLoadResult failure = new(
+                CharacterRepository.Failure(
+                    requestId,
+                    "unavailable"),
+                null);
+
+            session.CharacterTaskRequestId = requestId;
 
             session.CharacterTask = RunDatabaseWorkAsync(
                 async cancellationToken =>
@@ -83,35 +95,85 @@ namespace Server.Networking
 
                     if (!sessionValid)
                     {
-                        return CharacterRepository.Failure(
-                            requestId,
-                            "unavailable");
+                        return failure;
                     }
 
                     if (creation is not null)
                     {
-                        return await _characterRepository.CreateAsync(
-                            accountId,
-                            creation,
-                            cancellationToken,
-                            identity.TicketId);
+                        if (cachedProfile is not null)
+                        {
+                            return new CharacterLoadResult(
+                                CharacterRepository.Failure(
+                                    requestId,
+                                    "character_exists"),
+                                null);
+                        }
+
+                        CharacterProfileResult created =
+                            await _characterRepository.CreateAsync(
+                                accountId,
+                                creation,
+                                cancellationToken,
+                                identity.TicketId);
+
+                        if (!created.Success)
+                        {
+                            return new CharacterLoadResult(
+                                created,
+                                null);
+                        }
+
+                        CharacterPersistenceSnapshot? createdSnapshot =
+                            await _characterRepository.LoadPersistenceAsync(
+                                accountId,
+                                cancellationToken);
+
+                        if (createdSnapshot is null ||
+                            createdSnapshot.CharacterId !=
+                                created.Character?.Id)
+                        {
+                            return failure;
+                        }
+
+                        return new CharacterLoadResult(
+                            new CharacterProfileResult
+                            {
+                                RequestId = requestId,
+                                Success = true,
+                                Character =
+                                    createdSnapshot.Profile.ToNetwork()
+                            },
+                            createdSnapshot);
                     }
 
-                    ServerPlayerProfile? profile =
-                        await _characterRepository.FindAsync(
+                    if (cachedProfile is not null)
+                    {
+                        return new CharacterLoadResult(
+                            new CharacterProfileResult
+                            {
+                                RequestId = requestId,
+                                Success = true,
+                                Character = cachedProfile.ToNetwork()
+                            },
+                            null);
+                    }
+
+                    CharacterPersistenceSnapshot? snapshot =
+                        await _characterRepository.LoadPersistenceAsync(
                             accountId,
                             cancellationToken);
 
-                    return new CharacterProfileResult
-                    {
-                        RequestId = requestId,
-                        Success = true,
-                        Character = profile?.ToNetwork()
-                    };
+                    return new CharacterLoadResult(
+                        new CharacterProfileResult
+                        {
+                            RequestId = requestId,
+                            Success = true,
+                            Character =
+                                snapshot?.Profile.ToNetwork()
+                        },
+                        snapshot);
                 },
-                CharacterRepository.Failure(
-                    requestId,
-                    "unavailable"));
+                failure);
         }
 
         private static void SendCharacterFailure(
@@ -133,9 +195,10 @@ namespace Server.Networking
 
         private void PollCharacters()
         {
-            foreach ((NetPeer peer, NetworkSession session) in _sessions)
+            foreach ((NetPeer peer, NetworkSession session)
+                     in _sessions)
             {
-                Task<CharacterProfileResult>? task =
+                Task<CharacterLoadResult>? task =
                     session.CharacterTask;
 
                 if (!session.HandshakeCompleted ||
@@ -147,12 +210,33 @@ namespace Server.Networking
 
                 session.CharacterTask = null;
 
-                CharacterProfileResult result =
+                CharacterLoadResult loaded =
                     task.IsCompletedSuccessfully
                         ? task.Result
-                        : CharacterRepository.Failure(
-                            session.LastCharacterRequestId,
-                            "unavailable");
+                        : new CharacterLoadResult(
+                            CharacterRepository.Failure(
+                                session.CharacterTaskRequestId,
+                                "unavailable"),
+                            null);
+
+                CharacterProfileResult result =
+                    loaded.Response;
+
+                if (result.Success &&
+                    loaded.Snapshot is { } snapshot &&
+                    session.SaveBuffer is null)
+                {
+                    session.SaveBuffer =
+                        new CharacterSaveBuffer(snapshot);
+
+                    Log.Information(
+                        "Character loaded into session: " +
+                        "Character {CharacterId}, Account {AccountId}, " +
+                        "Revision {Revision}",
+                        snapshot.CharacterId,
+                        snapshot.AccountId,
+                        snapshot.Revision);
+                }
 
                 byte[] packet;
 
