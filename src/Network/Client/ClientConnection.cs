@@ -655,44 +655,133 @@ public sealed class ClientConnection : IDisposable
         return true;
     }
 
-    private void HandleCharacterProfileResult(CharacterProfileResult result)
+    private void HandleCharacterProfileResult(
+        CharacterProfileResult result)
     {
-        // Responses from an expired request must not overwrite a later UI state.
-        if (_pendingCharacterRequest is null || result.RequestId != _pendingCharacterRequest.Value) return;
+        if (_pendingCharacterRequest is null ||
+            result.RequestId != _pendingCharacterRequest.Value)
+        {
+            return;
+        }
+
         if (result.Success)
         {
-            if (!string.IsNullOrEmpty(result.ErrorCode) || (_pendingCharacterCreation && result.Character is null))
-                throw new InvalidDataException("Invalid character response.");
+            if (!string.IsNullOrEmpty(result.ErrorCode) ||
+                (_pendingCharacterCreation &&
+                 result.Character is null))
+            {
+                throw new InvalidDataException(
+                    "Invalid character response.");
+            }
+
             if (result.Character is { } character)
             {
-                if (character.Id <= 0 || character.Level < 1 || character.Experience < 0 ||
-                    character.Credits < 0 || character.Gold < 0 ||
-                    !CharacterCreationRules.TryValidate(new CharacterCreateRequest
-                    {
-                        Name = character.Name, FactionId = character.FactionId,
-                        TorsoType = character.TorsoType, LegsType = character.LegsType, BootsType = character.BootsType,
-                        TorsoColor = character.TorsoColor, LegsColor = character.LegsColor, BootsColor = character.BootsColor
-                    }, out _))
-                    throw new InvalidDataException("Invalid character profile.");
+                if (!IsValidCharacterProfile(character))
+                {
+                    throw new InvalidDataException(
+                        "Invalid character profile.");
+                }
             }
+
             Character = result.Character;
             CharacterLoaded = true;
             CharacterError = null;
         }
         else
         {
-            if (result.Character is not null || result.ErrorCode is not
-                ("invalid_name" or "invalid_appearance" or "name_taken" or "character_exists" or
-                 "unavailable" or "development_unavailable" or "timeout"))
-                throw new InvalidDataException("Invalid character error response.");
+            if (result.Character is not null ||
+                result.ErrorCode is not
+                    (
+                    "invalid_name" or
+                    "invalid_appearance" or
+                    "name_taken" or
+                    "character_exists" or
+                    "unavailable" or
+                    "development_unavailable" or
+                    "timeout"
+                    ))
+            {
+                throw new InvalidDataException(
+                    "Invalid character error response.");
+            }
+
             CharacterError = result.ErrorCode;
-            // A failed acknowledgement can follow a committed creation. Reload before offering another one.
-            if (_pendingCharacterCreation && result.ErrorCode is "unavailable" or "timeout" or "character_exists")
+
+            if (_pendingCharacterCreation &&
+                result.ErrorCode is
+                    (
+                    "unavailable" or
+                    "timeout" or
+                    "character_exists"
+                    ))
+            {
                 CharacterLoaded = false;
+            }
         }
+
         _pendingCharacterRequest = null;
         _pendingCharacterCreation = false;
+
         CharacterRevision++;
+    }
+
+    private static bool IsValidCharacterProfile(
+        CharacterProfile character)
+    {
+        if (character.Id <= 0 ||
+            character.Revision < 0 ||
+            character.Level < 1 ||
+            character.Experience < 0 ||
+            character.Credits < 0 ||
+            character.Gold < 0 ||
+            character.Reputation is null ||
+            character.Reputation.Length > 256 ||
+            character.OwnedSkinIds is null ||
+            character.SelectedSkinIds is null)
+        {
+            return false;
+        }
+
+        CharacterCreateRequest appearance = new()
+        {
+            Name = character.Name,
+            FactionId = character.FactionId,
+
+            TorsoType = character.TorsoType,
+            LegsType = character.LegsType,
+            BootsType = character.BootsType,
+
+            TorsoColor = character.TorsoColor,
+            LegsColor = character.LegsColor,
+            BootsColor = character.BootsColor
+        };
+
+        if (!CharacterCreationRules.TryValidate(
+                appearance,
+                out _))
+        {
+            return false;
+        }
+
+        HashSet<int> ownedSkins =
+            character.OwnedSkinIds.ToHashSet();
+
+        if (ownedSkins.Contains(0) ||
+            ownedSkins.Count != character.OwnedSkinIds.Length)
+        {
+            return false;
+        }
+
+        HashSet<int> selectedSkins =
+            character.SelectedSkinIds.ToHashSet();
+
+        if (selectedSkins.Count != character.SelectedSkinIds.Length)
+        {
+            return false;
+        }
+
+        return selectedSkins.IsSubsetOf(
+            ownedSkins);
     }
 
     private void HandleChatMessage(ChatMessage message)
