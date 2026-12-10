@@ -59,7 +59,47 @@ public static class StarterCamouflageCatalog
                 "#596747",
                 "#B3B79A",
                 "#596747",
-                "#B3B79A")
+                "#B3B79A"),
+
+            ["camo_partizan"] = Create(
+                "camo_partizan",
+                "camo_partizan.dds",
+                "#5E6847",
+                "#353E2B",
+                "#7C6D52",
+                "#262B22"),
+
+            ["camo_smog"] = Create(
+                "camo_smog",
+                "camo_smog.dds",
+                "#606A63",
+                "#39413C",
+                "#8E958B",
+                "#2A302C"),
+
+            ["camo_tiger"] = Create(
+                "camo_tiger",
+                "camo_tiger.dds",
+                "#6D7044",
+                "#343723",
+                "#88724F",
+                "#23261A"),
+
+            ["camo_tiger_stripes"] = Create(
+                "camo_tiger_stripes",
+                "camo_tiger_stripes.dds",
+                "#6B7352",
+                "#262C20",
+                "#8A7A58",
+                "#171A15"),
+
+            ["camo_woodland"] = Create(
+                "camo_woodland",
+                "camo_woodland.dds",
+                "#5B6744",
+                "#2F3727",
+                "#7B5C3F",
+                "#1F241D")
         });
 
     private static StarterCamouflage Create(
@@ -79,7 +119,8 @@ public static class StarterCamouflageCatalog
             ParseColor(alpha));
     }
 
-    private static Vector4 ParseColor(string hex)
+    private static Vector4 ParseColor(
+        string hex)
     {
         uint rgb = uint.Parse(
             hex.AsSpan(1),

@@ -19,7 +19,12 @@ public static class CharacterCreationRules
             "camo_butan",
             "camo_flecktarn",
             "camo_digital",
-            "camo_berezka"
+            "camo_berezka",
+            "camo_partizan",
+            "camo_smog",
+            "camo_tiger",
+            "camo_tiger_stripes",
+            "camo_woodland"
         });
 
     public static IReadOnlyList<CharacterFactionOptions> Factions { get; } =
@@ -47,7 +52,8 @@ public static class CharacterCreationRules
                 ["black", "dark_gray", "white", "burgundy"])
         });
 
-    public static CharacterFactionOptions? FindFaction(string? id)
+    public static CharacterFactionOptions? FindFaction(
+        string? id)
     {
         return Factions.FirstOrDefault(
             faction => string.Equals(
@@ -63,10 +69,7 @@ public static class CharacterCreationRules
         bool allowed = factionId switch
         {
             "wind" => typeId is 30100 or 30105,
-
-            "order" => typeId is
-                36030 or 27010 or 36035 or 30080,
-
+            "order" => typeId is 36030 or 27010 or 36035 or 30080,
             _ => false
         };
 
@@ -75,7 +78,8 @@ public static class CharacterCreationRules
             : Array.Empty<string>();
     }
 
-    public static string NormalizeName(string? name)
+    public static string NormalizeName(
+        string? name)
     {
         if (name is null || name.Length > 128)
         {
@@ -138,7 +142,6 @@ public static class CharacterCreationRules
         }
 
         errorCode = string.Empty;
-
         return true;
     }
 

@@ -56,7 +56,12 @@ internal static class CharacterCreationCatalog
             ["camo_butan"] = new("Бутан", "Butan"),
             ["camo_flecktarn"] = new("Флектарн", "Flecktarn"),
             ["camo_digital"] = new("Цифра", "Digital"),
-            ["camo_berezka"] = new("Берёзка", "Berezka")
+            ["camo_berezka"] = new("Берёзка", "Berezka"),
+            ["camo_partizan"] = new("Партизан", "Partizan"),
+            ["camo_smog"] = new("Смог", "Smog"),
+            ["camo_tiger"] = new("Тигр", "Tiger"),
+            ["camo_tiger_stripes"] = new("Тигровые полосы", "Tiger stripes"),
+            ["camo_woodland"] = new("Вудленд", "Woodland")
         };
 
     public static CreationFaction[] Build() => CharacterCreationRules.Factions.Select(faction =>
