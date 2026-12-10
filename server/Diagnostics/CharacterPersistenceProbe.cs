@@ -13,7 +13,7 @@ namespace Server.Diagnostics
     internal static class CharacterPersistenceProbe
     {
         private const string TestCharacterName =
-            "PersistenceTest";
+            "PresistenceTest";
 
         private static readonly CharacterPosition TestPosition =
             new(
@@ -145,13 +145,29 @@ namespace Server.Diagnostics
                 ?? throw new InvalidOperationException(
                     "Test character was not found.");
 
+            Log.Information(
+                "Persistence character loaded: " +
+                "AccountId={AccountId}, " +
+                "CharacterId={CharacterId}, " +
+                "Name='{Name}', " +
+                "ExpectedName='{ExpectedName}', " +
+                "NameLength={NameLength}",
+                snapshot.AccountId,
+                snapshot.CharacterId,
+                snapshot.Profile.Name,
+                TestCharacterName,
+                snapshot.Profile.Name.Length);
+
             if (!string.Equals(
                     snapshot.Profile.Name,
                     TestCharacterName,
                     StringComparison.Ordinal))
             {
                 throw new InvalidOperationException(
-                    $"Persistence testing requires character '{TestCharacterName}'.");
+                    $"Persistence testing requires character " +
+                    $"'{TestCharacterName}', but loaded " +
+                    $"'{snapshot.Profile.Name}' " +
+                    $"from account {snapshot.AccountId}.");
             }
 
             return snapshot;
