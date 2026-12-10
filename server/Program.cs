@@ -58,6 +58,14 @@ internal static class Program
                     shutdown.Token);
             }
 
+            if (args.Length > 0 &&
+                args[0] == "--account-test")
+            {
+                return await AccountSessionProbe.RunAsync(
+                    args,
+                    shutdown.Token);
+            }
+
             string configurationPath =
                 GetConfigurationPath(
                     args,
