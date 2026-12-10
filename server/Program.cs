@@ -34,6 +34,14 @@ internal static class Program
             using PosixSignalRegistration? termination =
                 RegisterTerminationSignal(shutdown);
 
+            if (args.Length > 0 &&
+                args[0] == "--persistence-test")
+            {
+                return await CharacterPersistenceProbe.RunAsync(
+                    args,
+                    shutdown.Token);
+            }
+
             string configurationPath =
                 GetConfigurationPath(
                     args,

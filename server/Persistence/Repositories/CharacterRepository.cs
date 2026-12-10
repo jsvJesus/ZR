@@ -8,7 +8,7 @@ using Server.Characters;
 
 namespace Server.Persistence.Repositories
 {
-    internal sealed class CharacterRepository
+    internal sealed partial class CharacterRepository
     {
         private readonly DatabaseConnectionFactory _database;
 
@@ -24,32 +24,12 @@ namespace Server.Persistence.Repositories
             long accountId,
             CancellationToken cancellationToken)
         {
-            if (accountId <= 0)
-            {
-                throw new ArgumentOutOfRangeException(
-                    nameof(accountId));
-            }
-
-            await using MySqlConnection connection =
-                await _database.OpenConnectionAsync(
-                    cancellationToken);
-
-            await using MySqlTransaction transaction =
-                await connection.BeginTransactionAsync(
-                    IsolationLevel.RepeatableRead,
-                    cancellationToken);
-
-            ServerPlayerProfile? profile =
-                await ReadProfileAsync(
-                    connection,
-                    transaction,
+            CharacterPersistenceSnapshot? snapshot =
+                await LoadPersistenceAsync(
                     accountId,
                     cancellationToken);
 
-            await transaction.CommitAsync(
-                cancellationToken);
-
-            return profile;
+            return snapshot?.Profile;
         }
 
         private static async Task<ServerPlayerProfile?> ReadProfileAsync(
