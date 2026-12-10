@@ -42,6 +42,14 @@ internal static class Program
                     shutdown.Token);
             }
 
+            if (args.Length > 0 &&
+                args[0] == "--lease-test")
+            {
+                return await SessionLeaseProbe.RunAsync(
+                    args,
+                    shutdown.Token);
+            }
+
             string configurationPath =
                 GetConfigurationPath(
                     args,

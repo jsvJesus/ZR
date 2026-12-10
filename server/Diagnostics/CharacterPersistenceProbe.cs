@@ -187,7 +187,8 @@ namespace Server.Diagnostics
                     snapshot.Revision,
                     TestState,
                     TestProgress,
-                    cancellationToken);
+                    cancellationToken,
+                    leaseOwnerId: null);
 
             Require(
                 rejectedRevision is null,
@@ -209,7 +210,8 @@ namespace Server.Diagnostics
                         StatsData = "[]"
                     },
                     TestProgress,
-                    cancellationToken);
+                    cancellationToken,
+                    leaseOwnerId: null);
             }
             catch (InvalidDataException)
             {
@@ -230,7 +232,8 @@ namespace Server.Diagnostics
                     snapshot.Revision,
                     TestState,
                     TestProgress,
-                    cancellationToken);
+                    cancellationToken,
+                    leaseOwnerId: null);
 
             Require(
                 savedRevision == snapshot.Revision + 1,
@@ -247,7 +250,8 @@ namespace Server.Diagnostics
                     snapshot.Revision,
                     CharacterWorldState.CreateDefault(),
                     snapshot.Progress,
-                    cancellationToken);
+                    cancellationToken,
+                    leaseOwnerId: null);
 
             Require(
                 staleRevision is null,
@@ -346,7 +350,8 @@ namespace Server.Diagnostics
                         Level: 1,
                         Experience: 0,
                         Reputation: string.Empty),
-                    cancellationToken);
+                    cancellationToken,
+                    leaseOwnerId: null);
 
             Require(
                 revision == snapshot.Revision + 1,

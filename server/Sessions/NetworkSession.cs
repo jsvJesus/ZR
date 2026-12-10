@@ -27,7 +27,11 @@ internal sealed class NetworkSession : IDisposable
 
     public GameIdentity? Identity { get; set; }
 
-    public Task<GameIdentity?>? AuthenticationTask { get; set; }
+    public Task<GameAuthenticationResult?>? AuthenticationTask
+    {
+        get;
+        set;
+    }
 
     public Task<bool>? ValidationTask { get; set; }
 
@@ -38,6 +42,10 @@ internal sealed class NetworkSession : IDisposable
     public PacketRateLimiter CharacterRate { get; } = new(1, 3);
 
     public long LastVerifiedTimestamp { get; set; }
+
+    public long ValidationStartedTimestamp { get; set; }
+
+    public string? LeaseOwnerId => Identity?.TicketId;
 
     public bool IsolatedDevelopment { get; }
 

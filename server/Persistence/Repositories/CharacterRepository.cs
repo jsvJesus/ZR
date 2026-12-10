@@ -193,7 +193,8 @@ namespace Server.Persistence.Repositories
         public async Task<CharacterProfileResult> CreateAsync(
             long accountId,
             CharacterCreateRequest request,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            string leaseOwnerId)
         {
             if (!CharacterCreationRules.TryValidate(
                     request,
@@ -241,6 +242,18 @@ namespace Server.Persistence.Repositories
             if (status is null ||
                 status is DBNull ||
                 Convert.ToByte(status) != (byte)AccountStatus.Active)
+            {
+                return Failure(
+                    request.RequestId,
+                    "unavailable");
+            }
+
+            if (!await GameTicketRepository.CanWriteAsync(
+                    connection,
+                    transaction,
+                    accountId,
+                    leaseOwnerId,
+                    cancellationToken))
             {
                 return Failure(
                     request.RequestId,

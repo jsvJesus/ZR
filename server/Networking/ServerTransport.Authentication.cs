@@ -173,15 +173,45 @@ internal sealed partial class ServerTransport
         session.ClearHandshakeSecrets();
 
         session.AuthenticationTask =
-            RunDatabaseWorkAsync<GameIdentity?>(
+            RunDatabaseWorkAsync<GameAuthenticationResult?>(
                 async cancellationToken =>
                 {
                     try
                     {
-                        return await _ticketRepository!.ConsumeAsync(
-                            ticketId,
-                            ticketHash,
-                            cancellationToken);
+                        GameIdentity? identity =
+                            await _ticketRepository!.ConsumeAsync(
+                                ticketId,
+                                ticketHash,
+                                cancellationToken);
+
+                        if (identity is null)
+                        {
+                            return null;
+                        }
+
+                        bool acquired =
+                            await _ticketRepository.AcquireLeaseAsync(
+                                identity.AccountId,
+                                identity.TicketId,
+                                cancellationToken);
+
+                        if (!acquired)
+                        {
+                            bool valid =
+                                await _ticketRepository.IsSessionValidAsync(
+                                    identity,
+                                    cancellationToken);
+
+                            return valid
+                                ? new GameAuthenticationResult(
+                                    Identity: null,
+                                    Duplicate: true)
+                                : null;
+                        }
+
+                        return new GameAuthenticationResult(
+                            Identity: identity,
+                            Duplicate: false);
                     }
                     finally
                     {
@@ -202,14 +232,12 @@ internal sealed partial class ServerTransport
             return;
         }
 
-        foreach (var pair in _sessions.ToArray())
+        foreach ((NetPeer peer, NetworkSession session)
+                 in _sessions.ToArray())
         {
-            NetPeer peer = pair.Key;
-            NetworkSession session = pair.Value;
-
             if (!session.HandshakeCompleted)
             {
-                Task<GameIdentity?>? authentication =
+                Task<GameAuthenticationResult?>? authentication =
                     session.AuthenticationTask;
 
                 if (authentication is null ||
@@ -218,11 +246,9 @@ internal sealed partial class ServerTransport
                     continue;
                 }
 
-                session.AuthenticationTask = null;
-
                 if (IsSessionExpired(session) ||
                     !authentication.IsCompletedSuccessfully ||
-                    authentication.Result is not { } identity)
+                    authentication.Result is not { } result)
                 {
                     RejectPeer(
                         peer,
@@ -231,9 +257,44 @@ internal sealed partial class ServerTransport
                     continue;
                 }
 
-                session.Identity = identity;
+                if (result.Duplicate)
+                {
+                    RejectPeer(
+                        peer,
+                        "Account is already connected.");
 
-                AcceptSession(peer, session);
+                    continue;
+                }
+
+                if (result.Identity is not { } identity)
+                {
+                    RejectPeer(
+                        peer,
+                        "Game authentication failed.");
+
+                    continue;
+                }
+
+                session.Identity = identity;
+                session.AuthenticationTask = null;
+
+                AcceptSession(
+                    peer,
+                    session);
+
+                continue;
+            }
+
+            double elapsed = Stopwatch
+                .GetElapsedTime(
+                    session.LastVerifiedTimestamp)
+                .TotalSeconds;
+
+            if (elapsed >= SessionCheckDeadline)
+            {
+                RejectPeer(
+                    peer,
+                    "Account session validation timed out.");
 
                 continue;
             }
@@ -251,40 +312,49 @@ internal sealed partial class ServerTransport
                 {
                     RejectPeer(
                         peer,
-                        "Account session is no longer valid.");
+                        "Account session or ownership is no longer valid.");
 
                     continue;
                 }
 
                 session.LastVerifiedTimestamp =
-                    Stopwatch.GetTimestamp();
-            }
+                    session.ValidationStartedTimestamp;
 
-            double elapsed = Stopwatch
-                .GetElapsedTime(session.LastVerifiedTimestamp)
-                .TotalSeconds;
-
-            if (elapsed >= SessionCheckDeadline)
-            {
-                RejectPeer(
-                    peer,
-                    "Account session validation timed out.");
-
-                continue;
+                elapsed = Stopwatch
+                    .GetElapsedTime(
+                        session.LastVerifiedTimestamp)
+                    .TotalSeconds;
             }
 
             if (session.ValidationTask is null &&
                 elapsed >= SessionCheckInterval &&
                 _databaseTasks.Count < MaxDatabaseTasks)
             {
-                GameIdentity identity = session.Identity!;
+                GameIdentity identity =
+                    session.Identity!;
+
+                session.ValidationStartedTimestamp =
+                    Stopwatch.GetTimestamp();
 
                 session.ValidationTask =
                     RunDatabaseWorkAsync(
-                        cancellationToken =>
-                            _ticketRepository!.IsSessionValidAsync(
-                                identity,
-                                cancellationToken),
+                        async cancellationToken =>
+                        {
+                            bool valid =
+                                await _ticketRepository!.IsSessionValidAsync(
+                                    identity,
+                                    cancellationToken);
+
+                            if (!valid)
+                            {
+                                return false;
+                            }
+
+                            return await _ticketRepository.RenewLeaseAsync(
+                                identity.AccountId,
+                                identity.TicketId,
+                                cancellationToken);
+                        },
                         false);
             }
         }

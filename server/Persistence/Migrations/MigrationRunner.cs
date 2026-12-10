@@ -12,7 +12,8 @@ internal static class MigrationRunner
         "001_accounts.sql",
         "002_characters.sql",
         "003_inventory.sql",
-        "004_starter_appearance.sql"
+        "004_starter_appearance.sql",
+        "005_account_game_leases.sql"
     ];
 
     private const string CreateHistorySql = """

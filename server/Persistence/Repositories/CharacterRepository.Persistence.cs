@@ -164,7 +164,8 @@ namespace Server.Persistence.Repositories
             long expectedRevision,
             CharacterWorldState state,
             CharacterProgressState progress,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            string? leaseOwnerId)
         {
             if (accountId <= 0)
             {
@@ -202,6 +203,22 @@ namespace Server.Persistence.Repositories
                 await connection.BeginTransactionAsync(
                     IsolationLevel.ReadCommitted,
                     cancellationToken);
+
+            bool ownershipValid =
+                await GameTicketRepository.CanWriteAsync(
+                    connection,
+                    transaction,
+                    accountId,
+                    leaseOwnerId,
+                    cancellationToken);
+
+            if (!ownershipValid)
+            {
+                await transaction.RollbackAsync(
+                    cancellationToken);
+
+                return null;
+            }
 
             await using MySqlCommand command =
                 connection.CreateCommand();

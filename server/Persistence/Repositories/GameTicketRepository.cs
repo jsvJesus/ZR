@@ -8,7 +8,7 @@ internal sealed record GameIdentity(
     string AccountSessionId,
     string TicketId);
 
-internal sealed class GameTicketRepository
+internal sealed partial class GameTicketRepository
 {
     private readonly DatabaseConnectionFactory _database;
 

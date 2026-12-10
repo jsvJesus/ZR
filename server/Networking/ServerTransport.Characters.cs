@@ -93,7 +93,8 @@ namespace Server.Networking
                         return await _characterRepository.CreateAsync(
                             accountId,
                             creation,
-                            cancellationToken);
+                            cancellationToken,
+                            identity.TicketId);
                     }
 
                     ServerPlayerProfile? profile =

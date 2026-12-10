@@ -248,20 +248,24 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
         NetPeer peer,
         DisconnectInfo disconnectInfo)
     {
-        if (_sessions.Remove(
+        if (!_sessions.Remove(
                 peer,
                 out NetworkSession? session))
         {
-            _statusDirty |= session.HandshakeCompleted;
-            session.Dispose();
-            Log.Information(
-                "Peer disconnected: {PeerId}, Session: {SessionId}, " +
-                "Reason: {Reason}, Connections: {Count}",
-                peer.Id,
-                session.Id,
-                disconnectInfo.Reason,
-                ConnectedCount);
+            return;
         }
+
+        _statusDirty |= session.HandshakeCompleted;
+
+        ReleaseSession(session);
+
+        Log.Information(
+            "Peer disconnected: {PeerId}, Session: {SessionId}, " +
+            "Reason: {Reason}, Connections: {Count}",
+            peer.Id,
+            session.Id,
+            disconnectInfo.Reason,
+            ConnectedCount);
     }
 
     private void HandleNetworkReceive(
@@ -596,8 +600,24 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
                    NetworkProtocol.HandshakeTimeoutMilliseconds;
         }
 
-        return session.GetIdleMilliseconds() >=
-               NetworkProtocol.HeartbeatTimeoutMilliseconds;
+        if (session.GetIdleMilliseconds() >=
+            NetworkProtocol.HeartbeatTimeoutMilliseconds)
+        {
+            return true;
+        }
+
+        if (session.IsolatedDevelopment)
+        {
+            return false;
+        }
+
+        double verificationAge = System.Diagnostics.Stopwatch
+            .GetElapsedTime(
+                session.LastVerifiedTimestamp)
+            .TotalSeconds;
+
+        return verificationAge >=
+               SessionCheckDeadline;
     }
 
     private static void SendReliable(
@@ -614,10 +634,13 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
         NetPeer peer,
         string reason)
     {
-        if (_sessions.Remove(peer, out NetworkSession? session))
+        if (_sessions.Remove(
+                peer,
+                out NetworkSession? session))
         {
             _statusDirty |= session.HandshakeCompleted;
-            session.Dispose();
+
+            ReleaseSession(session);
         }
 
         Log.Warning(
@@ -653,8 +676,13 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
         }
         finally
         {
-            foreach (NetworkSession session in _sessions.Values) session.Dispose();
+            foreach (NetworkSession session in _sessions.Values.ToArray())
+            {
+                ReleaseSession(session);
+            }
+
             _sessions.Clear();
+
             if (_developmentKey != null)
             {
                 CryptographicOperations.ZeroMemory(_developmentKey);
