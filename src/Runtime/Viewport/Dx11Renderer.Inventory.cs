@@ -1,5 +1,6 @@
 using Runtime.UI.Inventory;
 using Runtime.Gameplay.Loot;
+using Runtime.Gameplay.Player;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items.Inventory;
 
@@ -10,6 +11,8 @@ namespace Runtime.Viewport
         private HtmlInventoryRenderer? _inventoryUi;
 
         private PlayerInventory? _inventoryUiState;
+
+        private LocalPlayerProfile? _inventoryProfile;
 
         private string _inventoryPlayerName = string.Empty;
 
@@ -26,30 +29,52 @@ namespace Runtime.Viewport
             Task<InventoryCommandResult>>?
             InventoryCommandExecutor { get; set; }
 
-        public void SetInventorySnapshot(
+        internal void SetInventorySnapshot(
             PlayerInventory? inventory,
-            string playerName,
+            LocalPlayerProfile? profile,
             float maxWeight)
         {
+            if (inventory is not null &&
+                profile is null)
+            {
+                throw new InvalidOperationException(
+                    "Local inventory requires a Local Play profile.");
+            }
+
+            if (profile is not null &&
+                !ReferenceEquals(_inventoryProfile, profile))
+            {
+                _inventoryUi?.Dispose();
+
+                _inventoryUi = null;
+            }
+
             _inventoryUiState = inventory;
 
-            _inventoryPlayerName = playerName;
+            if (profile is not null)
+            {
+                _inventoryProfile = profile;
+
+                _inventoryPlayerName = profile.Name;
+            }
 
             _inventoryMaxWeight = maxWeight;
         }
 
         private void RenderInventory()
         {
-            if (_inventoryUiState == null ||
-                _backBufferTarget == null ||
-                InventoryCommandExecutor == null)
+            if (_inventoryUiState is null ||
+                _inventoryProfile is null ||
+                _backBufferTarget is null ||
+                InventoryCommandExecutor is null)
             {
                 return;
             }
 
             _inventoryUi ??= new HtmlInventoryRenderer(
                 _device,
-                AssetPaths.FromApplication());
+                AssetPaths.FromApplication(),
+                _inventoryProfile);
 
             _inventoryUi.Render(
                 _context,
@@ -75,7 +100,7 @@ namespace Runtime.Viewport
             int wheelDelta,
             int buttons)
         {
-            if (_inventoryUiState == null ||
+            if (_inventoryUiState is null ||
                 !InventoryUsage.Open)
             {
                 return;
@@ -115,6 +140,10 @@ namespace Runtime.Viewport
         public void ClearInventory()
         {
             _inventoryUiState = null;
+            _inventoryProfile = null;
+
+            _inventoryPlayerName = string.Empty;
+            _inventoryMaxWeight = 0f;
 
             InventoryUsage = new InventoryUsageView(
                 false,

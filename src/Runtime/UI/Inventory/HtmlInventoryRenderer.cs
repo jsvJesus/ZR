@@ -3,6 +3,7 @@ using System.Diagnostics;
 using CefSharp;
 using Runtime.Rendering.Shaders;
 using Runtime.Gameplay.Loot;
+using Runtime.Gameplay.Player;
 using SharpDX.Direct3D;
 using SharpDX.Direct3D11;
 using SharpDX.DXGI;
@@ -44,8 +45,13 @@ namespace Runtime.UI.Inventory
 
         public HtmlInventoryRenderer(
             Device device,
-            AssetPaths assets)
+            AssetPaths assets,
+            LocalPlayerProfile profile)
         {
+            ArgumentNullException.ThrowIfNull(device);
+            ArgumentNullException.ThrowIfNull(assets);
+            ArgumentNullException.ThrowIfNull(profile);
+
             _device = device;
             _assets = assets;
 
@@ -55,8 +61,9 @@ namespace Runtime.UI.Inventory
                     device,
                     assets);
 
-                _browser =
-                    new InventoryBrowser(assets);
+                _browser = new InventoryBrowser(
+                    assets,
+                    profile);
             }
             catch
             {

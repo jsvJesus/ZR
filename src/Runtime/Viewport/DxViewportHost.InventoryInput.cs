@@ -73,7 +73,7 @@ namespace Runtime.Viewport
 
         private void PublishInventoryUi()
         {
-            if (_renderer == null)
+            if (_renderer is null)
             {
                 return;
             }
@@ -87,17 +87,20 @@ namespace Runtime.Viewport
             UpdateEquipmentChange();
             RefreshInventoryAppearance();
 
-            _renderer.InventoryCommandExecutor =
-                (inventory, command) =>
-                    ExecuteInventoryCommand(
-                        inventory,
-                        command);
-
             bool available =
                 IsPlaying &&
                 !IsStarting &&
                 !IsCharacterEditing &&
-                !IsPlayInspecting;
+                !IsPlayInspecting &&
+                _inventory is not null &&
+                _localPlayerProfile is not null;
+
+            _renderer.InventoryCommandExecutor = available
+                ? (inventory, command) =>
+                    ExecuteInventoryCommand(
+                        inventory,
+                        command)
+                : null;
 
             _renderer.InventoryUsage =
                 ReadItemUsageView();
@@ -109,7 +112,7 @@ namespace Runtime.Viewport
 
             _renderer.SetInventorySnapshot(
                 available ? _inventory : null,
-                PlayerName,
+                available ? _localPlayerProfile : null,
                 _playerStats?.MaxWeight ?? 0f);
         }
 

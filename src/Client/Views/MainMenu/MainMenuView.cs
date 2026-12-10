@@ -271,9 +271,34 @@ namespace Client.Views.MainMenu
                 return;
             }
 
+            _connection = null;
+            _knownCharacter = null;
+
+            CancelAppearanceBuild();
+
+            _appearanceKey = null;
+
+            _sceneRenderer.SetCharacter(null);
+
             _state = _state with
             {
                 Connected = false,
+                Ping = 0,
+                OnlinePlayers = null,
+
+                Player = null,
+
+                CharacterLoaded = false,
+                CharacterPending = false,
+                CharacterError = null,
+
+                CharacterRevision =
+                _state.CharacterRevision + 1,
+
+                PreviewBusy = false,
+                PreviewError = null,
+                PreviewKey = null,
+
                 Error = message
             };
         }

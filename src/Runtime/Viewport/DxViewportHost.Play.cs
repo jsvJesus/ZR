@@ -22,6 +22,7 @@ public sealed partial class DxViewportHost
     private TerrainSurface? _surface;
     private CharacterLocomotion? _player;
     private PlayerStats? _playerStats;
+    private LocalPlayerProfile? _localPlayerProfile;
     private bool _sprintExhausted;
 
     public PlayerStats? CurrentPlayerStats => _playerStats;
@@ -40,7 +41,7 @@ public sealed partial class DxViewportHost
     public event Action? PlayStateChanged;
     public event Action<LocomotionSnapshot>? LocomotionChanged;
 
-    public async Task StartPlayAsync(
+    internal async Task StartLocalPlayAsync(
         LevelActor? spawn = null)
     {
         if (IsPlaying || IsStarting)
@@ -83,7 +84,9 @@ public sealed partial class DxViewportHost
         try
         {
             LocalPlayerProfile profile =
-                LocalPlayerProfile.Load(assets);
+                LocalPlayerProfile.LoadForLocalPlay();
+
+            _localPlayerProfile = profile;
 
             PlayerName = profile.Name;
 
@@ -378,6 +381,7 @@ public sealed partial class DxViewportHost
         ReleaseInventory();
 
         _playerStats = null;
+        _localPlayerProfile = null;
         _sprintExhausted = false;
 
         PublishCharacterWeaponState();

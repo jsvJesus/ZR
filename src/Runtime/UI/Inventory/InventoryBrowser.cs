@@ -246,12 +246,21 @@ namespace Runtime.UI.Inventory
                 definition.ReadBool("DisableStandardSight"));
         }
 
-        public InventoryBrowser(AssetPaths assets)
+        internal InventoryBrowser(
+            AssetPaths assets,
+            Runtime.Gameplay.Player.LocalPlayerProfile profile)
         {
+            ArgumentNullException.ThrowIfNull(assets);
+            ArgumentNullException.ThrowIfNull(profile);
+
             _textures = new InventoryTextures(assets);
-            _profile = Runtime.Gameplay.Player.LocalPlayerProfile.Load(assets);
+            _profile = profile;
+
             _statsSettings = PlayerStatsSettings.Load(
-                Path.Combine(assets.Root, "ui", "player-stats.json"));
+                Path.Combine(
+                    assets.Root,
+                    "ui",
+                    "player-stats.json"));
 
             string path = Path.Combine(
                 assets.Root,

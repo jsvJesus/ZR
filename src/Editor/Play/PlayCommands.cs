@@ -25,7 +25,7 @@ namespace Editor
             try
             {
                 StatusText.Text = "Загрузка персонажа…";
-                await Viewport.StartPlayAsync();
+                await Viewport.StartLocalPlayAsync();
 
                 if (Viewport.IsPlaying && !_isClosing)
                 {

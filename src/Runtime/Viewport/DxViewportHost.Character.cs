@@ -93,7 +93,7 @@ public sealed partial class DxViewportHost
         return catalog;
     }
 
-    public async Task EnterCharacterEditorAsync(AssetPaths assets, CancellationToken token)
+    internal async Task EnterCharacterEditorAsync(AssetPaths assets, CancellationToken token)
     {
         if (IsPlaying && _inventory != null)
         {
@@ -117,7 +117,10 @@ public sealed partial class DxViewportHost
             await LoadCharacterCatalogAsync(assets, token);
             token.ThrowIfCancellationRequested();
             if (version != _characterEditorVersion) throw new OperationCanceledException(token);
-            if (!IsPlaying) await StartPlayAsync();
+            if (!IsPlaying)
+            {
+                await StartLocalPlayAsync();
+            }
             token.ThrowIfCancellationRequested();
             if (version != _characterEditorVersion || !IsPlaying)
                 throw new OperationCanceledException(token);
