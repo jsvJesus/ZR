@@ -6,6 +6,8 @@
 !/bin/packs/shaders/
 !/sdk/tools/
 /sdk/tools/**
+!/src/tools/
+/src/tools/**
 !/bin/packs/shaders/**/
 !/bin/packs/shaders/**/*.hlsl
 **/obj/
