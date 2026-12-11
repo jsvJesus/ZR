@@ -8,180 +8,99 @@
     <link rel="stylesheet" href="character-creation.css">
     <link rel="stylesheet" href="account-access.css">
     <link rel="stylesheet" href="mainmenu-theme.css">
-
     <script src="mainmenu-localization.js" defer></script>
     <script src="account-access.js" defer></script>
+    <script src="menu-wallet.js" defer></script>
+    <script src="menu-social.js" defer></script>
     <script src="menu-screens.js" defer></script>
     <script src="character-creation.js" defer></script>
     <script src="mainmenu.js" defer></script>
 </head>
 <body>
 <main id="menu">
-    <div id="scene" aria-hidden="true">
-        <div class="scene-shade"></div>
-    </div>
-
+    <div id="scene" aria-hidden="true"><div class="scene-shade"></div></div>
     <header class="topbar">
-        <button class="menu-button appearance-button" data-page="appearance" data-icon="equipment" data-label="appearance">
-            <span class="menu-icon"></span><span data-t="appearance"></span>
-        </button>
         <section class="profile-panel" data-label="playerCard">
-            <button class="avatar-button" data-page="appearance" data-label="changeAvatar">
-                <img src="profile/avatar_survivor.png" alt=""><span class="avatar-edit">+</span>
+            <button class="profile-level" data-page="accountProfile" data-label="accountProfile">
+                <strong id="character-level">—</strong><small data-t="level"></small>
             </button>
             <div class="profile-info">
-                <button id="character-name"
-                        class="character-name"
-                        type="button"
-                        data-page="accountProfile"
-                        data-label="accountProfile">
-                </button>
-                <div id="account-role-line"
-                     class="account-role-line"
-                     hidden>
-                    <span id="account-role"
-                          class="account-role">
-                    </span>
-
-                    <span id="account-beta-tester"
-                          class="account-beta-tester"
-                          hidden>
-                    </span>
+                <button id="character-name" class="character-name" data-page="accountProfile"></button>
+                <div id="account-role-line" class="account-role-line" hidden>
+                    <span id="account-role" class="account-role"></span>
+                    <span id="account-beta-tester" class="account-beta-tester" hidden></span>
                 </div>
-                <div class="character-level"><span id="character-level"></span><span id="experience-value">— / —</span></div>
-                <div class="progress-track" id="experience-track" role="progressbar" data-label="experience" aria-valuemin="0" aria-valuemax="100"><span id="experience-fill" class="progress-fill experience-fill"></span></div>
+                <div class="profile-experience">
+                    <div class="progress-track" id="experience-track" role="progressbar" data-label="experience" aria-valuemin="0" aria-valuemax="100"><span id="experience-fill" class="progress-fill experience-fill"></span></div>
+                    <span id="experience-value">— / —</span>
+                </div>
             </div>
-            <div class="currency-panel">
-                <div class="currency-row" data-label="silver"><img src="currency/credits.png" alt=""><span id="silver-value">—</span></div>
-                <div class="currency-row gold" data-label="gold"><img src="currency/gold.png" alt=""><span id="gold-value">—</span></div>
-            </div>
-            <button class="top-up-button" data-page="topUp" data-label="topUp">+</button>
         </section>
-        <nav class="main-navigation"
-             data-label="navigation">
-
-            <button class="menu-button nav-button"
-                    data-page="skills"
-                    data-icon="skills"
-                    data-label="skills">
-                <span class="menu-icon"></span>
-                <span data-t="skills"></span>
-            </button>
-
-            <button class="menu-button nav-button"
-                    data-page="equipment"
-                    data-icon="equipment"
-                    data-label="equipment">
-                <span class="menu-icon"></span>
-                <span data-t="equipment"></span>
-            </button>
-
-            <button class="menu-button nav-button"
-                    data-page="shop"
-                    data-icon="shop"
-                    data-label="shop">
-                <span class="menu-icon"></span>
-                <span data-t="shop"></span>
-            </button>
-
-            <button class="menu-button play-button"
-                    data-page="play">
-                <span data-t="play"></span>
-                <small data-t="selectMode"></small>
-            </button>
-
-            <button class="menu-button nav-button"
-                    data-page="clan"
-                    data-icon="clan"
-                    data-label="clan">
-                <span class="menu-icon"></span>
-                <span data-t="clan"></span>
-            </button>
-
-            <div class="workshop-navigation">
-                <button class="menu-button nav-button"
-                        data-page="workshop"
-                        data-icon="workshop"
-                        data-label="workshop">
-                    <span class="menu-icon"></span>
-                    <span data-t="workshop"></span>
-                </button>
-
-                <span class="scrap-balance"
-                      data-label="scrap">
-                    <span class="scrap-mark"
-                          aria-hidden="true"></span>
-                    <span id="scrap-value">—</span>
-                </span>
+        <section class="wallet" data-label="wallet">
+            <div class="wallet-entry parts-entry">
+                <img src="flash/scrap.png" alt="">
+                <div><small data-t="parts"></small><strong id="scrap-value">—</strong></div>
             </div>
-
-            <button class="menu-button nav-button"
-                    data-page="achievements"
-                    data-icon="achievements"
-                    data-label="achievements">
-                <span class="menu-icon"></span>
-                <span data-t="achievements"></span>
-            </button>
-
+            <div class="wallet-entry silver-entry">
+                <img src="currency/credits.png" alt="">
+                <div><small data-t="silver"></small><strong id="silver-value">—</strong></div>
+                <button class="wallet-action" data-page="exchange" data-label="convertSilver">⇄</button>
+            </div>
+            <div class="wallet-entry gold-entry">
+                <img src="currency/gold.png" alt="">
+                <div><small data-t="gold"></small><strong id="gold-value">—</strong></div>
+                <button class="wallet-action" data-page="topUp" data-label="topUp">+</button>
+            </div>
+        </section>
+        <nav class="main-navigation" data-label="navigation">
+            <button class="nav-button" data-page="home" data-t="home"></button>
+            <button class="nav-button" data-page="skills" data-t="skills"></button>
+            <button class="nav-button" data-page="equipment" data-t="equipment"></button>
+            <button class="nav-button" data-page="shop" data-t="shop"></button>
+            <button class="nav-button" data-page="clan" data-t="clan"></button>
+            <button class="nav-button" data-page="workshop" data-t="workshop"></button>
+            <button class="nav-button" data-page="achievements" data-t="achievements"></button>
         </nav>
-        <section class="faction-panel" data-label="faction">
-            <div class="faction-emblem"><img src="icons/shield.png" alt=""><span id="faction-stage">— / 7</span></div>
-            <div class="faction-info">
-                <strong id="faction-name"></strong>
-                <div id="faction-stages" class="faction-stages" data-label="factionStage"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <span id="faction-rank"></span>
-                <div class="faction-bottom"><span id="prestige-value">— / —</span><button class="small-button" data-page="faction" data-t="changeFaction"></button></div>
-            </div>
-        </section>
         <div class="system-actions">
-            <button class="menu-button exit-button" data-action="exit" data-icon="exit" data-label="exit"><span class="menu-icon"></span></button>
-            <button class="menu-button" data-icon="settings" data-label="settingsLater" disabled><span class="menu-icon"></span></button>
+            <button class="system-button" data-label="settingsLater" disabled>⚙</button>
+            <button class="system-button" data-action="exit" data-label="exit">×</button>
         </div>
     </header>
 
-    <aside id="account-vip-panel"
-           class="account-vip-panel"
-           data-label="vip"
-           hidden>
-        <div class="vip-emblem"
-             aria-hidden="true">
-            <img src="flash/vip.png" alt="">
-        </div>
-        <div class="vip-information">
-            <strong id="vip-status"
-                    class="vip-status">
-            </strong>
-            <span id="vip-remaining"
-                  class="vip-remaining"
-                  hidden>
+    <div id="home-screen" class="home-screen">
+        <button class="faction-card" data-page="faction" data-label="faction">
+            <span class="faction-emblem"><img src="icons/shield.png" alt=""><span id="faction-stage">— / 7</span></span>
+            <span class="faction-info">
+                <strong id="faction-name"></strong>
+                <span class="faction-progress"><span id="faction-rank"></span><span id="prestige-value">— / —</span></span>
+                <span id="faction-stages" class="faction-stages" data-label="factionStage"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </span>
-        </div>
-        <button id="vip-purchase"
-                class="small-button vip-purchase"
-                type="button"
-                data-t="buyVip"
-                disabled>
+            <span class="faction-arrow" aria-hidden="true">›</span>
         </button>
-    </aside>
-
-    <aside id="battle-pass-panel" class="side-panel battle-pass-panel">
-        <div class="panel-heading"><span data-t="battlePass"></span><span class="panel-index">01</span></div>
-        <div class="battle-pass-body">
-            <img class="pass-emblem" src="icons/rank.png" alt="">
-            <span class="eyebrow" data-t="seasonProgress"></span><strong id="pass-level" class="pass-level">—</strong>
-            <div class="progress-track" id="pass-track" role="progressbar" data-label="seasonProgress" aria-valuemin="0" aria-valuemax="100"><span id="pass-fill" class="progress-fill"></span></div>
-            <span id="pass-experience" class="muted">— / —</span>
-            <button class="small-button wide-button" data-page="battlePass" data-t="rewards"></button>
+        <button id="vip-toggle" class="vip-toggle" data-panel="vip" data-label="vip" aria-controls="account-vip-panel" aria-expanded="false">
+            <img src="flash/vip.png" alt=""><span>VIP</span>
+        </button>
+        <aside id="battle-pass-panel" class="side-panel battle-pass-panel">
+            <div class="panel-heading" data-t="battlePass"></div>
+            <div class="battle-pass-body">
+                <span class="eyebrow" data-t="seasonProgress"></span><strong id="pass-level" class="pass-level">—</strong>
+                <div class="progress-track" id="pass-track" role="progressbar" data-label="seasonProgress" aria-valuemin="0" aria-valuemax="100"><span id="pass-fill" class="progress-fill"></span></div>
+                <span id="pass-experience" class="muted">— / —</span>
+                <button class="small-button wide-button" data-page="battlePass" data-t="rewards"></button>
+            </div>
+        </aside>
+        <aside id="tasks-panel" class="side-panel tasks-panel">
+            <div class="panel-heading" data-t="tasks"></div>
+            <div class="current-task"><span class="eyebrow" data-t="currentTask"></span><p id="current-task"></p></div>
+            <button class="task-button" data-task-category="daily"><span data-t="dailyTasks"></span><strong id="daily-completed">—</strong></button>
+            <button class="task-button" data-task-category="weekly"><span data-t="weeklyTasks"></span><strong id="weekly-completed">—</strong></button>
+            <button class="task-button" data-task-category="faction"><span data-t="factionTasks"></span><strong id="faction-completed">—</strong></button>
+        </aside>
+        <div class="play-dock">
+            <button class="play-options" data-page="play" data-label="matchSettings">≡</button>
+            <button class="play-button" data-page="play"><span data-t="play"></span><small id="selected-mode">Extraction</small></button>
         </div>
-    </aside>
-    <aside id="tasks-panel" class="side-panel tasks-panel">
-        <div class="panel-heading"><span data-t="tasks"></span><span class="panel-index">02</span></div>
-        <div class="current-task"><span class="eyebrow" data-t="currentTask"></span><p id="current-task"></p></div>
-        <button class="task-button" data-task-category="daily"><img src="icons/achievements.png" alt=""><span data-t="dailyTasks"></span><strong id="daily-completed">—</strong></button>
-        <button class="task-button" data-task-category="weekly"><img src="icons/skull.png" alt=""><span data-t="weeklyTasks"></span><strong id="weekly-completed">—</strong></button>
-        <button class="task-button" data-task-category="faction"><img src="icons/star.png" alt=""><span data-t="factionTasks"></span><strong id="faction-completed">—</strong></button>
-        <div class="panel-note" data-t="tasksHint"></div>
-    </aside>
+    </div>
 
     <section id="character-required" class="character-required" aria-labelledby="character-required-title" hidden>
         <h1 id="character-required-title" data-t="characterRequiredTitle"></h1>
@@ -226,29 +145,71 @@
         </section>
     </form>
 
-    <section id="page-panel" class="page-panel" hidden>
-        <div class="page-header"><h1 id="page-title"></h1><button class="small-button back-button" data-action="back"><span aria-hidden="true">←</span> <span data-t="back"></span></button></div>
+
+    <section id="page-panel" class="screen-host" hidden>
+        <header class="page-header"><h1 id="page-title"></h1><button class="small-button back-button" data-page="home" data-t="backHome"></button></header>
         <div class="page-content" id="page-content"></div>
     </section>
+
     <footer class="footer">
         <div class="online-counter" data-label="onlinePlayers"><span class="online-dot"></span><strong id="online-count">—</strong><span data-t="online"></span></div>
-        <button class="menu-button footer-button" data-page="systemChat" data-icon="chat" data-label="systemChat">
-            <span class="menu-icon"></span>
-            <span data-t="systemChat"></span>
-        </button>
-        <button class="menu-button footer-button" data-page="globalChat" data-icon="chat">
-            <span class="menu-icon"></span>
-            <span data-t="globalChat"></span>
-        </button>
-        <button id="clan-chat-button" class="menu-button footer-button" data-page="clanChat" data-icon="chat" disabled>
-            <span class="menu-icon"></span>
-            <span data-t="clanChat"></span>
-            <span class="clan-lock" aria-hidden="true">×</span>
-        </button>
+        <div class="chat-launcher">
+            <div id="chat-preview" class="chat-preview" aria-live="polite"></div>
+            <div class="chat-channel-buttons">
+                <button class="chat-channel-button" data-panel="chat" data-chat-open="system" data-t="systemChat" aria-controls="chat-panel" aria-expanded="false"></button>
+                <button class="chat-channel-button" data-panel="chat" data-chat-open="global" data-t="globalChat" aria-controls="chat-panel" aria-expanded="false"></button>
+                <button id="clan-chat-button" class="chat-channel-button" data-panel="chat" data-chat-open="clan" data-t="clanChat" aria-controls="chat-panel" aria-expanded="false" hidden></button>
+            </div>
+        </div>
         <div class="footer-space"></div>
-        <button class="menu-button footer-button" data-page="friends" data-icon="friends"><span class="menu-icon"></span><span data-t="friends"></span></button>
-        <button class="menu-button footer-button" data-page="notifications" data-icon="notifications"><span class="menu-icon"></span><span data-t="notifications"></span></button>
+        <button class="social-button" data-panel="friends" data-label="friends" aria-controls="friends-panel" aria-expanded="false"><img src="icons/friends.png" alt=""><span data-t="friends"></span><strong id="friends-count">—</strong></button>
+        <button class="social-button" data-panel="notifications" data-label="notifications" aria-controls="notifications-panel" aria-expanded="false"><img src="icons/notifications.png" alt=""><span data-t="notifications"></span><strong id="notification-count">0</strong></button>
     </footer>
+
+    <div class="flyout-layer">
+        <section id="chat-panel" class="social-flyout chat-panel" aria-labelledby="chat-title" hidden>
+            <div class="flyout-heading"><h2 id="chat-title" data-t="chat"></h2><button class="close-panel" data-close-panel data-label="close">×</button></div>
+            <div class="chat-tabs" role="tablist" data-label="chatChannels">
+                <button id="system-tab" role="tab" data-chat-channel="system" aria-controls="chat-log" data-t="systemChat"></button>
+                <button id="global-tab" role="tab" data-chat-channel="global" aria-controls="chat-log" data-t="globalChat"></button>
+                <button id="clan-tab" role="tab" data-chat-channel="clan" aria-controls="chat-log" data-t="clanChat" hidden></button>
+            </div>
+            <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-atomic="false"></div>
+            <form id="chat-form" class="chat-form">
+                <input id="chat-input" type="text" maxlength="160" autocomplete="off" data-label="chatMessage">
+                <button id="chat-send" class="small-button" type="submit" data-t="send"></button>
+            </form>
+            <p id="chat-status" class="card-note" role="status"></p>
+        </section>
+        <section id="friends-panel" class="social-flyout friends-panel" aria-labelledby="friends-title" hidden>
+            <div class="flyout-heading"><h2 id="friends-title" data-t="friends"></h2><button class="close-panel" data-close-panel data-label="close">×</button></div>
+            <label class="eyebrow" for="friend-search" data-t="findFriend"></label>
+            <input id="friend-search" type="search" maxlength="48" autocomplete="off" data-label="findFriend">
+            <div id="friends-list" class="friends-list" role="list"></div>
+            <button class="small-button" data-t="addFriend" disabled></button>
+            <p class="card-note" data-t="friendsUnavailable"></p>
+        </section>
+        <section id="notifications-panel" class="social-flyout notifications-panel" aria-labelledby="notifications-title" hidden>
+            <div class="flyout-heading"><h2 id="notifications-title" data-t="notifications"></h2><button class="close-panel" data-close-panel data-label="close">×</button></div>
+            <div id="notifications-list" class="notifications-list" role="list"></div>
+            <button class="small-button clear-notifications" data-clear-notifications data-t="clearNotifications"></button>
+        </section>
+        <aside id="account-vip-panel" class="social-flyout vip-card" aria-labelledby="vip-title" hidden>
+            <button class="close-panel" data-close-panel data-label="close">×</button>
+            <div class="vip-card-heading">
+                <img src="flash/vip.png" alt="">
+                <div><h2 id="vip-title" data-t="vip"></h2><strong id="vip-status" class="vip-status"></strong><span id="vip-remaining" class="vip-remaining" hidden></span></div>
+            </div>
+            <div class="vip-benefits">
+                <div><img src="icons/star.png" alt=""><span data-t="vipExperience"></span><strong>—</strong></div>
+                <div><img src="icons/rank.png" alt=""><span data-t="vipReputation"></span><strong>—</strong></div>
+                <div><img src="currency/credits.png" alt=""><span data-t="vipIncome"></span><strong>—</strong></div>
+            </div>
+            <div id="vip-duration-options" class="vip-duration-options" role="group" data-label="vipDuration"></div>
+            <button id="vip-purchase" class="small-button vip-purchase" data-t="buyVip" disabled></button>
+            <p class="card-note" data-t="vipPurchaseUnavailable"></p>
+        </aside>
+    </div>
     <div id="exit-dialog" class="modal" hidden>
         <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-question">
             <h2 id="exit-title" data-t="exitTitle"></h2><p id="exit-question" data-t="exitQuestion"></p>

@@ -1,0 +1,92 @@
+{
+  "source_root": "Z:/Z/SRV/flash",
+  "format": "PNG, straight RGBA, original pixels; GFX DefineSubImage rectangles use exclusive right/bottom bounds",
+  "assets": {
+    "reference-panel.png": {
+      "description": "Near-black scratched flat panel",
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "gfx_sha256": "eff78405acadb78fb46fe778ca84f75421ce3346d2d453103c66ff1e7c2583f4",
+      "image_id": 16,
+      "atlas_id": 0,
+      "rect": [
+        1152,
+        0,
+        1531,
+        595
+      ],
+      "width": 379,
+      "height": 595,
+      "sha256": "666afdfd3a0f919c353b0226653e56c1f1304a4038f5490987b1754270d551df"
+    },
+    "reference-tab-active.png": {
+      "description": "Flat navigation tab with low red glow",
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "gfx_sha256": "eff78405acadb78fb46fe778ca84f75421ce3346d2d453103c66ff1e7c2583f4",
+      "image_id": 230,
+      "atlas_id": 0,
+      "rect": [
+        1774,
+        714,
+        2034,
+        758
+      ],
+      "width": 260,
+      "height": 44,
+      "sha256": "1d0bcb67cebf92af92086c647736a15d3dd999b91b0f14708a35c6301d605185"
+    },
+    "reference-tab-normal.png": {
+      "description": "Flat dim navigation tab",
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "gfx_sha256": "eff78405acadb78fb46fe778ca84f75421ce3346d2d453103c66ff1e7c2583f4",
+      "image_id": 314,
+      "atlas_id": 0,
+      "rect": [
+        262,
+        1670,
+        522,
+        1714
+      ],
+      "width": 260,
+      "height": 44,
+      "sha256": "d095874ea95191d5adc6bb440fc5c3ddecb494198528468227b4b1e659e3b3c5"
+    },
+    "reference-vip-panel.png": {
+      "description": "Original orange-topped premium panel",
+      "source": "lobby_menu/lobby_menu_i70.dds",
+      "source_sha256": "19789582beed0f67af8097405e615ad07cfba2e8e1bd6ddfc323eaac21736279",
+      "gfx": "lobby_menu/lobby_menu.gfx",
+      "gfx_sha256": "a2970d554bdb16923fd6a974d0e1d4b692ec1fa33bfe8027f7ffe4a1b8013a82",
+      "image_id": 5436,
+      "atlas_id": 5,
+      "rect": [
+        892,
+        0,
+        1612,
+        375
+      ],
+      "width": 720,
+      "height": 375,
+      "sha256": "a9ce936d5a41c973ced33b0c38f2de343bdcd08dfcdddd788ab91b2577c3bb29"
+    },
+    "reference-play.png": {
+      "description": "Original Play selection artwork, copied without edits",
+      "source": "textures/ui_backgrounds/pvp_search.png",
+      "source_sha256": "f20caa25d4823fd6263cd2221124f5c94d2cbfe6c1638bb64ef25af5318cf06e",
+      "rect": [
+        0,
+        0,
+        617,
+        685
+      ],
+      "width": 617,
+      "height": 685,
+      "sha256": "f20caa25d4823fd6263cd2221124f5c94d2cbfe6c1638bb64ef25af5318cf06e"
+    }
+  }
+}

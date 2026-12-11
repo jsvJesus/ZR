@@ -4,40 +4,20 @@
     const byId = id => document.getElementById(id);
     const menu = byId("menu");
     const pagePanel = byId("page-panel");
-    const pageContent = byId("page-content");
     const exitDialog = byId("exit-dialog");
     const connectionError = byId("connection-error");
-    const pages = new Set([
-        "home",
-        "appearance",
-        "play",
-        "faction",
-        "battlePass",
-        "tasks",
-        "topUp",
-        "friends",
-        "globalChat",
-        "clanChat",
-        "notifications",
-        ...window.MainMenuScreens.pages
-    ]);
     const categories = ["daily", "weekly", "faction"];
-    const modes = [
-        { id: "extraction", title: "Extraction", description: "extractionDescription", icon: "radiation" },
-        { id: "dm", title: "DM", description: "dmDescription", icon: "skull" },
-        { id: "cft", title: "CFT", description: "cftDescription", icon: "clan" }
-    ];
-    let state = {
-        language: "en",
-        connected: false,
-        onlinePlayers: null,
-        player: null,
-        accountAccess: null,
-        error: null
-    };
+    const modes = Object.freeze([
+        { id: "extraction", title: "Extraction", description: "extractionDescription" },
+        { id: "dm", title: "DM", description: "dmDescription" },
+        { id: "cft", title: "CFT", description: "cftDescription" }
+    ]);
+    const pages = new Set(["home", ...window.MainMenuScreens.pages]);
+    let state = { language: "en", connected: false, player: null, accountAccess: null, chatMessages: [], chatRevision: 0, chatSendRevision: 0 };
     let currentPage = "home";
     let currentCategory = "daily";
     let selectedMode = "extraction";
+    let sceneVisible = null;
     let ready = false;
     let connectionLost = false;
     let returnFocus = null;
@@ -45,13 +25,10 @@
     const translate = key => window.MainMenuTranslate(state.language, key);
     const number = value => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
     const format = value => number(value) === null ? "—" : value.toLocaleString(state.language === "ru" ? "ru-RU" : "en-US");
-    const pair = (value, total) => `${format(value)} / ${format(total)}`;
-    const hasClan = () => typeof state.player?.clanName === "string" && state.player.clanName.trim().length > 0;
+    const pair = (value, total) => format(value) + " / " + format(total);
 
     function postMessage(message) {
-        if (typeof window.CefSharp?.PostMessage === "function") {
-            window.CefSharp.PostMessage(message);
-        }
+        if (typeof window.CefSharp?.PostMessage === "function") window.CefSharp.PostMessage(message);
     }
 
     function element(tag, className, text) {
@@ -61,18 +38,9 @@
         return node;
     }
 
-    function icon(name) {
-        const image = element("img");
-        image.src = `icons/${name}.png`;
-        image.alt = "";
-        return image;
-    }
-
     function applyLocalization() {
         document.documentElement.lang = state.language;
-        document.querySelectorAll("[data-t]").forEach(node => {
-            node.textContent = translate(node.dataset.t);
-        });
+        document.querySelectorAll("[data-t]").forEach(node => { node.textContent = translate(node.dataset.t); });
         document.querySelectorAll("[data-label]").forEach(node => {
             const label = translate(node.dataset.label);
             node.setAttribute("aria-label", label);
@@ -80,19 +48,11 @@
         });
     }
 
-    function initializeIcons() {
-        document.querySelectorAll("[data-icon]").forEach(node => {
-            const name = node.dataset.icon;
-            node.style.setProperty("--icon", `url("icons/${name}.png")`);
-            node.style.setProperty("--icon-active", `url("icons/${name}_active.png")`);
-        });
-    }
-
     function progress(trackId, fillId, value, total) {
         const track = byId(trackId);
         const known = number(value) !== null && number(total) !== null && total > 0;
         const percent = known ? Math.min(100, value / total * 100) : 0;
-        byId(fillId).style.width = `${percent}%`;
+        byId(fillId).style.width = percent + "%";
         if (known) track.setAttribute("aria-valuenow", String(Math.round(percent)));
         else track.removeAttribute("aria-valuenow");
         track.setAttribute("aria-valuetext", known ? pair(value, total) : translate("dataUnavailable"));
@@ -102,158 +62,78 @@
         const player = state.player;
         byId("character-name").textContent = player?.name || translate("noCharacter");
         byId("character-name").title = byId("character-name").textContent;
-        byId("character-level").textContent = `${translate("level")} ${format(player?.level)}`;
+        byId("character-level").textContent = format(player?.level);
         byId("experience-value").textContent = pair(player?.experience, player?.experienceRequired);
         progress("experience-track", "experience-fill", player?.experience, player?.experienceRequired);
-        byId("silver-value").textContent = format(player?.silver);
-        byId("gold-value").textContent = format(player?.gold);
-        byId("silver-value").title = `${translate("silver")}: ${format(player?.silver)}`;
-        byId("gold-value").title = `${translate("gold")}: ${format(player?.gold)}`;
-        byId("scrap-value").textContent = format(player?.scrap);
-
+        for (const key of ["silver", "gold", "scrap"]) {
+            const node = byId(key + "-value");
+            node.textContent = format(player?.[key]);
+            node.title = translate(key === "scrap" ? "parts" : key) + ": " + node.textContent;
+        }
         const faction = player?.faction;
         byId("faction-name").textContent = faction?.name || translate("noFaction");
-        byId("faction-name").title = byId("faction-name").textContent;
         byId("faction-rank").textContent = faction?.rank || translate("rankUnknown");
-        byId("faction-rank").title = byId("faction-rank").textContent;
         const stage = Number.isInteger(faction?.stage) && faction.stage >= 1 && faction.stage <= 7 ? faction.stage : null;
-        byId("faction-stage").textContent = `${format(stage)} / 7`;
-        byId("faction-stages").setAttribute("aria-label", `${translate("factionStage")}: ${format(stage)} / 7`);
+        byId("faction-stage").textContent = format(stage) + " / 7";
+        byId("faction-stages").setAttribute("aria-label", translate("factionStage") + ": " + format(stage) + " / 7");
         byId("faction-stages").querySelectorAll("i").forEach((node, index) => node.classList.toggle("is-complete", stage !== null && index < stage));
         byId("prestige-value").textContent = pair(faction?.prestige, faction?.prestigeRequired);
-        byId("prestige-value").title = translate("prestige");
-
         const pass = player?.battlePass;
-        byId("pass-level").textContent = `${translate("level")} ${format(pass?.level)}`;
+        byId("pass-level").textContent = translate("level") + " " + format(pass?.level);
         byId("pass-experience").textContent = pair(pass?.experience, pass?.experienceRequired);
         progress("pass-track", "pass-fill", pass?.experience, pass?.experienceRequired);
         byId("current-task").textContent = player?.tasks ? player.tasks.currentTask || translate("noCurrentTask") : translate("tasksUnavailable");
-        categories.forEach(category => {
-            byId(`${category}-completed`).textContent = format(player?.tasks?.[`${category}Completed`]);
-        });
-
-        const clanChat = byId("clan-chat-button");
-        clanChat.disabled = !hasClan();
-        clanChat.title = hasClan() ? state.player.clanName : translate("clanRequired");
-        clanChat.setAttribute("aria-label", hasClan() ? `${translate("clanChat")}: ${state.player.clanName}` : translate("clanRequired"));
+        for (const category of categories) byId(category + "-completed").textContent = format(player?.tasks?.[category + "Completed"]);
     }
 
-    function renderOnlineCount() {
-        byId("online-count").textContent = state.connected ? format(state.onlinePlayers) : "—";
-        document.querySelector(".online-counter").classList.toggle("is-online", state.connected);
-    }
-
-    function emptyState(message, image = "info") {
-        const container = element("div", "empty-state");
-        container.append(icon(image), element("p", null, translate(message)));
-        pageContent.append(container);
-        return container;
-    }
-
-    function renderModes() {
-        pageContent.append(element("p", "section-intro", translate("modeIntro")));
-        const grid = element("div", "mode-grid");
-        modes.forEach((mode, index) => {
-            const card = element("button", "mode-card");
-            card.dataset.mode = mode.id;
-            card.append(element("span", "mode-number", `0${index + 1}`), icon(mode.icon), element("strong", null, mode.title), element("p", null, translate(mode.description)));
-            grid.append(card);
-        });
-        const status = element("p", "mode-status");
-        status.id = "mode-status";
-        status.setAttribute("role", "status");
-        pageContent.append(grid, status);
-        renderModeSelection();
-    }
-
-    function renderModeSelection() {
-        pageContent.querySelectorAll("[data-mode]").forEach(card => {
-            const active = card.dataset.mode === selectedMode;
-            card.classList.toggle("is-active", active);
-            card.setAttribute("aria-pressed", String(active));
-        });
-        const mode = modes.find(item => item.id === selectedMode);
-        byId("mode-status").textContent = `${mode.title} · ${translate("serversUnavailable")}`;
-    }
-
-    function renderAppearance() {
-        pageContent.append(element("p", "section-intro", translate("appearanceIntro")));
-        const grid = element("div", "appearance-grid");
-        [
-            ["changeAvatar", "friends", "avatarUnavailable"],
-            ["customization", "equipment", "customizationUnavailable"],
-            ["buyCustomization", "shop", "cosmeticsUnavailable"]
-        ].forEach(([title, image, description]) => {
-            const card = element("section", "appearance-card");
-            const button = element("button", "small-button", translate(title));
-            button.disabled = true;
-            card.append(icon(image), element("h2", null, translate(title)), element("p", null, translate(description)), button);
-            grid.append(card);
-        });
-        pageContent.append(grid);
+    function context() {
+        return {
+            container: byId("page-content"), state, translate, format, pair, element,
+            category: currentCategory, modes, selectedMode
+        };
     }
 
     function renderPage() {
         const home = currentPage === "home";
+        // Notify the renderer before uploading an opaque screen or returning to Home.
+        if (sceneVisible !== home) {
+            postMessage(home ? "menu:scene:show" : "menu:scene:hide");
+            sceneVisible = home;
+        }
+        menu.dataset.screen = currentPage;
         menu.classList.toggle("page-open", !home);
         pagePanel.hidden = home;
-        byId("battle-pass-panel").hidden = !home;
-        byId("tasks-panel").hidden = !home;
+        byId("home-screen").hidden = !home || !state.player;
         document.querySelectorAll("[data-page]").forEach(button => {
             const active = button.dataset.page === currentPage;
             button.classList.toggle("is-active", active);
-            button.setAttribute("aria-pressed", String(active));
+            if (button.classList.contains("nav-button")) {
+                if (active) button.setAttribute("aria-current", "page");
+                else button.removeAttribute("aria-current");
+            }
         });
-        pageContent.replaceChildren();
-        if (home) return;
-        byId("page-title").textContent = translate(currentPage === "tasks" ? `${currentCategory}Tasks` : currentPage);
-        if (window.MainMenuScreens.render(
-            currentPage,
-            pageContent,
-            translate
-        )) {
-            return;
-        }
-        switch (currentPage) {
-            case "play": renderModes(); break;
-            case "appearance": renderAppearance(); break;
-            case "tasks": {
-                const summary = element("div", "task-summary");
-                summary.append(element("strong", null, format(state.player?.tasks?.[`${currentCategory}Completed`])), element("span", null, translate("completedTasks")));
-                pageContent.append(summary);
-                emptyState("taskHistoryUnavailable", "achievements");
-                break;
-            }
-            case "battlePass": emptyState("battlePassUnavailable", "rank"); break;
-            case "topUp": emptyState("topUpUnavailable", "shop"); break;
-            case "faction": emptyState("factionUnavailable", "shield"); break;
-            case "friends": {
-                const content = emptyState("friendsUnavailable", "friends");
-                const button = element("button", "small-button", translate("addFriend"));
-                button.disabled = true;
-                content.append(button);
-                break;
-            }
-            case "notifications": emptyState("notificationsUnavailable", "notifications"); break;
-            default: emptyState("chatUnavailable", "chat"); break;
+        byId("selected-mode").textContent = modes.find(mode => mode.id === selectedMode).title;
+        if (!home) {
+            byId("page-title").textContent = translate(currentPage === "tasks" ? currentCategory + "Tasks" : currentPage);
+            window.MainMenuScreens.show(currentPage, context());
         }
     }
 
     function openPage(page) {
-        if (connectionLost || !state.player || !pages.has(page) || (page === "clanChat" && !hasClan())) return;
+        if (connectionLost || !state.player || !pages.has(page)) return;
+        window.MainMenuSocial.close(false);
         currentPage = page;
         renderPage();
     }
 
     function setModal(active) {
-        Array.from(menu.children).forEach(node => {
-            if (!node.classList.contains("modal")) node.inert = active;
-        });
+        Array.from(menu.children).forEach(node => { if (!node.classList.contains("modal")) node.inert = active; });
     }
 
     function requestExit() {
         if (connectionLost || !exitDialog.hidden) return;
         returnFocus = document.activeElement;
+        window.MainMenuSocial.close(false);
         exitDialog.hidden = false;
         setModal(true);
         exitDialog.querySelector('[data-action="cancelExit"]').focus();
@@ -268,6 +148,7 @@
     function showConnectionLost(message) {
         const first = !connectionLost;
         connectionLost = true;
+        window.MainMenuSocial.close(false);
         exitDialog.hidden = true;
         byId("connection-error-message").textContent = message || translate("connectionError");
         connectionError.hidden = false;
@@ -278,6 +159,7 @@
     function goBack() {
         if (connectionLost) return;
         if (!exitDialog.hidden) cancelExit();
+        else if (window.MainMenuSocial.close()) return;
         else if (window.MainMenuCharacterCreation.isOpen) window.MainMenuCharacterCreation.close();
         else if (currentPage !== "home") openPage("home");
         else requestExit();
@@ -291,20 +173,19 @@
             return;
         }
         if (!exitDialog.hidden && !exitDialog.contains(button)) return;
-        if (button.dataset.page) {
-            openPage(currentPage === button.dataset.page ? "home" : button.dataset.page);
-        } else if (categories.includes(button.dataset.taskCategory)) {
+        if (button.dataset.page) openPage(button.dataset.page);
+        else if (categories.includes(button.dataset.taskCategory)) {
             currentCategory = button.dataset.taskCategory;
             openPage("tasks");
         } else if (modes.some(mode => mode.id === button.dataset.mode)) {
             selectedMode = button.dataset.mode;
-            renderModeSelection();
+            renderPage();
         } else {
             switch (button.dataset.action) {
                 case "exit": requestExit(); break;
                 case "cancelExit": cancelExit(); break;
                 case "confirmExit": if (!exitDialog.hidden) postMessage("menu:exit"); break;
-                case "back": openPage("home"); break;
+                case "refreshProfile": postMessage("menu:refreshCharacter"); break;
             }
         }
     });
@@ -314,13 +195,14 @@
         if (!data || typeof data !== "object") return;
         const language = data.language === "ru" ? "ru" : "en";
         const languageChanged = state.language !== language;
+        const accessChanged = state.accountAccess?.role !== data.accountAccess?.role;
         const player = data.player ?? null;
         const playerChanged = JSON.stringify(state.player) !== JSON.stringify(player);
+        if (!player || (state.player?.name && state.player.name !== player.name)) window.MainMenuScreens.reset();
         state = {
-            language,
+            language, player,
             connected: data.connected === true,
             onlinePlayers: number(data.onlinePlayers),
-            player,
             accountAccess: data.connected === true && !data.error ? data.accountAccess ?? null : null,
             characterLoaded: data.characterLoaded === true,
             characterPending: data.characterPending === true,
@@ -330,20 +212,26 @@
             previewKey: data.previewKey ?? null,
             characterRevision: data.characterRevision ?? 0,
             creationCatalog: data.creationCatalog ?? [],
+            chatAvailable: data.chatAvailable === true,
+            chatMessages: Array.isArray(data.chatMessages) ? data.chatMessages.slice(-100) : [],
+            chatRevision: number(data.chatRevision) ?? 0,
+            chatSendRevision: number(data.chatSendRevision) ?? 0,
+            chatError: data.chatError ?? null,
+            systemMessages: Array.isArray(data.systemMessages) ? data.systemMessages.slice(-100) : [],
+            friends: Array.isArray(data.friends) ? data.friends : null,
             error: data.error ?? null
         };
         if (!ready || languageChanged) applyLocalization();
-        if (!hasClan() && currentPage === "clanChat") currentPage = "home";
         if (!state.player) currentPage = "home";
-        if (!ready || languageChanged || playerChanged) {
+        if (!ready || languageChanged || playerChanged || accessChanged) {
             renderPlayer();
             renderPage();
         }
-        renderOnlineCount();
+        byId("online-count").textContent = state.connected ? format(state.onlinePlayers) : "—";
+        document.querySelector(".online-counter").classList.toggle("is-online", state.connected);
         window.MainMenuAccountAccess.update(state);
-        document.querySelectorAll("[data-page]").forEach(button => {
-            button.disabled = !state.player || (button.dataset.page === "clanChat" && !hasClan());
-        });
+        window.MainMenuSocial.update(state);
+        document.querySelectorAll("[data-page]").forEach(button => { button.disabled = !state.player; });
         window.MainMenuCharacterCreation.update(state);
         if (state.error !== null) showConnectionLost(state.error);
         if (!ready) {
@@ -354,11 +242,10 @@
     };
 
     window.menuBack = goBack;
-    initializeIcons();
     applyLocalization();
     renderPlayer();
     renderPage();
-    renderOnlineCount();
     window.MainMenuAccountAccess.update(state);
+    window.MainMenuSocial.update(state);
     window.MainMenuCharacterCreation.update(state);
 })();

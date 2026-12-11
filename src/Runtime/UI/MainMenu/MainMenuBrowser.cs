@@ -25,7 +25,14 @@ namespace Runtime.UI.MainMenu
         string? PreviewKey = null,
         long CharacterRevision = 0,
         object? CreationCatalog = null,
-        AccountAccess? AccountAccess = null);
+        AccountAccess? AccountAccess = null,
+        IReadOnlyList<MainMenuChatMessage>? ChatMessages = null,
+        long ChatRevision = 0,
+        long ChatSendRevision = 0,
+        string? ChatError = null,
+        bool ChatAvailable = false);
+
+    public sealed record MainMenuChatMessage(string Author, string Text);
 
     // Player progression is optional until an authoritative profile is received.
     public sealed record MainMenuPlayer(
@@ -93,9 +100,14 @@ namespace Runtime.UI.MainMenu
         private CharacterCreateRequest? _createRequest;
         private int _clearPreview;
         private int _refreshCharacter;
+        private string? _chatRequest;
+        private int _sceneVisible = 1;
 
         public bool IsReady =>
             Volatile.Read(ref _ready) == 1;
+
+        public bool SceneVisible =>
+            Volatile.Read(ref _sceneVisible) == 1;
 
         public MainMenuBrowser(AssetPaths assets)
         {
@@ -156,6 +168,8 @@ namespace Runtime.UI.MainMenu
         {
             if (e.Frame.IsMain)
             {
+                Interlocked.Exchange(ref _chatRequest, null);
+                Interlocked.Exchange(ref _sceneVisible, 1);
                 Interlocked.Exchange(ref _ready, 0);
                 Interlocked.Increment(ref _pageVersion);
             }
@@ -168,6 +182,29 @@ namespace Runtime.UI.MainMenu
             if (Volatile.Read(ref _disposed) != 0 ||
                 e.Message is not string message)
             {
+                return;
+            }
+
+            if (message.StartsWith("menu:chat:", StringComparison.Ordinal))
+            {
+                // An empty request acknowledges invalid input on the UI thread too.
+                // Bound both the JSON payload and the single pending-message mailbox.
+                string text = string.Empty;
+                if (message.Length <= 1024)
+                {
+                    try
+                    {
+                        using JsonDocument json = JsonDocument.Parse(message["menu:chat:".Length..]);
+                        if (json.RootElement.ValueKind == JsonValueKind.Object &&
+                            json.RootElement.TryGetProperty("text", out JsonElement value) &&
+                            value.ValueKind == JsonValueKind.String)
+                        {
+                            text = value.GetString() ?? string.Empty;
+                        }
+                    }
+                    catch (JsonException) { }
+                }
+                Interlocked.CompareExchange(ref _chatRequest, text, null);
                 return;
             }
 
@@ -202,6 +239,18 @@ namespace Runtime.UI.MainMenu
 
             switch (message)
             {
+                case "menu:scene:show":
+                {
+                    Interlocked.Exchange(ref _sceneVisible, 1);
+                    break;
+                }
+
+                case "menu:scene:hide":
+                {
+                    Interlocked.Exchange(ref _sceneVisible, 0);
+                    break;
+                }
+
                 case "menu:ready":
                 {
                     Interlocked.Exchange(ref _ready, 1);
@@ -399,6 +448,7 @@ namespace Runtime.UI.MainMenu
         public CharacterCreateRequest? TakeCharacterCreate() => Interlocked.Exchange(ref _createRequest, null);
         public bool TakePreviewClearRequest() => Interlocked.Exchange(ref _clearPreview, 0) != 0;
         public bool TakeCharacterRefreshRequest() => Interlocked.Exchange(ref _refreshCharacter, 0) != 0;
+        public string? TakeChatRequest() => Interlocked.Exchange(ref _chatRequest, null);
 
         public void SendKey(int virtualKey, bool released, bool control, bool shift, bool alt)
         {
@@ -444,6 +494,7 @@ namespace Runtime.UI.MainMenu
 
             Interlocked.Exchange(ref _previewRequest, null);
             Interlocked.Exchange(ref _createRequest, null);
+            Interlocked.Exchange(ref _chatRequest, null);
 
             Interlocked.Exchange(
                 ref _pendingFrame,

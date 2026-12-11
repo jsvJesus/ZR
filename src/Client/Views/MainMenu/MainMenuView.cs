@@ -268,6 +268,7 @@ namespace Client.Views.MainMenu
                     : null
             };
 
+            SynchronizeChat(connection);
             SynchronizeCharacter(connection);
         }
 
@@ -280,6 +281,7 @@ namespace Client.Views.MainMenu
 
             _connection = null;
             _knownCharacter = null;
+            ClearChatState();
 
             CancelAppearanceBuild();
 
@@ -338,7 +340,10 @@ namespace Client.Views.MainMenu
 
                 ProcessCharacterCommands();
 
-                RenderSceneFrame();
+                SynchronizeChat(_connection);
+                ProcessChatCommands();
+
+                UpdateSceneVisibility();
 
                 _browser.Publish(_state);
 
@@ -348,13 +353,19 @@ namespace Client.Views.MainMenu
                     frame.Width == _renderWidth &&
                     frame.Height == _renderHeight)
                 {
+                    // A show command can arrive between the first visibility check
+                    // and the browser paint. Restore the scene before that UI frame.
+                    if (_browser.SceneVisible && !_sceneImage.IsVisible)
+                    {
+                        UpdateSceneVisibility();
+                    }
                     UploadFrame(frame);
 
                     _hasFrame = true;
                 }
 
                 if (_hasFrame &&
-                    _hasSceneFrame &&
+                    (!_browser.SceneVisible || _hasSceneFrame) &&
                     _browser.IsReady)
                 {
                     _status.IsVisible = false;
@@ -443,6 +454,18 @@ namespace Client.Views.MainMenu
             }
             _sceneImage.InvalidateVisual();
             _hasSceneFrame = true;
+        }
+
+        private void UpdateSceneVisibility()
+        {
+            if (!_browser.SceneVisible)
+            {
+                _sceneImage.IsVisible = false;
+                return;
+            }
+
+            RenderSceneFrame();
+            _sceneImage.IsVisible = true;
         }
 
         private void ShowStartupError()
@@ -649,6 +672,7 @@ namespace Client.Views.MainMenu
             Content = null;
 
             _browser.Dispose();
+            ClearChatState();
             _sceneRenderer.Dispose();
             _bitmap.Dispose();
             _sceneBitmap.Dispose();

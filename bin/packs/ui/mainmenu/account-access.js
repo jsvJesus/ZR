@@ -116,13 +116,17 @@
         const remaining = byId("vip-remaining");
         const purchase = byId("vip-purchase");
 
-        panel.hidden = !hasPlayer;
+        // Visibility belongs to the flyout controller; entitlement ticks must not open it.
+        if (!hasPlayer) panel.hidden = true;
+        const toggle = byId("vip-toggle");
+        toggle.disabled = !hasPlayer;
 
         purchase.disabled = true;
         purchase.textContent = translate("buyVip");
         purchase.title = translate("vipPurchaseUnavailable");
 
         panel.classList.remove("vip-active");
+        toggle.classList.remove("vip-active");
 
         remaining.textContent = "";
         remaining.hidden = true;
@@ -153,6 +157,7 @@
         }
 
         panel.classList.add("vip-active");
+        toggle.classList.add("vip-active");
 
         status.textContent = translate("vipActive");
 
