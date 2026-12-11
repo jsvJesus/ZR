@@ -6,7 +6,11 @@
     <title>ZoneReborn</title>
     <link rel="stylesheet" href="mainmenu.css">
     <link rel="stylesheet" href="character-creation.css">
+    <link rel="stylesheet" href="account-access.css">
+
     <script src="mainmenu-localization.js" defer></script>
+    <script src="account-access.js" defer></script>
+    <script src="menu-screens.js" defer></script>
     <script src="character-creation.js" defer></script>
     <script src="mainmenu.js" defer></script>
 </head>
@@ -25,7 +29,24 @@
                 <img src="profile/avatar_survivor.png" alt=""><span class="avatar-edit">+</span>
             </button>
             <div class="profile-info">
-                <strong id="character-name" class="character-name"></strong>
+                <button id="character-name"
+                        class="character-name"
+                        type="button"
+                        data-page="accountProfile"
+                        data-label="accountProfile">
+                </button>
+                <div id="account-role-line"
+                     class="account-role-line"
+                     hidden>
+                    <span id="account-role"
+                          class="account-role">
+                    </span>
+
+                    <span id="account-beta-tester"
+                          class="account-beta-tester"
+                          hidden>
+                    </span>
+                </div>
                 <div class="character-level"><span id="character-level"></span><span id="experience-value">— / —</span></div>
                 <div class="progress-track" id="experience-track" role="progressbar" data-label="experience" aria-valuemin="0" aria-valuemax="100"><span id="experience-fill" class="progress-fill experience-fill"></span></div>
             </div>
@@ -35,17 +56,72 @@
             </div>
             <button class="top-up-button" data-page="topUp" data-label="topUp">+</button>
         </section>
-        <nav class="main-navigation" data-label="navigation">
-            <button class="menu-button nav-button" data-icon="skills" data-label="comingLater" disabled><span class="menu-icon"></span><span data-t="skills"></span></button>
-            <button class="menu-button nav-button" data-icon="equipment" data-label="comingLater" disabled><span class="menu-icon"></span><span data-t="equipment"></span></button>
-            <button class="menu-button nav-button" data-icon="shop" data-label="comingLater" disabled><span class="menu-icon"></span><span data-t="shop"></span></button>
-            <button class="menu-button play-button" data-page="play"><span data-t="play"></span><small data-t="selectMode"></small></button>
-            <button class="menu-button nav-button" data-icon="clan" data-label="comingLater" disabled><span class="menu-icon"></span><span data-t="clan"></span></button>
+        <nav class="main-navigation"
+             data-label="navigation">
+
+            <button class="menu-button nav-button"
+                    data-page="skills"
+                    data-icon="skills"
+                    data-label="skills">
+                <span class="menu-icon"></span>
+                <span data-t="skills"></span>
+            </button>
+
+            <button class="menu-button nav-button"
+                    data-page="equipment"
+                    data-icon="equipment"
+                    data-label="equipment">
+                <span class="menu-icon"></span>
+                <span data-t="equipment"></span>
+            </button>
+
+            <button class="menu-button nav-button"
+                    data-page="shop"
+                    data-icon="shop"
+                    data-label="shop">
+                <span class="menu-icon"></span>
+                <span data-t="shop"></span>
+            </button>
+
+            <button class="menu-button play-button"
+                    data-page="play">
+                <span data-t="play"></span>
+                <small data-t="selectMode"></small>
+            </button>
+
+            <button class="menu-button nav-button"
+                    data-page="clan"
+                    data-icon="clan"
+                    data-label="clan">
+                <span class="menu-icon"></span>
+                <span data-t="clan"></span>
+            </button>
+
             <div class="workshop-navigation">
-                <button class="menu-button nav-button" data-icon="workshop" data-label="comingLater" disabled><span class="menu-icon"></span><span data-t="workshop"></span></button>
-                <span class="scrap-balance" data-label="scrap"><span class="scrap-mark" aria-hidden="true">⚙</span><span id="scrap-value">—</span></span>
+                <button class="menu-button nav-button"
+                        data-page="workshop"
+                        data-icon="workshop"
+                        data-label="workshop">
+                    <span class="menu-icon"></span>
+                    <span data-t="workshop"></span>
+                </button>
+
+                <span class="scrap-balance"
+                      data-label="scrap">
+                    <span class="scrap-mark"
+                          aria-hidden="true">⚙</span>
+                    <span id="scrap-value">—</span>
+                </span>
             </div>
-            <button class="menu-button nav-button" data-icon="achievements" data-label="comingLater" disabled><span class="menu-icon"></span><span data-t="achievements"></span></button>
+
+            <button class="menu-button nav-button"
+                    data-page="achievements"
+                    data-icon="achievements"
+                    data-label="achievements">
+                <span class="menu-icon"></span>
+                <span data-t="achievements"></span>
+            </button>
+
         </nav>
         <section class="faction-panel" data-label="faction">
             <div class="faction-emblem"><img src="icons/shield.png" alt=""><span id="faction-stage">— / 7</span></div>
@@ -61,6 +137,31 @@
             <button class="menu-button" data-icon="settings" data-label="settingsLater" disabled><span class="menu-icon"></span></button>
         </div>
     </header>
+
+    <aside id="account-vip-panel"
+           class="account-vip-panel"
+           data-label="vip"
+           hidden>
+        <div class="vip-emblem"
+             aria-hidden="true">
+            VIP
+        </div>
+        <div class="vip-information">
+            <strong id="vip-status"
+                    class="vip-status">
+            </strong>
+            <span id="vip-remaining"
+                  class="vip-remaining"
+                  hidden>
+            </span>
+        </div>
+        <button id="vip-purchase"
+                class="small-button vip-purchase"
+                type="button"
+                data-t="buyVip"
+                disabled>
+        </button>
+    </aside>
 
     <aside id="battle-pass-panel" class="side-panel battle-pass-panel">
         <div class="panel-heading"><span data-t="battlePass"></span><span class="panel-index">01</span></div>
@@ -130,8 +231,19 @@
     </section>
     <footer class="footer">
         <div class="online-counter" data-label="onlinePlayers"><span class="online-dot"></span><strong id="online-count">—</strong><span data-t="online"></span></div>
-        <button class="menu-button footer-button" data-page="globalChat" data-icon="chat"><span class="menu-icon"></span><span data-t="globalChat"></span></button>
-        <button id="clan-chat-button" class="menu-button footer-button" data-page="clanChat" data-icon="chat" disabled><span class="menu-icon"></span><span data-t="clanChat"></span><span class="clan-lock" aria-hidden="true">×</span></button>
+        <button class="menu-button footer-button" data-page="systemChat" data-icon="chat" data-label="systemChat">
+            <span class="menu-icon"></span>
+            <span data-t="systemChat"></span>
+        </button>
+        <button class="menu-button footer-button" data-page="globalChat" data-icon="chat">
+            <span class="menu-icon"></span>
+            <span data-t="globalChat"></span>
+        </button>
+        <button id="clan-chat-button" class="menu-button footer-button" data-page="clanChat" data-icon="chat" disabled>
+            <span class="menu-icon"></span>
+            <span data-t="clanChat"></span>
+            <span class="clan-lock" aria-hidden="true">×</span>
+        </button>
         <div class="footer-space"></div>
         <button class="menu-button footer-button" data-page="friends" data-icon="friends"><span class="menu-icon"></span><span data-t="friends"></span></button>
         <button class="menu-button footer-button" data-page="notifications" data-icon="notifications"><span class="menu-icon"></span><span data-t="notifications"></span></button>

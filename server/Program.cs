@@ -66,10 +66,33 @@ internal static class Program
                     shutdown.Token);
             }
 
+            bool accountAccessMode =
+                args.Length > 0 &&
+                args[0] == "--account-access";
+
+            if (accountAccessMode && args.Length < 5)
+            {
+                throw new ArgumentException(
+                    "Usage: Server --account-access <accountId> " +
+                    "<player|moderator|admin> <true|false> " +
+                    "<none|yyyy-MM-ddTHH:mm:ssZ>");
+            }
+
+            string[] configurationArguments =
+                accountAccessMode
+                    ? args[5..]
+                    : args;
+
             string configurationPath =
                 GetConfigurationPath(
-                    args,
+                    configurationArguments,
                     out bool migrationMode);
+
+            if (accountAccessMode && migrationMode)
+            {
+                throw new ArgumentException(
+                    "Account access and migration modes cannot be combined.");
+            }
 
             Log.Information(
                 migrationMode
@@ -88,6 +111,14 @@ internal static class Program
             Log.Information(
                 "Configuration loaded: {Path}",
                 configurationPath);
+
+            if (accountAccessMode)
+            {
+                return await AccountAccessCommand.RunAsync(
+                    settings,
+                    args[1..5],
+                    shutdown.Token);
+            }
 
             if (migrationMode)
             {

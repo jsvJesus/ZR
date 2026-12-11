@@ -189,6 +189,16 @@ internal sealed partial class ServerTransport
                             return null;
                         }
 
+                        AccountEntitlements? entitlements =
+                            await _ticketRepository.ReadAccountEntitlementsAsync(
+                                identity.AccountId,
+                                cancellationToken);
+
+                        if (entitlements is null)
+                        {
+                            return null;
+                        }
+
                         bool acquired =
                             await _ticketRepository.AcquireLeaseAsync(
                                 identity.AccountId,
@@ -211,7 +221,8 @@ internal sealed partial class ServerTransport
 
                         return new GameAuthenticationResult(
                             Identity: identity,
-                            Duplicate: false);
+                            Duplicate: false,
+                            Entitlements: entitlements);
                     }
                     finally
                     {
@@ -276,6 +287,17 @@ internal sealed partial class ServerTransport
                 }
 
                 session.Identity = identity;
+
+                if (result.Entitlements is not { } entitlements)
+                {
+                    RejectPeer(
+                        peer,
+                        "Account access is unavailable.");
+
+                    continue;
+                }
+
+                session.Entitlements = entitlements;
                 session.AuthenticationTask = null;
 
                 AcceptSession(
@@ -299,7 +321,7 @@ internal sealed partial class ServerTransport
                 continue;
             }
 
-            Task<bool>? validation =
+            Task<AccountEntitlements?>? validation =
                 session.ValidationTask;
 
             if (validation is not null &&
@@ -308,7 +330,7 @@ internal sealed partial class ServerTransport
                 session.ValidationTask = null;
 
                 if (!validation.IsCompletedSuccessfully ||
-                    !validation.Result)
+                    validation.Result is not { } entitlements)
                 {
                     RejectPeer(
                         peer,
@@ -316,6 +338,8 @@ internal sealed partial class ServerTransport
 
                     continue;
                 }
+
+                session.Entitlements = entitlements;
 
                 session.LastVerifiedTimestamp =
                     session.ValidationStartedTimestamp;
@@ -337,7 +361,7 @@ internal sealed partial class ServerTransport
                     Stopwatch.GetTimestamp();
 
                 session.ValidationTask =
-                    RunDatabaseWorkAsync(
+                    RunDatabaseWorkAsync<AccountEntitlements?>(
                         async cancellationToken =>
                         {
                             bool valid =
@@ -347,15 +371,25 @@ internal sealed partial class ServerTransport
 
                             if (!valid)
                             {
-                                return false;
+                                return null;
                             }
 
-                            return await _ticketRepository.RenewLeaseAsync(
+                            bool renewed =
+                                await _ticketRepository.RenewLeaseAsync(
+                                    identity.AccountId,
+                                    identity.TicketId,
+                                    cancellationToken);
+
+                            if (!renewed)
+                            {
+                                return null;
+                            }
+
+                            return await _ticketRepository.ReadAccountEntitlementsAsync(
                                 identity.AccountId,
-                                identity.TicketId,
                                 cancellationToken);
                         },
-                        false);
+                        null);
             }
         }
     }
@@ -429,9 +463,13 @@ internal sealed partial class ServerTransport
             PacketCodec.Encode(new SessionAccepted
             {
                 SessionId = session.Id.ToString("N"),
+
                 DisplayName = session.DisplayName,
+
                 IsolatedDevelopment =
-                    session.IsolatedDevelopment
+                    session.IsolatedDevelopment,
+
+                Access = session.Entitlements?.ToNetwork()
             }));
 
         _statusDirty = true;

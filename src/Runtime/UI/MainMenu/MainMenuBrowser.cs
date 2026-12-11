@@ -24,7 +24,8 @@ namespace Runtime.UI.MainMenu
         string? PreviewError = null,
         string? PreviewKey = null,
         long CharacterRevision = 0,
-        object? CreationCatalog = null);
+        object? CreationCatalog = null,
+        AccountAccess? AccountAccess = null);
 
     // Player progression is optional until an authoritative profile is received.
     public sealed record MainMenuPlayer(

@@ -7,14 +7,34 @@
     const pageContent = byId("page-content");
     const exitDialog = byId("exit-dialog");
     const connectionError = byId("connection-error");
-    const pages = new Set(["home", "appearance", "play", "faction", "battlePass", "tasks", "topUp", "friends", "globalChat", "clanChat", "notifications"]);
+    const pages = new Set([
+        "home",
+        "appearance",
+        "play",
+        "faction",
+        "battlePass",
+        "tasks",
+        "topUp",
+        "friends",
+        "globalChat",
+        "clanChat",
+        "notifications",
+        ...window.MainMenuScreens.pages
+    ]);
     const categories = ["daily", "weekly", "faction"];
     const modes = [
         { id: "extraction", title: "Extraction", description: "extractionDescription", icon: "radiation" },
         { id: "dm", title: "DM", description: "dmDescription", icon: "skull" },
         { id: "cft", title: "CFT", description: "cftDescription", icon: "clan" }
     ];
-    let state = { language: "en", connected: false, onlinePlayers: null, player: null, error: null };
+    let state = {
+        language: "en",
+        connected: false,
+        onlinePlayers: null,
+        player: null,
+        accountAccess: null,
+        error: null
+    };
     let currentPage = "home";
     let currentCategory = "daily";
     let selectedMode = "extraction";
@@ -187,6 +207,13 @@
         pageContent.replaceChildren();
         if (home) return;
         byId("page-title").textContent = translate(currentPage === "tasks" ? `${currentCategory}Tasks` : currentPage);
+        if (window.MainMenuScreens.render(
+            currentPage,
+            pageContent,
+            translate
+        )) {
+            return;
+        }
         switch (currentPage) {
             case "play": renderModes(); break;
             case "appearance": renderAppearance(); break;
@@ -294,6 +321,7 @@
             connected: data.connected === true,
             onlinePlayers: number(data.onlinePlayers),
             player,
+            accountAccess: data.connected === true && !data.error ? data.accountAccess ?? null : null,
             characterLoaded: data.characterLoaded === true,
             characterPending: data.characterPending === true,
             characterError: data.characterError ?? null,
@@ -312,6 +340,7 @@
             renderPage();
         }
         renderOnlineCount();
+        window.MainMenuAccountAccess.update(state);
         document.querySelectorAll("[data-page]").forEach(button => {
             button.disabled = !state.player || (button.dataset.page === "clanChat" && !hasClan());
         });
@@ -330,5 +359,6 @@
     renderPlayer();
     renderPage();
     renderOnlineCount();
+    window.MainMenuAccountAccess.update(state);
     window.MainMenuCharacterCreation.update(state);
 })();

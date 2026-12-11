@@ -42,6 +42,7 @@ public sealed class ClientConnection : IDisposable
     public long MessageRevision { get; private set; }
 
     public CharacterProfile? Character { get; private set; }
+    public AccountAccess? AccountAccess { get; private set; }
     public bool CharacterLoaded { get; private set; }
     public bool CharacterRequestPending => _pendingCharacterRequest is not null;
     public string? CharacterError { get; private set; }
@@ -132,6 +133,30 @@ public sealed class ClientConnection : IDisposable
 
         _ticketId = ticketId;
         _ticketKey = secret;
+    }
+
+    private void ApplyAccountAccess(AccountAccess? access)
+    {
+        if (_isolatedDevelopment)
+        {
+            if (access is not null)
+            {
+                throw new InvalidDataException(
+                    "Unexpected development account access.");
+            }
+
+            AccountAccess = null;
+
+            return;
+        }
+
+        if (access is null || !access.IsValid())
+        {
+            throw new InvalidDataException(
+                "Invalid account access.");
+        }
+
+        AccountAccess = access;
     }
 
     public void Start()
@@ -586,18 +611,15 @@ public sealed class ClientConnection : IDisposable
                 "Invalid session acceptance.");
         }
 
+        ApplyAccountAccess(response.Access);
+
         SessionId = _proposedSessionId;
-
         DisplayName = response.DisplayName;
-
         ConnectedSessions = 1;
-
         ConnectionGeneration++;
-
         LastError = null;
 
         SetState(ConnectionState.Connected);
-
         RequestCharacterProfile();
     }
 
@@ -834,6 +856,8 @@ public sealed class ClientConnection : IDisposable
                 "Invalid heartbeat response.");
         }
 
+        ApplyAccountAccess(response.Access);
+
         RoundTripTimeMilliseconds = Stopwatch
             .GetElapsedTime(_heartbeatSentTimestamp)
             .TotalMilliseconds;
@@ -1026,6 +1050,7 @@ public sealed class ClientConnection : IDisposable
         _helloPacket = null;
         _proposedSessionId = null;
         DisplayName = null;
+        AccountAccess = null;
         Character = null;
         CharacterLoaded = false;
         CharacterError = null;

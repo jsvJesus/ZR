@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using Network.Protocol;
 using Network.Messages;
 using Network.Security;
+using Server.Accounts;
 using Server.Characters;
 using Server.Persistence.Repositories;
 
@@ -32,13 +33,15 @@ internal sealed class NetworkSession : IDisposable
 
     public GameIdentity? Identity { get; set; }
 
+    public AccountEntitlements? Entitlements { get; set; }
+
     public Task<GameAuthenticationResult?>? AuthenticationTask
     {
         get;
         set;
     }
 
-    public Task<bool>? ValidationTask { get; set; }
+    public Task<AccountEntitlements?>? ValidationTask { get; set; }
 
     public Task<CharacterLoadResult>? CharacterTask { get; set; }
 
@@ -186,6 +189,7 @@ internal sealed class NetworkSession : IDisposable
         CharacterTask = null;
         SaveBuffer = null;
         Identity = null;
+        Entitlements = null;
 
         HandshakeCompleted = false;
     }

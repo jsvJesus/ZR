@@ -6,7 +6,8 @@ namespace Server.Persistence.Repositories
 {
     internal sealed record GameAuthenticationResult(
         GameIdentity? Identity,
-        bool Duplicate);
+        bool Duplicate,
+        AccountEntitlements? Entitlements = null);
 
     internal sealed partial class GameTicketRepository
     {

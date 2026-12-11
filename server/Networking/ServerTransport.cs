@@ -525,7 +525,8 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
 
         HeartbeatResponse response = new()
         {
-            Sequence = request.Sequence
+            Sequence = request.Sequence,
+            Access = session.Entitlements?.ToNetwork()
         };
 
         SendProtected(

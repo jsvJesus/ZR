@@ -256,11 +256,18 @@ namespace Client.Views.MainMenu
             _state = _state with
             {
                 Connected = connection.IsConnected,
+
                 Ping = connection.Ping,
+
                 OnlinePlayers = connection.IsConnected
                     ? connection.ConnectedSessions
+                    : null,
+
+                AccountAccess = connection.IsConnected
+                    ? connection.AccountAccess
                     : null
             };
+
             SynchronizeCharacter(connection);
         }
 
@@ -287,6 +294,7 @@ namespace Client.Views.MainMenu
                 OnlinePlayers = null,
 
                 Player = null,
+                AccountAccess = null,
 
                 CharacterLoaded = false,
                 CharacterPending = false,

@@ -213,6 +213,112 @@ window.MainMenuLocalization = {
     }
 };
 
+Object.assign(window.MainMenuLocalization.en, {
+    accountProfile: "Account Profile",
+
+    rolePlayer: "Player",
+    roleModerator: "Moderator",
+    roleAdmin: "Admin",
+    roleBetaTester: "BetaTester",
+
+    vip: "VIP Subscription",
+    vipActive: "VIP active",
+    vipInactive: "VIP inactive",
+    vipExpired: "VIP expired",
+    buyVip: "Buy VIP",
+
+    vipPurchaseUnavailable:
+        "VIP purchases are not available yet.",
+
+    timeDays: "d",
+    timeHours: "h",
+    timeMinutes: "m",
+    timeSeconds: "s",
+
+    systemChat: "System",
+
+    screenLoading: "Loading data...",
+    screenEmpty: "No records available.",
+    screenError: "Unable to load data.",
+
+    accountProfileUnavailable:
+        "Extended account statistics and progression will be available later.",
+
+    skillsUnavailable:
+        "The character skills system is not available yet.",
+
+    equipmentUnavailable:
+        "Server inventory and equipment management are not available yet.",
+
+    shopUnavailable:
+        "The in-game shop is not available yet.",
+
+    clanUnavailable:
+        "Clan management is not available yet.",
+
+    workshopUnavailable:
+        "The equipment workshop is not available yet.",
+
+    achievementsUnavailable:
+        "The achievements system is not available yet.",
+
+    systemChatUnavailable:
+        "System announcements are not connected yet."
+});
+
+Object.assign(window.MainMenuLocalization.ru, {
+    accountProfile: "Профиль аккаунта",
+
+    rolePlayer: "Игрок",
+    roleModerator: "Модератор",
+    roleAdmin: "Администратор",
+    roleBetaTester: "Бета-тестер",
+
+    vip: "VIP-подписка",
+    vipActive: "VIP активен",
+    vipInactive: "VIP не активирован",
+    vipExpired: "Срок VIP истёк",
+    buyVip: "Купить VIP",
+
+    vipPurchaseUnavailable:
+        "Покупка VIP пока недоступна.",
+
+    timeDays: "д",
+    timeHours: "ч",
+    timeMinutes: "м",
+    timeSeconds: "с",
+
+    systemChat: "Системный",
+
+    screenLoading: "Загрузка данных...",
+    screenEmpty: "Нет доступных записей.",
+    screenError: "Не удалось загрузить данные.",
+
+    accountProfileUnavailable:
+        "Расширенная статистика аккаунта и прогрессия появятся позже.",
+
+    skillsUnavailable:
+        "Система навыков персонажа пока недоступна.",
+
+    equipmentUnavailable:
+        "Серверный инвентарь и управление экипировкой пока недоступны.",
+
+    shopUnavailable:
+        "Внутриигровой магазин пока недоступен.",
+
+    clanUnavailable:
+        "Управление кланами пока недоступно.",
+
+    workshopUnavailable:
+        "Мастерская экипировки пока недоступна.",
+
+    achievementsUnavailable:
+        "Система достижений пока недоступна.",
+
+    systemChatUnavailable:
+        "Системные объявления пока не подключены."
+});
+
 window.MainMenuTranslate = function (language, key) {
     return window.MainMenuLocalization[language]?.[key]
         ?? window.MainMenuLocalization.en[key]
