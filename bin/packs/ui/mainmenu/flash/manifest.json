@@ -1,0 +1,261 @@
+{
+  "source_root": "Z:/Z/SRV/flash",
+  "format": "PNG, straight RGBA, original pixels; GFX DefineSubImage rectangles use exclusive right/bottom bounds",
+  "assets": {
+    "panel-tall.png": {
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "image_id": 16,
+      "rect": [
+        1152,
+        0,
+        1531,
+        595
+      ],
+      "width": 379,
+      "height": 595,
+      "sha256": "3de184f0c2307c64b8f5c9965a4959c573d37974ed117e98aa9d57f438d791a9"
+    },
+    "panel-wide.png": {
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "image_id": 562,
+      "rect": [
+        1240,
+        770,
+        1840,
+        1010
+      ],
+      "width": 600,
+      "height": 240,
+      "sha256": "cf1e3f3e5677feca597f127f9b9298d949598e1d476fe9d6ea51df98702472d1"
+    },
+    "button-normal.png": {
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "image_id": 486,
+      "rect": [
+        1620,
+        1239,
+        1880,
+        1283
+      ],
+      "width": 260,
+      "height": 44,
+      "sha256": "63495778bd200cec9029ed4fc28d1721c211255303c20a53b55dd53114e3cb39"
+    },
+    "button-hover.png": {
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "image_id": 489,
+      "rect": [
+        1663,
+        1419,
+        1923,
+        1463
+      ],
+      "width": 260,
+      "height": 44,
+      "sha256": "f34e9e9ee18ad0a2329d8cdd5fd1dc66eee15e99e01069a6ff64246c0aca2953"
+    },
+    "button-disabled.png": {
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "image_id": 492,
+      "rect": [
+        1663,
+        1465,
+        1923,
+        1509
+      ],
+      "width": 260,
+      "height": 44,
+      "sha256": "d1a2a6e9aaa424428c74d097f2cfffe9fd37ce64981c0ff55ad6832dfd8c3a2c"
+    },
+    "navigation-normal.png": {
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "image_id": 620,
+      "rect": [
+        1074,
+        1604,
+        1609,
+        1668
+      ],
+      "width": 535,
+      "height": 64,
+      "sha256": "1fe759ae7d4100a19d3e3a2cc594ec8527145455445d9eb3d8faf81bf759c541"
+    },
+    "navigation-hover.png": {
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "image_id": 623,
+      "rect": [
+        537,
+        1604,
+        1072,
+        1668
+      ],
+      "width": 535,
+      "height": 64,
+      "sha256": "98abca37f2687836472d33cb0d9ba5141604fc33bef1db25ef37db4408d5db62"
+    },
+    "navigation-disabled.png": {
+      "source": "main_menu/main_menu_i1.dds",
+      "source_sha256": "e89361c4687f514e6f28328e5e4b1a2d82f0670822cb6fce523fadeeeb2d420d",
+      "gfx": "main_menu/main_menu.gfx",
+      "image_id": 626,
+      "rect": [
+        537,
+        1538,
+        1072,
+        1602
+      ],
+      "width": 535,
+      "height": 64,
+      "sha256": "060235c844038afa8e077abd9c0b5cdb3de7dd8db9943a710b65bf780829fc55"
+    },
+    "header-tile.png": {
+      "source": "lobby_menu/lobby_menu_i1.dds",
+      "source_sha256": "3a54c7559bdf546a32d862db6cd31d3f1e8c45532f4f0d648e2a6c62c7e1d95b",
+      "gfx": "lobby_menu/lobby_menu.gfx",
+      "image_id": 6330,
+      "rect": [
+        1593,
+        1770,
+        2029,
+        1845
+      ],
+      "width": 436,
+      "height": 75,
+      "sha256": "cec9e29268a6c95b0bff2caa1aeab77ec74b12cedba08bef1fe4ba5e75129cf9"
+    },
+    "progress-track.png": {
+      "source": "lobby_menu/lobby_menu_i10.dds",
+      "source_sha256": "c5d37a8c52d4d12a40f08b6a7f14140dacc4bd50ce4001181aaf62c06152f115",
+      "gfx": "lobby_menu/lobby_menu.gfx",
+      "image_id": 4724,
+      "rect": [
+        0,
+        1492,
+        1418,
+        1519
+      ],
+      "width": 1418,
+      "height": 27,
+      "sha256": "6ae310e77465bf8a9c013fb280f121e6e39310397690fd5246ae7cea66c5c4e7"
+    },
+    "progress-fill.png": {
+      "source": "lobby_menu/lobby_menu_i3e.dds",
+      "source_sha256": "6abf00c6a1a087616950b548f9eb98d731ca185cb83540b68410f057bf50b20e",
+      "gfx": "lobby_menu/lobby_menu.gfx",
+      "image_id": 4728,
+      "rect": [
+        617,
+        1858,
+        2035,
+        1885
+      ],
+      "width": 1418,
+      "height": 27,
+      "sha256": "cf73f43a4dc6ac59a5b31da6188dc731fbd2c8b7286bd1fefe3d69308147babf"
+    },
+    "hazard-strip.png": {
+      "source": "lobby_menu/lobby_menu_i1.dds",
+      "source_sha256": "3a54c7559bdf546a32d862db6cd31d3f1e8c45532f4f0d648e2a6c62c7e1d95b",
+      "gfx": "lobby_menu/lobby_menu.gfx",
+      "image_id": 3175,
+      "rect": [
+        947,
+        1692,
+        1326,
+        1768
+      ],
+      "width": 379,
+      "height": 76,
+      "sha256": "2c1a43aa0fd300ee93f0c04f226ac8a0506a02eb3afdd4aafd21b8ecfd7bf50b"
+    },
+    "credits.png": {
+      "source": "shared_controls/shared_controls_i1.dds",
+      "source_sha256": "cd52a6e472aa26e68c65a7a6f161c9840db7212d82e429ce691244e7f0cbab91",
+      "gfx": "shared_controls/shared_controls.gfx",
+      "image_id": 184,
+      "rect": [
+        1863,
+        183,
+        1910,
+        229
+      ],
+      "width": 47,
+      "height": 46,
+      "sha256": "4ff1163d95c1ad8ad2c2e558c12b505b1b9be226e4812695b4228e16ea780078"
+    },
+    "gold.png": {
+      "source": "shared_controls/shared_controls_i1.dds",
+      "source_sha256": "cd52a6e472aa26e68c65a7a6f161c9840db7212d82e429ce691244e7f0cbab91",
+      "gfx": "shared_controls/shared_controls.gfx",
+      "image_id": 186,
+      "rect": [
+        1952,
+        117,
+        1999,
+        163
+      ],
+      "width": 47,
+      "height": 46,
+      "sha256": "4a93fed8ac6810bb988deba71dfd4efc718eec9c46932191be294aab8a74bc65"
+    },
+    "scrap.png": {
+      "source": "shared_controls/shared_controls_i1.dds",
+      "source_sha256": "cd52a6e472aa26e68c65a7a6f161c9840db7212d82e429ce691244e7f0cbab91",
+      "gfx": "shared_controls/shared_controls.gfx",
+      "image_id": 188,
+      "rect": [
+        1814,
+        183,
+        1861,
+        229
+      ],
+      "width": 47,
+      "height": 46,
+      "sha256": "aed5702c98d954d05ac633e815839460edd1626ccffeeb68a9d4a8464e7dd7ec"
+    },
+    "vip.png": {
+      "source": "shared_controls/shared_controls_i1.dds",
+      "source_sha256": "cd52a6e472aa26e68c65a7a6f161c9840db7212d82e429ce691244e7f0cbab91",
+      "gfx": "shared_controls/shared_controls.gfx",
+      "image_id": 204,
+      "rect": [
+        1842,
+        0,
+        1925,
+        77
+      ],
+      "width": 83,
+      "height": 77,
+      "sha256": "0986161d56e58d23b8224d923dfae08701a954024a421c3f06dca79921eb59ca"
+    },
+    "back.png": {
+      "source": "shared_controls/shared_controls_i1.dds",
+      "source_sha256": "cd52a6e472aa26e68c65a7a6f161c9840db7212d82e429ce691244e7f0cbab91",
+      "gfx": "shared_controls/shared_controls.gfx",
+      "image_id": 102,
+      "rect": [
+        1973,
+        382,
+        1994,
+        414
+      ],
+      "width": 21,
+      "height": 32,
+      "sha256": "97ffb9ae0ffc4ade1c8e6b5ebd17454b79b16a1f1a04770efc5475a791f91161"
+    }
+  }
+}
