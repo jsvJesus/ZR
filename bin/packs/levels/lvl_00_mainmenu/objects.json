@@ -7,8 +7,8 @@
     {
       "followTerrain": true,
       "terrainAnchor": null,
-      "id": "added/da10f5ecfff84e30bca80df143a8eaca",
-      "model": "models2/MainMenuScene/MainMenuScene.zrmodel",
+      "id": "added/bd8150478d034896a1d7298c3fe32d33",
+      "model": "models2/MainMenuScene/MainMenuSceneNew.zrmodel",
       "world": [
         1,
         0,
@@ -22,9 +22,9 @@
         0,
         1,
         0,
+        14.1090765,
         0,
-        0,
-        0,
+        -8.626829,
         1
       ]
     }
