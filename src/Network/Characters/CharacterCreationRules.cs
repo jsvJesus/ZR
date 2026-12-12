@@ -8,7 +8,8 @@ public sealed record CharacterFactionOptions(
     IReadOnlyList<int> TorsoTypes,
     IReadOnlyList<int> LegsTypes,
     IReadOnlyList<int> BootsTypes,
-    IReadOnlyList<string> Colors);
+    IReadOnlyList<string> Colors,
+    bool AvailableAtCreation = false);
 
 public static class CharacterCreationRules
 {
@@ -60,6 +61,33 @@ public static class CharacterCreationRules
                 faction.Id,
                 id,
                 StringComparison.Ordinal));
+    }
+
+    public static bool IsStarterFaction(
+        string? factionId)
+    {
+        return FindFaction(factionId) is
+        {
+            AvailableAtCreation: true
+        };
+    }
+
+    public static bool TryValidateCreation(
+        CharacterCreateRequest request,
+        out string errorCode)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        if (!IsStarterFaction(request.FactionId))
+        {
+            errorCode = "invalid_appearance";
+
+            return false;
+        }
+
+        return TryValidate(
+            request,
+            out errorCode);
     }
 
     public static IReadOnlyList<string> GetCamouflageIds(
@@ -212,11 +240,15 @@ public static class CharacterCreationRules
         int[] boots,
         string[] colors)
     {
+        bool availableAtCreation =
+            id is "wind" or "order" or "syndicate";
+
         return new CharacterFactionOptions(
             id,
             Array.AsReadOnly(torso),
             Array.AsReadOnly(legs),
             Array.AsReadOnly(boots),
-            Array.AsReadOnly(colors));
+            Array.AsReadOnly(colors),
+            availableAtCreation);
     }
 }

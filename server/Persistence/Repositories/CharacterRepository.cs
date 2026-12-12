@@ -66,7 +66,9 @@ namespace Server.Persistence.Repositories
                     a.hair_color,
                     a.face_shape,
                     a.skin_color,
-                    a.eye_color
+                    a.eye_color,
+                    p.faction_prestige,
+                    p.faction_reputation
                 FROM characters AS c
                 LEFT JOIN character_progress AS p
                     ON p.character_id = c.id
@@ -129,7 +131,10 @@ namespace Server.Persistence.Repositories
 
                     FaceShape = reader.GetString(19),
                     SkinColor = reader.GetString(20),
-                    EyeColor = reader.GetString(21)
+                    EyeColor = reader.GetString(21),
+
+                    FactionPrestige = reader.GetInt64(22),
+                    FactionReputation = reader.GetInt32(23)
                 };
 
                 if (!CharacterFaceRules.IsValid(
@@ -149,6 +154,16 @@ namespace Server.Persistence.Repositories
                 {
                     throw new InvalidDataException(
                         "Character face details are invalid.");
+                }
+
+                if (CharacterCreationRules.FindFaction(
+                        profile.FactionId) is null ||
+                    !FactionProgressRules.IsValid(
+                        profile.FactionPrestige,
+                        profile.FactionReputation))
+                {
+                    throw new InvalidDataException(
+                        "Character faction progression is invalid.");
                 }
             }
 
@@ -232,7 +247,7 @@ namespace Server.Persistence.Repositories
             CancellationToken cancellationToken,
             string leaseOwnerId)
         {
-            if (!CharacterCreationRules.TryValidate(
+            if (!CharacterCreationRules.TryValidateCreation(
                     request,
                     out string errorCode))
             {

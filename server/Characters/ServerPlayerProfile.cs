@@ -37,6 +37,10 @@ namespace Server.Characters
 
         public string EyeColor { get; init; } = CharacterFaceDetailsRules.DefaultColor;
 
+        public long FactionPrestige { get; init; }
+
+        public int FactionReputation { get; init; }
+
         public CharacterProfile ToNetwork()
         {
             return new CharacterProfile
@@ -67,6 +71,9 @@ namespace Server.Characters
                 FaceShape = FaceShape,
                 SkinColor = SkinColor,
                 EyeColor = EyeColor,
+
+                FactionPrestige = FactionPrestige,
+                FactionReputation = FactionReputation,
 
                 OwnedSkinIds = OwnedSkinIds.ToArray(),
                 SelectedSkinIds = SelectedSkinIds.ToArray()

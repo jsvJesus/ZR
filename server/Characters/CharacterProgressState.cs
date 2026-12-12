@@ -1,3 +1,5 @@
+using Network.Characters;
+
 namespace Server.Characters
 {
     internal sealed record CharacterProgressState(
@@ -5,6 +7,10 @@ namespace Server.Characters
         long Experience,
         string Reputation)
     {
+        public long FactionPrestige { get; init; }
+
+        public int FactionReputation { get; init; }
+
         public static CharacterProgressState FromProfile(
             ServerPlayerProfile profile)
         {
@@ -13,7 +19,14 @@ namespace Server.Characters
             return new CharacterProgressState(
                 profile.Level,
                 profile.Experience,
-                profile.Reputation);
+                profile.Reputation)
+            {
+                FactionPrestige =
+                    profile.FactionPrestige,
+
+                FactionReputation =
+                    profile.FactionReputation
+            };
         }
 
         public void Validate()
@@ -35,6 +48,14 @@ namespace Server.Characters
             {
                 throw new InvalidDataException(
                     "Invalid character reputation.");
+            }
+
+            if (!FactionProgressRules.IsValid(
+                    FactionPrestige,
+                    FactionReputation))
+            {
+                throw new InvalidDataException(
+                    "Invalid faction progression.");
             }
         }
     }

@@ -9,12 +9,14 @@
     <link rel="stylesheet" href="account-access.css">
     <link rel="stylesheet" href="mainmenu-theme.css">
     <link rel="stylesheet" href="appearance.css">
+    <link rel="stylesheet" href="factions.css">
 
     <script src="mainmenu-localization.js" defer></script>
     <script src="account-access.js" defer></script>
     <script src="menu-wallet.js" defer></script>
     <script src="menu-play.js" defer></script>
     <script src="menu-social.js" defer></script>
+    <script src="menu-factions.js" defer></script>
     <script src="menu-screens.js" defer></script>
     <script src="character-creation.js" defer></script>
     <script src="mainmenu.js" defer></script>
@@ -69,7 +71,19 @@
 
     <div id="home-screen" class="home-screen">
         <button class="faction-card" data-page="faction" data-label="faction">
-            <span class="faction-emblem"><img src="icons/shield.png" alt=""><span id="faction-stage">— / 7</span></span>
+            <span class="faction-emblem">
+
+                <img
+                    id="home-faction-logo"
+                    src="icons/shield.png"
+                    alt=""
+                    draggable="false">
+
+                <span id="faction-stage">
+                    — / 7
+                </span>
+
+            </span>
             <span class="faction-info">
                 <strong id="faction-name"></strong>
                 <span class="faction-progress"><span id="faction-rank"></span><span id="prestige-value">— / —</span></span>

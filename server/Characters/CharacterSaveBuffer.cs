@@ -242,7 +242,9 @@ namespace Server.Characters
                 Revision = revision,
                 Level = pending.Progress.Level,
                 Experience = pending.Progress.Experience,
-                Reputation = pending.Progress.Reputation
+                Reputation = pending.Progress.Reputation,
+                FactionPrestige = pending.Progress.FactionPrestige,
+                FactionReputation = pending.Progress.FactionReputation
             };
 
             _savedState = pending.State;

@@ -15,8 +15,17 @@ internal sealed record CreationItem(
 internal sealed record CreationColor(string Id, string Hex, CreationText Name);
 internal sealed record CreationPreset(CreationText Name, int TorsoType, int LegsType, int BootsType,
     string TorsoColor, string LegsColor, string BootsColor);
-internal sealed record CreationFaction(string Id, CreationText Name, CreationText Description, CreationText Style,
-    CreationItem[] Torsos, CreationItem[] Legs, CreationItem[] Boots, CreationColor[] Colors, CreationPreset[] Presets);
+internal sealed record CreationFaction(
+    string Id,
+    CreationText Name,
+    CreationText Description,
+    CreationText Style,
+    CreationItem[] Torsos,
+    CreationItem[] Legs,
+    CreationItem[] Boots,
+    CreationColor[] Colors,
+    CreationPreset[] Presets,
+    bool AvailableAtCreation);
 
 internal static class CharacterCreationCatalog
 {
@@ -125,7 +134,8 @@ internal static class CharacterCreationCatalog
                     Colors[id]))
                 .ToArray(),
 
-            presets);
+            presets,
+            faction.AvailableAtCreation);
     }).ToArray();
 
     private static CreationItem CreateItem(

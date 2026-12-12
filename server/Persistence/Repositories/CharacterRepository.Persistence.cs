@@ -318,13 +318,15 @@ namespace Server.Persistence.Repositories
             command.Transaction = transaction;
 
             command.CommandText = """
-                UPDATE character_progress
-                SET
-                    level_number = @level,
-                    experience = @experience,
-                    reputation = @reputation
-                WHERE character_id = @characterId;
-                """;
+                                  UPDATE character_progress
+                                  SET
+                                      level_number = @level,
+                                      experience = @experience,
+                                      reputation = @reputation,
+                                      faction_prestige = @factionPrestige,
+                                      faction_reputation = @factionReputation
+                                  WHERE character_id = @characterId;
+                                  """;
 
             command.Parameters.AddWithValue(
                 "@characterId",
@@ -341,6 +343,14 @@ namespace Server.Persistence.Repositories
             command.Parameters.AddWithValue(
                 "@reputation",
                 progress.Reputation);
+
+            command.Parameters.AddWithValue(
+                "@factionPrestige",
+                progress.FactionPrestige);
+
+            command.Parameters.AddWithValue(
+                "@factionReputation",
+                progress.FactionReputation);
 
             await command.ExecuteNonQueryAsync(
                 cancellationToken);

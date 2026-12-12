@@ -55,7 +55,13 @@ namespace Runtime.UI.MainMenu
         string? Rank = null,
         int? Stage = null,
         long? Prestige = null,
-        long? PrestigeRequired = null);
+        long? PrestigeRequired = null,
+        string? Id = null,
+        int? Reputation = null,
+        string? ReputationKey = null,
+        long? CurrentRankPrestige = null,
+        string? NextRank = null,
+        int MaxStage = 7);
 
     public sealed record MainMenuBattlePass(
         int? Level = null,

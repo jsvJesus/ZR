@@ -65,13 +65,69 @@
             node.title = translate(key === "scrap" ? "parts" : key) + ": " + node.textContent;
         }
         const faction = player?.faction;
-        byId("faction-name").textContent = faction?.name || translate("noFaction");
-        byId("faction-rank").textContent = faction?.rank || translate("rankUnknown");
-        const stage = Number.isInteger(faction?.stage) && faction.stage >= 1 && faction.stage <= 7 ? faction.stage : null;
-        byId("faction-stage").textContent = format(stage) + " / 7";
-        byId("faction-stages").setAttribute("aria-label", translate("factionStage") + ": " + format(stage) + " / 7");
-        byId("faction-stages").querySelectorAll("i").forEach((node, index) => node.classList.toggle("is-complete", stage !== null && index < stage));
-        byId("prestige-value").textContent = pair(faction?.prestige, faction?.prestigeRequired);
+
+        const factionLogo =
+            byId("home-faction-logo");
+
+        const logoPath =
+            window.MainMenuFactions.logoFor(
+                faction?.id
+            );
+
+        if (factionLogo.getAttribute("src") !== logoPath) {
+            factionLogo.src = logoPath;
+        }
+
+        byId("faction-name").textContent =
+            faction?.name ||
+            translate("noFaction");
+
+        byId("faction-rank").textContent =
+            faction?.rank
+                ? translate(faction.rank)
+                : translate("rankUnknown");
+
+        const maxStage =
+            faction?.maxStage ?? 7;
+
+        const stage =
+            Number.isInteger(faction?.stage) &&
+            faction.stage >= 1 &&
+            faction.stage <= maxStage
+                ? faction.stage
+                : null;
+
+        byId("faction-stage").textContent =
+            `${format(stage)} / ${maxStage}`;
+
+        const stageTrack =
+            byId("faction-stages");
+
+        stageTrack.setAttribute(
+            "aria-label",
+            translate("factionStage") +
+            ": " +
+            format(stage) +
+            " / " +
+            maxStage
+        );
+
+        stageTrack.querySelectorAll("i")
+            .forEach((node, index) => {
+                node.classList.toggle(
+                    "is-complete",
+                    stage !== null &&
+                    index < stage
+                );
+            });
+
+        byId("prestige-value").textContent =
+            stage === maxStage
+                ? translate("factionMaximumRankShort")
+                : pair(
+                    faction?.prestige,
+                    faction?.prestigeRequired
+                );
         const pass = player?.battlePass;
         byId("pass-level").textContent = translate("level") + " " + format(pass?.level);
         byId("pass-experience").textContent = pair(pass?.experience, pass?.experienceRequired);

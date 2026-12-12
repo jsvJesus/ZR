@@ -77,6 +77,12 @@ namespace Network.Messages
 
         [Key(23)]
         public string EyeColor { get; set; } = CharacterFaceDetailsRules.DefaultColor;
+
+        [Key(24)]
+        public long FactionPrestige { get; set; }
+
+        [Key(25)]
+        public int FactionReputation { get; set; }
     }
 
     [MessagePackObject]

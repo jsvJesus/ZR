@@ -525,6 +525,128 @@ Object.assign(window.MainMenuLocalization.ru, {
     faceShapeChinDepth: "Глубина подбородка"
 });
 
+Object.assign(window.MainMenuLocalization.en, {
+    faction: "Factions",
+    factionList: "Factions",
+
+    factionCurrent: "Current faction",
+    factionStarter: "Starter faction",
+    factionLocked: "Locked faction",
+
+    factionAbout: "About faction",
+    factionVisualStyle: "Faction style",
+    factionMembership: "Membership",
+
+    factionProgression: "Faction progression",
+    factionRankProgress: "Rank progress",
+    factionRank: "Faction rank",
+    factionNextRank: "Next rank",
+    factionStage: "Faction stage",
+
+    factionMaximumRank: "Maximum rank reached",
+    factionMaximumRankShort: "MAX",
+
+    factionReputation: "Faction reputation",
+
+    factionRankRecruit: "Recruit",
+    factionRankMember: "Member",
+    factionRankExperienced: "Experienced",
+    factionRankVeteran: "Veteran",
+    factionRankSpecialist: "Specialist",
+    factionRankElite: "Elite",
+    factionRankLegend: "Legend",
+
+    reputationHatred: "Hatred",
+    reputationEnemies: "Enemies",
+    reputationDislike: "Dislike",
+    reputationDistrust: "Distrust",
+    reputationCaution: "Caution",
+    reputationNeutral: "Neutral",
+    reputationSympathy: "Sympathy",
+    reputationTrust: "Trust",
+    reputationPartnership: "Partnership",
+    reputationFriendship: "Friendship",
+    reputationAlliance: "Alliance",
+
+    factionsFuture: "Additional factions",
+
+    factionsFutureDescription:
+        "Additional factions will become available in future updates.",
+
+    factionLockedDescription:
+        "This faction is not available yet.",
+
+    factionTransferUnavailable:
+        "Faction transfer unavailable",
+
+    factionTransferDescription:
+        "This faction is available during character creation. Changing your current faction is not available yet.",
+
+    factionDataUnavailable:
+        "Faction data is not available."
+});
+
+Object.assign(window.MainMenuLocalization.ru, {
+    faction: "Фракции",
+    factionList: "Фракции",
+
+    factionCurrent: "Текущая фракция",
+    factionStarter: "Стартовая фракция",
+    factionLocked: "Закрытая фракция",
+
+    factionAbout: "О фракции",
+    factionVisualStyle: "Стиль фракции",
+    factionMembership: "Членство",
+
+    factionProgression: "Развитие фракции",
+    factionRankProgress: "Прогресс ранга",
+    factionRank: "Ранг фракции",
+    factionNextRank: "Следующий ранг",
+    factionStage: "Этап развития",
+
+    factionMaximumRank: "Достигнут максимальный ранг",
+    factionMaximumRankShort: "МАКС.",
+
+    factionReputation: "Репутация фракции",
+
+    factionRankRecruit: "Новобранец",
+    factionRankMember: "Участник",
+    factionRankExperienced: "Опытный",
+    factionRankVeteran: "Ветеран",
+    factionRankSpecialist: "Специалист",
+    factionRankElite: "Элита",
+    factionRankLegend: "Легенда",
+
+    reputationHatred: "Ненависть",
+    reputationEnemies: "Враги",
+    reputationDislike: "Неприязнь",
+    reputationDistrust: "Недоверие",
+    reputationCaution: "Настороженность",
+    reputationNeutral: "Нейтралитет",
+    reputationSympathy: "Симпатия",
+    reputationTrust: "Доверие",
+    reputationPartnership: "Партнёрство",
+    reputationFriendship: "Дружба",
+    reputationAlliance: "Союз",
+
+    factionsFuture: "Дополнительные фракции",
+
+    factionsFutureDescription:
+        "Дополнительные фракции появятся в будущих обновлениях.",
+
+    factionLockedDescription:
+        "Эта фракция пока недоступна.",
+
+    factionTransferUnavailable:
+        "Смена фракции недоступна",
+
+    factionTransferDescription:
+        "Эта фракция доступна при создании персонажа. Смена текущей фракции пока недоступна.",
+
+    factionDataUnavailable:
+        "Данные фракции недоступны."
+});
+
 window.MainMenuTranslate = function (language, key) {
     return window.MainMenuLocalization[language]?.[key]
         ?? window.MainMenuLocalization.en[key]

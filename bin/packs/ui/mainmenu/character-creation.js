@@ -160,7 +160,9 @@
     function chooseFaction(next) {
         if (editing ||
             state.characterPending ||
-            submitted) {
+            submitted ||
+            !next?.availableAtCreation ||
+            !next.presets?.length) {
             return;
         }
 
@@ -173,20 +175,77 @@
         renderFactions();
     }
     function renderFactions() {
-        const list = byId("creation-factions"); list.replaceChildren();
+        const list =
+            byId("creation-factions");
+
+        list.replaceChildren();
+
         for (const item of state.creationCatalog ?? []) {
-            if (editing && item.id !== faction?.id) {
+            if (editing &&
+                item.id !== faction?.id) {
                 continue;
             }
-            const button = node("button", "creation-faction", localized(item.name));
+
+            if (!editing &&
+                !item.availableAtCreation) {
+                continue;
+            }
+
+            const button = node(
+                "button",
+                "creation-faction"
+            );
+
             button.type = "button";
-            button.classList.toggle("is-active", item.id === faction?.id);
-            button.setAttribute("aria-pressed", String(item.id === faction?.id));
-            button.disabled = editing || state.characterPending || submitted;
-            button.addEventListener("click", () => chooseFaction(item)); list.append(button);
+
+            const active =
+                item.id === faction?.id;
+
+            button.classList.toggle(
+                "is-active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+            button.disabled =
+                editing ||
+                state.characterPending ||
+                submitted;
+
+            const logo =
+                window.MainMenuFactions.createLogo(
+                    node,
+                    item.id,
+                    "creation-faction-logo"
+                );
+
+            const name = node(
+                "span",
+                "creation-faction-name",
+                localized(item.name)
+            );
+
+            button.append(
+                logo,
+                name
+            );
+
+            button.addEventListener("click", () => {
+                chooseFaction(item);
+            });
+
+            list.append(button);
         }
-        byId("creation-faction-description").textContent = localized(faction?.description);
-        byId("creation-faction-style").textContent = localized(faction?.style);
+
+        byId("creation-faction-description").textContent =
+            localized(faction?.description);
+
+        byId("creation-faction-style").textContent =
+            localized(faction?.style);
     }
     function readClothingStyle(value) {
         const parts = String(value ?? "").split("+");
@@ -1094,10 +1153,17 @@
             busy;
     }
     function open() {
+        const starterFaction =
+            state.creationCatalog?.find(
+                item =>
+                    item.availableAtCreation &&
+                    item.presets?.length
+            );
+
         if (state.player ||
             !state.characterLoaded ||
             state.characterPending ||
-            !state.creationCatalog?.length ||
+            !starterFaction ||
             !state.faceCatalog) {
             return;
         }
@@ -1115,10 +1181,9 @@
 
         renderEditorMode();
 
-        if (!draft || !faction) {
-            chooseFaction(
-                state.creationCatalog[0]
-            );
+        if (!draft ||
+            !faction?.availableAtCreation) {
+            chooseFaction(starterFaction);
         } else {
             renderFactions();
             renderClothing();

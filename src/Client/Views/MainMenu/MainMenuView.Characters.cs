@@ -19,35 +19,124 @@ internal sealed partial class MainMenuView
     private Task<CharacterAsset>? _appearanceBuild;
     private string? _appearanceKey;
 
-    private void SynchronizeCharacter(ClientConnection connection)
+    private void SynchronizeCharacter(
+        ClientConnection connection)
     {
         _connection = connection;
-        CharacterProfile? character = connection.Character;
-        CreationFaction? faction = _creationCatalog.FirstOrDefault(item => item.Id == character?.FactionId);
+
+        CharacterProfile? character =
+            connection.Character;
+
         _state = _state with
         {
-            CharacterLoaded = connection.CharacterLoaded,
-            CharacterPending = connection.CharacterRequestPending,
-            CharacterError = connection.CharacterError,
-            CharacterRevision = connection.CharacterRevision,
-            AppearanceProfile = character,
-            Player = character == null ? null : new MainMenuPlayer(
-                Name: character.Name, Level: character.Level, Experience: character.Experience,
-                Silver: character.Credits, Gold: character.Gold,
-                Faction: new MainMenuFaction(Name: _state.Language == "ru" ? faction?.Name.Ru : faction?.Name.En))
+            CharacterLoaded =
+            connection.CharacterLoaded,
+
+            CharacterPending =
+            connection.CharacterRequestPending,
+
+            CharacterError =
+            connection.CharacterError,
+
+            CharacterRevision =
+            connection.CharacterRevision,
+
+            AppearanceProfile =
+            character,
+
+            Player = character is null
+                ? null
+                : new MainMenuPlayer(
+                    Name: character.Name,
+                    Level: character.Level,
+                    Experience: character.Experience,
+                    Silver: character.Credits,
+                    Gold: character.Gold,
+                    Faction: BuildFactionState(character))
         };
-        if (!ReferenceEquals(character, _knownCharacter))
+
+        if (ReferenceEquals(
+                character,
+                _knownCharacter))
         {
-            _knownCharacter = character;
-            if (character == null)
-            {
-                CancelAppearanceBuild();
-                _appearanceKey = null;
-                _state = _state with { PreviewBusy = false, PreviewError = null, PreviewKey = null };
-                _sceneRenderer.SetCharacter(null);
-            }
-            else BeginAppearanceBuild(Selection(character));
+            return;
         }
+
+        _knownCharacter = character;
+
+        if (character is null)
+        {
+            CancelAppearanceBuild();
+
+            _appearanceKey = null;
+
+            _state = _state with
+            {
+                PreviewBusy = false,
+                PreviewError = null,
+                PreviewKey = null
+            };
+
+            _sceneRenderer.SetCharacter(null);
+
+            return;
+        }
+
+        BeginAppearanceBuild(
+            Selection(character));
+    }
+
+    private MainMenuFaction BuildFactionState(
+        CharacterProfile character)
+    {
+        CreationFaction faction =
+            _creationCatalog.FirstOrDefault(
+                item => item.Id == character.FactionId)
+            ?? throw new InvalidDataException(
+                $"Unknown faction '{character.FactionId}'.");
+
+        FactionRankDefinition rank =
+            FactionProgressRules.GetRank(
+                character.FactionPrestige);
+
+        FactionRankDefinition? nextRank =
+            FactionProgressRules.GetNextRank(
+                character.FactionPrestige);
+
+        FactionReputationDefinition reputation =
+            FactionProgressRules.GetReputation(
+                character.FactionReputation);
+
+        return new MainMenuFaction(
+            Name: _state.Language == "ru"
+                ? faction.Name.Ru
+                : faction.Name.En,
+
+            Rank: rank.LocalizationKey,
+
+            Stage: rank.Stage,
+
+            Prestige: character.FactionPrestige,
+
+            PrestigeRequired:
+            nextRank?.RequiredPrestige,
+
+            Id: character.FactionId,
+
+            Reputation:
+            character.FactionReputation,
+
+            ReputationKey:
+            reputation.LocalizationKey,
+
+            CurrentRankPrestige:
+            rank.RequiredPrestige,
+
+            NextRank:
+            nextRank?.LocalizationKey,
+
+            MaxStage:
+            FactionProgressRules.MaxStage);
     }
 
     private static string GetAppearanceKey(

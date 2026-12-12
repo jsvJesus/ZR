@@ -646,7 +646,7 @@ public sealed class ClientConnection : IDisposable
             return false;
         }
 
-        if (!CharacterCreationRules.TryValidate(
+        if (!CharacterCreationRules.TryValidateCreation(
                 request,
                 out string errorCode))
         {
@@ -899,6 +899,13 @@ public sealed class ClientConnection : IDisposable
             SkinColor = character.SkinColor,
             EyeColor = character.EyeColor
         };
+
+        if (!FactionProgressRules.IsValid(
+                character.FactionPrestige,
+                character.FactionReputation))
+        {
+            return false;
+        }
 
         if (!CharacterCreationRules.TryValidate(
                 appearance,

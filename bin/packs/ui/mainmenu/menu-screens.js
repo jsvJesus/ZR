@@ -60,9 +60,12 @@
             root.firstElementChild.append(refresh);
             return update;
         }
-        if (page === "faction") return details(root, context, "faction", [
-            ["faction", "faction"], ["factionStage", "stage"], ["factionRank", "factionRank"], ["prestigeShort", "prestige"]
-        ], "factionUnavailable");
+        if (page === "faction") {
+            return window.MainMenuFactions.render(
+                root,
+                context
+            );
+        }
         if (page === "battlePass") return details(root, context, "battlePass", [
             ["level", "passLevel"], ["experience", "passExperience"]
         ], "battlePassUnavailable");
