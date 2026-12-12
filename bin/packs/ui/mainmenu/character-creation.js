@@ -171,6 +171,9 @@
     function renderFactions() {
         const list = byId("creation-factions"); list.replaceChildren();
         for (const item of state.creationCatalog ?? []) {
+            if (editing && item.id !== faction?.id) {
+                continue;
+            }
             const button = node("button", "creation-faction", localized(item.name));
             button.type = "button";
             button.classList.toggle("is-active", item.id === faction?.id);
@@ -379,11 +382,6 @@
 
         const presets = byId("creation-presets");
         presets.replaceChildren();
-
-        if (editing &&
-            item.id !== faction?.id) {
-            continue;
-        }
 
         for (const preset of faction.presets) {
             const button = node(
