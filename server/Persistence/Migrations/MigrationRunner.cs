@@ -151,7 +151,9 @@ internal static class MigrationRunner
                 ? "Database schema is missing. Check migrations before starting the server."
                 : $"Database schema operation failed. MariaDB error: {exception.Number}.";
 
-            throw new InvalidOperationException(message);
+            throw new InvalidOperationException(
+                message,
+                exception);
         }
     }
 
