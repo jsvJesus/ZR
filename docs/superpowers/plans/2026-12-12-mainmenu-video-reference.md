@@ -27,6 +27,30 @@ Native bridge publishes real Global messages and pauses the 3D scene outside Hom
 - Social panel focus/escape/outside click and conditional clan membership.
 - Wallet actions, long labels, responsive header and local asset provenance.
 
+## Latest eight corrections (supersede the original layout details)
+
+- Remove Back to Home and System entirely.
+- Global uses a narrow collapsed entry, three real received previews, small
+  expanded channel tabs and bottom input; no large heading or visible Send.
+- Play is a Home selection card, not a dedicated screen. User confirmed only
+  the card/mode selection for now, with no server queue. The gear toggles it;
+  Play opens/applies/closes it; checkboxes preserve chosen modes, without regions.
+- Hide every role/BetaTester label from the profile/header and detail screen.
+- VIP is a grey crown tile while inactive, gold with an active caption while
+  entitled. Remaining time is in its accessible tooltip and the popup.
+- Keep six text tabs in one row with profile and wallet; move Workshop and
+  Appearance to utility icons beside Settings and Exit. Camera top inset is
+  3.8rem at both breakpoints, matching the single header row.
+- Latest verification results below supersede the original counts.
+
+Latest source inspection: eight JavaScript files parse; 98 HTML IDs and all 64
+constant JavaScript ID references resolve; all 55 local resource paths exist;
+75 static labels are translated in EN/RU. Source image hashes/pixels match and
+the original currency image bytes remain unchanged. The 80rem compact header
+leaves 34.75rem for six text tabs after profile/wallet/utilities/padding/gaps.
+Fresh read-only review found no important issues; its minor current-channel
+accessible-label issue was corrected. No tests, builds or app launches.
+
 ## Tasks
 
 - [x] Native bridge: chat state/send command and native scene visibility control.

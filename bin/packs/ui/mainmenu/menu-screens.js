@@ -2,6 +2,7 @@
 
 (() => {
     const unavailable = Object.freeze({
+        appearance: "customizationUnavailable",
         skills: "skillsUnavailable",
         equipment: "equipmentUnavailable",
         shop: "shopUnavailable",
@@ -9,7 +10,7 @@
         workshop: "workshopUnavailable",
         achievements: "achievementsUnavailable"
     });
-    const pages = Object.freeze(["accountProfile", "play", "faction", "battlePass", "tasks", "topUp", "exchange", ...Object.keys(unavailable)]);
+    const pages = Object.freeze(["accountProfile", "faction", "battlePass", "tasks", "topUp", "exchange", ...Object.keys(unavailable)]);
     const mounted = new Map();
     let host = null;
 
@@ -29,7 +30,6 @@
         root.append(section);
         return next => {
             const player = next.state.player;
-            const role = ["rolePlayer", "roleModerator", "roleAdmin"][next.state.accountAccess?.role];
             const values = {
                 name: player?.name || next.translate("noCharacter"),
                 level: next.format(player?.level),
@@ -38,7 +38,6 @@
                 factionRank: player?.faction?.rank || next.translate("rankUnknown"),
                 prestige: next.pair(player?.faction?.prestige, player?.faction?.prestigeRequired),
                 stage: next.format(player?.faction?.stage),
-                role: role ? next.translate(role) : next.translate("dataUnavailable"),
                 silver: next.format(player?.silver),
                 gold: next.format(player?.gold),
                 passLevel: next.format(player?.battlePass?.level),
@@ -49,50 +48,12 @@
         };
     }
 
-    function play(root, context) {
-        const { element, translate } = context;
-        const layout = element("div", "play-screen-layout");
-        const selector = element("aside", "mode-selector");
-        const artwork = element("img", "mode-poster");
-        artwork.src = "flash/reference-play.png";
-        artwork.alt = "";
-        selector.append(artwork);
-        selector.append(element("h2", null, translate("matchSettings")));
-        for (const mode of context.modes) {
-            const button = element("button", "mode-option");
-            button.dataset.mode = mode.id;
-            button.append(element("strong", null, mode.title), element("span", null, translate(mode.description)));
-            selector.append(button);
-        }
-        const servers = element("section", "server-screen");
-        const title = element("h2");
-        const description = element("p", "section-intro");
-        const status = element("p", "server-status", translate("serversUnavailable"));
-        status.setAttribute("role", "status");
-        const action = element("button", "action-button", translate("play"));
-        action.disabled = true;
-        servers.append(title, description, status, action);
-        layout.append(selector, servers);
-        root.append(layout);
-        return next => {
-            const mode = next.modes.find(value => value.id === next.selectedMode);
-            title.textContent = mode.title;
-            description.textContent = next.translate(mode.description);
-            root.querySelectorAll("[data-mode]").forEach(button => {
-                const active = button.dataset.mode === mode.id;
-                button.classList.toggle("is-active", active);
-                button.setAttribute("aria-pressed", String(active));
-            });
-        };
-    }
-
     function create(page, root, context) {
-        if (page === "play") return play(root, context);
         if (page === "topUp" || page === "exchange") return window.MainMenuWallet.render(page, root, context);
         if (page === "accountProfile") {
             const update = details(root, context, "accountProfile", [
                 ["characterName", "name"], ["level", "level"], ["experience", "experience"],
-                ["faction", "faction"], ["accountRole", "role"], ["silver", "silver"], ["gold", "gold"]
+                ["faction", "faction"], ["silver", "silver"], ["gold", "gold"]
             ]);
             const refresh = context.element("button", "small-button", context.translate("refreshProfile"));
             refresh.dataset.action = "refreshProfile";

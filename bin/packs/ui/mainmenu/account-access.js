@@ -1,18 +1,6 @@
 "use strict";
 
 (() => {
-    const roleNames = Object.freeze({
-        0: "rolePlayer",
-        1: "roleModerator",
-        2: "roleAdmin"
-    });
-
-    const roleClasses = Object.freeze({
-        0: "role-player",
-        1: "role-moderator",
-        2: "role-admin"
-    });
-
     const byId = id => document.getElementById(id);
 
     let language = "en";
@@ -28,7 +16,7 @@
         return value !== null &&
             typeof value === "object" &&
             Number.isInteger(value.role) &&
-            Object.hasOwn(roleNames, value.role) &&
+            (value.role >= 0 && value.role <= 2) &&
             typeof value.isBetaTester === "boolean" &&
             Number.isSafeInteger(value.serverUnixSeconds) &&
             value.serverUnixSeconds > 0 &&
@@ -78,38 +66,6 @@
         return parts.join(" ");
     }
 
-    function renderRole() {
-        const container = byId("account-role-line");
-        const role = byId("account-role");
-        const beta = byId("account-beta-tester");
-
-        container.hidden = !hasPlayer;
-
-        role.className = "account-role";
-        beta.hidden = true;
-
-        if (!hasPlayer) {
-            role.textContent = "";
-            return;
-        }
-
-        if (!access) {
-            role.textContent = translate("dataUnavailable");
-            return;
-        }
-
-        role.textContent = translate(
-            roleNames[access.role]
-        );
-
-        role.classList.add(
-            roleClasses[access.role]
-        );
-
-        beta.hidden = !access.isBetaTester;
-        beta.textContent = translate("roleBetaTester");
-    }
-
     function renderVip() {
         const panel = byId("account-vip-panel");
         const status = byId("vip-status");
@@ -119,7 +75,12 @@
         // Visibility belongs to the flyout controller; entitlement ticks must not open it.
         if (!hasPlayer) panel.hidden = true;
         const toggle = byId("vip-toggle");
+        const buttonStatus = byId("vip-button-status");
         toggle.disabled = !hasPlayer;
+        buttonStatus.hidden = true;
+        buttonStatus.textContent = "";
+        toggle.title = translate("vip");
+        toggle.setAttribute("aria-label", translate("vip"));
 
         purchase.disabled = true;
         purchase.textContent = translate("buyVip");
@@ -163,11 +124,10 @@
 
         remaining.hidden = false;
         remaining.textContent = formatDuration(seconds);
-    }
-
-    function render() {
-        renderRole();
-        renderVip();
+        buttonStatus.textContent = translate("vipActive");
+        buttonStatus.hidden = false;
+        toggle.title = status.textContent + " · " + remaining.textContent;
+        toggle.setAttribute("aria-label", toggle.title);
     }
 
     function update(state) {
@@ -193,7 +153,7 @@
             receivedAt = performance.now();
         }
 
-        render();
+        renderVip();
     }
 
     window.MainMenuAccountAccess = Object.freeze({

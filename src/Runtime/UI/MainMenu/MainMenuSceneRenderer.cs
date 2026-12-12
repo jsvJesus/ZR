@@ -79,7 +79,7 @@ public sealed class MainMenuSceneRenderer : IDisposable
         // Match the CSS bars so feet/head stay visible at both menu layout breakpoints.
         bool compact = width <= 1100;
         float rem = MathF.Min(width * (compact ? 0.0125f : 0.01f), height * (compact ? 0.02222222f : 0.01777778f));
-        float top = (compact ? 7.5f : 3.8f) * rem;
+        float top = 3.8f * rem;
         float bottom = 4.7f * rem;
         float available = MathF.Max(0.25f, (height - top - bottom) / height);
         float tangent = MathF.Tan(FieldOfView * 0.5f);

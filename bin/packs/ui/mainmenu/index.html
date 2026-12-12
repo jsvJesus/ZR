@@ -11,6 +11,7 @@
     <script src="mainmenu-localization.js" defer></script>
     <script src="account-access.js" defer></script>
     <script src="menu-wallet.js" defer></script>
+    <script src="menu-play.js" defer></script>
     <script src="menu-social.js" defer></script>
     <script src="menu-screens.js" defer></script>
     <script src="character-creation.js" defer></script>
@@ -26,10 +27,6 @@
             </button>
             <div class="profile-info">
                 <button id="character-name" class="character-name" data-page="accountProfile"></button>
-                <div id="account-role-line" class="account-role-line" hidden>
-                    <span id="account-role" class="account-role"></span>
-                    <span id="account-beta-tester" class="account-beta-tester" hidden></span>
-                </div>
                 <div class="profile-experience">
                     <div class="progress-track" id="experience-track" role="progressbar" data-label="experience" aria-valuemin="0" aria-valuemax="100"><span id="experience-fill" class="progress-fill experience-fill"></span></div>
                     <span id="experience-value">— / —</span>
@@ -58,12 +55,13 @@
             <button class="nav-button" data-page="equipment" data-t="equipment"></button>
             <button class="nav-button" data-page="shop" data-t="shop"></button>
             <button class="nav-button" data-page="clan" data-t="clan"></button>
-            <button class="nav-button" data-page="workshop" data-t="workshop"></button>
             <button class="nav-button" data-page="achievements" data-t="achievements"></button>
         </nav>
         <div class="system-actions">
-            <button class="system-button" data-label="settingsLater" disabled>⚙</button>
-            <button class="system-button" data-action="exit" data-label="exit">×</button>
+            <button class="system-button tool-button" data-page="workshop" data-label="workshop"><img src="icons/workshop.png" alt=""></button>
+            <button class="system-button tool-button" data-page="appearance" data-label="appearance"><img src="icons/equipment.png" alt=""></button>
+            <button class="system-button tool-button" data-label="settingsLater" disabled><img src="icons/settings.png" alt=""></button>
+            <button class="system-button tool-button" data-action="exit" data-label="exit"><img src="icons/exit.png" alt=""></button>
         </div>
     </header>
 
@@ -78,7 +76,7 @@
             <span class="faction-arrow" aria-hidden="true">›</span>
         </button>
         <button id="vip-toggle" class="vip-toggle" data-panel="vip" data-label="vip" aria-controls="account-vip-panel" aria-expanded="false">
-            <img src="flash/vip.png" alt=""><span>VIP</span>
+            <img src="flash/vip.png" alt=""><span id="vip-button-status" class="vip-button-status" hidden></span>
         </button>
         <aside id="battle-pass-panel" class="side-panel battle-pass-panel">
             <div class="panel-heading" data-t="battlePass"></div>
@@ -96,9 +94,16 @@
             <button class="task-button" data-task-category="weekly"><span data-t="weeklyTasks"></span><strong id="weekly-completed">—</strong></button>
             <button class="task-button" data-task-category="faction"><span data-t="factionTasks"></span><strong id="faction-completed">—</strong></button>
         </aside>
+        <aside id="play-settings" class="play-settings-card" aria-labelledby="play-settings-title" hidden>
+            <img class="play-card-poster" src="flash/reference-play.png" alt="">
+            <h2 id="play-settings-title" data-t="matchSettings"></h2>
+            <div id="play-modes" class="play-mode-options"></div>
+            <div class="play-card-level"><span data-t="level"></span> <strong id="play-level">—</strong></div>
+            <p id="play-status" class="card-note" role="status" hidden></p>
+        </aside>
         <div class="play-dock">
-            <button class="play-options" data-page="play" data-label="matchSettings">≡</button>
-            <button class="play-button" data-page="play"><span data-t="play"></span><small id="selected-mode">Extraction</small></button>
+            <button class="play-options" data-action="togglePlaySettings" data-label="matchSettings" aria-controls="play-settings" aria-expanded="false"><img src="icons/settings.png" alt=""></button>
+            <button id="play-start" class="play-button" data-action="startPlay"><span data-t="play"></span></button>
         </div>
     </div>
 
@@ -147,7 +152,7 @@
 
 
     <section id="page-panel" class="screen-host" hidden>
-        <header class="page-header"><h1 id="page-title"></h1><button class="small-button back-button" data-page="home" data-t="backHome"></button></header>
+        <header class="page-header"><h1 id="page-title"></h1></header>
         <div class="page-content" id="page-content"></div>
     </section>
 
@@ -155,11 +160,7 @@
         <div class="online-counter" data-label="onlinePlayers"><span class="online-dot"></span><strong id="online-count">—</strong><span data-t="online"></span></div>
         <div class="chat-launcher">
             <div id="chat-preview" class="chat-preview" aria-live="polite"></div>
-            <div class="chat-channel-buttons">
-                <button class="chat-channel-button" data-panel="chat" data-chat-open="system" data-t="systemChat" aria-controls="chat-panel" aria-expanded="false"></button>
-                <button class="chat-channel-button" data-panel="chat" data-chat-open="global" data-t="globalChat" aria-controls="chat-panel" aria-expanded="false"></button>
-                <button id="clan-chat-button" class="chat-channel-button" data-panel="chat" data-chat-open="clan" data-t="clanChat" aria-controls="chat-panel" aria-expanded="false" hidden></button>
-            </div>
+            <button id="chat-launch" class="chat-entry" data-panel="chat" data-chat-open="global" data-t="chatOpenHint" aria-controls="chat-panel" aria-expanded="false"></button>
         </div>
         <div class="footer-space"></div>
         <button class="social-button" data-panel="friends" data-label="friends" aria-controls="friends-panel" aria-expanded="false"><img src="icons/friends.png" alt=""><span data-t="friends"></span><strong id="friends-count">—</strong></button>
@@ -167,19 +168,18 @@
     </footer>
 
     <div class="flyout-layer">
-        <section id="chat-panel" class="social-flyout chat-panel" aria-labelledby="chat-title" hidden>
-            <div class="flyout-heading"><h2 id="chat-title" data-t="chat"></h2><button class="close-panel" data-close-panel data-label="close">×</button></div>
+        <section id="chat-panel" class="social-flyout chat-panel" aria-labelledby="global-tab" hidden>
             <div class="chat-tabs" role="tablist" data-label="chatChannels">
-                <button id="system-tab" role="tab" data-chat-channel="system" aria-controls="chat-log" data-t="systemChat"></button>
                 <button id="global-tab" role="tab" data-chat-channel="global" aria-controls="chat-log" data-t="globalChat"></button>
                 <button id="clan-tab" role="tab" data-chat-channel="clan" aria-controls="chat-log" data-t="clanChat" hidden></button>
+                <button class="close-panel" data-close-panel data-label="close">×</button>
             </div>
             <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-atomic="false"></div>
             <form id="chat-form" class="chat-form">
                 <input id="chat-input" type="text" maxlength="160" autocomplete="off" data-label="chatMessage">
-                <button id="chat-send" class="small-button" type="submit" data-t="send"></button>
+                <button id="chat-send" class="visually-hidden" tabindex="-1" type="submit" data-t="send"></button>
             </form>
-            <p id="chat-status" class="card-note" role="status"></p>
+            <p id="chat-status" class="card-note" role="status" hidden></p>
         </section>
         <section id="friends-panel" class="social-flyout friends-panel" aria-labelledby="friends-title" hidden>
             <div class="flyout-heading"><h2 id="friends-title" data-t="friends"></h2><button class="close-panel" data-close-panel data-label="close">×</button></div>

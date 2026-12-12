@@ -8,6 +8,8 @@
     let opener = null;
     let channel = "global";
     let chatKey = "";
+    let previewKey = "";
+    let chatError = null;
     let language = "";
     let selectedDuration = 30;
     let send = null;
@@ -24,11 +26,31 @@
         return node;
     }
 
+    function setChatError(key = null) {
+        chatError = key;
+        const status = byId("chat-status");
+        status.textContent = channel === "global" && key ? translate(key) : "";
+        status.hidden = !status.textContent;
+    }
+
+    function receivedMessages() {
+        if (!state.connected || !state.player || state.error || !Array.isArray(state.chatMessages)) return [];
+        return state.chatMessages.filter(message => typeof message?.text === "string");
+    }
+
+    function messageRow(message) {
+        const row = element("div", "chat-message");
+        if (typeof message.author === "string" && message.author) row.append(element("strong", null, message.author + ": "));
+        row.append(element("span", null, message.text));
+        return row;
+    }
+
     function close(restoreFocus = true) {
         if (!opened) return false;
         byId(panels[opened]).hidden = true;
         document.querySelectorAll("[data-panel]").forEach(button => button.setAttribute("aria-expanded", "false"));
         opened = null;
+        byId("chat-preview").hidden = false;
         if (restoreFocus && opener?.isConnected) opener.focus();
         return true;
     }
@@ -36,8 +58,8 @@
     function open(name, button = null, nextChannel = null) {
         if (!Object.hasOwn(panels, name) || !state.player || state.error) return;
         close(false);
-        if (nextChannel && ["system", "global", "clan"].includes(nextChannel)) {
-            if (nextChannel !== channel) byId("chat-status").textContent = "";
+        if (nextChannel && ["global", "clan"].includes(nextChannel)) {
+            if (nextChannel !== channel) setChatError();
             channel = nextChannel;
         }
         if (channel === "clan" && !hasClan()) channel = "global";
@@ -45,6 +67,7 @@
         opener = button || document.activeElement;
         const panel = byId(panels[name]);
         panel.hidden = false;
+        byId("chat-preview").hidden = name === "chat";
         document.querySelectorAll("[data-panel]").forEach(node => node.setAttribute("aria-expanded", String(node.dataset.panel === name)));
         if (name === "chat") { chatKey = ""; renderChat(); }
         if (name === "friends") renderFriends();
@@ -52,17 +75,19 @@
             notices.forEach(notice => notice.unread = false);
             renderNotifications();
         }
-        const focus = name === "chat" && channel === "global" ? byId("chat-input") : panel.querySelector("input:not(:disabled), button:not(:disabled)");
+        const input = byId("chat-input");
+        const focus = name === "chat"
+            ? channel === "global" && !input.disabled ? input : byId(`${channel}-tab`)
+            : panel.querySelector("input:not(:disabled), button:not(:disabled)");
         focus?.focus();
     }
 
     function renderChat() {
         const clan = hasClan();
         byId("clan-tab").hidden = !clan;
-        byId("clan-chat-button").hidden = !clan;
         if (!clan && channel === "clan") {
             channel = "global";
-            byId("chat-status").textContent = "";
+            setChatError();
         }
         document.querySelectorAll("[data-chat-channel]").forEach(button => {
             const selected = button.dataset.chatChannel === channel;
@@ -71,32 +96,33 @@
         });
         const log = byId("chat-log");
         log.setAttribute("aria-labelledby", `${channel}-tab`);
-        const systemKey = channel === "system" ? JSON.stringify(state.systemMessages || []) : "";
-        const key = `${state.chatRevision}:${state.language}:${channel}:${state.connected}:${systemKey}`;
+        byId("chat-panel").setAttribute("aria-labelledby", `${channel}-tab`);
+        const key = JSON.stringify([state.chatRevision, state.language, channel, state.connected, state.chatAvailable, state.player?.name, state.error]);
         if (key !== chatKey) {
             const atBottom = log.scrollHeight - log.clientHeight - log.scrollTop < 30 || !chatKey;
             const oldScroll = log.scrollTop;
             chatKey = key;
             log.replaceChildren();
-            const messages = channel === "global" ? state.chatMessages || [] : channel === "system" ? state.systemMessages || [] : [];
+            const messages = channel === "global" ? receivedMessages() : [];
             for (const message of messages.slice(-100)) {
-                if (typeof message?.text !== "string") continue;
-                const row = element("div", "chat-message");
-                if (typeof message.author === "string" && message.author) row.append(element("strong", null, message.author + ": "));
-                row.append(element("span", null, message.text));
-                log.append(row);
+                log.append(messageRow(message));
             }
             if (!log.childElementCount) {
-                log.append(element("p", "card-empty", translate(channel === "system" ? "systemChatEmpty" : channel === "clan" ? "clanChatUnavailable" : state.chatAvailable ? "chatEmpty" : "chatUnavailable")));
+                log.append(element("p", "card-empty", translate(channel === "clan" ? "clanChatUnavailable" : state.chatAvailable && state.connected ? "chatEmpty" : "chatUnavailable")));
             }
             log.scrollTop = atBottom ? log.scrollHeight : oldScroll;
         }
-        const writable = channel === "global" && state.chatAvailable === true && state.connected;
+        const writable = channel === "global" && state.chatAvailable === true && state.connected && !!state.player && !state.error;
         byId("chat-input").disabled = !writable;
         byId("chat-send").disabled = !writable || !!send;
         byId("chat-form").hidden = channel !== "global";
         byId("chat-input").placeholder = translate("chatMessage");
-        if (channel !== "global") byId("chat-status").textContent = translate(channel === "system" ? "systemChatDescription" : "clanChatUnavailable");
+        setChatError(chatError);
+        const nextPreviewKey = JSON.stringify([state.chatRevision, state.connected, state.player?.name, state.error]);
+        if (nextPreviewKey !== previewKey) {
+            previewKey = nextPreviewKey;
+            byId("chat-preview").replaceChildren(...receivedMessages().slice(-3).map(messageRow));
+        }
     }
 
     function renderFriends() {
@@ -152,13 +178,18 @@
     function update(next) {
         const previous = state;
         state = next;
-        if (!next.connected || (previous.player?.name && next.player?.name !== previous.player.name)) {
+        const accountChanged = previous.player?.name !== next.player?.name;
+        const sessionEnded = (previous.connected && !next.connected) || (next.error && !previous.error);
+        if (accountChanged || sessionEnded) {
             clearTimeout(sendTimer);
             send = null;
             byId("chat-input").value = "";
             chatKey = "";
-            if (previous.connected && !next.connected) close(false);
-            if (previous.player?.name && next.player?.name !== previous.player.name) notices = [];
+            previewKey = "";
+            notices = [];
+            channel = "global";
+            setChatError();
+            close(false);
         }
         if (next.connected && !previous.connected) addNotice("connectedNotice");
         if (next.player && !previous.player) addNotice("profileReadyNotice", next.player.name || "");
@@ -168,7 +199,7 @@
         if (send && next.chatSendRevision > send.revision) {
             clearTimeout(sendTimer);
             if (!next.chatError && byId("chat-input").value.trim() === send.text) byId("chat-input").value = "";
-            byId("chat-status").textContent = next.chatError ? translate(next.chatError) : "";
+            setChatError(next.chatError || null);
             send = null;
         }
         if (language !== next.language) { language = next.language; renderDurations(); }
@@ -177,8 +208,6 @@
         renderChat();
         renderFriends();
         renderNotifications();
-        const last = next.chatMessages?.at(-1);
-        byId("chat-preview").textContent = last && typeof last.text === "string" ? `${last.author}: ${last.text}` : translate("chatOpenHint");
     }
 
     document.addEventListener("click", event => {
@@ -193,8 +222,10 @@
         }
         if (button?.hasAttribute("data-close-panel")) { close(); return; }
         if (button?.dataset.chatChannel) {
-            channel = button.dataset.chatChannel;
-            byId("chat-status").textContent = "";
+            const nextChannel = button.dataset.chatChannel;
+            if (nextChannel !== "global" && !(nextChannel === "clan" && hasClan())) return;
+            channel = nextChannel;
+            setChatError();
             renderChat();
             return;
         }
@@ -209,15 +240,17 @@
     });
 
     document.addEventListener("keydown", event => {
-        if (event.key === "Enter" && !event.target.closest("input, textarea, button") && !document.querySelector(".modal:not([hidden])")) {
+        if (event.key === "Enter" && !event.target.closest("input, textarea, button, select, [contenteditable]") && !document.querySelector(".modal:not([hidden])")) {
             event.preventDefault();
-            open("chat");
+            open("chat", byId("chat-launch"), "global");
         }
-        if (event.target.closest(".chat-tabs") && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+        if (event.target.closest("[data-chat-channel]") && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
             event.preventDefault();
-            const available = hasClan() ? ["system", "global", "clan"] : ["system", "global"];
+            const available = hasClan() ? ["global", "clan"] : ["global"];
             const index = available.indexOf(channel);
-            channel = available[(index + (event.key === "ArrowRight" ? 1 : -1) + available.length) % available.length];
+            channel = event.key === "Home" ? available[0] : event.key === "End" ? available.at(-1)
+                : available[(index + (event.key === "ArrowRight" ? 1 : -1) + available.length) % available.length];
+            setChatError();
             renderChat();
             byId(`${channel}-tab`).focus();
         }
@@ -226,21 +259,29 @@
     byId("chat-form").addEventListener("submit", event => {
         event.preventDefault();
         const text = byId("chat-input").value.trim();
-        if (send || channel !== "global" || !state.chatAvailable || !state.connected) return;
+        if (send || channel !== "global" || !state.chatAvailable || !state.connected || !state.player || state.error) return;
+        byId("chat-input").focus();
         if (!text || text.length > 160 || /[\u0000-\u001f\u007f]/.test(text)) {
-            byId("chat-status").textContent = translate("chatSendRejected");
+            setChatError("chatSendRejected");
             return;
         }
-        if (typeof window.CefSharp?.PostMessage !== "function") return;
+        if (typeof window.CefSharp?.PostMessage !== "function") { setChatError("chatSendRejected"); return; }
         send = { revision: state.chatSendRevision, text };
-        byId("chat-status").textContent = "";
+        setChatError();
         renderChat();
-        window.CefSharp.PostMessage("menu:chat:" + JSON.stringify({ text }));
         sendTimer = setTimeout(() => {
             send = null;
-            byId("chat-status").textContent = translate("chatSendTimeout");
+            setChatError("chatSendTimeout");
             renderChat();
         }, 8000);
+        try {
+            window.CefSharp.PostMessage("menu:chat:" + JSON.stringify({ text }));
+        } catch {
+            clearTimeout(sendTimer);
+            send = null;
+            setChatError("chatSendRejected");
+            renderChat();
+        }
     });
 
     window.MainMenuSocial = Object.freeze({ update, open, close, get isOpen() { return opened !== null; } });

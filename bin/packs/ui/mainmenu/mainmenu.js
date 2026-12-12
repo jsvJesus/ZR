@@ -7,16 +7,10 @@
     const exitDialog = byId("exit-dialog");
     const connectionError = byId("connection-error");
     const categories = ["daily", "weekly", "faction"];
-    const modes = Object.freeze([
-        { id: "extraction", title: "Extraction", description: "extractionDescription" },
-        { id: "dm", title: "DM", description: "dmDescription" },
-        { id: "cft", title: "CFT", description: "cftDescription" }
-    ]);
     const pages = new Set(["home", ...window.MainMenuScreens.pages]);
     let state = { language: "en", connected: false, player: null, accountAccess: null, chatMessages: [], chatRevision: 0, chatSendRevision: 0 };
     let currentPage = "home";
     let currentCategory = "daily";
-    let selectedMode = "extraction";
     let sceneVisible = null;
     let ready = false;
     let connectionLost = false;
@@ -89,7 +83,7 @@
     function context() {
         return {
             container: byId("page-content"), state, translate, format, pair, element,
-            category: currentCategory, modes, selectedMode
+            category: currentCategory
         };
     }
 
@@ -112,7 +106,7 @@
                 else button.removeAttribute("aria-current");
             }
         });
-        byId("selected-mode").textContent = modes.find(mode => mode.id === selectedMode).title;
+        window.MainMenuPlay.update(state, currentPage);
         if (!home) {
             byId("page-title").textContent = translate(currentPage === "tasks" ? currentCategory + "Tasks" : currentPage);
             window.MainMenuScreens.show(currentPage, context());
@@ -122,6 +116,7 @@
     function openPage(page) {
         if (connectionLost || !state.player || !pages.has(page)) return;
         window.MainMenuSocial.close(false);
+        window.MainMenuPlay.close(false);
         currentPage = page;
         renderPage();
     }
@@ -134,6 +129,7 @@
         if (connectionLost || !exitDialog.hidden) return;
         returnFocus = document.activeElement;
         window.MainMenuSocial.close(false);
+        window.MainMenuPlay.close(false);
         exitDialog.hidden = false;
         setModal(true);
         exitDialog.querySelector('[data-action="cancelExit"]').focus();
@@ -149,6 +145,7 @@
         const first = !connectionLost;
         connectionLost = true;
         window.MainMenuSocial.close(false);
+        window.MainMenuPlay.close(false);
         exitDialog.hidden = true;
         byId("connection-error-message").textContent = message || translate("connectionError");
         connectionError.hidden = false;
@@ -160,6 +157,7 @@
         if (connectionLost) return;
         if (!exitDialog.hidden) cancelExit();
         else if (window.MainMenuSocial.close()) return;
+        else if (window.MainMenuPlay.close()) return;
         else if (window.MainMenuCharacterCreation.isOpen) window.MainMenuCharacterCreation.close();
         else if (currentPage !== "home") openPage("home");
         else requestExit();
@@ -177,9 +175,6 @@
         else if (categories.includes(button.dataset.taskCategory)) {
             currentCategory = button.dataset.taskCategory;
             openPage("tasks");
-        } else if (modes.some(mode => mode.id === button.dataset.mode)) {
-            selectedMode = button.dataset.mode;
-            renderPage();
         } else {
             switch (button.dataset.action) {
                 case "exit": requestExit(); break;
@@ -217,7 +212,6 @@
             chatRevision: number(data.chatRevision) ?? 0,
             chatSendRevision: number(data.chatSendRevision) ?? 0,
             chatError: data.chatError ?? null,
-            systemMessages: Array.isArray(data.systemMessages) ? data.systemMessages.slice(-100) : [],
             friends: Array.isArray(data.friends) ? data.friends : null,
             error: data.error ?? null
         };
@@ -231,6 +225,7 @@
         document.querySelector(".online-counter").classList.toggle("is-online", state.connected);
         window.MainMenuAccountAccess.update(state);
         window.MainMenuSocial.update(state);
+        window.MainMenuPlay.update(state, currentPage);
         document.querySelectorAll("[data-page]").forEach(button => { button.disabled = !state.player; });
         window.MainMenuCharacterCreation.update(state);
         if (state.error !== null) showConnectionLost(state.error);
