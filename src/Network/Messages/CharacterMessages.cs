@@ -111,8 +111,10 @@ namespace Network.Messages
         public int MustacheType { get; set; }
 
         [Key(12)]
-        public string HairColor { get; set; } =
-            CharacterFaceRules.DefaultHairColor;
+        public string HairColor { get; set; } = CharacterFaceRules.DefaultHairColor;
+
+        [Key(13)]
+        public long ExpectedRevision { get; set; }
     }
 
     [MessagePackObject]

@@ -390,6 +390,22 @@ internal sealed partial class ServerTransport : IDisposable, IAsyncDisposable
                     HandleCharacterRequest(peer, session, creation.RequestId, creation);
                     break;
 
+                case PacketType.CharacterAppearanceUpdate
+                    when session.HandshakeCompleted:
+                {
+                    CharacterCreateRequest appearance =
+                        PacketCodec.DecodeAppearanceUpdate(packet);
+
+                    HandleCharacterRequest(
+                        peer,
+                        session,
+                        appearance.RequestId,
+                        appearance,
+                        updateAppearance: true);
+
+                    break;
+                }
+
                 default:
                     RejectPeer(
                         peer,

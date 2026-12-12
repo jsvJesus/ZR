@@ -47,6 +47,8 @@ internal sealed class NetworkSession : IDisposable
 
     public int CharacterTaskRequestId { get; set; }
 
+    public bool CharacterAppearanceUpdatePending { get; set; }
+
     public CharacterSaveBuffer? SaveBuffer { get; set; }
 
     public int LastCharacterRequestId { get; set; }
@@ -187,6 +189,7 @@ internal sealed class NetworkSession : IDisposable
         AuthenticationTask = null;
         ValidationTask = null;
         CharacterTask = null;
+        CharacterAppearanceUpdatePending = false;
         SaveBuffer = null;
         Identity = null;
         Entitlements = null;

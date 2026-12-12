@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="character-creation.css">
     <link rel="stylesheet" href="account-access.css">
     <link rel="stylesheet" href="mainmenu-theme.css">
+    <link rel="stylesheet" href="appearance.css">
+
     <script src="mainmenu-localization.js" defer></script>
     <script src="account-access.js" defer></script>
     <script src="menu-wallet.js" defer></script>
@@ -114,102 +116,269 @@
         <button id="start-character-creation" class="menu-button creation-primary" type="button" data-t="createCharacter"></button>
         <button id="retry-character-profile" class="small-button" type="button" data-t="retry" hidden></button>
     </section>
-    <form id="character-creation" class="character-creation" hidden>
+
+    <form
+        id="character-creation"
+        class="character-creation"
+        hidden>
+
         <section class="creation-column creation-identity">
-            <h1 data-t="characterCreation"></h1>
-            <label for="creation-name" data-t="characterName"></label>
-            <input id="creation-name" type="text" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="creation-name-hint">
-            <small id="creation-name-hint" data-t="characterNameHint"></small>
-            <h2 data-t="chooseFaction"></h2>
-            <div id="creation-factions" class="creation-factions"></div>
-            <p id="creation-faction-description" class="creation-description"></p>
-            <p id="creation-faction-style" class="creation-description"></p>
 
-            <h2 data-t="faceCustomization"></h2>
+            <h1
+                id="appearance-editor-title"
+                data-t="characterCreation">
+            </h1>
 
-            <fieldset id="creation-face-fields">
+            <label
+                for="creation-name"
+                data-t="characterName">
+            </label>
+
+            <input
+                id="creation-name"
+                type="text"
+                maxlength="24"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="creation-name-hint">
+
+            <small
+                id="creation-name-hint"
+                data-t="characterNameHint">
+            </small>
+
+            <h2
+                id="appearance-faction-title"
+                data-t="chooseFaction">
+            </h2>
+
+            <div
+                id="creation-factions"
+                class="creation-factions">
+            </div>
+
+            <p
+                id="creation-faction-description"
+                class="creation-description">
+            </p>
+
+            <p
+                id="creation-faction-style"
+                class="creation-description">
+            </p>
+
+            <div class="appearance-tabs">
+
+                <button
+                    id="appearance-tab-face"
+                    class="appearance-tab is-active"
+                    type="button"
+                    data-t="appearanceFace"
+                    aria-pressed="true">
+                </button>
+
+                <button
+                    id="appearance-tab-clothing"
+                    class="appearance-tab"
+                    type="button"
+                    data-t="appearanceClothing"
+                    aria-pressed="false">
+                </button>
+
+            </div>
+
+            <div class="appearance-actions">
+
+                <p
+                    id="creation-preview-status"
+                    class="creation-description"
+                    role="status">
+                </p>
+
+                <p
+                    id="creation-error"
+                    class="creation-error"
+                    role="status"
+                    hidden>
+                </p>
+
+                <button
+                    id="retry-character-preview"
+                    class="small-button"
+                    type="button"
+                    data-t="retryPreview"
+                    hidden>
+                </button>
+
+                <button
+                    id="creation-refresh-profile"
+                    class="small-button"
+                    type="button"
+                    data-t="retry"
+                    hidden>
+                </button>
+
+                <button
+                    id="reset-character-appearance"
+                    class="small-button"
+                    type="button"
+                    data-t="appearanceReset"
+                    hidden>
+                </button>
+
+                <button
+                    id="submit-character-creation"
+                    class="menu-button creation-primary"
+                    type="submit"
+                    data-t="createCharacter"
+                    disabled>
+                </button>
+
+                <button
+                    id="cancel-character-creation"
+                    class="small-button"
+                    type="button"
+                    data-t="back">
+                </button>
+
+            </div>
+
+        </section>
+
+        <div
+            class="creation-preview-space"
+            aria-hidden="true">
+        </div>
+
+        <section class="creation-column creation-customization">
+
+            <div id="appearance-face-panel">
+
+                <h2 data-t="faceCustomization"></h2>
+
+                <fieldset id="creation-face-fields">
+
                 <span
                     class="creation-field-title"
                     data-t="hairStyle">
                 </span>
 
+                    <div
+                        id="creation-hair"
+                        class="creation-item-options">
+                    </div>
+
+                    <span
+                        class="creation-field-title"
+                        data-t="beardStyle">
+                </span>
+
+                    <div
+                        id="creation-beard"
+                        class="creation-item-options">
+                    </div>
+
+                    <span
+                        class="creation-field-title"
+                        data-t="mustacheStyle">
+                </span>
+
+                    <div
+                        id="creation-mustache"
+                        class="creation-item-options">
+                    </div>
+
+                    <span
+                        class="creation-field-title"
+                        data-t="hairColor">
+                </span>
+
+                    <div
+                        id="creation-hair-colors"
+                        class="creation-colors">
+                    </div>
+
+                    <button
+                        id="random-character-face"
+                        class="small-button"
+                        type="button"
+                        data-t="randomFace">
+                    </button>
+
+                </fieldset>
+
+            </div>
+
+            <div
+                id="appearance-clothing-panel"
+                hidden>
+
+                <h2 data-t="appearanceClothing"></h2>
+
                 <div
-                    id="creation-hair"
-                    class="creation-item-options"
-                    role="group"
-                    data-label="hairStyle">
+                    id="creation-presets"
+                    class="creation-presets">
                 </div>
+
+                <fieldset id="creation-outfit-fields">
 
                 <span
                     class="creation-field-title"
-                    data-t="beardStyle">
+                    data-t="torso">
                 </span>
 
-                <div
-                    id="creation-beard"
-                    class="creation-item-options"
-                    role="group"
-                    data-label="beardStyle">
-                </div>
+                    <div
+                        id="creation-torso"
+                        class="creation-item-options">
+                    </div>
 
-                <span
-                    class="creation-field-title"
-                    data-t="mustacheStyle">
+                    <div
+                        id="creation-torso-colors"
+                        class="creation-colors">
+                    </div>
+
+                    <span
+                        class="creation-field-title"
+                        data-t="legs">
                 </span>
 
-                <div
-                    id="creation-mustache"
-                    class="creation-item-options"
-                    role="group"
-                    data-label="mustacheStyle">
-                </div>
+                    <div
+                        id="creation-legs"
+                        class="creation-item-options">
+                    </div>
 
-                <span
-                    class="creation-field-title"
-                    data-t="hairColor">
+                    <div
+                        id="creation-legs-colors"
+                        class="creation-colors">
+                    </div>
+
+                    <span
+                        class="creation-field-title"
+                        data-t="boots">
                 </span>
 
-                <div
-                    id="creation-hair-colors"
-                    class="creation-colors"
-                    role="group"
-                    data-label="hairColor">
-                </div>
+                    <div
+                        id="creation-boots"
+                        class="creation-item-options">
+                    </div>
 
-                <button
-                    id="random-character-face"
-                    class="small-button"
-                    type="button"
-                    data-t="randomFace">
-                </button>
-            </fieldset>
+                    <div
+                        id="creation-boots-colors"
+                        class="creation-colors">
+                    </div>
 
-            <button id="cancel-character-creation" class="small-button" type="button" data-t="back"></button>
+                </fieldset>
+
+                <p
+                    class="creation-description"
+                    data-t="appearanceFactionRestriction">
+                </p>
+
+            </div>
+
         </section>
-        <div class="creation-preview-space" aria-hidden="true"></div>
-        <section class="creation-column creation-clothing">
-            <h2 data-t="starterClothing"></h2>
-            <div id="creation-presets" class="creation-presets"></div>
-            <fieldset id="creation-outfit-fields">
-                <span id="creation-torso-label" class="creation-field-title" data-t="torso"></span>
-                <div id="creation-torso" class="creation-item-options" role="group" aria-labelledby="creation-torso-label"></div>
-                <div id="creation-torso-colors" class="creation-colors" role="group" data-label="clothingColor"></div>
-                <span id="creation-legs-label" class="creation-field-title" data-t="legs"></span>
-                <div id="creation-legs" class="creation-item-options" role="group" aria-labelledby="creation-legs-label"></div>
-                <div id="creation-legs-colors" class="creation-colors" role="group" data-label="clothingColor"></div>
-                <span id="creation-boots-label" class="creation-field-title" data-t="boots"></span>
-                <div id="creation-boots" class="creation-item-options" role="group" aria-labelledby="creation-boots-label"></div>
-                <div id="creation-boots-colors" class="creation-colors" role="group" data-label="clothingColor"></div>
-            </fieldset>
-            <p class="creation-description" data-t="sharedAppearance"></p>
-            <p id="creation-preview-status" class="creation-description" role="status"></p>
-            <p id="creation-error" class="creation-error" role="status" hidden></p>
-            <button id="retry-character-preview" class="small-button" type="button" data-t="retryPreview" hidden></button>
-            <button id="creation-refresh-profile" class="small-button" type="button" data-t="retry" hidden></button>
-            <button id="submit-character-creation" class="menu-button creation-primary" type="submit" data-t="createCharacter" disabled></button>
-        </section>
+
     </form>
-
 
     <section id="page-panel" class="screen-host" hidden>
         <header class="page-header"><h1 id="page-title"></h1></header>

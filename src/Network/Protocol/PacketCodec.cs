@@ -37,6 +37,22 @@ public static class PacketCodec
             message);
     }
 
+    public static byte[] EncodeAppearanceUpdate(
+        CharacterCreateRequest message)
+    {
+        return EncodePacket(
+            PacketType.CharacterAppearanceUpdate,
+            message);
+    }
+
+    public static CharacterCreateRequest DecodeAppearanceUpdate(
+        ReadOnlyMemory<byte> packet)
+    {
+        return DecodePacket<CharacterCreateRequest>(
+            packet,
+            PacketType.CharacterAppearanceUpdate);
+    }
+
     public static byte[] Encode(ServerHello message)
     {
         return EncodePacket(

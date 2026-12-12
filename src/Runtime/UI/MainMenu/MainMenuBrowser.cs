@@ -31,7 +31,8 @@ namespace Runtime.UI.MainMenu
         long ChatSendRevision = 0,
         string? ChatError = null,
         bool ChatAvailable = false,
-        object? FaceCatalog = null);
+        object? FaceCatalog = null,
+        CharacterProfile? AppearanceProfile = null);
 
     public sealed record MainMenuChatMessage(string Author, string Text);
 
@@ -104,11 +105,9 @@ namespace Runtime.UI.MainMenu
         private string? _chatRequest;
         private int _sceneVisible = 1;
 
-        public bool IsReady =>
-            Volatile.Read(ref _ready) == 1;
-
-        public bool SceneVisible =>
-            Volatile.Read(ref _sceneVisible) == 1;
+        public bool IsReady => Volatile.Read(ref _ready) == 1;
+        public bool FaceFocus => Volatile.Read(ref _faceFocus) == 1;
+        public bool SceneVisible => Volatile.Read(ref _sceneVisible) == 1;
 
         public MainMenuBrowser(AssetPaths assets)
         {
@@ -169,6 +168,8 @@ namespace Runtime.UI.MainMenu
         {
             if (e.Frame.IsMain)
             {
+                Interlocked.Exchange(ref _faceFocus, 0);
+                Interlocked.Exchange(ref _appearanceUpdateRequest, null);
                 Interlocked.Exchange(ref _chatRequest, null);
                 Interlocked.Exchange(ref _sceneVisible, 1);
                 Interlocked.Exchange(ref _ready, 0);
@@ -220,6 +221,36 @@ namespace Runtime.UI.MainMenu
                 Interlocked.Exchange(ref _refreshCharacter, 1);
                 return;
             }
+            if (message.StartsWith(
+                    "menu:saveAppearance:",
+                    StringComparison.Ordinal))
+            {
+                if (message.Length > 1024)
+                {
+                    return;
+                }
+
+                try
+                {
+                    CharacterCreateRequest? request =
+                        JsonSerializer.Deserialize<CharacterCreateRequest>(
+                            message["menu:saveAppearance:".Length..],
+                            JsonOptions);
+
+                    if (request is not null)
+                    {
+                        Interlocked.CompareExchange(
+                            ref _appearanceUpdateRequest,
+                            request,
+                            null);
+                    }
+                }
+                catch (JsonException)
+                {
+                }
+
+                return;
+            }
             bool preview = message.StartsWith("menu:preview:", StringComparison.Ordinal);
             if (preview || message.StartsWith("menu:create:", StringComparison.Ordinal))
             {
@@ -255,6 +286,24 @@ namespace Runtime.UI.MainMenu
                 case "menu:ready":
                 {
                     Interlocked.Exchange(ref _ready, 1);
+                    break;
+                }
+
+                case "menu:camera:face":
+                {
+                    Interlocked.Exchange(
+                        ref _faceFocus,
+                        1);
+
+                    break;
+                }
+
+                case "menu:camera:body":
+                {
+                    Interlocked.Exchange(
+                        ref _faceFocus,
+                        0);
+
                     break;
                 }
 
@@ -447,6 +496,14 @@ namespace Runtime.UI.MainMenu
 
         public CharacterCreateRequest? TakeCharacterPreview() => Interlocked.Exchange(ref _previewRequest, null);
         public CharacterCreateRequest? TakeCharacterCreate() => Interlocked.Exchange(ref _createRequest, null);
+        public CharacterCreateRequest? TakeAppearanceUpdate()
+        {
+            return Interlocked.Exchange(
+                ref _appearanceUpdateRequest,
+                null);
+        }
+        private CharacterCreateRequest? _appearanceUpdateRequest;
+        private int _faceFocus;
         public bool TakePreviewClearRequest() => Interlocked.Exchange(ref _clearPreview, 0) != 0;
         public bool TakeCharacterRefreshRequest() => Interlocked.Exchange(ref _refreshCharacter, 0) != 0;
         public string? TakeChatRequest() => Interlocked.Exchange(ref _chatRequest, null);
@@ -493,6 +550,7 @@ namespace Runtime.UI.MainMenu
 
             _browser.Dispose();
 
+            Interlocked.Exchange( ref _appearanceUpdateRequest, null);
             Interlocked.Exchange(ref _previewRequest, null);
             Interlocked.Exchange(ref _createRequest, null);
             Interlocked.Exchange(ref _chatRequest, null);

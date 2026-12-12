@@ -14,5 +14,6 @@ public enum PacketType : byte
     LobbyStatus = 9,
     CharacterProfileRequest = 10,
     CharacterCreateRequest = 11,
-    CharacterProfileResult = 12
+    CharacterProfileResult = 12,
+    CharacterAppearanceUpdate = 13
 }

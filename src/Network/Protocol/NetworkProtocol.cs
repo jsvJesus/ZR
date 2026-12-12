@@ -2,9 +2,9 @@ namespace Network.Protocol
 {
     public static class NetworkProtocol
     {
-        public const int Version = 8;
+        public const int Version = 9;
 
-        public const string ConnectionKey = "game-transport-v8";
+        public const string ConnectionKey = "game-transport-v9";
 
         public const int CharacterRequestTimeoutMilliseconds = 8000;
 

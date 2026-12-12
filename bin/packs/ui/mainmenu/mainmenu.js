@@ -89,35 +89,114 @@
 
     function renderPage() {
         const home = currentPage === "home";
-        // Notify the renderer before uploading an opaque screen or returning to Home.
-        if (sceneVisible !== home) {
-            postMessage(home ? "menu:scene:show" : "menu:scene:hide");
-            sceneVisible = home;
+        const appearance = currentPage === "appearance";
+
+        const showScene = home || appearance;
+
+        if (sceneVisible !== showScene) {
+            postMessage(
+                showScene
+                    ? "menu:scene:show"
+                    : "menu:scene:hide"
+            );
+
+            sceneVisible = showScene;
         }
+
         menu.dataset.screen = currentPage;
-        menu.classList.toggle("page-open", !home);
-        pagePanel.hidden = home;
-        byId("home-screen").hidden = !home || !state.player;
-        document.querySelectorAll("[data-page]").forEach(button => {
-            const active = button.dataset.page === currentPage;
-            button.classList.toggle("is-active", active);
-            if (button.classList.contains("nav-button")) {
-                if (active) button.setAttribute("aria-current", "page");
-                else button.removeAttribute("aria-current");
+
+        menu.classList.toggle(
+            "page-open",
+            !home
+        );
+
+        pagePanel.hidden =
+            home || appearance;
+
+        byId("home-screen").hidden =
+            !home || !state.player;
+
+        document.querySelectorAll("[data-page]")
+            .forEach(button => {
+                const active =
+                    button.dataset.page === currentPage;
+
+                button.classList.toggle(
+                    "is-active",
+                    active
+                );
+
+                if (button.classList.contains("nav-button")) {
+                    if (active) {
+                        button.setAttribute(
+                            "aria-current",
+                            "page"
+                        );
+                    } else {
+                        button.removeAttribute(
+                            "aria-current"
+                        );
+                    }
+                }
+            });
+
+        window.MainMenuPlay.update(
+            state,
+            currentPage
+        );
+
+        if (appearance) {
+            const opened =
+                window.MainMenuCharacterCreation.openEditor();
+
+            if (!opened) {
+                pagePanel.hidden = false;
+
+                byId("page-title").textContent =
+                    translate("appearance");
+
+                window.MainMenuScreens.show(
+                    currentPage,
+                    context()
+                );
             }
-        });
-        window.MainMenuPlay.update(state, currentPage);
+
+            return;
+        }
+
+        window.MainMenuCharacterCreation.leaveEditor();
+
         if (!home) {
-            byId("page-title").textContent = translate(currentPage === "tasks" ? currentCategory + "Tasks" : currentPage);
-            window.MainMenuScreens.show(currentPage, context());
+            byId("page-title").textContent =
+                translate(
+                    currentPage === "tasks"
+                        ? currentCategory + "Tasks"
+                        : currentPage
+                );
+
+            window.MainMenuScreens.show(
+                currentPage,
+                context()
+            );
         }
     }
 
     function openPage(page) {
-        if (connectionLost || !state.player || !pages.has(page)) return;
+        if (connectionLost ||
+            !state.player ||
+            !pages.has(page)) {
+            return;
+        }
+
+        if (window.MainMenuCharacterCreation.isBusy) {
+            return;
+        }
+
         window.MainMenuSocial.close(false);
         window.MainMenuPlay.close(false);
+
         currentPage = page;
+
         renderPage();
     }
 
@@ -208,6 +287,7 @@
             characterRevision: data.characterRevision ?? 0,
             creationCatalog: data.creationCatalog ?? [],
             faceCatalog: data.faceCatalog ?? null,
+            appearanceProfile: data.appearanceProfile ?? null,
             chatAvailable: data.chatAvailable === true,
             chatMessages: Array.isArray(data.chatMessages) ? data.chatMessages.slice(-100) : [],
             chatRevision: number(data.chatRevision) ?? 0,
@@ -218,6 +298,7 @@
         };
         if (!ready || languageChanged) applyLocalization();
         if (!state.player) currentPage = "home";
+        window.MainMenuCharacterCreation.update(state);
         if (!ready || languageChanged || playerChanged || accessChanged) {
             renderPlayer();
             renderPage();
@@ -228,7 +309,6 @@
         window.MainMenuSocial.update(state);
         window.MainMenuPlay.update(state, currentPage);
         document.querySelectorAll("[data-page]").forEach(button => { button.disabled = !state.player; });
-        window.MainMenuCharacterCreation.update(state);
         if (state.error !== null) showConnectionLost(state.error);
         if (!ready) {
             ready = true;

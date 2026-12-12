@@ -6,6 +6,10 @@
     let state = { language: "en", player: null, characterLoaded: false, characterPending: false };
     let opened = false, draft = null, faction = null, previewTimer = null, submitted = false, lastError = null, previousLanguage = null;
     let submissionRevision = -1;
+    let editing = false;
+    let activeTab = "face";
+    let savedKey = "";
+    let savedNotice = false;
     const text = key => window.MainMenuTranslate(state.language, key);
     const localized = value => value?.[state.language] ?? value?.en ?? "";
     const post = message => window.CefSharp?.PostMessage?.(message);
@@ -34,16 +38,92 @@
         if (content !== undefined) result.textContent = content;
         return result;
     }
+    function selectTab(tab) {
+        if (tab !== "face" &&
+            tab !== "clothing") {
+            return;
+        }
+
+        activeTab = tab;
+
+        const face = tab === "face";
+
+        byId("appearance-face-panel").hidden =
+            !face;
+
+        byId("appearance-clothing-panel").hidden =
+            face;
+
+        const faceButton =
+            byId("appearance-tab-face");
+
+        const clothingButton =
+            byId("appearance-tab-clothing");
+
+        faceButton.classList.toggle(
+            "is-active",
+            face
+        );
+
+        clothingButton.classList.toggle(
+            "is-active",
+            !face
+        );
+
+        faceButton.setAttribute(
+            "aria-pressed",
+            String(face)
+        );
+
+        clothingButton.setAttribute(
+            "aria-pressed",
+            String(!face)
+        );
+
+        if (opened) {
+            post(
+                face
+                    ? "menu:camera:face"
+                    : "menu:camera:body"
+            );
+        }
+    }
     function previewNow() {
-        clearTimeout(previewTimer); previewTimer = null;
-        if (!opened || !draft || state.player || !state.connected || !state.characterLoaded) return;
-        post("menu:preview:" + JSON.stringify(draft));
+        clearTimeout(previewTimer);
+
+        previewTimer = null;
+
+        if (!opened ||
+            !draft ||
+            !state.connected ||
+            !state.characterLoaded ||
+            state.characterPending ||
+            (editing && !state.player) ||
+            (!editing && state.player)) {
+            return;
+        }
+
+        post(
+            "menu:preview:" +
+            JSON.stringify(draft)
+        );
+
         refreshStatus();
     }
     function changedAppearance() {
-        submitted = false; lastError = null;
+        if (state.characterPending ||
+            submitted) {
+            return;
+        }
+
+        savedNotice = false;
+        lastError = null;
+
         clearTimeout(previewTimer);
-        previewTimer = setTimeout(previewNow, 140);
+
+        previewTimer =
+            setTimeout(previewNow, 140);
+
         refreshStatus();
     }
     function applyPreset(preset) {
@@ -74,7 +154,19 @@
         changedAppearance();
     }
     function chooseFaction(next) {
-        faction = next; applyPreset(faction.presets[0]); renderFactions();
+        if (editing ||
+            state.characterPending ||
+            submitted) {
+            return;
+        }
+
+        faction = next;
+
+        applyPreset(
+            faction.presets[0]
+        );
+
+        renderFactions();
     }
     function renderFactions() {
         const list = byId("creation-factions"); list.replaceChildren();
@@ -83,7 +175,7 @@
             button.type = "button";
             button.classList.toggle("is-active", item.id === faction?.id);
             button.setAttribute("aria-pressed", String(item.id === faction?.id));
-            button.disabled = state.characterPending || submitted;
+            button.disabled = editing || state.characterPending || submitted;
             button.addEventListener("click", () => chooseFaction(item)); list.append(button);
         }
         byId("creation-faction-description").textContent = localized(faction?.description);
@@ -287,6 +379,11 @@
 
         const presets = byId("creation-presets");
         presets.replaceChildren();
+
+        if (editing &&
+            item.id !== faction?.id) {
+            continue;
+        }
 
         for (const preset of faction.presets) {
             const button = node(
@@ -533,23 +630,177 @@
             colors.append(camouflagePanel);
         }
     }
+    function loadSavedDraft() {
+        const profile =
+            state.appearanceProfile;
+
+        if (!profile) {
+            return false;
+        }
+
+        faction = (state.creationCatalog ?? [])
+            .find(item =>
+                item.id === profile.factionId
+            );
+
+        if (!faction) {
+            return false;
+        }
+
+        draft = {
+            name: profile.name,
+
+            factionId: profile.factionId,
+
+            torsoType: profile.torsoType,
+            legsType: profile.legsType,
+            bootsType: profile.bootsType,
+
+            torsoColor: profile.torsoColor,
+            legsColor: profile.legsColor,
+            bootsColor: profile.bootsColor,
+
+            hairType: profile.hairType,
+            beardType: profile.beardType,
+            mustacheType: profile.mustacheType,
+            hairColor: profile.hairColor
+        };
+
+        input.value = draft.name;
+
+        savedKey = keyOf(draft);
+
+        return true;
+    }
+    function renderEditorMode() {
+        form.dataset.mode =
+            editing ? "edit" : "create";
+
+        byId("appearance-editor-title").textContent =
+            text(
+                editing
+                    ? "appearance"
+                    : "characterCreation"
+            );
+
+        byId("appearance-faction-title").textContent =
+            text(
+                editing
+                    ? "appearanceCurrentFaction"
+                    : "chooseFaction"
+            );
+
+        byId("creation-name-hint").hidden =
+            editing;
+
+        byId("reset-character-appearance").hidden =
+            !editing;
+    }
     function refreshStatus() {
-        const busy = state.characterPending || submitted;
-        input.disabled = busy;
-        byId("creation-outfit-fields").disabled = busy || !state.characterLoaded;
-        byId("creation-face-fields").disabled = busy || !state.characterLoaded || !state.faceCatalog;
-        byId("cancel-character-creation").disabled = busy;
-        for (const button of form.querySelectorAll(".creation-faction, .creation-presets button")) button.disabled = busy;
-        const previewReady = draft && state.previewKey === keyOf(draft) && !state.previewBusy && !state.previewError && !previewTimer;
-        byId("submit-character-creation").disabled = busy || !state.connected || !state.characterLoaded || !validName() || !previewReady;
-        byId("submit-character-creation").textContent = text(busy ? "creatingCharacter" : "createCharacter");
-        byId("creation-preview-status").textContent = text(state.previewError ? "previewUnavailable" : previewReady ? "previewReady" : "previewLoading");
-        const error = state.previewError || lastError;
-        byId("creation-error").hidden = !error;
-        byId("creation-error").textContent = error ? errorText(error) : "";
-        byId("retry-character-preview").hidden = !state.previewError;
-        byId("creation-refresh-profile").hidden = state.characterLoaded || state.characterPending;
-        byId("creation-refresh-profile").disabled = state.characterPending;
+        const busy =
+            state.characterPending ||
+            submitted;
+
+        input.disabled =
+            busy || editing;
+
+        byId("creation-outfit-fields").disabled =
+            busy ||
+            !state.characterLoaded;
+
+        byId("creation-face-fields").disabled =
+            busy ||
+            !state.characterLoaded ||
+            !state.faceCatalog;
+
+        byId("cancel-character-creation").disabled =
+            busy;
+
+        byId("reset-character-appearance").disabled =
+            busy ||
+            !state.characterLoaded ||
+            !draft ||
+            savedKey === keyOf(draft);
+
+        for (const button of
+            form.querySelectorAll(".creation-faction")) {
+            button.disabled =
+                busy || editing;
+        }
+
+        for (const button of
+            form.querySelectorAll(".creation-presets button")) {
+            button.disabled = busy;
+        }
+
+        const previewReady =
+            draft &&
+            state.previewKey === keyOf(draft) &&
+            !state.previewBusy &&
+            !state.previewError &&
+            !previewTimer;
+
+        const changed =
+            !editing ||
+            savedKey !== keyOf(draft);
+
+        const submit =
+            byId("submit-character-creation");
+
+        submit.disabled =
+            busy ||
+            !state.connected ||
+            !state.characterLoaded ||
+            !validName() ||
+            !previewReady ||
+            !changed;
+
+        submit.textContent = text(
+            editing
+                ? busy
+                    ? "appearanceSaving"
+                    : "appearanceSave"
+                : busy
+                    ? "creatingCharacter"
+                    : "createCharacter"
+        );
+
+        const status =
+            byId("creation-preview-status");
+
+        status.textContent = text(
+            state.previewError
+                ? "previewUnavailable"
+                : savedNotice && previewReady
+                    ? "appearanceSaved"
+                    : previewReady
+                        ? "previewReady"
+                        : "previewLoading"
+        );
+
+        const error =
+            state.previewError || lastError;
+
+        byId("creation-error").hidden =
+            !error;
+
+        byId("creation-error").textContent =
+            error
+                ? errorText(error)
+                : "";
+
+        byId("retry-character-preview").hidden =
+            !state.previewError;
+
+        byId("retry-character-preview").disabled =
+            busy;
+
+        byId("creation-refresh-profile").hidden =
+            state.characterLoaded ||
+            state.characterPending;
+
+        byId("creation-refresh-profile").disabled =
+            busy;
     }
     function open() {
         if (state.player ||
@@ -560,14 +811,20 @@
             return;
         }
 
+        editing = false;
         opened = true;
+
+        savedNotice = false;
+        savedKey = "";
 
         prompt.hidden = true;
         form.hidden = false;
 
         menu.classList.add("creation-open");
 
-        if (!draft) {
+        renderEditorMode();
+
+        if (!draft || !faction) {
             chooseFaction(
                 state.creationCatalog[0]
             );
@@ -575,19 +832,127 @@
             renderFactions();
             renderClothing();
             renderFace();
+
             previewNow();
         }
+
+        selectTab("face");
 
         refreshStatus();
 
         input.focus();
     }
-    function close(accepted = false) {
-        if (!accepted && (state.characterPending || submitted)) return;
-        opened = false; clearTimeout(previewTimer); previewTimer = null;
-        form.hidden = true; menu.classList.remove("creation-open");
-        if (!accepted) post("menu:clearPreview");
+    function openEditor() {
+        if (opened && editing) {
+            return true;
+        }
+
+        if (!state.player ||
+            !state.appearanceProfile ||
+            !state.connected ||
+            !state.characterLoaded ||
+            state.characterPending ||
+            !state.faceCatalog) {
+            return false;
+        }
+
+        if (!loadSavedDraft()) {
+            return false;
+        }
+
+        editing = true;
+        opened = true;
+
+        submitted = false;
+        savedNotice = false;
+        lastError = null;
+
+        prompt.hidden = true;
+        form.hidden = false;
+
+        menu.classList.add("creation-open");
+
+        renderEditorMode();
+
+        renderFactions();
+        renderClothing();
+        renderFace();
+
+        selectTab("face");
+
+        previewNow();
+
+        refreshStatus();
+
+        return true;
+    }
+    function close(
+        accepted = false,
+        navigate = true
+    ) {
+        if (!accepted &&
+            (state.characterPending || submitted)) {
+            return false;
+        }
+
+        const wasEditing = editing;
+
+        opened = false;
+        editing = false;
+
+        submitted = false;
+        savedNotice = false;
+
+        clearTimeout(previewTimer);
+
+        previewTimer = null;
+
+        form.hidden = true;
+
+        menu.classList.remove("creation-open");
+
+        post("menu:camera:body");
+
+        if (!accepted || wasEditing) {
+            post("menu:clearPreview");
+        }
+
+        if (wasEditing || accepted) {
+            draft = null;
+            faction = null;
+            savedKey = "";
+        }
+
         prompt.hidden = !!state.player;
+
+        if (wasEditing && navigate) {
+            window.menuBack();
+        }
+
+        return true;
+    }
+    function resetAppearance() {
+        if (!editing ||
+            state.characterPending ||
+            submitted ||
+            !state.characterLoaded ||
+            !loadSavedDraft()) {
+            return;
+        }
+
+        savedNotice = false;
+        lastError = null;
+
+        renderFactions();
+        renderClothing();
+        renderFace();
+
+        changedAppearance();
+    }
+    function leaveEditor() {
+        if (opened && editing) {
+            close(false, false);
+        }
     }
     byId("start-character-creation").addEventListener("click", open);
     byId("cancel-character-creation").addEventListener("click", () => close());
@@ -595,36 +960,183 @@
     byId("creation-refresh-profile").addEventListener("click", () => post("menu:refreshCharacter"));
     byId("retry-character-preview").addEventListener("click", previewNow);
     byId("random-character-face").addEventListener("click", randomFace);
+    byId("appearance-tab-face").addEventListener("click", () => {selectTab("face");});
+    byId("appearance-tab-clothing").addEventListener("click", () => {selectTab("clothing");});
+    byId("reset-character-appearance").addEventListener("click", resetAppearance);
     input.addEventListener("input", () => { if (draft) draft.name = input.value; lastError = null; refreshStatus(); });
     form.addEventListener("submit", event => {
         event.preventDefault();
-        if (byId("submit-character-creation").disabled || !draft) return;
-        draft.name = normalizedName(); submitted = true; submissionRevision = state.characterRevision ?? 0;
-        post("menu:create:" + JSON.stringify(draft)); refreshStatus();
+
+        if (byId("submit-character-creation").disabled ||
+            !draft) {
+            return;
+        }
+
+        draft.name =
+            editing
+                ? state.appearanceProfile.name
+                : normalizedName();
+
+        submitted = true;
+
+        savedNotice = false;
+
+        submissionRevision =
+            state.characterRevision ?? 0;
+
+        const command =
+            editing
+                ? "menu:saveAppearance:"
+                : "menu:create:";
+
+        post(
+            command +
+            JSON.stringify(draft)
+        );
+
+        refreshStatus();
     });
     window.MainMenuCharacterCreation = {
-        open, close,
-        get isOpen() { return opened; },
+        open,
+        close,
+        openEditor,
+        leaveEditor,
+
+        get isOpen() {
+            return opened;
+        },
+
+        get isBusy() {
+            return opened &&
+                (state.characterPending || submitted);
+        },
+
         update(data) {
-            const wasPending = state.characterPending, languageChanged = previousLanguage !== data.language;
-            const revisionChanged = state.characterRevision !== data.characterRevision;
-            state = data; previousLanguage = state.language;
-            if (revisionChanged && !state.characterPending) lastError = state.characterError;
-            if (wasPending && !state.characterPending || state.player || state.error ||
-                submitted && state.characterRevision > submissionRevision && !state.characterPending) submitted = false;
-            if (state.player && opened) close(true);
-            menu.classList.toggle("requires-character", !state.player);
-            prompt.hidden = !!state.player || opened;
-            byId("character-required-title").textContent = text(state.characterLoaded ? "characterRequiredTitle" : "loadingCharacter");
-            byId("character-required-message").textContent = text(state.characterLoaded ? "characterRequiredMessage" : "loadingCharacterMessage");
-            byId("start-character-creation").disabled = !state.connected || !state.characterLoaded || state.characterPending;
-            byId("start-character-creation").hidden = !state.characterLoaded;
-            byId("retry-character-profile").hidden = state.characterLoaded || state.characterPending || !state.characterError;
-            byId("retry-character-profile").disabled = !state.connected || state.characterPending;
-            byId("character-load-error").hidden = !state.characterError;
-            byId("character-load-error").textContent = state.characterError ? errorText(state.characterError) : "";
+            const wasPending =
+                state.characterPending;
+
+            const languageChanged =
+                previousLanguage !== data.language;
+
+            const revisionChanged =
+                state.characterRevision !==
+                data.characterRevision;
+
+            const submissionCompleted =
+                submitted &&
+                !data.characterPending &&
+                (
+                    data.characterRevision >
+                    submissionRevision ||
+                    data.previewError ||
+                    data.error
+                );
+
+            state = data;
+
+            previousLanguage =
+                state.language;
+
+            if (revisionChanged &&
+                !state.characterPending) {
+                lastError =
+                    state.characterError;
+            }
+
+            if (submissionCompleted) {
+                submitted = false;
+
+                if (editing &&
+                    !state.characterError &&
+                    !state.previewError &&
+                    !state.error &&
+                    state.appearanceProfile &&
+                    keyOf(state.appearanceProfile) ===
+                    keyOf(draft)) {
+                    savedKey =
+                        keyOf(state.appearanceProfile);
+
+                    savedNotice = true;
+                }
+            }
+
+            if (wasPending &&
+                !state.characterPending) {
+                submitted = false;
+            }
+
+            if (state.error ||
+                !state.connected ||
+                (editing && !state.player)) {
+                if (opened) {
+                    close(true, false);
+                }
+            }
+
+            if (!editing &&
+                state.player &&
+                opened) {
+                close(true, false);
+            }
+
+            if (editing &&
+                state.characterLoaded &&
+                !state.characterPending &&
+                state.appearanceProfile) {
+                savedKey =
+                    keyOf(state.appearanceProfile);
+            }
+
+            menu.classList.toggle(
+                "requires-character",
+                !state.player
+            );
+
+            prompt.hidden =
+                !!state.player || opened;
+
+            byId("character-required-title").textContent =
+                text(
+                    state.characterLoaded
+                        ? "characterRequiredTitle"
+                        : "loadingCharacter"
+                );
+
+            byId("character-required-message").textContent =
+                text(
+                    state.characterLoaded
+                        ? "characterRequiredMessage"
+                        : "loadingCharacterMessage"
+                );
+
+            byId("start-character-creation").disabled =
+                !state.connected ||
+                !state.characterLoaded ||
+                state.characterPending;
+
+            byId("start-character-creation").hidden =
+                !state.characterLoaded;
+
+            byId("retry-character-profile").hidden =
+                state.characterLoaded ||
+                state.characterPending ||
+                !state.characterError;
+
+            byId("retry-character-profile").disabled =
+                !state.connected ||
+                state.characterPending;
+
+            byId("character-load-error").hidden =
+                !state.characterError;
+
+            byId("character-load-error").textContent =
+                state.characterError
+                    ? errorText(state.characterError)
+                    : "";
+
             if (opened) {
                 if (languageChanged) {
+                    renderEditorMode();
                     renderFactions();
                     renderClothing();
                     renderFace();

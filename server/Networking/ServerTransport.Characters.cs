@@ -17,7 +17,8 @@ namespace Server.Networking
             NetPeer peer,
             NetworkSession session,
             int requestId,
-            CharacterCreateRequest? creation)
+            CharacterCreateRequest? creation,
+            bool updateAppearance = false)
         {
             if (requestId <= session.LastCharacterRequestId ||
                 requestId <= 0)
@@ -77,6 +78,35 @@ namespace Server.Networking
             ServerPlayerProfile? cachedProfile =
                 session.SaveBuffer?.Profile;
 
+            if (updateAppearance)
+            {
+                if (creation is null ||
+                    cachedProfile is null ||
+                    session.SaveBuffer?.IsDirty != false)
+                {
+                    SendCharacterFailure(
+                        peer,
+                        session,
+                        requestId,
+                        "unavailable");
+
+                    return;
+                }
+
+                if (creation.Name != cachedProfile.Name ||
+                    creation.FactionId != cachedProfile.FactionId ||
+                    creation.ExpectedRevision != cachedProfile.Revision)
+                {
+                    SendCharacterFailure(
+                        peer,
+                        session,
+                        requestId,
+                        "invalid_appearance");
+
+                    return;
+                }
+            }
+
             CharacterLoadResult failure = new(
                 CharacterRepository.Failure(
                     requestId,
@@ -84,6 +114,9 @@ namespace Server.Networking
                 null);
 
             session.CharacterTaskRequestId = requestId;
+
+            session.CharacterAppearanceUpdatePending =
+                updateAppearance;
 
             session.CharacterTask = RunDatabaseWorkAsync(
                 async cancellationToken =>
@@ -96,6 +129,32 @@ namespace Server.Networking
                     if (!sessionValid)
                     {
                         return failure;
+                    }
+
+                    if (updateAppearance)
+                    {
+                        CharacterPersistenceSnapshot? updated =
+                            await _characterRepository.UpdateAppearanceAsync(
+                                accountId,
+                                cachedProfile!.Id,
+                                creation!,
+                                identity.TicketId,
+                                cancellationToken);
+
+                        if (updated is null)
+                        {
+                            return failure;
+                        }
+
+                        return new CharacterLoadResult(
+                            new CharacterProfileResult
+                            {
+                                RequestId = requestId,
+                                Success = true,
+                                Character =
+                                    updated.Profile.ToNetwork()
+                            },
+                            updated);
                     }
 
                     if (creation is not null)
@@ -153,7 +212,8 @@ namespace Server.Networking
                             {
                                 RequestId = requestId,
                                 Success = true,
-                                Character = cachedProfile.ToNetwork()
+                                Character =
+                                    cachedProfile.ToNetwork()
                             },
                             null);
                     }
@@ -196,7 +256,7 @@ namespace Server.Networking
         private void PollCharacters()
         {
             foreach ((NetPeer peer, NetworkSession session)
-                     in _sessions)
+                     in _sessions.ToArray())
             {
                 Task<CharacterLoadResult>? task =
                     session.CharacterTask;
@@ -208,7 +268,11 @@ namespace Server.Networking
                     continue;
                 }
 
+                bool appearanceUpdate =
+                    session.CharacterAppearanceUpdatePending;
+
                 session.CharacterTask = null;
+                session.CharacterAppearanceUpdatePending = false;
 
                 CharacterLoadResult loaded =
                     task.IsCompletedSuccessfully
@@ -222,20 +286,45 @@ namespace Server.Networking
                 CharacterProfileResult result =
                     loaded.Response;
 
+                if (appearanceUpdate &&
+                    (!result.Success ||
+                     loaded.Snapshot is null))
+                {
+                    RejectPeer(
+                        peer,
+                        "Character appearance save could not be confirmed. Reconnect required.");
+
+                    continue;
+                }
+
                 if (result.Success &&
                     loaded.Snapshot is { } snapshot &&
-                    session.SaveBuffer is null)
+                    (session.SaveBuffer is null ||
+                     appearanceUpdate))
                 {
                     session.SaveBuffer =
                         new CharacterSaveBuffer(snapshot);
 
-                    Log.Information(
-                        "Character loaded into session: " +
-                        "Character {CharacterId}, Account {AccountId}, " +
-                        "Revision {Revision}",
-                        snapshot.CharacterId,
-                        snapshot.AccountId,
-                        snapshot.Revision);
+                    if (appearanceUpdate)
+                    {
+                        Log.Information(
+                            "Character appearance updated: " +
+                            "Character {CharacterId}, " +
+                            "Account {AccountId}, Revision {Revision}",
+                            snapshot.CharacterId,
+                            snapshot.AccountId,
+                            snapshot.Revision);
+                    }
+                    else
+                    {
+                        Log.Information(
+                            "Character loaded into session: " +
+                            "Character {CharacterId}, " +
+                            "Account {AccountId}, Revision {Revision}",
+                            snapshot.CharacterId,
+                            snapshot.AccountId,
+                            snapshot.Revision);
+                    }
                 }
 
                 byte[] packet;
@@ -250,6 +339,15 @@ namespace Server.Networking
                         exception,
                         "Character profile encoding failed for session {SessionId}",
                         session.Id);
+
+                    if (appearanceUpdate)
+                    {
+                        RejectPeer(
+                            peer,
+                            "Character profile synchronization failed.");
+
+                        continue;
+                    }
 
                     packet = PacketCodec.Encode(
                         CharacterRepository.Failure(

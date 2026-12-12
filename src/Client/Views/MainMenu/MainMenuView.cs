@@ -297,6 +297,7 @@ namespace Client.Views.MainMenu
                 OnlinePlayers = null,
 
                 Player = null,
+                AppearanceProfile = null,
                 AccountAccess = null,
 
                 CharacterLoaded = false,
@@ -462,10 +463,15 @@ namespace Client.Views.MainMenu
             if (!_browser.SceneVisible)
             {
                 _sceneImage.IsVisible = false;
+
                 return;
             }
 
+            _sceneRenderer.SetFaceFocus(
+                _browser.FaceFocus);
+
             RenderSceneFrame();
+
             _sceneImage.IsVisible = true;
         }
 

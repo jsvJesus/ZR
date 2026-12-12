@@ -435,6 +435,32 @@ Object.assign(window.MainMenuLocalization.ru, {
     randomFace: "Случайная внешность"
 });
 
+Object.assign(window.MainMenuLocalization.en, {
+    appearance: "Appearance",
+    appearanceFace: "Face",
+    appearanceClothing: "Clothing",
+    appearanceReset: "Reset Changes",
+    appearanceSave: "Save Changes",
+    appearanceSaving: "Saving...",
+    appearanceSaved: "Appearance saved",
+    appearanceCurrentFaction: "Current Faction",
+    appearanceFactionRestriction:
+        "Clothing is restricted to your selected faction."
+});
+
+Object.assign(window.MainMenuLocalization.ru, {
+    appearance: "Внешность",
+    appearanceFace: "Лицо",
+    appearanceClothing: "Одежда",
+    appearanceReset: "Сбросить изменения",
+    appearanceSave: "Сохранить изменения",
+    appearanceSaving: "Сохранение...",
+    appearanceSaved: "Внешность сохранена",
+    appearanceCurrentFaction: "Текущая фракция",
+    appearanceFactionRestriction:
+        "Доступна одежда только выбранной фракции."
+});
+
 window.MainMenuTranslate = function (language, key) {
     return window.MainMenuLocalization[language]?.[key]
         ?? window.MainMenuLocalization.en[key]
