@@ -76,7 +76,8 @@ namespace Client.Views.MainMenu
                 resources.Equipment.Items.Count,
                 resources.Skins.Skins.Count,
                 null,
-                CreationCatalog: _creationCatalog);
+                CreationCatalog: _creationCatalog,
+                FaceCatalog: CharacterFaceCatalog.Build());
 
             _bitmap = new WriteableBitmap(
                 new PixelSize(

@@ -9,7 +9,21 @@
     const text = key => window.MainMenuTranslate(state.language, key);
     const localized = value => value?.[state.language] ?? value?.en ?? "";
     const post = message => window.CefSharp?.PostMessage?.(message);
-    const keyOf = value => value ? [value.factionId, value.torsoType, value.legsType, value.bootsType, value.torsoColor, value.legsColor, value.bootsColor].join(":") : "";
+    const keyOf = value => value
+        ? [
+            value.factionId,
+            value.torsoType,
+            value.legsType,
+            value.bootsType,
+            value.torsoColor,
+            value.legsColor,
+            value.bootsColor,
+            value.hairType,
+            value.beardType,
+            value.mustacheType,
+            value.hairColor
+        ].join(":")
+        : "";
     const normalizedName = () => input.value.trim().normalize("NFKC");
     const validName = () => /^\p{L}[\p{L}\p{N}_-]{2,23}$/u.test(normalizedName());
     const errorText = code => text(`creationError_${code || "unavailable"}`);
@@ -33,9 +47,31 @@
         refreshStatus();
     }
     function applyPreset(preset) {
-        draft = { name: input.value, factionId: faction.id, torsoType: preset.torsoType, legsType: preset.legsType, bootsType: preset.bootsType,
-            torsoColor: preset.torsoColor, legsColor: preset.legsColor, bootsColor: preset.bootsColor };
-        renderClothing(); changedAppearance();
+        draft = {
+            name: input.value,
+
+            factionId: faction.id,
+
+            torsoType: preset.torsoType,
+            legsType: preset.legsType,
+            bootsType: preset.bootsType,
+
+            torsoColor: preset.torsoColor,
+            legsColor: preset.legsColor,
+            bootsColor: preset.bootsColor,
+
+            hairType: draft?.hairType ?? 0,
+            beardType: draft?.beardType ?? 0,
+            mustacheType: draft?.mustacheType ?? 0,
+
+            hairColor: draft?.hairColor
+                ?? state.faceCatalog?.defaultHairColor
+                ?? "534a40"
+        };
+
+        renderClothing();
+        renderFace();
+        changedAppearance();
     }
     function chooseFaction(next) {
         faction = next; applyPreset(faction.presets[0]); renderFactions();
@@ -65,6 +101,182 @@
         return camouflage
             ? `${color}+${camouflage}`
             : color;
+    }
+    function renderFace() {
+        if (!draft || !state.faceCatalog) {
+            return;
+        }
+
+        const catalog = state.faceCatalog;
+
+        renderFaceOptions(
+            "creation-hair",
+            catalog.hair,
+            "hairType"
+        );
+
+        renderFaceOptions(
+            "creation-beard",
+            catalog.beards,
+            "beardType"
+        );
+
+        renderFaceOptions(
+            "creation-mustache",
+            catalog.mustaches,
+            "mustacheType"
+        );
+
+        renderHairColors();
+    }
+    function renderFaceOptions(
+        containerId,
+        options,
+        property
+    ) {
+        const container = byId(containerId);
+
+        container.replaceChildren();
+
+        for (const option of options ?? []) {
+            const button = node(
+                "button",
+                "creation-item",
+                localized(option.name)
+            );
+
+            button.type = "button";
+
+            button.dataset.typeId =
+                String(option.typeId);
+
+            const active =
+                draft[property] === option.typeId;
+
+            button.classList.toggle(
+                "is-active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+            button.addEventListener("click", () => {
+                if (state.characterPending || submitted) {
+                    return;
+                }
+
+                draft[property] = option.typeId;
+
+                renderFace();
+                changedAppearance();
+
+                byId(containerId)
+                    .querySelector(
+                        `[data-type-id="${option.typeId}"]`
+                    )?.focus();
+            });
+
+            container.append(button);
+        }
+    }
+    function renderHairColors() {
+        const container = byId(
+            "creation-hair-colors"
+        );
+
+        container.replaceChildren();
+
+        for (const color of state.faceCatalog.hairColors ?? []) {
+            const button = node(
+                "button",
+                "creation-swatch"
+            );
+
+            button.type = "button";
+
+            button.dataset.colorId = color;
+
+            button.style.setProperty(
+                "--swatch",
+                `#${color}`
+            );
+
+            button.title = `#${color}`;
+
+            button.setAttribute(
+                "aria-label",
+                `#${color}`
+            );
+
+            const active =
+                draft.hairColor === color;
+
+            button.classList.toggle(
+                "is-active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+            button.addEventListener("click", () => {
+                if (state.characterPending || submitted) {
+                    return;
+                }
+
+                draft.hairColor = color;
+
+                renderHairColors();
+                changedAppearance();
+
+                byId("creation-hair-colors")
+                    .querySelector(
+                        `[data-color-id="${color}"]`
+                    )?.focus();
+            });
+
+            container.append(button);
+        }
+    }
+    function randomFace() {
+        if (!draft ||
+            !state.faceCatalog ||
+            state.characterPending ||
+            submitted) {
+            return;
+        }
+
+        const catalog = state.faceCatalog;
+
+        const randomItem = items =>
+            items[Math.floor(Math.random() * items.length)];
+
+        if (!catalog.hair?.length ||
+            !catalog.beards?.length ||
+            !catalog.mustaches?.length ||
+            !catalog.hairColors?.length) {
+            return;
+        }
+
+        draft.hairType =
+            randomItem(catalog.hair).typeId;
+
+        draft.beardType =
+            randomItem(catalog.beards).typeId;
+
+        draft.mustacheType =
+            randomItem(catalog.mustaches).typeId;
+
+        draft.hairColor =
+            randomItem(catalog.hairColors);
+
+        renderFace();
+        changedAppearance();
     }
     function renderClothing() {
         if (!draft || !faction) {
@@ -325,6 +537,7 @@
         const busy = state.characterPending || submitted;
         input.disabled = busy;
         byId("creation-outfit-fields").disabled = busy || !state.characterLoaded;
+        byId("creation-face-fields").disabled = busy || !state.characterLoaded || !state.faceCatalog;
         byId("cancel-character-creation").disabled = busy;
         for (const button of form.querySelectorAll(".creation-faction, .creation-presets button")) button.disabled = busy;
         const previewReady = draft && state.previewKey === keyOf(draft) && !state.previewBusy && !state.previewError && !previewTimer;
@@ -339,11 +552,35 @@
         byId("creation-refresh-profile").disabled = state.characterPending;
     }
     function open() {
-        if (state.player || !state.characterLoaded || state.characterPending || !state.creationCatalog?.length) return;
-        opened = true; prompt.hidden = true; form.hidden = false; menu.classList.add("creation-open");
-        if (!draft) chooseFaction(state.creationCatalog[0]);
-        else { renderFactions(); renderClothing(); previewNow(); }
-        refreshStatus(); input.focus();
+        if (state.player ||
+            !state.characterLoaded ||
+            state.characterPending ||
+            !state.creationCatalog?.length ||
+            !state.faceCatalog) {
+            return;
+        }
+
+        opened = true;
+
+        prompt.hidden = true;
+        form.hidden = false;
+
+        menu.classList.add("creation-open");
+
+        if (!draft) {
+            chooseFaction(
+                state.creationCatalog[0]
+            );
+        } else {
+            renderFactions();
+            renderClothing();
+            renderFace();
+            previewNow();
+        }
+
+        refreshStatus();
+
+        input.focus();
     }
     function close(accepted = false) {
         if (!accepted && (state.characterPending || submitted)) return;
@@ -357,6 +594,7 @@
     byId("retry-character-profile").addEventListener("click", () => post("menu:refreshCharacter"));
     byId("creation-refresh-profile").addEventListener("click", () => post("menu:refreshCharacter"));
     byId("retry-character-preview").addEventListener("click", previewNow);
+    byId("random-character-face").addEventListener("click", randomFace);
     input.addEventListener("input", () => { if (draft) draft.name = input.value; lastError = null; refreshStatus(); });
     form.addEventListener("submit", event => {
         event.preventDefault();
@@ -386,7 +624,12 @@
             byId("character-load-error").hidden = !state.characterError;
             byId("character-load-error").textContent = state.characterError ? errorText(state.characterError) : "";
             if (opened) {
-                if (languageChanged) { renderFactions(); renderClothing(); }
+                if (languageChanged) {
+                    renderFactions();
+                    renderClothing();
+                    renderFace();
+                }
+
                 refreshStatus();
             }
         }

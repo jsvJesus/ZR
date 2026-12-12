@@ -417,6 +417,24 @@ Object.assign(window.MainMenuLocalization.ru, {
     prestigeShort: "Престиж"
 });
 
+Object.assign(window.MainMenuLocalization.en, {
+    faceCustomization: "Face Customization",
+    hairStyle: "Hairstyle",
+    beardStyle: "Beard",
+    mustacheStyle: "Mustache",
+    hairColor: "Hair Color",
+    randomFace: "Random Appearance"
+});
+
+Object.assign(window.MainMenuLocalization.ru, {
+    faceCustomization: "Кастомизация лица",
+    hairStyle: "Причёска",
+    beardStyle: "Борода",
+    mustacheStyle: "Усы",
+    hairColor: "Цвет волос",
+    randomFace: "Случайная внешность"
+});
+
 window.MainMenuTranslate = function (language, key) {
     return window.MainMenuLocalization[language]?.[key]
         ?? window.MainMenuLocalization.en[key]

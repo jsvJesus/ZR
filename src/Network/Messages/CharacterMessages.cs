@@ -1,4 +1,5 @@
 using MessagePack;
+using Network.Characters;
 
 namespace Network.Messages
 {
@@ -55,6 +56,19 @@ namespace Network.Messages
 
         [Key(16)]
         public int[] SelectedSkinIds { get; set; } = [];
+
+        [Key(17)]
+        public int HairType { get; set; }
+
+        [Key(18)]
+        public int BeardType { get; set; }
+
+        [Key(19)]
+        public int MustacheType { get; set; }
+
+        [Key(20)]
+        public string HairColor { get; set; } =
+            CharacterFaceRules.DefaultHairColor;
     }
 
     [MessagePackObject]
@@ -86,6 +100,19 @@ namespace Network.Messages
 
         [Key(8)]
         public string BootsColor { get; set; } = string.Empty;
+
+        [Key(9)]
+        public int HairType { get; set; }
+
+        [Key(10)]
+        public int BeardType { get; set; }
+
+        [Key(11)]
+        public int MustacheType { get; set; }
+
+        [Key(12)]
+        public string HairColor { get; set; } =
+            CharacterFaceRules.DefaultHairColor;
     }
 
     [MessagePackObject]

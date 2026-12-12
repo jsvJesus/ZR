@@ -632,25 +632,60 @@ public sealed class ClientConnection : IDisposable
         return true;
     }
 
-    public bool CreateCharacter(CharacterCreateRequest request)
+    public bool CreateCharacter(
+        CharacterCreateRequest request)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         ArgumentNullException.ThrowIfNull(request);
-        if (!IsConnected || CharacterRequestPending || !CharacterLoaded || Character is not null) return false;
-        if (!CharacterCreationRules.TryValidate(request, out string errorCode))
+
+        if (!IsConnected ||
+            CharacterRequestPending ||
+            !CharacterLoaded ||
+            Character is not null)
+        {
+            return false;
+        }
+
+        if (!CharacterCreationRules.TryValidate(
+                request,
+                out string errorCode))
         {
             CharacterError = errorCode;
             CharacterRevision++;
+
             return false;
         }
-        if (!BeginCharacterRequest(creation: true)) return false;
-        SendProtected(PacketCodec.Encode(new CharacterCreateRequest
+
+        if (!BeginCharacterRequest(creation: true))
         {
-            RequestId = _pendingCharacterRequest!.Value,
-            Name = CharacterCreationRules.NormalizeName(request.Name), FactionId = request.FactionId,
-            TorsoType = request.TorsoType, LegsType = request.LegsType, BootsType = request.BootsType,
-            TorsoColor = request.TorsoColor, LegsColor = request.LegsColor, BootsColor = request.BootsColor
-        }));
+            return false;
+        }
+
+        SendProtected(
+            PacketCodec.Encode(
+                new CharacterCreateRequest
+                {
+                    RequestId = _pendingCharacterRequest!.Value,
+
+                    Name = CharacterCreationRules.NormalizeName(
+                        request.Name),
+
+                    FactionId = request.FactionId,
+
+                    TorsoType = request.TorsoType,
+                    LegsType = request.LegsType,
+                    BootsType = request.BootsType,
+
+                    TorsoColor = request.TorsoColor,
+                    LegsColor = request.LegsColor,
+                    BootsColor = request.BootsColor,
+
+                    HairType = request.HairType,
+                    BeardType = request.BeardType,
+                    MustacheType = request.MustacheType,
+                    HairColor = request.HairColor
+                }));
+
         return true;
     }
 
@@ -775,7 +810,12 @@ public sealed class ClientConnection : IDisposable
 
             TorsoColor = character.TorsoColor,
             LegsColor = character.LegsColor,
-            BootsColor = character.BootsColor
+            BootsColor = character.BootsColor,
+
+            HairType = character.HairType,
+            BeardType = character.BeardType,
+            MustacheType = character.MustacheType,
+            HairColor = character.HairColor
         };
 
         if (!CharacterCreationRules.TryValidate(

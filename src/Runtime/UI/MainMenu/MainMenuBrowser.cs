@@ -30,7 +30,8 @@ namespace Runtime.UI.MainMenu
         long ChatRevision = 0,
         long ChatSendRevision = 0,
         string? ChatError = null,
-        bool ChatAvailable = false);
+        bool ChatAvailable = false,
+        object? FaceCatalog = null);
 
     public sealed record MainMenuChatMessage(string Author, string Text);
 

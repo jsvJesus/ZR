@@ -49,6 +49,23 @@ internal sealed partial class MainMenuView
         }
     }
 
+    private static string GetAppearanceKey(
+        CharacterCreateRequest selection)
+    {
+        return
+            $"{selection.FactionId}:" +
+            $"{selection.TorsoType}:" +
+            $"{selection.LegsType}:" +
+            $"{selection.BootsType}:" +
+            $"{selection.TorsoColor}:" +
+            $"{selection.LegsColor}:" +
+            $"{selection.BootsColor}:" +
+            $"{selection.HairType}:" +
+            $"{selection.BeardType}:" +
+            $"{selection.MustacheType}:" +
+            $"{selection.HairColor}";
+    }
+
     private void ProcessCharacterCommands()
     {
         if (_browser.TakeCharacterRefreshRequest() && _state.Error == null)
@@ -90,34 +107,123 @@ internal sealed partial class MainMenuView
             }
         }
 
-        CharacterCreateRequest? create = _browser.TakeCharacterCreate();
-        if (create != null && _appearanceKey != null && !_state.PreviewBusy && _state.PreviewError == null && _state.Error == null)
-            _connection?.CreateCharacter(create);
+        CharacterCreateRequest? create =
+            _browser.TakeCharacterCreate();
+
+        if (create is not null &&
+            _knownCharacter is null &&
+            _connection is
+            {
+                IsConnected: true,
+                CharacterLoaded: true
+            } &&
+            _appearanceKey is not null &&
+            _appearanceKey == GetAppearanceKey(create) &&
+            !_state.PreviewBusy &&
+            _state.PreviewError is null &&
+            _state.Error is null)
+        {
+            _connection.CreateCharacter(create);
+        }
     }
 
-    private void BeginAppearanceBuild(CharacterCreateRequest selection)
+    private void BeginAppearanceBuild(
+        CharacterCreateRequest selection)
     {
-        // The preview name is temporary and never creates or modifies a server character.
         var validation = new CharacterCreateRequest
         {
-            Name = "Preview", FactionId = selection.FactionId,
-            TorsoType = selection.TorsoType, LegsType = selection.LegsType, BootsType = selection.BootsType,
-            TorsoColor = selection.TorsoColor, LegsColor = selection.LegsColor, BootsColor = selection.BootsColor
+            Name = "Preview",
+
+            FactionId = selection.FactionId,
+
+            TorsoType = selection.TorsoType,
+            LegsType = selection.LegsType,
+            BootsType = selection.BootsType,
+
+            TorsoColor = selection.TorsoColor,
+            LegsColor = selection.LegsColor,
+            BootsColor = selection.BootsColor,
+
+            HairType = selection.HairType,
+            BeardType = selection.BeardType,
+            MustacheType = selection.MustacheType,
+            HairColor = selection.HairColor
         };
-        if (!CharacterCreationRules.TryValidate(validation, out _)) return;
-        string key = $"{validation.FactionId}:{validation.TorsoType}:{validation.LegsType}:{validation.BootsType}:" +
-                     $"{validation.TorsoColor}:{validation.LegsColor}:{validation.BootsColor}";
-        if (key == _appearanceKey && (_appearanceBuild != null || _state.PreviewError == null)) return;
+
+        if (!CharacterCreationRules.TryValidate(
+                validation,
+                out _))
+        {
+            CancelAppearanceBuild();
+
+            _appearanceKey = null;
+
+            _state = _state with
+            {
+                PreviewBusy = false,
+                PreviewError = "invalid_appearance",
+                PreviewKey = null
+            };
+
+            return;
+        }
+
+        string key = GetAppearanceKey(validation);
+
+        if (key == _appearanceKey &&
+            (_appearanceBuild != null ||
+             _state.PreviewError == null))
+        {
+            return;
+        }
 
         CancelAppearanceBuild();
+
         _appearanceKey = key;
-        _appearanceCancellation = new CancellationTokenSource();
-        CancellationToken token = _appearanceCancellation.Token;
-        _state = _state with { PreviewBusy = true, PreviewError = null, PreviewKey = key };
-        _appearanceBuild = Task.Run(() => StarterAppearanceBuilder.Build(
-            _resources.Assets, _resources.Equipment, _resources.DefaultCharacter,
-            validation.TorsoType, validation.LegsType, validation.BootsType,
-            validation.TorsoColor, validation.LegsColor, validation.BootsColor, token), token);
+
+        _appearanceCancellation =
+            new CancellationTokenSource();
+
+        CancellationToken token =
+            _appearanceCancellation.Token;
+
+        _state = _state with
+        {
+            PreviewBusy = true,
+            PreviewError = null,
+            PreviewKey = key
+        };
+
+        _appearanceBuild = Task.Run(
+            () =>
+            {
+                token.ThrowIfCancellationRequested();
+
+                CharacterPartSelection[] faceParts =
+                    CharacterFaceCatalog.BuildParts(validation);
+
+                var hairColor =
+                    CharacterFaceCatalog.GetHairColor(
+                        validation.HairColor);
+
+                return StarterAppearanceBuilder.Build(
+                    _resources.Assets,
+                    _resources.Equipment,
+                    _resources.DefaultCharacter,
+
+                    validation.TorsoType,
+                    validation.LegsType,
+                    validation.BootsType,
+
+                    validation.TorsoColor,
+                    validation.LegsColor,
+                    validation.BootsColor,
+
+                    token,
+                    faceParts,
+                    hairColor);
+            },
+            token);
     }
 
     private void CancelAppearanceBuild()
@@ -136,10 +242,27 @@ internal sealed partial class MainMenuView
         }, TaskScheduler.Default);
     }
 
-    private static CharacterCreateRequest Selection(CharacterProfile character) => new()
+    private static CharacterCreateRequest Selection(
+        CharacterProfile character)
     {
-        Name = character.Name, FactionId = character.FactionId,
-        TorsoType = character.TorsoType, LegsType = character.LegsType, BootsType = character.BootsType,
-        TorsoColor = character.TorsoColor, LegsColor = character.LegsColor, BootsColor = character.BootsColor
-    };
+        return new CharacterCreateRequest
+        {
+            Name = character.Name,
+
+            FactionId = character.FactionId,
+
+            TorsoType = character.TorsoType,
+            LegsType = character.LegsType,
+            BootsType = character.BootsType,
+
+            TorsoColor = character.TorsoColor,
+            LegsColor = character.LegsColor,
+            BootsColor = character.BootsColor,
+
+            HairType = character.HairType,
+            BeardType = character.BeardType,
+            MustacheType = character.MustacheType,
+            HairColor = character.HairColor
+        };
+    }
 }

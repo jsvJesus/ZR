@@ -38,7 +38,9 @@ public static class StarterAppearanceBuilder
         string torsoColor,
         string legsColor,
         string bootsColor,
-        CancellationToken token)
+        CancellationToken token,
+        IReadOnlyList<CharacterPartSelection>? faceParts = null,
+        Vector3? hairColor = null)
     {
         ArgumentNullException.ThrowIfNull(assets);
         ArgumentNullException.ThrowIfNull(catalog);
@@ -61,9 +63,38 @@ public static class StarterAppearanceBuilder
         AddSlot(legsType, 119, legsColor);
         AddSlot(bootsType, 123, bootsColor);
 
-        var selections = catalog.Compose(
+        CharacterPartSelection[] selections = catalog.Compose(
             new CharacterOutfit(
                 [torsoType, legsType, bootsType]));
+
+        var faceModels = new HashSet<string>(
+            StringComparer.OrdinalIgnoreCase);
+
+        var renderedFaceModels = new HashSet<string>(
+            StringComparer.OrdinalIgnoreCase);
+
+        if (faceParts is { Count: > 0 })
+        {
+            if (hairColor is null)
+            {
+                throw new InvalidDataException(
+                    "Face hair color is missing.");
+            }
+
+            foreach (CharacterPartSelection part in faceParts)
+            {
+                token.ThrowIfCancellationRequested();
+
+                faceModels.Add(
+                    Normalize(part.Model));
+            }
+
+            selections = selections
+                .Concat(faceParts)
+                .ToArray();
+        }
+
+        Vector3 faceTint = hairColor ?? Vector3.One;
 
         var rebuilt = CharacterLoader.Rebuild(
             assets,
@@ -78,6 +109,24 @@ public static class StarterAppearanceBuilder
             token.ThrowIfCancellationRequested();
 
             CharacterMesh mesh = rebuilt.Meshes[index];
+
+            string sourceModel = Normalize(mesh.SourceModel);
+
+            if (faceModels.Contains(sourceModel))
+            {
+                meshes[index] = mesh with
+                {
+                    FirstPersonVisible = false,
+
+                    DiffuseColor = new Vector4(
+                        faceTint,
+                        mesh.DiffuseColor.W)
+                };
+
+                renderedFaceModels.Add(sourceModel);
+
+                continue;
+            }
 
             if (!modelStyles.TryGetValue(
                     Normalize(mesh.SourceModel),
@@ -158,6 +207,12 @@ public static class StarterAppearanceBuilder
                         mesh.DiffuseColor.W)
                 };
             }
+        }
+
+        if (!renderedFaceModels.SetEquals(faceModels))
+        {
+            throw new InvalidDataException(
+                "One or more face models could not be rendered.");
         }
 
         foreach (int slot in camouflageSlots)

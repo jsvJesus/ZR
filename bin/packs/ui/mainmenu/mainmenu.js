@@ -207,6 +207,7 @@
             previewKey: data.previewKey ?? null,
             characterRevision: data.characterRevision ?? 0,
             creationCatalog: data.creationCatalog ?? [],
+            faceCatalog: data.faceCatalog ?? null,
             chatAvailable: data.chatAvailable === true,
             chatMessages: Array.isArray(data.chatMessages) ? data.chatMessages.slice(-100) : [],
             chatRevision: number(data.chatRevision) ?? 0,

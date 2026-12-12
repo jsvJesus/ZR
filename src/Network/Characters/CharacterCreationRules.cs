@@ -115,6 +115,16 @@ public static class CharacterCreationRules
             return false;
         }
 
+        if (!CharacterFaceRules.IsValid(
+                request.HairType,
+                request.BeardType,
+                request.MustacheType,
+                request.HairColor))
+        {
+            errorCode = "invalid_appearance";
+            return false;
+        }
+
         CharacterFactionOptions? faction =
             FindFaction(request.FactionId);
 

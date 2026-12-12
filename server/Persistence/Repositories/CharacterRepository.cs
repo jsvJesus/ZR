@@ -59,7 +59,11 @@ namespace Server.Persistence.Repositories
                     a.boots_type,
                     a.torso_color,
                     a.legs_color,
-                    a.boots_color
+                    a.boots_color,
+                    a.hair_type,
+                    a.beard_type,
+                    a.mustache_type,
+                    a.hair_color
                 FROM characters AS c
                 LEFT JOIN character_progress AS p
                     ON p.character_id = c.id
@@ -113,7 +117,23 @@ namespace Server.Persistence.Repositories
                     LegsColor: reader.GetString(13),
                     BootsColor: reader.GetString(14),
                     OwnedSkinIds: [],
-                    SelectedSkinIds: []);
+                    SelectedSkinIds: [])
+                {
+                    HairType = reader.GetInt32(15),
+                    BeardType = reader.GetInt32(16),
+                    MustacheType = reader.GetInt32(17),
+                    HairColor = reader.GetString(18)
+                };
+
+                if (!CharacterFaceRules.IsValid(
+                        profile.HairType,
+                        profile.BeardType,
+                        profile.MustacheType,
+                        profile.HairColor))
+                {
+                    throw new InvalidDataException(
+                        "Character face appearance is invalid.");
+                }
             }
 
             int[] ownedSkinIds = await ReadSkinIdsAsync(
@@ -393,7 +413,11 @@ namespace Server.Persistence.Repositories
                     boots_type,
                     torso_color,
                     legs_color,
-                    boots_color
+                    boots_color,
+                    hair_type,
+                    beard_type,
+                    mustache_type,
+                    hair_color
                 )
                 VALUES
                 (
@@ -403,7 +427,11 @@ namespace Server.Persistence.Repositories
                     @bootsType,
                     @torsoColor,
                     @legsColor,
-                    @bootsColor
+                    @bootsColor,
+                    @hairType,
+                    @beardType,
+                    @mustacheType,
+                    @hairColor
                 );
                 """;
 
@@ -430,6 +458,22 @@ namespace Server.Persistence.Repositories
             command.Parameters.AddWithValue(
                 "@bootsColor",
                 request.BootsColor);
+
+            command.Parameters.AddWithValue(
+                "@hairType",
+                request.HairType);
+
+            command.Parameters.AddWithValue(
+                "@beardType",
+                request.BeardType);
+
+            command.Parameters.AddWithValue(
+                "@mustacheType",
+                request.MustacheType);
+
+            command.Parameters.AddWithValue(
+                "@hairColor",
+                request.HairColor);
 
             await command.ExecuteNonQueryAsync(
                 cancellationToken);
