@@ -3,14 +3,14 @@
     "Category": 33,
     "Cost": 7540,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [40.00000000000000000000,60.00000000000000000000
+      "$i:2": [40.0,60.0
       ]
     },
-    "DamageRadius": 25.00000000000000000000,
+    "DamageRadius": 25.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -32,8 +32,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 8.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 8.0,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -58,12 +58,12 @@
     },
     "NumPieces": 70,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/f1.dds",
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TypeID": 700,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565128
@@ -78,7 +78,7 @@
       "Tank"
     ],
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion.xml",
@@ -93,17 +93,17 @@
     "Category": 33,
     "Cost": 765,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [3.00000000000000000000,35.00000000000000000000
+      "$i:2": [3.0,35.0
       ]
     },
-    "DamageRadius": 9.00000000000000000000,
+    "DamageRadius": 9.0,
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 8.90000000000000035527,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 8.9,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -127,12 +127,12 @@
     },
     "NumPieces": 130,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 20.00000000000000000000,
+    "Penetration": 20.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/pipebomb.dds",
-    "TimeBeforeExplode": 3.50000000000000000000,
+    "TimeBeforeExplode": 3.5,
     "TypeID": 701,
-    "Weight": 0.50000000000000000000,
+    "Weight": 0.5,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565135
@@ -147,7 +147,7 @@
       "Tank",
       "CreatureWithBubbles"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 1,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion.xml",
@@ -162,17 +162,17 @@
     "Category": 33,
     "Cost": 0,
     "DamageAdditional": {
-      "$i:4": [0.00000000000000000000,0.00000000000000000000
+      "$i:4": [0.0,0.0
       ]
     },
     "DamageMain": {
-      "$i:1": [1.00000000000000000000,1.00000000000000000000
+      "$i:1": [1.0,1.0
       ]
     },
-    "DamageRadius": 0.00000000000000000000,
-    "DevComment": "Камень для броска",
-    "DropPercent": -1.00000000000000000000,
-    "ExplodeEffectRadius": 0.00000000000000000000,
+    "DamageRadius": 0.0,
+    "DevComment": "\u041A\u0430\u043C\u0435\u043D\u044C \u0434\u043B\u044F \u0431\u0440\u043E\u0441\u043A\u0430",
+    "DropPercent": -1.0,
+    "ExplodeEffectRadius": 0.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Default",
@@ -186,12 +186,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 5.00000000000000000000,
+    "TimeBeforeExplode": 5.0,
     "TypeID": 702,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1771495505
@@ -207,7 +207,7 @@
         "Tank"
       ]
     },
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "entityClassName": "Stone",
     "exp_Level": 5,
     "explodeInWater": false,
@@ -223,14 +223,14 @@
     "Category": 33,
     "Cost": 16998,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [40.00000000000000000000,90.00000000000000000000
+      "$i:2": [40.0,90.0
       ]
     },
-    "DamageRadius": 8.00000000000000000000,
+    "DamageRadius": 8.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -252,8 +252,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 5.29999999999999982236,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 5.3,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -278,12 +278,12 @@
     },
     "NumPieces": 50,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/rgd5.dds",
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TypeID": 704,
-    "Weight": 0.31500000000000000222,
+    "Weight": 0.315,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565142
@@ -298,7 +298,7 @@
       "Tank"
     ],
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion.xml",
@@ -313,14 +313,14 @@
     "Category": 33,
     "Cost": 8536,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [0.00000000000000000000,0.00000000000000000000
+      "$i:2": [0.0,0.0
       ]
     },
-    "DamageRadius": 0.00000000000000000000,
+    "DamageRadius": 0.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -330,8 +330,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 0.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 0.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Grenade",
@@ -345,19 +345,19 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/f1uch.dds",
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TypeID": 705,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565095
     },
     "_script_name_": "FRAG_GRENADE_F1_FAKE",
     "allowed_targets": null,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 3,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion_fake.xml",
@@ -372,14 +372,14 @@
     "Category": 33,
     "Cost": 26402,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [50.00000000000000000000,70.00000000000000000000
+      "$i:2": [50.0,70.0
       ]
     },
-    "DamageRadius": 13.00000000000000000000,
+    "DamageRadius": 13.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -401,8 +401,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 8.30000000000000071054,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 8.3,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -427,12 +427,12 @@
     },
     "NumPieces": 50,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/rgo.dds",
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TypeID": 706,
-    "Weight": 0.53000000000000002665,
+    "Weight": 0.53,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565147
@@ -447,7 +447,7 @@
       "Tank"
     ],
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion.xml",
@@ -457,7 +457,7 @@
     "explode_contacts_environment": 1,
     "explode_type": 2,
     "hideModelSfxAfterExplode": true,
-    "invincible_time": 0.00000000000000000000,
+    "invincible_time": 0.0,
     "maxBounces": 3,
     "modelName": "characters2/items/grenades/rgo_rgn_lod1.model",
     "modelSFX": "sfx/weapons/grenades/grenade_rgo_rgn_tracer.xml"
@@ -466,14 +466,14 @@
     "Category": 33,
     "Cost": 23417,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [50.00000000000000000000,70.00000000000000000000
+      "$i:2": [50.0,70.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -495,8 +495,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 6.50000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 6.5,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -521,12 +521,12 @@
     },
     "NumPieces": 40,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/rgn.dds",
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TypeID": 707,
-    "Weight": 0.30999999999999999778,
+    "Weight": 0.31,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565161
@@ -541,7 +541,7 @@
       "Tank"
     ],
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion.xml",
@@ -551,7 +551,7 @@
     "explode_contacts_environment": 1,
     "explode_type": 2,
     "hideModelSfxAfterExplode": true,
-    "invincible_time": 0.00000000000000000000,
+    "invincible_time": 0.0,
     "maxBounces": 3,
     "modelName": "characters2/items/grenades/rgo_rgn_lod1.model",
     "modelSFX": "sfx/weapons/grenades/grenade_rgo_rgn_tracer.xml"
@@ -560,16 +560,16 @@
     "Category": 33,
     "Cost": 851,
     "DamageAdditional": {
-      "$i:4": [0.00000000000000000000,0.00000000000000000000
+      "$i:4": [0.0,0.0
       ]
     },
     "DamageMain": {
-      "$i:2": [0.00000000000000000000,0.00000000000000000000
+      "$i:2": [0.0,0.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 0.00000000000000000000,
+    "DamageRadius": 10.0,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 0.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Default",
@@ -583,10 +583,10 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
-    "TimeBeforeExplode": 1.00000000000000000000,
+    "Penetration": 0.0,
+    "TimeBeforeExplode": 1.0,
     "TypeID": 714,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505346
@@ -602,14 +602,14 @@
     "Category": 33,
     "Cost": 5957,
     "DamageAdditional": {
-      "$i:9": [0.00000000000000000000,0.00000000000000000000
+      "$i:9": [0.0,0.0
       ]
     },
     "DamageMain": {
-      "$i:9": [15.00000000000000000000,20.00000000000000000000
+      "$i:9": [15.0,20.0
       ]
     },
-    "DamageRadius": 6.00000000000000000000,
+    "DamageRadius": 6.0,
     "DamageZone": {
       "effects": [
         {
@@ -617,14 +617,14 @@
           "stacks": 2
         }
       ],
-      "height": 3.50000000000000000000,
-      "life_time": 10.00000000000000000000,
-      "radius": 4.00000000000000000000,
+      "height": 3.5,
+      "life_time": 10.0,
+      "radius": 4.0,
       "sfx": "sfx/weapons/grenades/molotov_burn.xml"
     },
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 3.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 3.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Default",
@@ -638,12 +638,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/molotov_cocktail.dds",
-    "TimeBeforeExplode": 20.00000000000000000000,
+    "TimeBeforeExplode": 20.0,
     "TypeID": 715,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565054
@@ -658,7 +658,7 @@
       "Tank",
       "CreatureWithBubbles"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/explosion_molotov.xml",
@@ -678,10 +678,10 @@
     "Cost": 2553,
     "DamageAdditional": {},
     "DamageMain": {},
-    "DamageRadius": 9.00000000000000000000,
+    "DamageRadius": 9.0,
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 0.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 0.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Default",
@@ -695,19 +695,19 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/bomb_samodel.dds",
-    "TimeBeforeExplode": 3.50000000000000000000,
+    "TimeBeforeExplode": 3.5,
     "TypeID": 716,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1750767218
     },
     "_script_name_": "HOMEMADE_SMOKE_GRENADE",
     "allowed_targets": null,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/explosion_grenade_smoke.xml",
@@ -721,14 +721,14 @@
     "Category": 33,
     "Cost": 2553,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [8.00000000000000000000,40.00000000000000000000
+      "$i:2": [8.0,40.0
       ]
     },
-    "DamageRadius": 11.00000000000000000000,
+    "DamageRadius": 11.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -750,8 +750,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -775,12 +775,12 @@
     },
     "NumPieces": 210,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 20.00000000000000000000,
+    "Penetration": 20.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/bomb_samodel.dds",
-    "TimeBeforeExplode": 3.50000000000000000000,
+    "TimeBeforeExplode": 3.5,
     "TypeID": 717,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565187
@@ -797,7 +797,7 @@
         "Tank"
       ]
     },
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 1,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion.xml",
@@ -812,17 +812,17 @@
     "Category": 33,
     "Cost": 2553,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [1.00000000000000000000,1.00000000000000000000
+      "$i:2": [1.0,1.0
       ]
     },
-    "DamageRadius": 5.00000000000000000000,
+    "DamageRadius": 5.0,
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [
       {
         "id": 401,
@@ -841,12 +841,12 @@
     },
     "NumPieces": 100,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/bomb_samodel.dds",
-    "TimeBeforeExplode": 3.50000000000000000000,
+    "TimeBeforeExplode": 3.5,
     "TypeID": 718,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1764565084
@@ -861,7 +861,7 @@
       "Tank",
       "CreatureWithBubbles"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 1,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/explosion_grenade_poison.xml",
@@ -876,14 +876,14 @@
     "Category": 33,
     "Cost": 50,
     "DamageAdditional": {
-      "$i:4": [0.00000000000000000000,0.00000000000000000000
+      "$i:4": [0.0,0.0
       ]
     },
     "DamageMain": {
-      "$i:2": [50.00000000000000000000,100.00000000000000000000
+      "$i:2": [50.0,100.0
       ]
     },
-    "DamageRadius": 2.00000000000000000000,
+    "DamageRadius": 2.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -893,8 +893,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 2.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 2.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Snowball",
@@ -908,13 +908,13 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 100.00000000000000000000,
+    "Penetration": 100.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/snowball.dds",
     "TTL": 172800,
-    "TimeBeforeExplode": 0.00000000000000000000,
+    "TimeBeforeExplode": 0.0,
     "TypeID": 719,
-    "Weight": 0.10000000000000000555,
+    "Weight": 0.1,
     "_meta_": {
       "modif_author": "biriukov_stanislav/stanislav biriukov",
       "modif_time": 1765260342
@@ -929,7 +929,7 @@
       "Tank",
       "CreatureWithBubbles"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 5,
     "explodeInWater": false,
     "explodeSFX": "",
@@ -947,14 +947,14 @@
     "Category": 33,
     "Cost": 2553,
     "DamageAdditional": {
-      "$i:9": [0.00000000000000000000,0.00000000000000000000
+      "$i:9": [0.0,0.0
       ]
     },
     "DamageMain": {
-      "$i:9": [0.00000000000000000000,0.00000000000000000000
+      "$i:9": [0.0,0.0
       ]
     },
-    "DamageRadius": 0.00000000000000000000,
+    "DamageRadius": 0.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -964,8 +964,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
-    "ExplodeEffectRadius": 0.00000000000000000000,
+    "DropPercent": -1.0,
+    "ExplodeEffectRadius": 0.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Default",
@@ -979,11 +979,11 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
-    "TimeBeforeExplode": 60.00000000000000000000,
+    "TimeBeforeExplode": 60.0,
     "TypeID": 720,
-    "Weight": 0.05000000000000000278,
+    "Weight": 0.05,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505431
@@ -1013,18 +1013,18 @@
     "Category": 33,
     "Cost": 50,
     "DamageAdditional": {
-      "$i:4": [0.00000000000000000000,0.00000000000000000000
+      "$i:4": [0.0,0.0
       ]
     },
     "DamageMain": {
-      "$i:2": [1000.00000000000000000000,1100.00000000000000000000
+      "$i:2": [1000.0,1100.0
       ]
     },
     "DamageOnlyContact": true,
-    "DamageRadius": 1.00000000000000000000,
+    "DamageRadius": 1.0,
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 2.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 2.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Snowball",
@@ -1038,12 +1038,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "TTL": 1800,
-    "TimeBeforeExplode": 0.00000000000000000000,
+    "TimeBeforeExplode": 0.0,
     "TypeID": 721,
-    "Weight": 0.10000000000000000555,
+    "Weight": 0.1,
     "_meta_": {
       "modif_author": "evgeny_yashkin/Yashkin",
       "modif_time": 1702969441
@@ -1058,7 +1058,7 @@
       "Tank",
       "CreatureWithBubbles"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 5,
     "explodeInWater": false,
     "explodeSFX": "",
@@ -1075,14 +1075,14 @@
     "Category": 33,
     "Cost": 1500,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [1.00000000000000000000,1.00000000000000000000
+      "$i:2": [1.0,1.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1091,9 +1091,9 @@
         ]
       }
     ],
-    "DevComment": "Граната моба",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 5.00000000000000000000,
+    "DevComment": "\u0413\u0440\u0430\u043D\u0430\u0442\u0430 \u043C\u043E\u0431\u0430",
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 5.0,
     "ExplodeEffects": [
       {
         "id": 401,
@@ -1113,12 +1113,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 20.00000000000000000000,
+    "TimeBeforeExplode": 20.0,
     "TypeID": 790,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1771406200
@@ -1134,7 +1134,7 @@
         "Tank"
       ]
     },
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/Mob/jelly_range_spore_expl.xml",
@@ -1152,14 +1152,14 @@
     "Category": 33,
     "Cost": 1500,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [1.00000000000000000000,1.00000000000000000000
+      "$i:2": [1.0,1.0
       ]
     },
-    "DamageRadius": 15.00000000000000000000,
+    "DamageRadius": 15.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1168,9 +1168,9 @@
         ]
       }
     ],
-    "DevComment": "Граната моба",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DevComment": "\u0413\u0440\u0430\u043D\u0430\u0442\u0430 \u043C\u043E\u0431\u0430",
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -1194,12 +1194,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 20.00000000000000000000,
+    "TimeBeforeExplode": 20.0,
     "TypeID": 791,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1771406198
@@ -1215,7 +1215,7 @@
         "Tank"
       ]
     },
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "",
@@ -1233,14 +1233,14 @@
     "Cost": 1500,
     "CustomSoundContact": "grenade/contact/cookie_bounce",
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [1200.00000000000000000000,1400.00000000000000000000
+      "$i:2": [1200.0,1400.0
       ]
     },
-    "DamageRadius": 15.00000000000000000000,
+    "DamageRadius": 15.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1249,9 +1249,9 @@
         ]
       }
     ],
-    "DevComment": "Граната моба",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DevComment": "\u0413\u0440\u0430\u043D\u0430\u0442\u0430 \u043C\u043E\u0431\u0430",
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -1271,12 +1271,12 @@
     },
     "NumPieces": 20,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 3.00000000000000000000,
+    "TimeBeforeExplode": 3.0,
     "TypeID": 792,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1771406195
@@ -1292,7 +1292,7 @@
         "Tank"
       ]
     },
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/explosion_purple.xml",
@@ -1310,14 +1310,14 @@
     "Category": 33,
     "Cost": 1500,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [150.00000000000000000000,250.00000000000000000000
+      "$i:2": [150.0,250.0
       ]
     },
-    "DamageRadius": 3.00000000000000000000,
+    "DamageRadius": 3.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1326,12 +1326,12 @@
         ]
       }
     ],
-    "DevComment": "Ивентовая граната на НГ локах",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DevComment": "\u0418\u0432\u0435\u043D\u0442\u043E\u0432\u0430\u044F \u0433\u0440\u0430\u043D\u0430\u0442\u0430 \u043D\u0430 \u041D\u0413 \u043B\u043E\u043A\u0430\u0445",
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
-    "GrenadeFireVelosity": 10.00000000000000000000,
+    "GrenadeFireVelosity": 10.0,
     "HitSfxCategory": "Default",
     "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
     "InconstantProperties": {
@@ -1343,12 +1343,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 3.00000000000000000000,
+    "TimeBeforeExplode": 3.0,
     "TypeID": 793,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1771406153
@@ -1364,7 +1364,7 @@
         "Tank"
       ]
     },
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/ny_event/firework_expl.xml",
@@ -1381,14 +1381,14 @@
     "Category": 33,
     "Cost": 1500,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [500.00000000000000000000,700.00000000000000000000
+      "$i:2": [500.0,700.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1397,9 +1397,9 @@
         ]
       }
     ],
-    "DevComment": "Ивентовая граната на НГ локах",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DevComment": "\u0418\u0432\u0435\u043D\u0442\u043E\u0432\u0430\u044F \u0433\u0440\u0430\u043D\u0430\u0442\u0430 \u043D\u0430 \u041D\u0413 \u043B\u043E\u043A\u0430\u0445",
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "GrenadeFireVelosity": 10,
@@ -1414,12 +1414,12 @@
     },
     "NumPieces": 5,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 2.00000000000000000000,
+    "TimeBeforeExplode": 2.0,
     "TypeID": 794,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1771406160
@@ -1433,7 +1433,7 @@
       "CreatureBoss",
       "Tank"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/petard.xml",
@@ -1451,14 +1451,14 @@
     "Cost": 1500,
     "CustomSoundContact": "grenade/contact/flesh",
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:12": [10.00000000000000000000,20.00000000000000000000
+      "$i:12": [10.0,20.0
       ]
     },
-    "DamageRadius": 5.00000000000000000000,
+    "DamageRadius": 5.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1474,14 +1474,14 @@
           "stacks": 2
         }
       ],
-      "height": 3.50000000000000000000,
-      "life_time": 30.00000000000000000000,
-      "radius": 3.00000000000000000000,
+      "height": 3.5,
+      "life_time": 30.0,
+      "radius": 3.0,
       "sfx": "sfx/weapons/grenades/stickyweb.xml"
     },
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "GrenadeFireVelosity": 30,
@@ -1496,12 +1496,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 20.00000000000000000000,
+    "TimeBeforeExplode": 20.0,
     "TypeID": 710001,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1602848553,
@@ -1513,7 +1513,7 @@
       "Avatar",
       "NPC"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 3,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/stickyweb_explosion.xml",
@@ -1532,14 +1532,14 @@
     "Cost": 1500,
     "CustomSoundContact": "grenade/contact/flesh",
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:12": [10.00000000000000000000,20.00000000000000000000
+      "$i:12": [10.0,20.0
       ]
     },
-    "DamageRadius": 5.00000000000000000000,
+    "DamageRadius": 5.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1555,14 +1555,14 @@
           "stacks": 2
         }
       ],
-      "height": 3.50000000000000000000,
-      "life_time": 30.00000000000000000000,
-      "radius": 3.00000000000000000000,
+      "height": 3.5,
+      "life_time": 30.0,
+      "radius": 3.0,
       "sfx": "sfx/weapons/grenades/paukan_pautina.xml"
     },
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "GrenadeFireVelosity": 30,
@@ -1577,12 +1577,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 20.00000000000000000000,
+    "TimeBeforeExplode": 20.0,
     "TypeID": 710002,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1655451031,
@@ -1594,7 +1594,7 @@
       "Avatar",
       "NPC"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/stickyweb_explosion.xml",
@@ -1612,14 +1612,14 @@
     "Category": 33,
     "Cost": 1500,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [120.00000000000000000000,150.00000000000000000000
+      "$i:2": [120.0,150.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1629,8 +1629,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 5.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 5.0,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -1650,12 +1650,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 300.00000000000000000000,
+    "Penetration": 300.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 20.00000000000000000000,
+    "TimeBeforeExplode": 20.0,
     "TypeID": 710003,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "danil_lepeshkov/daniel",
       "create_time": 1660807101,
@@ -1673,7 +1673,7 @@
         "Tank"
       ]
     },
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/Mob/jelly_range_spore_expl_blue.xml",
@@ -1693,14 +1693,14 @@
     "Cost": 0,
     "CustomSoundContact": "grenade/contact/cookie_bounce",
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [30.00000000000000000000,60.00000000000000000000
+      "$i:2": [30.0,60.0
       ]
     },
-    "DamageRadius": 15.00000000000000000000,
+    "DamageRadius": 15.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1710,8 +1710,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -1731,12 +1731,12 @@
     },
     "NumPieces": 20,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 3.00000000000000000000,
+    "TimeBeforeExplode": 3.0,
     "TypeID": 710004,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1701239541,
@@ -1747,7 +1747,7 @@
     "allowed_targets": [
       "Avatar"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/explosion_purple.xml",
@@ -1767,14 +1767,14 @@
     "Cost": 1500,
     "CustomSoundContact": "grenade/contact/flesh",
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [100.00000000000000000000,200.00000000000000000000
+      "$i:2": [100.0,200.0
       ]
     },
-    "DamageRadius": 7.00000000000000000000,
+    "DamageRadius": 7.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1790,14 +1790,14 @@
           "stacks": 2
         }
       ],
-      "height": 3.50000000000000000000,
-      "life_time": 30.00000000000000000000,
-      "radius": 6.00000000000000000000,
+      "height": 3.5,
+      "life_time": 30.0,
+      "radius": 6.0,
       "sfx": ""
     },
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "GrenadeFireVelosity": 30,
@@ -1812,12 +1812,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 300.00000000000000000000,
+    "Penetration": 300.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 5.00000000000000000000,
+    "TimeBeforeExplode": 5.0,
     "TypeID": 710005,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1711368592,
@@ -1828,7 +1828,7 @@
       "Avatar",
       "NPC"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/Mob/brutor_nushroom/mushroom_grenade_explosion.xml",
@@ -1846,18 +1846,18 @@
     "Category": 33,
     "Cost": 50,
     "DamageAdditional": {
-      "$i:4": [0.00000000000000000000,0.00000000000000000000
+      "$i:4": [0.0,0.0
       ]
     },
     "DamageMain": {
-      "$i:2": [1000.00000000000000000000,1100.00000000000000000000
+      "$i:2": [1000.0,1100.0
       ]
     },
     "DamageOnlyContact": true,
-    "DamageRadius": 4.50000000000000000000,
+    "DamageRadius": 4.5,
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 4.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 4.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "HitSfxCategory": "Snowball",
@@ -1871,13 +1871,13 @@
     },
     "NumPieces": 500,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 1000.00000000000000000000,
+    "Penetration": 1000.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
     "TTL": 1800,
-    "TimeBeforeExplode": 0.00000000000000000000,
+    "TimeBeforeExplode": 0.0,
     "TypeID": 710006,
-    "Weight": 0.10000000000000000555,
+    "Weight": 0.1,
     "_meta_": {
       "create_author": "nikita_degtyarev",
       "create_time": 1730461338,
@@ -1893,7 +1893,7 @@
       "Tank",
       "CreatureWithBubbles"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 5,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/explosion_fire_snowball.xml",
@@ -1913,14 +1913,14 @@
     "Cost": 1500,
     "CustomSoundContact": "grenade/contact/flesh",
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:12": [10.00000000000000000000,20.00000000000000000000
+      "$i:12": [10.0,20.0
       ]
     },
-    "DamageRadius": 5.00000000000000000000,
+    "DamageRadius": 5.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -1936,14 +1936,14 @@
           "stacks": 2
         }
       ],
-      "height": 3.50000000000000000000,
-      "life_time": 30.00000000000000000000,
-      "radius": 3.00000000000000000000,
+      "height": 3.5,
+      "life_time": 30.0,
+      "radius": 3.0,
       "sfx": "sfx/weapons/grenades/Paukan_pautina_ice.xml"
     },
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "GrenadeFireVelosity": 30,
@@ -1958,12 +1958,12 @@
     },
     "NumPieces": 1,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 0.00000000000000000000,
+    "Penetration": 0.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 20.00000000000000000000,
+    "TimeBeforeExplode": 20.0,
     "TypeID": 710007,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "nikita_degtyarev",
       "create_time": 1733981114,
@@ -1975,7 +1975,7 @@
       "Avatar",
       "NPC"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/ice_explosion.xml",
@@ -1993,14 +1993,14 @@
     "Category": 33,
     "Cost": 7540,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [90.00000000000000000000,100.00000000000000000000
+      "$i:2": [90.0,100.0
       ]
     },
-    "DamageRadius": 8.00000000000000000000,
+    "DamageRadius": 8.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -2022,8 +2022,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 8.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 8.0,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -2048,12 +2048,12 @@
     },
     "NumPieces": 70,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/f1.dds",
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TypeID": 710008,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "arman_avagyan",
       "create_time": 1751698201,
@@ -2069,7 +2069,7 @@
       "Tank"
     ],
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion_tank.xml",
@@ -2085,14 +2085,14 @@
     "Category": 33,
     "Cost": 23417,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [0.00000000000000000000,0.00000000000000000000
+      "$i:2": [0.0,0.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -2114,8 +2114,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
-    "ExplodeEffectRadius": 6.50000000000000000000,
+    "DropPercent": 0.0,
+    "ExplodeEffectRadius": 6.5,
     "ExplodeEffects": [
       {
         "id": 0,
@@ -2128,7 +2128,7 @@
         "stacks": 0
       }
     ],
-    "FakeAnomalyDavlenie_destruction_radius": 5.00000000000000000000,
+    "FakeAnomalyDavlenie_destruction_radius": 5.0,
     "HitSfxCategory": "Grenade",
     "IconName": "soGUI/maps/Icons/weapons/icon_grenade_ny_blackhole.dds",
     "IconShopItem": "soGUI/maps/Icons/store/icon_grenade_ny_blackhole.dds",
@@ -2141,14 +2141,14 @@
     },
     "NumPieces": 40,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/rgn.dds",
     "TTL": 604800,
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TradeNotExpose": true,
     "TypeID": 710009,
-    "Weight": 0.30999999999999999778,
+    "Weight": 0.31,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1761214156,
@@ -2164,7 +2164,7 @@
       "Tank"
     ],
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/grenade_explosion_ny.xml",
@@ -2174,7 +2174,7 @@
     "explode_contacts_environment": 1,
     "explode_type": 2,
     "hideModelSfxAfterExplode": true,
-    "invincible_time": 0.00000000000000000000,
+    "invincible_time": 0.0,
     "isnonDonatBaseStorable": true,
     "isnonStorable": false,
     "isnotDropable": true,
@@ -2192,14 +2192,14 @@
     "Category": 33,
     "Cost": 23417,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [0.00000000000000000000,0.00000000000000000000
+      "$i:2": [0.0,0.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -2227,14 +2227,14 @@
           "stacks": 1
         }
       ],
-      "height": 10.00000000000000000000,
-      "life_time": 10.00000000000000000000,
-      "radius": 7.00000000000000000000,
+      "height": 10.0,
+      "life_time": 10.0,
+      "radius": 7.0,
       "sfx": "sfx/weapons/grenades/zone_healing.xml"
     },
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
-    "ExplodeEffectRadius": 6.50000000000000000000,
+    "DropPercent": 0.0,
+    "ExplodeEffectRadius": 6.5,
     "ExplodeEffects": [
       {
         "id": 0,
@@ -2259,14 +2259,14 @@
     },
     "NumPieces": 40,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/rgn.dds",
     "TTL": 604800,
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TradeNotExpose": true,
     "TypeID": 710010,
-    "Weight": 0.30999999999999999778,
+    "Weight": 0.31,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1761214257,
@@ -2282,7 +2282,7 @@
       "Tank"
     ],
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/grenade_explosion_ny.xml",
@@ -2292,7 +2292,7 @@
     "explode_contacts_environment": 1,
     "explode_type": 2,
     "hideModelSfxAfterExplode": true,
-    "invincible_time": 0.00000000000000000000,
+    "invincible_time": 0.0,
     "isnonDonatBaseStorable": true,
     "isnonStorable": false,
     "isnotDropable": true,
@@ -2310,14 +2310,14 @@
     "Category": 33,
     "Cost": 23417,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [0.00000000000000000000,0.00000000000000000000
+      "$i:2": [0.0,0.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -2345,14 +2345,14 @@
           "stacks": 1
         }
       ],
-      "height": 10.00000000000000000000,
-      "life_time": 10.00000000000000000000,
-      "radius": 7.00000000000000000000,
+      "height": 10.0,
+      "life_time": 10.0,
+      "radius": 7.0,
       "sfx": "sfx/weapons/grenades/freeze_grenade.xml"
     },
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
-    "ExplodeEffectRadius": 10.00000000000000000000,
+    "DropPercent": 0.0,
+    "ExplodeEffectRadius": 10.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [
       {
@@ -2372,14 +2372,14 @@
     },
     "NumPieces": 40,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/rgn.dds",
     "TTL": 604800,
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TradeNotExpose": true,
     "TypeID": 710011,
-    "Weight": 0.30999999999999999778,
+    "Weight": 0.31,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1761214288,
@@ -2394,9 +2394,9 @@
       "CreatureBoss",
       "Tank"
     ],
-    "damagezone_destruction_radius": 7.00000000000000000000,
+    "damagezone_destruction_radius": 7.0,
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/grenade_explosion_ny.xml",
@@ -2406,7 +2406,7 @@
     "explode_contacts_environment": 1,
     "explode_type": 2,
     "hideModelSfxAfterExplode": true,
-    "invincible_time": 0.00000000000000000000,
+    "invincible_time": 0.0,
     "isnonDonatBaseStorable": true,
     "isnonStorable": false,
     "isnotDropable": true,
@@ -2424,14 +2424,14 @@
     "Category": 33,
     "Cost": 23417,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [0.00000000000000000000,0.00000000000000000000
+      "$i:2": [0.0,0.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -2453,8 +2453,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
-    "ExplodeEffectRadius": 10.00000000000000000000,
+    "DropPercent": 0.0,
+    "ExplodeEffectRadius": 10.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [
       {
@@ -2474,14 +2474,14 @@
     },
     "NumPieces": 40,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/rgn.dds",
     "TTL": 604800,
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TradeNotExpose": true,
     "TypeID": 710012,
-    "Weight": 0.30999999999999999778,
+    "Weight": 0.31,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1762767532,
@@ -2496,9 +2496,9 @@
       "CreatureBoss",
       "Tank"
     ],
-    "anomaly_destruction_radius": 10.00000000000000000000,
+    "anomaly_destruction_radius": 10.0,
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion_destroy_anomaly.xml",
@@ -2508,7 +2508,7 @@
     "explode_contacts_environment": 1,
     "explode_type": 2,
     "hideModelSfxAfterExplode": true,
-    "invincible_time": 0.00000000000000000000,
+    "invincible_time": 0.0,
     "isnonDonatBaseStorable": true,
     "isnonStorable": false,
     "isnotDropable": true,
@@ -2526,14 +2526,14 @@
     "Category": 33,
     "Cost": 1500,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [100.00000000000000000000,150.00000000000000000000
+      "$i:2": [100.0,150.0
       ]
     },
-    "DamageRadius": 3.00000000000000000000,
+    "DamageRadius": 3.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -2543,11 +2543,11 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
-    "GrenadeFireVelosity": 10.00000000000000000000,
+    "GrenadeFireVelosity": 10.0,
     "HitSfxCategory": "Default",
     "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
     "InconstantProperties": {
@@ -2559,12 +2559,12 @@
     },
     "NumPieces": 10,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 100.00000000000000000000,
+    "Penetration": 100.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 3.00000000000000000000,
+    "TimeBeforeExplode": 3.0,
     "TypeID": 710013,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1763720063,
@@ -2575,7 +2575,7 @@
       "Creature",
       "CreatureBoss"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/ny_event/firework_expl.xml",
@@ -2593,14 +2593,14 @@
     "Category": 33,
     "Cost": 7540,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [50000.00000000000000000000,50000.00000000000000000000
+      "$i:2": [50000.0,50000.0
       ]
     },
-    "DamageRadius": 8.00000000000000000000,
+    "DamageRadius": 8.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -2622,8 +2622,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 8.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 8.0,
     "ExplodeEffects": [
       {
         "id": 5,
@@ -2648,12 +2648,12 @@
     },
     "NumPieces": 70,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 320.00000000000000000000,
+    "Penetration": 320.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "soGUI/frame/munitions/f1.dds",
-    "TimeBeforeExplode": 4.20000000000000017764,
+    "TimeBeforeExplode": 4.2,
     "TypeID": 710014,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1764142978,
@@ -2669,7 +2669,7 @@
       "Tank"
     ],
     "donat_tag": 4,
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": true,
     "explodeSFX": "sfx/weapons/grenades/explosion_tank.xml",
@@ -2685,14 +2685,14 @@
     "Category": 33,
     "Cost": 1500,
     "DamageAdditional": {
-      "$i:4": [0.10000000000000000555,0.10000000000000000555
+      "$i:4": [0.1,0.1
       ]
     },
     "DamageMain": {
-      "$i:2": [500.00000000000000000000,700.00000000000000000000
+      "$i:2": [500.0,700.0
       ]
     },
-    "DamageRadius": 10.00000000000000000000,
+    "DamageRadius": 10.0,
     "DamageValues": [
       {
         "$tuple": [
@@ -2702,8 +2702,8 @@
       }
     ],
     "DevComment": "",
-    "DropPercent": 0.05000000000000000278,
-    "ExplodeEffectRadius": 9.00000000000000000000,
+    "DropPercent": 0.05,
+    "ExplodeEffectRadius": 9.0,
     "ExplodeEffects": [],
     "ExplodeEffectsShelter": [],
     "GrenadeFireVelosity": 10,
@@ -2718,12 +2718,12 @@
     },
     "NumPieces": 5,
     "OnFlorModel": "characters2/items/loot/shells_box.model",
-    "Penetration": 200.00000000000000000000,
+    "Penetration": 200.0,
     "RepairDifficulty": 0,
     "SilhouetteIconName": "",
-    "TimeBeforeExplode": 2.00000000000000000000,
+    "TimeBeforeExplode": 2.0,
     "TypeID": 710015,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1764839184,
@@ -2734,7 +2734,7 @@
       "Creature",
       "CreatureBoss"
     ],
-    "elasticity": 0.20000000000000001110,
+    "elasticity": 0.2,
     "exp_Level": 2,
     "explodeInWater": false,
     "explodeSFX": "sfx/weapons/grenades/petard.xml",

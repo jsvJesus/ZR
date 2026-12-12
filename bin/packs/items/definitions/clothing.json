@@ -23,7 +23,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -66,7 +66,7 @@
       "body_beluga": "stock"
     },
     "TypeID": 10503,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1589896301,
@@ -106,7 +106,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -178,7 +178,7 @@
     },
     "TradeNotExpose": true,
     "TypeID": 10505,
-    "Weight": 6.70000000000000017764,
+    "Weight": 6.7,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1599831056,
@@ -215,7 +215,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 54,
@@ -280,7 +280,7 @@
     },
     "TradeNotExpose": true,
     "TypeID": 10510,
-    "Weight": 0.34999999999999997780,
+    "Weight": 0.35,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1606131882,
@@ -331,7 +331,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -393,7 +393,7 @@
       "ghillye_skinned": "stock"
     },
     "TypeID": 10512,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1607945626,
@@ -438,7 +438,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -501,7 +501,7 @@
       "ghillye_skinned": "stock"
     },
     "TypeID": 10514,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1608111430,
@@ -546,7 +546,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -609,7 +609,7 @@
       "ghillye_skinned": "stock"
     },
     "TypeID": 10518,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1608111431,
@@ -654,7 +654,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -717,7 +717,7 @@
       "ghillye_skinned": "stock"
     },
     "TypeID": 10521,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1608111432,
@@ -761,7 +761,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -823,7 +823,7 @@
     },
     "TradeNotExpose": true,
     "TypeID": 10526,
-    "Weight": 0.90000000000000002220,
+    "Weight": 0.9,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1608111433,
@@ -868,7 +868,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -929,7 +929,7 @@
       "ghillie_cloak_skinned": "stock"
     },
     "TypeID": 10530,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1608111434,
@@ -966,7 +966,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -1027,7 +1027,7 @@
       "ghillie_cloak_skinned": "stock"
     },
     "TypeID": 10531,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1608111435,
@@ -1050,7 +1050,7 @@
     "Cost": 51288,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -1081,7 +1081,7 @@
       "ghillie_cloak_skinned": "stock"
     },
     "TypeID": 10533,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1612432586,
@@ -1103,7 +1103,7 @@
     "Cost": 51288,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -1134,7 +1134,7 @@
       "ghillie_cloak_skinned": "stock"
     },
     "TypeID": 10534,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1612432586,
@@ -1156,7 +1156,7 @@
     "Cost": 51288,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -1187,7 +1187,7 @@
       "ghillie_cloak_skinned": "stock"
     },
     "TypeID": 10535,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1612432587,
@@ -1221,7 +1221,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 105,
@@ -1316,7 +1316,7 @@
       "mask_rsh4_skinned": "stock"
     },
     "TypeID": 10536,
-    "Weight": 0.68000000000000004885,
+    "Weight": 0.68,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1620824349,
@@ -1351,7 +1351,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -1460,7 +1460,7 @@
       "cowl_skinned": "stock"
     },
     "TypeID": 10540,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1637148951,
@@ -1485,7 +1485,7 @@
     "Cost": 6499420,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 256,
@@ -1523,8 +1523,8 @@
       "backpack_alice1_skinned": "stock"
     },
     "TypeID": 10541,
-    "Weight": 3.10000000000000008882,
-    "WeightModifyer": 15.00000000000000000000,
+    "Weight": 3.1,
+    "WeightModifyer": 15.0,
     "_meta_": {
       "create_author": "AnnaPC/AnnaBeyzler",
       "create_time": 1637571335,
@@ -1553,7 +1553,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -1610,7 +1610,7 @@
       "jaket_skinned": "stock"
     },
     "TypeID": 10542,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1639741558,
@@ -1661,8 +1661,8 @@
         "$i:18": 300
       }
     },
-    "DevComment": "только НГ ивент",
-    "DropPercent": -1.00000000000000000000,
+    "DevComment": "\u0442\u043E\u043B\u044C\u043A\u043E \u041D\u0413 \u0438\u0432\u0435\u043D\u0442",
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -1719,7 +1719,7 @@
       "body_smock_skinned": "stock"
     },
     "TypeID": 10543,
-    "Weight": 0.38000000000000000444,
+    "Weight": 0.38,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1668426395,
@@ -1770,8 +1770,8 @@
         "$i:18": 250
       }
     },
-    "DevComment": "только магазин",
-    "DropPercent": -1.00000000000000000000,
+    "DevComment": "\u0442\u043E\u043B\u044C\u043A\u043E \u043C\u0430\u0433\u0430\u0437\u0438\u043D",
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -1829,7 +1829,7 @@
       "body_ural_skinned": "stock"
     },
     "TypeID": 10544,
-    "Weight": 0.54000000000000003553,
+    "Weight": 0.54,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1669292488,
@@ -1862,7 +1862,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -1915,7 +1915,7 @@
     },
     "Tuckable": true,
     "TypeID": 10545,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1705062731,
@@ -1939,7 +1939,7 @@
     "Cost": 43547,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -1974,7 +1974,7 @@
       "cap_k6_cover_skinned": "stock"
     },
     "TypeID": 10546,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1708521899,
@@ -1998,7 +1998,7 @@
     "Cost": 42891,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -2033,7 +2033,7 @@
       "cap_k6_cover_skinned": "stock"
     },
     "TypeID": 10547,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1708521900,
@@ -2056,7 +2056,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -2075,7 +2075,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -2086,7 +2086,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 10548,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1717661481,
@@ -2116,7 +2116,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -2135,7 +2135,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -2146,7 +2146,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 10549,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "create_author": "sergey_zaharov/Zimogor",
       "create_time": 1717666240,
@@ -2177,7 +2177,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -2232,7 +2232,7 @@
       "work_helmet_skinned": "stock"
     },
     "TypeID": 10550,
-    "Weight": 0.42999999999999999334,
+    "Weight": 0.43,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1727071783,
@@ -2263,7 +2263,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -2305,7 +2305,7 @@
       "mushrooms_head_left_skinned": "stock"
     },
     "TypeID": 10551,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1727072956,
@@ -2333,7 +2333,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -2375,7 +2375,7 @@
       "mushrooms_right_skinned": "stock"
     },
     "TypeID": 10552,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1727072957,
@@ -2461,7 +2461,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 127,
@@ -2594,7 +2594,7 @@
     },
     "TradeNotExpose": true,
     "TypeID": 10553,
-    "Weight": 3.50000000000000000000,
+    "Weight": 3.5,
     "_meta_": {
       "create_author": "arman_avagyan",
       "create_time": 1751019822,
@@ -2653,7 +2653,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 325,
@@ -2717,7 +2717,7 @@
       "body_adrenalin_skinned": "stock"
     },
     "TypeID": 10554,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1755670542,
@@ -2749,7 +2749,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 325,
@@ -2811,7 +2811,7 @@
     },
     "Tuckable": true,
     "TypeID": 10555,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1755670554,
@@ -2852,7 +2852,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 325,
@@ -2933,7 +2933,7 @@
       "armor_adrenalin_skinned": "stock"
     },
     "TypeID": 10556,
-    "Weight": 12.00000000000000000000,
+    "Weight": 12.0,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1755670573,
@@ -2970,7 +2970,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 325,
@@ -3024,7 +3024,7 @@
     "TuckAnimation": "tuck_sapog",
     "TuckForce": true,
     "TypeID": 10557,
-    "Weight": 0.90000000000000002220,
+    "Weight": 0.9,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1755670587,
@@ -3057,7 +3057,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 325,
@@ -3103,7 +3103,7 @@
       "gloves_adrenalin_skinned": "stock"
     },
     "TypeID": 10558,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1755670602,
@@ -3141,7 +3141,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 325,
@@ -3162,7 +3162,7 @@
     "GasMaskFilterClass": "40/3.5",
     "GasMaskFilterVissible": true,
     "GasMaskSoundBreathing": true,
-    "GasMaskSoundBreathingVolume": 0.29999999999999998890,
+    "GasMaskSoundBreathingVolume": 0.3,
     "HasVisor": true,
     "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_adrenalin.dds",
     "InconstantProperties": {
@@ -3221,7 +3221,7 @@
       "cap_adrenalin_skinned": "stock"
     },
     "TypeID": 10559,
-    "Weight": 5.00000000000000000000,
+    "Weight": 5.0,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1755670617,
@@ -3263,7 +3263,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 363,
@@ -3284,7 +3284,7 @@
     "GasMaskFilterClass": "40/3.5",
     "GasMaskFilterVissible": true,
     "GasMaskSoundBreathing": true,
-    "GasMaskSoundBreathingVolume": 0.29999999999999998890,
+    "GasMaskSoundBreathingVolume": 0.3,
     "HasVisor": false,
     "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_support.dds",
     "InconstantProperties": {
@@ -3343,7 +3343,7 @@
       "support_helmet_skinned": "stock"
     },
     "TypeID": 10560,
-    "Weight": 1.50000000000000000000,
+    "Weight": 1.5,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1756271456,
@@ -3377,7 +3377,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 363,
@@ -3430,7 +3430,7 @@
       "gloves_support3_skinned": "stock"
     },
     "TypeID": 10561,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1756271471,
@@ -3465,7 +3465,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 363,
@@ -3526,7 +3526,7 @@
     "TuckAnimation": "tuck_sapog",
     "TuckForce": true,
     "TypeID": 10562,
-    "Weight": 0.69999999999999995559,
+    "Weight": 0.7,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1756271485,
@@ -3568,7 +3568,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 363,
@@ -3654,7 +3654,7 @@
       "armor_support_skinned": "stock"
     },
     "TypeID": 10563,
-    "Weight": 8.00000000000000000000,
+    "Weight": 8.0,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1756271505,
@@ -3691,7 +3691,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 363,
@@ -3757,7 +3757,7 @@
     },
     "Tuckable": true,
     "TypeID": 10564,
-    "Weight": 0.75000000000000000000,
+    "Weight": 0.75,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1756271518,
@@ -3813,7 +3813,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 363,
@@ -3884,7 +3884,7 @@
       "body_support_skinned": "stock"
     },
     "TypeID": 10565,
-    "Weight": 0.75000000000000000000,
+    "Weight": 0.75,
     "_meta_": {
       "create_author": "nikita_degtyarev/Nikita_Degtyarev",
       "create_time": 1756271527,
@@ -3906,7 +3906,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -3925,7 +3925,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -3936,7 +3936,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 10566,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1764752956,
@@ -3957,7 +3957,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -3976,7 +3976,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -3987,7 +3987,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 10567,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1764753091,
@@ -4018,7 +4018,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -4090,7 +4090,7 @@
       "body_furcoat_skinned": "stock"
     },
     "TypeID": 10569,
-    "Weight": 1.60000000000000008882,
+    "Weight": 1.6,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1776430544,
@@ -4130,7 +4130,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -4202,7 +4202,7 @@
       "body_furcoat_skinned": "stock"
     },
     "TypeID": 10590,
-    "Weight": 1.60000000000000008882,
+    "Weight": 1.6,
     "_meta_": {
       "create_author": "arman_avagyan/Arman_Avagian",
       "create_time": 1783689426,
@@ -4250,7 +4250,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4260,7 +4260,7 @@
       "$i:33": 0
     },
     "LengthLimits": {
-      "$tuple": [-0.10000000000000000555,0.29999999999999998890
+      "$tuple": [-0.1,0.3
       ]
     },
     "MaxCondition": 10000,
@@ -4284,7 +4284,7 @@
       "hair_skinned": "HairCustomizable"
     },
     "TypeID": 10600,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "sergey_busygin/Busygin",
       "modif_time": 1638785262
@@ -4328,7 +4328,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4338,7 +4338,7 @@
       "$i:33": 0
     },
     "LengthLimits": {
-      "$tuple": [-0.05999999999999999778,0.40000000000000002220
+      "$tuple": [-0.06,0.4
       ]
     },
     "MaxCondition": 10000,
@@ -4362,7 +4362,7 @@
       "hair_skinned": "HairCustomizable"
     },
     "TypeID": 10601,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "sergey_busygin/Busygin",
       "modif_time": 1638785257
@@ -4406,7 +4406,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4416,7 +4416,7 @@
       "$i:33": 0
     },
     "LengthLimits": {
-      "$tuple": [-0.08000000000000000167,0.29999999999999998890
+      "$tuple": [-0.08,0.3
       ]
     },
     "MaxCondition": 10000,
@@ -4440,7 +4440,7 @@
       "hair_skinned": "HairCustomizable"
     },
     "TypeID": 10602,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "sergey_busygin/Busygin",
       "modif_time": 1638785252
@@ -4484,7 +4484,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4494,7 +4494,7 @@
       "$i:33": 0
     },
     "LengthLimits": {
-      "$tuple": [-0.01000000000000000021,0.45000000000000001110
+      "$tuple": [-0.01,0.45
       ]
     },
     "MaxCondition": 10000,
@@ -4518,7 +4518,7 @@
       "hair_skinned": "HairCustomizable"
     },
     "TypeID": 10603,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "sergey_busygin/Busygin",
       "modif_time": 1638785246
@@ -4562,7 +4562,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4572,7 +4572,7 @@
       "$i:33": 0
     },
     "LengthLimits": {
-      "$tuple": [-0.01000000000000000021,0.25000000000000000000
+      "$tuple": [-0.01,0.25
       ]
     },
     "MaxCondition": 10000,
@@ -4596,7 +4596,7 @@
       "hair_skinned": "HairCustomizable"
     },
     "TypeID": 10604,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "sergey_busygin/Busygin",
       "modif_time": 1638785241
@@ -4638,7 +4638,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4648,7 +4648,7 @@
       "$i:33": 0
     },
     "LengthLimits": {
-      "$tuple": [-0.10000000000000000555,0.29999999999999998890
+      "$tuple": [-0.1,0.3
       ]
     },
     "MaxCondition": 10000,
@@ -4672,7 +4672,7 @@
       "hair_skinned": "HairCustomizable"
     },
     "TypeID": 10605,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1607592474,
@@ -4693,7 +4693,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4704,7 +4704,7 @@
     },
     "LengthLimits": {
       "$tuple": [
-        0,0.80000000000000004441
+        0,0.8
       ]
     },
     "MaxCondition": 10000,
@@ -4728,7 +4728,7 @@
       "moustache_skinned": "MoustacheCustomizable"
     },
     "TypeID": 10800,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1635500210
@@ -4747,7 +4747,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4758,7 +4758,7 @@
     },
     "LengthLimits": {
       "$tuple": [
-        0,0.80000000000000004441
+        0,0.8
       ]
     },
     "MaxCondition": 10000,
@@ -4782,7 +4782,7 @@
       "moustache_skinned": "MoustacheCustomizable"
     },
     "TypeID": 10801,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1635500208
@@ -4801,7 +4801,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4812,7 +4812,7 @@
     },
     "LengthLimits": {
       "$tuple": [
-        0,0.80000000000000004441
+        0,0.8
       ]
     },
     "MaxCondition": 10000,
@@ -4836,7 +4836,7 @@
       "moustache_skinned": "MoustacheCustomizable"
     },
     "TypeID": 10802,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1635500207
@@ -4855,7 +4855,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4866,7 +4866,7 @@
     },
     "LengthLimits": {
       "$tuple": [
-        0,0.90000000000000002220
+        0,0.9
       ]
     },
     "MaxCondition": 10000,
@@ -4890,7 +4890,7 @@
       "beard_skinned": "BeardCustomizable"
     },
     "TypeID": 10900,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1635234826
@@ -4909,7 +4909,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4920,7 +4920,7 @@
     },
     "LengthLimits": {
       "$tuple": [
-        0,0.90000000000000002220
+        0,0.9
       ]
     },
     "MaxCondition": 10000,
@@ -4944,7 +4944,7 @@
       "beard_skinned": "BeardCustomizable"
     },
     "TypeID": 10901,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1635234823
@@ -4963,7 +4963,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": 0.00000000000000000000,
+    "DropPercent": 0.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -4974,7 +4974,7 @@
     },
     "LengthLimits": {
       "$tuple": [
-        0,0.90000000000000002220
+        0,0.9
       ]
     },
     "MaxCondition": 10000,
@@ -4998,7 +4998,7 @@
       "beard_skinned": "BeardCustomizable"
     },
     "TypeID": 10902,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1635234819
@@ -5028,7 +5028,7 @@
     },
     "LOD_VISIBLE": false,
     "LengthLimits": {
-      "$tuple": [0.90000000000000002220,0.90000000000000002220
+      "$tuple": [0.9,0.9
       ]
     },
     "MaxCondition": 10000,
@@ -5052,7 +5052,7 @@
       "beard_skinned": "BeardCustomizable"
     },
     "TypeID": 10903,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1635234832
@@ -5071,7 +5071,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5090,7 +5090,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -5101,7 +5101,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 11010,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1652337603
@@ -5120,7 +5120,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5139,7 +5139,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -5150,7 +5150,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 11020,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1652337640
@@ -5169,7 +5169,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5188,7 +5188,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -5199,7 +5199,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 11021,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1652337630
@@ -5227,7 +5227,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5246,7 +5246,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -5257,7 +5257,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 11025,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1652337613
@@ -5276,7 +5276,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5295,7 +5295,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -5306,7 +5306,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 11030,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1652337527
@@ -5325,7 +5325,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5344,7 +5344,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -5355,7 +5355,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 11031,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1652337564
@@ -5374,7 +5374,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5393,7 +5393,7 @@
     "OverrideSlots": [],
     "ProhibitAction": {},
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 200.00000000000000000000,
+    "RepairDifficulty": 200.0,
     "RepairSpentItems": "",
     "SlotEquipCast": "",
     "SlotEquipName": "",
@@ -5404,7 +5404,7 @@
     "SlotUnequipName": "",
     "Tint": {},
     "TypeID": 11035,
-    "Weight": 0.00000000000000000000,
+    "Weight": 0.0,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1652337554
@@ -5425,7 +5425,7 @@
     "Cost": 10,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5468,7 +5468,7 @@
       "santa_hat": "stock"
     },
     "TypeID": 12005,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -5494,7 +5494,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5537,7 +5537,7 @@
       "cap_baseball_skinned": "stock"
     },
     "TypeID": 12010,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -5564,7 +5564,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5607,7 +5607,7 @@
       "cap_ushanka_vov_skinned": "stock"
     },
     "TypeID": 12030,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -5633,7 +5633,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5675,7 +5675,7 @@
       "cap_knitted_1_skinned": "stock"
     },
     "TypeID": 12040,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -5701,7 +5701,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5743,7 +5743,7 @@
       "Material_77_skinned": "stock"
     },
     "TypeID": 12041,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -5769,7 +5769,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5811,7 +5811,7 @@
       "cap_knitted_3_skinned": "stock"
     },
     "TypeID": 12042,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -5836,7 +5836,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5878,7 +5878,7 @@
       "Material_80_skinned": "stock"
     },
     "TypeID": 12043,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "danil_lepeshkov/daniel",
       "modif_time": 1736754149
@@ -5904,7 +5904,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -5946,7 +5946,7 @@
       "cap_knitted_sport1_skinned": "stock"
     },
     "TypeID": 12050,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "danil_lepeshkov/daniel",
       "modif_time": 1736754162
@@ -5972,7 +5972,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6014,7 +6014,7 @@
       "cap_hatvelur_skinned": "stock"
     },
     "TypeID": 12060,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6035,7 +6035,7 @@
     "Cost": 10,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6077,7 +6077,7 @@
       "cap_doctor_skinned": "stock"
     },
     "TypeID": 12510,
-    "Weight": 0.14999999999999999445,
+    "Weight": 0.15,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6102,7 +6102,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6146,7 +6146,7 @@
       "cap_gopnik_skinned": "stock"
     },
     "TypeID": 12910,
-    "Weight": 0.32000000000000000666,
+    "Weight": 0.32,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685015726
@@ -6171,7 +6171,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6215,7 +6215,7 @@
       "furcap_skinned": "stock"
     },
     "TypeID": 12920,
-    "Weight": 0.34000000000000002442,
+    "Weight": 0.34,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6240,7 +6240,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6284,7 +6284,7 @@
       "cap_fabric_skinned": "stock"
     },
     "TypeID": 12930,
-    "Weight": 0.28000000000000002665,
+    "Weight": 0.28,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6310,7 +6310,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6354,7 +6354,7 @@
       "cap_beret_skinned": "stock"
     },
     "TypeID": 13010,
-    "Weight": 0.28000000000000002665,
+    "Weight": 0.28,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6379,7 +6379,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6423,7 +6423,7 @@
       "cap_panama_ussr_skinned": "stock"
     },
     "TypeID": 13020,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6450,7 +6450,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6493,7 +6493,7 @@
       "cap_afgan_skinned": "stock"
     },
     "TypeID": 13030,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6515,7 +6515,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6559,7 +6559,7 @@
       "cap_ushanka_military_skinned": "stock"
     },
     "TypeID": 13040,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6585,8 +6585,8 @@
         "$i:18": 600
       }
     },
-    "DevComment": "Только за НГ событие",
-    "DropPercent": -1.00000000000000000000,
+    "DevComment": "\u0422\u043E\u043B\u044C\u043A\u043E \u0437\u0430 \u041D\u0413 \u0441\u043E\u0431\u044B\u0442\u0438\u0435",
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6630,7 +6630,7 @@
       "cap_ushanka_vmf_skinned": "stock"
     },
     "TypeID": 13041,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685006160
@@ -6656,7 +6656,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6698,7 +6698,7 @@
       "cap_bandana_skinned": "stock"
     },
     "TypeID": 13060,
-    "Weight": 0.14999999999999999445,
+    "Weight": 0.15,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6724,7 +6724,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6766,7 +6766,7 @@
       "cap_spetsnaz_skinned": "stock"
     },
     "TypeID": 13070,
-    "Weight": 0.28000000000000002665,
+    "Weight": 0.28,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685338457
@@ -6788,7 +6788,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6831,7 +6831,7 @@
       "cap_furagka_skinned": "stock"
     },
     "TypeID": 13410,
-    "Weight": 0.38000000000000000444,
+    "Weight": 0.38,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197412
@@ -6857,7 +6857,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -6901,7 +6901,7 @@
       "cap_panama_tactic_skinned": "stock"
     },
     "TypeID": 13510,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685004883
@@ -6923,12 +6923,12 @@
     "Cost": 13952,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
-    "FuelConsumption": 95.00000000000000000000,
-    "FuelMax": 600000.00000000000000000000,
+    "FuelConsumption": 95.0,
+    "FuelMax": 600000.0,
     "GadjetSlots": 0,
     "HasLight": true,
     "IconName": "soGUI/maps/Icons/clothing/flashlight/bn_0_010_tourist.dds",
@@ -6963,7 +6963,7 @@
       "light_tourist2_skinned": "stock"
     },
     "TypeID": 14020,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505280
@@ -6994,7 +6994,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7048,7 +7048,7 @@
       "cap_helmet_ssh68_cover_skinned": "stock"
     },
     "TypeID": 15010,
-    "Weight": 1.30000000000000004441,
+    "Weight": 1.3,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643145
@@ -7072,7 +7072,7 @@
     "Cost": 23253,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7107,7 +7107,7 @@
       "cap_helmet_ssh68_skinned": "stock"
     },
     "TypeID": 15011,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1734093147
@@ -7139,7 +7139,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7193,7 +7193,7 @@
       "cap_kb_skinned": "stock"
     },
     "TypeID": 15070,
-    "Weight": 3.50000000000000000000,
+    "Weight": 3.5,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643179
@@ -7228,7 +7228,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7289,7 +7289,7 @@
       "Material_119_skinned": "stock"
     },
     "TypeID": 15074,
-    "Weight": 4.00000000000000000000,
+    "Weight": 4.0,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643144
@@ -7323,7 +7323,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7377,7 +7377,7 @@
       "cap_6b7_skinned": "stock"
     },
     "TypeID": 15080,
-    "Weight": 1.25000000000000000000,
+    "Weight": 1.25,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643144
@@ -7401,7 +7401,7 @@
     "Cost": 25741,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7436,7 +7436,7 @@
       "cap_6b7_cover_skinned": "stock"
     },
     "TypeID": 15081,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1734093233
@@ -7467,7 +7467,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7522,7 +7522,7 @@
       "cap_m1_skinned": "stock"
     },
     "TypeID": 15100,
-    "Weight": 1.25000000000000000000,
+    "Weight": 1.25,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643144
@@ -7546,7 +7546,7 @@
     "Cost": 36118,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7581,7 +7581,7 @@
       "cap_m1_cover_skinned": "stock"
     },
     "TypeID": 15101,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1734093211
@@ -7612,7 +7612,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7667,7 +7667,7 @@
       "cap_pasgt_skinned": "stock"
     },
     "TypeID": 15110,
-    "Weight": 1.25000000000000000000,
+    "Weight": 1.25,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643145
@@ -7691,7 +7691,7 @@
     "Cost": 51288,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7726,7 +7726,7 @@
       "cap_pasgt_cover_skinned": "stock"
     },
     "TypeID": 15111,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1734093224
@@ -7758,7 +7758,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7813,7 +7813,7 @@
       "cap_tank_helmet_skinned": "stock"
     },
     "TypeID": 15120,
-    "Weight": 0.90000000000000002220,
+    "Weight": 0.9,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643144
@@ -7842,7 +7842,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7874,7 +7874,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16000,
-    "Weight": 0.00200000000000000004,
+    "Weight": 0.002,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1669711075
@@ -7895,7 +7895,7 @@
     "Cost": 1235,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7929,7 +7929,7 @@
       "glass_type": "stock"
     },
     "TypeID": 16010,
-    "Weight": 0.00200000000000000004,
+    "Weight": 0.002,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1669711075
@@ -7949,7 +7949,7 @@
     "Cost": 1721,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -7982,7 +7982,7 @@
       "glass_type": "stock"
     },
     "TypeID": 16020,
-    "Weight": 0.00200000000000000004,
+    "Weight": 0.002,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1669711075
@@ -8002,7 +8002,7 @@
     "Cost": 51203,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -8033,7 +8033,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16030,
-    "Weight": 0.00200000000000000004,
+    "Weight": 0.002,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1684931769
@@ -8053,7 +8053,7 @@
     "Cost": 77891,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -8084,7 +8084,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16032,
-    "Weight": 0.00200000000000000004,
+    "Weight": 0.002,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1669711075
@@ -8110,7 +8110,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 152,
@@ -8147,7 +8147,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16035,
-    "Weight": 0.16000000000000000333,
+    "Weight": 0.16,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1669711075
@@ -8172,7 +8172,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 145,
@@ -8209,7 +8209,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16040,
-    "Weight": 0.16000000000000000333,
+    "Weight": 0.16,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1670923659
@@ -8234,7 +8234,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 146,
@@ -8271,7 +8271,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16041,
-    "Weight": 0.05000000000000000278,
+    "Weight": 0.05,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1670923664
@@ -8296,7 +8296,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 144,
@@ -8333,7 +8333,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16044,
-    "Weight": 0.08300000000000000433,
+    "Weight": 0.083,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1670923662
@@ -8357,7 +8357,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -8415,7 +8415,7 @@
       "mask_vata_skinned": "stock"
     },
     "TypeID": 16410,
-    "Weight": 0.34999999999999997780,
+    "Weight": 0.35,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197432
@@ -8442,7 +8442,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 98,
@@ -8512,7 +8512,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16510,
-    "Weight": 0.34999999999999997780,
+    "Weight": 0.35,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1758279767
@@ -8537,7 +8537,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 97,
@@ -8591,7 +8591,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 16520,
-    "Weight": 0.05999999999999999778,
+    "Weight": 0.06,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1758016275
@@ -8622,7 +8622,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 106,
@@ -8717,7 +8717,7 @@
       "mask_gp5_skinned": "stock"
     },
     "TypeID": 16530,
-    "Weight": 0.68000000000000004885,
+    "Weight": 0.68,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1758194390
@@ -8747,7 +8747,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 99,
@@ -8842,7 +8842,7 @@
       "mask_pbf_skinned": "stock"
     },
     "TypeID": 16540,
-    "Weight": 0.90000000000000002220,
+    "Weight": 0.9,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1758090354
@@ -8873,7 +8873,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 113,
@@ -8968,7 +8968,7 @@
       "gp_7_skinned": "stock"
     },
     "TypeID": 16550,
-    "Weight": 0.64000000000000001332,
+    "Weight": 0.64,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1719219534
@@ -8999,7 +8999,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 114,
@@ -9093,7 +9093,7 @@
       "mask_gp7b_skinned": "stock"
     },
     "TypeID": 16555,
-    "Weight": 0.69999999999999995559,
+    "Weight": 0.7,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1719219534
@@ -9117,7 +9117,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -9162,7 +9162,7 @@
       "cap_mask_skinned": "stock"
     },
     "TypeID": 17010,
-    "Weight": 0.00100000000000000002,
+    "Weight": 0.001,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197432
@@ -9188,7 +9188,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -9239,7 +9239,7 @@
       "cap_balaklava2_skinned": "stock"
     },
     "TypeID": 17020,
-    "Weight": 0.05700000000000000205,
+    "Weight": 0.057,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197432
@@ -9265,7 +9265,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -9316,7 +9316,7 @@
       "cap_balaklava1_skinned": "stock"
     },
     "TypeID": 17024,
-    "Weight": 0.05000000000000000278,
+    "Weight": 0.05,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197432
@@ -9337,7 +9337,7 @@
     "Cost": 0,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -9374,7 +9374,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 17995,
-    "Weight": 0.00100000000000000002,
+    "Weight": 0.001,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1719220002
@@ -9422,7 +9422,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -9455,7 +9455,7 @@
       "tactical_scarf_skinned": "stock"
     },
     "TypeID": 18011,
-    "Weight": 0.02000000000000000042,
+    "Weight": 0.02,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197432
@@ -9473,7 +9473,7 @@
     "Category": 65,
     "Cost": 106509,
     "Defence": {},
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "GadjetSlots": 0,
     "IconName": "soGUI/maps/Icons/clothing/headphones/gamma.dds",
@@ -9498,7 +9498,7 @@
     "SlotUnequipCast": "Items.GUIStrings.EQUIP",
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "TypeID": 19910,
-    "Weight": 0.00100000000000000002,
+    "Weight": 0.001,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670514147
@@ -9516,7 +9516,7 @@
     "Cost": 149530,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -9548,7 +9548,7 @@
       "headphones_tds_skinned": "stock"
     },
     "TypeID": 19923,
-    "Weight": 0.00100000000000000002,
+    "Weight": 0.001,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670514147
@@ -9572,7 +9572,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FireWood": 80,
@@ -9605,7 +9605,7 @@
       "Shirt_skinned": "stock"
     },
     "TypeID": 20010,
-    "Weight": 0.14999999999999999445,
+    "Weight": 0.15,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1734341839
@@ -9630,7 +9630,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FireWood": 80,
@@ -9663,7 +9663,7 @@
       "Underpants_skinned": "stock"
     },
     "TypeID": 20510,
-    "Weight": 0.08000000000000000167,
+    "Weight": 0.08,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197452
@@ -9688,7 +9688,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [],
     "EquipEffectDisableIfBroken": false,
     "FireWood": 50,
@@ -9728,7 +9728,7 @@
       "Foot_skinned": "stock"
     },
     "TypeID": 20810,
-    "Weight": 0.02500000000000000139,
+    "Weight": 0.025,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671197475
@@ -9764,7 +9764,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -9809,7 +9809,7 @@
       "body_termo": "stock"
     },
     "TypeID": 23010,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -9834,7 +9834,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -9880,7 +9880,7 @@
     },
     "Tuckable": true,
     "TypeID": 23015,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -9907,7 +9907,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -9952,7 +9952,7 @@
       "body_officer_shirt_skinned": "stock"
     },
     "TypeID": 24020,
-    "Weight": 0.28000000000000002665,
+    "Weight": 0.28,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -9988,7 +9988,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -10033,7 +10033,7 @@
       "body_beluga": "stock"
     },
     "TypeID": 24030,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1734341841
@@ -10058,7 +10058,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -10104,7 +10104,7 @@
     },
     "Tuckable": true,
     "TypeID": 24035,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1734341840
@@ -10140,7 +10140,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -10186,7 +10186,7 @@
       "telnayshka_skinned": "stock"
     },
     "TypeID": 24040,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1684995974
@@ -10224,7 +10224,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -10275,7 +10275,7 @@
       "body_sweater_skinned": "stock"
     },
     "TypeID": 26020,
-    "Weight": 0.50000000000000000000,
+    "Weight": 0.5,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -10314,7 +10314,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -10372,7 +10372,7 @@
       "m_65_skinned": "stock"
     },
     "TypeID": 27010,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -10401,7 +10401,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -10458,7 +10458,7 @@
       "body_adidas_skinned": "stock"
     },
     "TypeID": 27520,
-    "Weight": 0.30999999999999999778,
+    "Weight": 0.31,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -10484,7 +10484,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -10536,7 +10536,7 @@
     },
     "Tuckable": true,
     "TypeID": 27525,
-    "Weight": 0.23999999999999999112,
+    "Weight": 0.24,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -10567,7 +10567,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -10624,7 +10624,7 @@
       "bidy_telogreika3_skinned": "stock"
     },
     "TypeID": 30010,
-    "Weight": 2.39999999999999991118,
+    "Weight": 2.4,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -10652,7 +10652,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -10704,7 +10704,7 @@
     },
     "Tuckable": true,
     "TypeID": 30015,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -10737,7 +10737,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -10808,7 +10808,7 @@
       "body_bekesha_skinned": "stock"
     },
     "TypeID": 30019,
-    "Weight": 3.10000000000000008882,
+    "Weight": 3.1,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -10854,7 +10854,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -10911,7 +10911,7 @@
       "body_spetsovka_skinned": "stock"
     },
     "TypeID": 30020,
-    "Weight": 0.69999999999999995559,
+    "Weight": 0.7,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -10958,7 +10958,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -11015,7 +11015,7 @@
       "body_jaket_skinned": "stock"
     },
     "TypeID": 30030,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -11043,7 +11043,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -11100,7 +11100,7 @@
       "body_jeans_skinned": "stock"
     },
     "TypeID": 30040,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -11125,7 +11125,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -11177,7 +11177,7 @@
     },
     "Tuckable": true,
     "TypeID": 30050,
-    "Weight": 0.69999999999999995559,
+    "Weight": 0.7,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -11202,7 +11202,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -11254,7 +11254,7 @@
     },
     "Tuckable": true,
     "TypeID": 30060,
-    "Weight": 0.94999999999999995559,
+    "Weight": 0.95,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -11282,7 +11282,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -11334,7 +11334,7 @@
     },
     "Tuckable": true,
     "TypeID": 30070,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -11362,7 +11362,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -11414,7 +11414,7 @@
     },
     "Tuckable": true,
     "TypeID": 30080,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685004699
@@ -11442,7 +11442,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -11494,7 +11494,7 @@
     },
     "Tuckable": true,
     "TypeID": 30090,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -11541,7 +11541,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -11598,7 +11598,7 @@
       "body_tourist_thin": "stock"
     },
     "TypeID": 30100,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -11626,7 +11626,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -11678,7 +11678,7 @@
     },
     "Tuckable": true,
     "TypeID": 30105,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -11725,7 +11725,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -11782,7 +11782,7 @@
       "body_shtormovka_skinned": "stock"
     },
     "TypeID": 31010,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685004569
@@ -11821,7 +11821,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -11879,7 +11879,7 @@
       "body_kojanka_vorot_skinned": "stock"
     },
     "TypeID": 31020,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -11906,7 +11906,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -11964,7 +11964,7 @@
       "body_rope_skinned": "stock"
     },
     "TypeID": 31030,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -11991,7 +11991,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -12048,7 +12048,7 @@
       "body_rope_skinned": "blue"
     },
     "TypeID": 31032,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -12077,7 +12077,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -12134,7 +12134,7 @@
       "body_kojanka_bandit_skinned": "stock"
     },
     "TypeID": 35010,
-    "Weight": 0.69999999999999995559,
+    "Weight": 0.7,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -12165,7 +12165,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -12222,7 +12222,7 @@
       "body_officer_coat_skinned": "stock"
     },
     "TypeID": 36010,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -12247,7 +12247,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -12299,7 +12299,7 @@
     },
     "Tuckable": true,
     "TypeID": 36015,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -12340,7 +12340,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -12397,7 +12397,7 @@
       "body_afganka_skinned": "stock"
     },
     "TypeID": 36020,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685017236
@@ -12426,7 +12426,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -12478,7 +12478,7 @@
     },
     "Tuckable": true,
     "TypeID": 36025,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685017196
@@ -12524,7 +12524,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -12581,7 +12581,7 @@
       "body_gorka1": "stock"
     },
     "TypeID": 36030,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -12610,7 +12610,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -12662,7 +12662,7 @@
     },
     "Tuckable": true,
     "TypeID": 36035,
-    "Weight": 0.69999999999999995559,
+    "Weight": 0.7,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1733839472
@@ -12716,7 +12716,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -12773,7 +12773,7 @@
       "body_gorka_4_skinned": "stock"
     },
     "TypeID": 36040,
-    "Weight": 0.69999999999999995559,
+    "Weight": 0.7,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1670922214
@@ -12803,7 +12803,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -12855,7 +12855,7 @@
     },
     "Tuckable": true,
     "TypeID": 36045,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922
@@ -12894,7 +12894,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -12952,7 +12952,7 @@
       "body_b11_skinned": "stock"
     },
     "TypeID": 36050,
-    "Weight": 0.90000000000000002220,
+    "Weight": 0.9,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504893
@@ -12988,7 +12988,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -13051,7 +13051,7 @@
       "armor_6b1": "stock"
     },
     "TypeID": 41010,
-    "Weight": 5.20000000000000017764,
+    "Weight": 5.2,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643145
@@ -13090,7 +13090,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -13153,7 +13153,7 @@
       "_6b2_skinned": "stock"
     },
     "TypeID": 41020,
-    "Weight": 4.79999999999999982236,
+    "Weight": 4.8,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643146
@@ -13192,7 +13192,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -13257,7 +13257,7 @@
       "armor_6b3_skinned": "stock"
     },
     "TypeID": 41030,
-    "Weight": 12.19999999999999928946,
+    "Weight": 12.2,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643144
@@ -13296,7 +13296,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -13355,7 +13355,7 @@
       "armor_6b4_skinned": "stock"
     },
     "TypeID": 41040,
-    "Weight": 15.09999999999999964473,
+    "Weight": 15.1,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643144
@@ -13394,7 +13394,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -13453,7 +13453,7 @@
       "armor_6b5_skinned": "stock"
     },
     "TypeID": 41050,
-    "Weight": 11.00000000000000000000,
+    "Weight": 11.0,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643146
@@ -13494,7 +13494,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -13564,7 +13564,7 @@
       "armor_6b113_skinned": "stock"
     },
     "TypeID": 41113,
-    "Weight": 8.50000000000000000000,
+    "Weight": 8.5,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643145
@@ -13605,7 +13605,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -13676,7 +13676,7 @@
       "armor_6b12_skinned": "stock"
     },
     "TypeID": 41120,
-    "Weight": 8.50000000000000000000,
+    "Weight": 8.5,
     "_meta_": {
       "modif_author": "arman_avagyan",
       "modif_time": 1750314444
@@ -13717,7 +13717,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FireWood": 320,
@@ -13788,7 +13788,7 @@
       "armor_6b13_skinned": "stock"
     },
     "TypeID": 41130,
-    "Weight": 11.00000000000000000000,
+    "Weight": 11.0,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643145
@@ -13829,7 +13829,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -13893,7 +13893,7 @@
       "m1952_skinned": "stock"
     },
     "TypeID": 41200,
-    "Weight": 5.50000000000000000000,
+    "Weight": 5.5,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643145
@@ -13934,7 +13934,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -14004,7 +14004,7 @@
       "armor_pasgt_skinned": "stock"
     },
     "TypeID": 41210,
-    "Weight": 4.59999999999999964473,
+    "Weight": 4.6,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1749643146
@@ -14035,7 +14035,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -14067,7 +14067,7 @@
       "jaket_skinned": "stock"
     },
     "TypeID": 42011,
-    "Weight": 0.56999999999999995115,
+    "Weight": 0.57,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504940
@@ -14095,7 +14095,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -14127,7 +14127,7 @@
       "vest_fur_skinned": "stock"
     },
     "TypeID": 42012,
-    "Weight": 0.56999999999999995115,
+    "Weight": 0.57,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504940
@@ -14163,7 +14163,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -14195,7 +14195,7 @@
       "Material_57_skinned": "stock"
     },
     "TypeID": 42610,
-    "Weight": 0.56999999999999995115,
+    "Weight": 0.57,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504940
@@ -14228,7 +14228,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -14260,7 +14260,7 @@
       "Material_57_skinned": "stock"
     },
     "TypeID": 42630,
-    "Weight": 0.40000000000000002220,
+    "Weight": 0.4,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504940
@@ -14297,7 +14297,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -14330,7 +14330,7 @@
       "bvd2_skinned": "stock"
     },
     "TypeID": 42650,
-    "Weight": 1.80000000000000004441,
+    "Weight": 1.8,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504940
@@ -14350,7 +14350,7 @@
     "Cost": 4650,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -14382,7 +14382,7 @@
       "Material_159_skinned": "stock"
     },
     "TypeID": 45510,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1682407778
@@ -14404,7 +14404,7 @@
     "Cost": 1135,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {
       "Effect": 200,
       "EffectPower": 1
@@ -14440,8 +14440,8 @@
       "backpack_veshmeshok": "stock"
     },
     "TypeID": 46010,
-    "Weight": 0.29999999999999998890,
-    "WeightModifyer": 6.50000000000000000000,
+    "Weight": 0.3,
+    "WeightModifyer": 6.5,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505056
@@ -14462,7 +14462,7 @@
     "Cost": 15077,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {
       "Effect": 201,
       "EffectPower": 1
@@ -14498,8 +14498,8 @@
       "backpack_kolobok_skinned": "stock"
     },
     "TypeID": 46020,
-    "Weight": 0.41999999999999998446,
-    "WeightModifyer": 10.00000000000000000000,
+    "Weight": 0.42,
+    "WeightModifyer": 10.0,
     "_meta_": {
       "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
       "modif_time": 1757399567
@@ -14521,7 +14521,7 @@
     "Cost": 4634,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {
       "Effect": 202,
       "EffectPower": 1
@@ -14557,8 +14557,8 @@
       "_bag_sport_skinned": "stock"
     },
     "TypeID": 46030,
-    "Weight": 0.38000000000000000444,
-    "WeightModifyer": 9.00000000000000000000,
+    "Weight": 0.38,
+    "WeightModifyer": 9.0,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505056
@@ -14580,7 +14580,7 @@
     "Cost": 6457,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {
       "Effect": 211,
       "EffectPower": 1
@@ -14616,8 +14616,8 @@
       "bag_sport_modern_skinned": "stock"
     },
     "TypeID": 46031,
-    "Weight": 0.38000000000000000444,
-    "WeightModifyer": 9.00000000000000000000,
+    "Weight": 0.38,
+    "WeightModifyer": 9.0,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505056
@@ -14639,7 +14639,7 @@
     "Cost": 355031,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {
       "Effect": 204,
       "EffectPower": 1
@@ -14675,8 +14675,8 @@
       "backpack_ermak_skinned": "stock"
     },
     "TypeID": 46040,
-    "Weight": 2.60000000000000008882,
-    "WeightModifyer": 10.00000000000000000000,
+    "Weight": 2.6,
+    "WeightModifyer": 10.0,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505056
@@ -14712,7 +14712,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {
       "Effect": 203,
       "EffectPower": 1
@@ -14749,8 +14749,8 @@
       "backpack_rd54_skinned": "stock"
     },
     "TypeID": 48010,
-    "Weight": 1.69999999999999995559,
-    "WeightModifyer": 15.00000000000000000000,
+    "Weight": 1.7,
+    "WeightModifyer": 15.0,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505056
@@ -14772,7 +14772,7 @@
     "Cost": 6497880,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {
       "Effect": 205,
       "EffectPower": 1
@@ -14808,8 +14808,8 @@
       "backpack_alice1_skinned": "stock"
     },
     "TypeID": 49010,
-    "Weight": 2.89999999999999991118,
-    "WeightModifyer": 15.00000000000000000000,
+    "Weight": 2.9,
+    "WeightModifyer": 15.0,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1698928241
@@ -14831,7 +14831,7 @@
     "Cost": 6936403,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {
       "Effect": 206,
       "EffectPower": 1
@@ -14867,8 +14867,8 @@
       "backpack_bw_skinned": "stock"
     },
     "TypeID": 49020,
-    "Weight": 2.89999999999999991118,
-    "WeightModifyer": 23.00000000000000000000,
+    "Weight": 2.9,
+    "WeightModifyer": 23.0,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505056
@@ -14900,7 +14900,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 115,
@@ -14995,7 +14995,7 @@
       "kip8_skinned": "stock"
     },
     "TypeID": 49900,
-    "Weight": 3.39999999999999991118,
+    "Weight": 3.4,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1719219534
@@ -15021,7 +15021,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15053,7 +15053,7 @@
     "SlotUnequipName": "Inventory.TO_BACKPACK",
     "Tint": {},
     "TypeID": 50710,
-    "Weight": 0.14999999999999999445,
+    "Weight": 0.15,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685013471
@@ -15078,7 +15078,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15117,7 +15117,7 @@
       "gloves_hb_skinned": "stock"
     },
     "TypeID": 51010,
-    "Weight": 0.11999999999999999556,
+    "Weight": 0.12,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1669711075
@@ -15145,7 +15145,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15184,7 +15184,7 @@
       "glowe_staler2_skinned": "stock"
     },
     "TypeID": 51020,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1669711075
@@ -15212,7 +15212,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15251,7 +15251,7 @@
       "gloves_pilot_skinned": "stock"
     },
     "TypeID": 51210,
-    "Weight": 0.38000000000000000444,
+    "Weight": 0.38,
     "_meta_": {
       "modif_author": "anna_beyzler/AnnaBeyzler",
       "modif_time": 1669711075
@@ -15278,7 +15278,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15317,7 +15317,7 @@
       "glove_specnaz_skinned": "stock"
     },
     "TypeID": 51610,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685010281
@@ -15346,7 +15346,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15378,7 +15378,7 @@
     ],
     "ProhibitAction": {},
     "QualityDistribution": "CLOTH_STANDART",
-    "RepairDifficulty": 70.00000000000000000000,
+    "RepairDifficulty": 70.0,
     "RepairSpentItems": "BOOTS",
     "SlotEquipCast": "Items.GUIStrings.EQUIP",
     "SlotEquipName": "Inventory.client.EQUIP",
@@ -15393,7 +15393,7 @@
     "TuckAnimation": "tuck_sapog",
     "TuckForce": true,
     "TypeID": 52014,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1685017344
@@ -15421,7 +15421,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15460,7 +15460,7 @@
       "boors_shoes_skinned": "stock"
     },
     "TypeID": 52020,
-    "Weight": 0.55000000000000004441,
+    "Weight": 0.55,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505014
@@ -15488,7 +15488,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15527,7 +15527,7 @@
       "boots_kedy": "stock"
     },
     "TypeID": 52030,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505014
@@ -15555,7 +15555,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15594,7 +15594,7 @@
       "boots_kedy_import": "stock"
     },
     "TypeID": 52040,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505014
@@ -15622,7 +15622,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15661,7 +15661,7 @@
       "boots_cross_skinned": "stock"
     },
     "TypeID": 52200,
-    "Weight": 0.55000000000000004441,
+    "Weight": 0.55,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505014
@@ -15693,7 +15693,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15740,7 +15740,7 @@
     "TuckAnimation": "tuck_sapog",
     "TuckForce": true,
     "TypeID": 54010,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505014
@@ -15768,7 +15768,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15807,7 +15807,7 @@
       "boots_adidas": "stock"
     },
     "TypeID": 54810,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505014
@@ -15837,7 +15837,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15884,7 +15884,7 @@
     "TuckAnimation": "tuck_boots",
     "TuckForce": false,
     "TypeID": 56010,
-    "Weight": 0.59999999999999997780,
+    "Weight": 0.6,
     "_meta_": {
       "modif_author": "sergey_busygin/Busygin",
       "modif_time": 1761552355
@@ -15914,7 +15914,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -15961,7 +15961,7 @@
     "TuckAnimation": "tuck_boots",
     "TuckForce": false,
     "TypeID": 56020,
-    "Weight": 0.90000000000000002220,
+    "Weight": 0.9,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1763990184
@@ -15992,7 +15992,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -16039,7 +16039,7 @@
     "TuckAnimation": "tuck_sapog",
     "TuckForce": true,
     "TypeID": 56030,
-    "Weight": 1.10000000000000008882,
+    "Weight": 1.1,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1774272913
@@ -16114,7 +16114,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 290,
@@ -16182,7 +16182,7 @@
       "raincoat_skinned": "stock"
     },
     "TypeID": 60020,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1729259208
@@ -16225,7 +16225,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -16294,7 +16294,7 @@
       "raincoat_skinned": "stock"
     },
     "TypeID": 60025,
-    "Weight": 1.19999999999999995559,
+    "Weight": 1.2,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1716208201,
@@ -16388,7 +16388,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 126,
@@ -16516,7 +16516,7 @@
       "body_ozk_skinned": "stock"
     },
     "TypeID": 64010,
-    "Weight": 3.14999999999999991118,
+    "Weight": 3.15,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1720439585
@@ -16602,7 +16602,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 127,
@@ -16734,7 +16734,7 @@
       "body_l2_skinned": "stock"
     },
     "TypeID": 64011,
-    "Weight": 3.29999999999999982236,
+    "Weight": 3.3,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1720439584
@@ -16805,7 +16805,7 @@
       }
     },
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": [
       {
         "Effect": 143,
@@ -17012,7 +17012,7 @@
       "body_kih5_skinned": "stock"
     },
     "TypeID": 64020,
-    "Weight": 5.00000000000000000000,
+    "Weight": 5.0,
     "_meta_": {
       "modif_author": "sergey_busygin/Busygin",
       "modif_time": 1756911075
@@ -17033,7 +17033,7 @@
     "Cost": 97136,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -17075,7 +17075,7 @@
       "ghillye_cape_skinned": "stock"
     },
     "TypeID": 68012,
-    "Weight": 0.00100000000000000002,
+    "Weight": 0.001,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670507274
@@ -17097,7 +17097,7 @@
     "Cost": 97136,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -17130,7 +17130,7 @@
       "ghillye_jaket_skinned": "stock"
     },
     "TypeID": 68014,
-    "Weight": 0.00100000000000000002,
+    "Weight": 0.001,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670507274
@@ -17150,7 +17150,7 @@
     "Cost": 97136,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": true,
@@ -17183,7 +17183,7 @@
       "ghillye_cloak_skinned": "stock"
     },
     "TypeID": 68016,
-    "Weight": 0.00100000000000000002,
+    "Weight": 0.001,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670507274
@@ -17203,7 +17203,7 @@
     "Cost": 97136,
     "Defence": {},
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "EquipEffect": {},
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
@@ -17235,7 +17235,7 @@
       "ghillye_legs_skinned": "stock"
     },
     "TypeID": 68018,
-    "Weight": 0.80000000000000004441,
+    "Weight": 0.8,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504922

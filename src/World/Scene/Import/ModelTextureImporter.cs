@@ -76,6 +76,15 @@ internal sealed class ModelTextureImporter
         return destination;
     }
 
+    internal string ImportWhite()
+    {
+        _token.ThrowIfCancellationRequested();
+        string destination = AssetPathResolver.Resolve(_destination, "white.dds");
+        Publish(destination, RgbaDds(1, 1, [255, 255, 255, 255]));
+        _outputs.Add(destination);
+        return destination;
+    }
+
     private string Resolve(string model, string reference)
     {
         string path = reference.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);

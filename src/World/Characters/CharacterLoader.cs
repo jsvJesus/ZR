@@ -514,7 +514,7 @@ public static class CharacterLoader
         return result;
     }
 
-    private static CharacterRig ReadRig(PackedSection visual, bool animate, CancellationToken cancellationToken)
+    internal static CharacterRig ReadRig(PackedSection visual, bool animate, CancellationToken cancellationToken)
     {
         var nodes = new List<SkeletonNode>();
         foreach (var root in visual.All("node")) AddNode(root, -1);
@@ -534,7 +534,7 @@ public static class CharacterLoader
         }
     }
 
-    private static Matrix4x4[] BindGlobals(CharacterRig rig)
+    internal static Matrix4x4[] BindGlobals(CharacterRig rig)
     {
         var matrices = new Matrix4x4[rig.Nodes.Length];
         for (int i = 0; i < matrices.Length; i++)
@@ -598,7 +598,7 @@ public static class CharacterLoader
 
     private static Vector4 BaseColour(PackedSection material) =>
         material.String("fx").Contains("/hair_", StringComparison.OrdinalIgnoreCase) ? Colour(material, "hairColour")
-        : material.String("fx").Contains("/head_", StringComparison.OrdinalIgnoreCase) ? Colour(material, "skinColour") : Vector4.One;
+        : material.String("fx").Contains("/head_", StringComparison.OrdinalIgnoreCase) ? Colour(material, "skinColour") : Colour(material, "diffuseColour");
 
     private static bool IsRendered(PackedSection material) =>
         !material.String("identifier").Contains("NoRender", StringComparison.OrdinalIgnoreCase)

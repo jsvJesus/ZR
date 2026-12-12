@@ -82,7 +82,8 @@ public sealed partial class CharacterEquipmentCatalog
                     ? Strings(new[] { Get(data, "ModelPath", "") }, context)
                     : Strings(Map(Get(data, "ModelNames", new Dictionary<object, object?>()), context).Values, context);
                 var alternatives = new List<(object? Tag, string[] Models)>();
-                foreach (object? value in List(Get(data, "AlternativeModelsList", new List<object?>()), context))
+                foreach (object? value in List(Get(data, "UseBaseModelOnly", false) is true
+                             ? new List<object?>() : Get(data, "AlternativeModelsList", new List<object?>()), context))
                 {
                     var pair = Pair(value, context);
                     alternatives.Add((Tag(pair[0], context), Strings(List(pair[1], context), context)));

@@ -277,6 +277,9 @@ namespace Editor.Items
 
             _propertyPanel.IsEnabled =
                 !_busy && selected != null;
+
+            _importItemModel.IsEnabled = !_busy && selected is { IsProtected: false }
+                && selected.Class is ItemClass.Weapon or ItemClass.Cloth;
         }
     }
 }

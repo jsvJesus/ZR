@@ -133,6 +133,8 @@ namespace Editor.Items
             {
                 _closed = true;
 
+                _modelImportCancellation?.Cancel();
+
                 ClearIcon();
             };
         }
@@ -255,6 +257,8 @@ namespace Editor.Items
                 Header("RESOURCES"));
 
             properties.Children.Add(_resources);
+
+            properties.Children.Add(BuildModelImportControls());
 
             properties.Children.Add(new Separator());
 
@@ -429,6 +433,8 @@ namespace Editor.Items
         private void ShowSelected()
         {
             ClearIcon();
+
+            _modelImportInfo.Text = "";
 
             _propertyPanel.Children.Clear();
 

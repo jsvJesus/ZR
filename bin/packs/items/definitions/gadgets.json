@@ -5,7 +5,7 @@
     "Category": 53,
     "Cost": 20081,
     "DevComment": "",
-    "DropPercent": 0.01000000000000000021,
+    "DropPercent": 0.01,
     "IconName": "soGUI/maps/Icons/gadjets/icon_binoculars.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -17,10 +17,10 @@
       "$i:0": "characters2/items/binoculars/binoculars_1_lod1.model"
     },
     "QualityDistribution": "NORMAL",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": 4,
     "TypeID": 300,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "Zoom": [
       6
     ],
@@ -37,7 +37,7 @@
     "Category": 34,
     "Cost": 5000,
     "DevComment": "",
-    "DropPercent": 0.10000000000000000555,
+    "DropPercent": 0.1,
     "Equipable": 0,
     "IconName": "soGUI/maps/Icons/gadjets/icon_detector.dds",
     "InconstantProperties": {
@@ -52,7 +52,7 @@
     "RepairDifficulty": 0,
     "SubType": null,
     "TypeID": 301,
-    "Weight": 5.00000000000000000000,
+    "Weight": 5.0,
     "_meta_": {
       "modif_author": "arman_avagyan/Arman_Avagian",
       "modif_time": 1772686809
@@ -65,16 +65,16 @@
   {
     "Action": 1,
     "Category": 12,
-    "ConsumptionExtraction": 400000.00000000000000000000,
-    "ConsumptionSpoiled": 3.00000000000000000000,
+    "ConsumptionExtraction": 400000.0,
+    "ConsumptionSpoiled": 3.0,
     "Cost": 91831,
     "DevComment": "",
-    "DropPercent": 0.01000000000000000021,
+    "DropPercent": 0.01,
     "Equipable": 1,
-    "ExtractTime": 1.00000000000000000000,
+    "ExtractTime": 1.0,
     "FailConsumptionExtraction": 20000,
-    "FuelConsumption": 1500.00000000000000000000,
-    "FuelMax": 5000000.00000000000000000000,
+    "FuelConsumption": 1500.0,
+    "FuelMax": 5000000.0,
     "IconName": "soGUI/maps/Icons/gadjets/icon_detector.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -86,15 +86,15 @@
     "ModelNames": {
       "$i:0": "characters2/items/loot/shells_box.model"
     },
-    "PreparationTime": 2.50000000000000000000,
+    "PreparationTime": 2.5,
     "QualityDistribution": "WEAPON_REGULAR",
-    "RepairDifficulty": 40.00000000000000000000,
+    "RepairDifficulty": 40.0,
     "SpoilPerExtraction": 300,
     "SpoilPerExtractionFail": 200,
-    "SpoilPerSecond": 2.00000000000000000000,
+    "SpoilPerSecond": 2.0,
     "SubType": 1,
     "TypeID": 302,
-    "Weight": 0.42999999999999999334,
+    "Weight": 0.43,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504604
@@ -106,16 +106,16 @@
   {
     "Action": 1,
     "Category": 12,
-    "ConsumptionExtraction": 450000.00000000000000000000,
-    "ConsumptionSpoiled": 3.00000000000000000000,
+    "ConsumptionExtraction": 450000.0,
+    "ConsumptionSpoiled": 3.0,
     "Cost": 29249,
     "DevComment": "",
-    "DropPercent": 0.01000000000000000021,
+    "DropPercent": 0.01,
     "Equipable": 1,
-    "ExtractTime": 2.50000000000000000000,
-    "FailConsumptionExtraction": 50000.00000000000000000000,
-    "FuelConsumption": 3000.00000000000000000000,
-    "FuelMax": 5000000.00000000000000000000,
+    "ExtractTime": 2.5,
+    "FailConsumptionExtraction": 50000.0,
+    "FuelConsumption": 3000.0,
+    "FuelMax": 5000000.0,
     "IconName": "soGUI/maps/Icons/gadjets/icon_detector.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -127,15 +127,15 @@
     "ModelNames": {
       "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
     },
-    "PreparationTime": 4.29999999999999982236,
+    "PreparationTime": 4.3,
     "QualityDistribution": "WEAPON_OLD",
-    "RepairDifficulty": 30.00000000000000000000,
+    "RepairDifficulty": 30.0,
     "SpoilPerExtraction": 300,
     "SpoilPerExtractionFail": 200,
-    "SpoilPerSecond": 4.00000000000000000000,
+    "SpoilPerSecond": 4.0,
     "SubType": 1,
     "TypeID": 304,
-    "Weight": 0.55000000000000004441,
+    "Weight": 0.55,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504604
@@ -147,16 +147,16 @@
   {
     "Action": 1,
     "Category": 12,
-    "ConsumptionExtraction": 400000.00000000000000000000,
-    "ConsumptionSpoiled": 2.00000000000000000000,
+    "ConsumptionExtraction": 400000.0,
+    "ConsumptionSpoiled": 2.0,
     "Cost": 225169,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Equipable": 1,
-    "ExtractTime": 1.00000000000000000000,
+    "ExtractTime": 1.0,
     "FailConsumptionExtraction": 10000,
-    "FuelConsumption": 1500.00000000000000000000,
-    "FuelMax": 5000000.00000000000000000000,
+    "FuelConsumption": 1500.0,
+    "FuelMax": 5000000.0,
     "GoldCost": 400,
     "IconName": "soGUI/maps/Icons/gadjets/icon_detector.dds",
     "IconShopItem": "soGUI/maps/Icons/store/detector.dds",
@@ -170,15 +170,15 @@
     "ModelNames": {
       "$i:0": "characters2/items/loot/shells_box.model"
     },
-    "PreparationTime": 2.50000000000000000000,
+    "PreparationTime": 2.5,
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 40.00000000000000000000,
+    "RepairDifficulty": 40.0,
     "SpoilPerExtraction": 200,
     "SpoilPerExtractionFail": 200,
-    "SpoilPerSecond": 1.80000000000000004441,
+    "SpoilPerSecond": 1.8,
     "SubType": 1,
     "TypeID": 305,
-    "Weight": 0.40999999999999997558,
+    "Weight": 0.41,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670504604
@@ -192,7 +192,7 @@
     "BinocularSettings": "NV_BINOCULAR",
     "Category": 53,
     "Cost": 97186,
-    "DropPercent": 0.01000000000000000021,
+    "DropPercent": 0.01,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/icon_binoculars.dds",
     "InconstantProperties": {
@@ -205,10 +205,10 @@
       "$i:0": "characters2/items/binoculars/binoculars_1_lod1.model"
     },
     "QualityDistribution": "NORMAL",
-    "RepairDifficulty": 20.00000000000000000000,
+    "RepairDifficulty": 20.0,
     "SubType": 4,
     "TypeID": 306,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "Zoom": [
       6
     ],
@@ -231,14 +231,14 @@
     "Action_movement_block": false,
     "Action_use_cast_local": "Items.GUIStrings.DRINKING",
     "Action_use_name_local": "Items.GUIStrings.DRINKWATERSIPS",
-    "Action_use_time": 4.00000000000000000000,
+    "Action_use_time": 4.0,
     "Category": 13,
     "CookingSpendCondition": 250,
-    "CookingTime": 100.00000000000000000000,
+    "CookingTime": 100.0,
     "CookingTo": 308,
     "Cost": 2587,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Effect": {
       "$i:3": 1,
       "Effect": 807,
@@ -248,39 +248,39 @@
       {
         "Effect": 214,
         "EffectPower": 1,
-        "chance": 0.14999999999999999445
+        "chance": 0.15
       },
       {
         "Effect": 61,
         "EffectPower": 1,
-        "chance": 0.25000000000000000000
+        "chance": 0.25
       },
       {
         "Effect": 505,
         "EffectPower": 1,
-        "chance": 0.25000000000000000000
+        "chance": 0.25
       },
       {
         "Effect": 66,
         "EffectPower": -1,
-        "chance": 0.05000000000000000278
+        "chance": 0.05
       }
     ],
     "EffectDirty": [
       {
         "Effect": 409,
         "EffectPower": 2,
-        "chance": 0.50000000000000000000
+        "chance": 0.5
       },
       {
         "Effect": 238,
         "EffectPower": 100,
-        "chance": 1.00000000000000000000
+        "chance": 1.0
       },
       {
         "Effect": 400,
         "EffectPower": 5,
-        "chance": 0.90000000000000002220
+        "chance": 0.9
       }
     ],
     "Equipable": 0,
@@ -295,10 +295,10 @@
       "$i:0": "characters2/items/drink/pot_lod1.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": null,
     "TypeID": 308,
-    "Weight": 0.20000000000000001110,
+    "Weight": 0.2,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671194755
@@ -313,10 +313,10 @@
     "Category": 26,
     "Cost": 11063,
     "DevComment": "",
-    "DropPercent": 0.01000000000000000021,
+    "DropPercent": 0.01,
     "Equipable": 1,
-    "FuelConsumption": 95.00000000000000000000,
-    "FuelMax": 600000.00000000000000000000,
+    "FuelConsumption": 95.0,
+    "FuelMax": 600000.0,
     "IconName": "soGUI/maps/Icons/gadjets/radiometer/bella_i.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -329,10 +329,10 @@
       "$i:0": "characters2/items/radiometer/bella_i_lod1.model"
     },
     "QualityDistribution": "WEAPON_OLD",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": 2,
     "TypeID": 310,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505127
@@ -342,11 +342,11 @@
   },
   {
     "Action": 0,
-    "Butching_speed": 1.19999999999999995559,
+    "Butching_speed": 1.2,
     "Category": 27,
     "Cost": 579,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Equipable": 1,
     "HitSfxCategory": "KnifeHit",
     "IconName": "soGUI/maps/Icons/gadjets/knifes/kitchen_folding.dds",
@@ -366,7 +366,7 @@
       "folding_knife": "Default"
     },
     "TypeID": 319,
-    "Weight": 0.11999999999999999556,
+    "Weight": 0.12,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505165
@@ -378,11 +378,11 @@
   },
   {
     "Action": 0,
-    "Butching_speed": 1.00000000000000000000,
+    "Butching_speed": 1.0,
     "Category": 27,
     "Cost": 1370,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Equipable": 1,
     "HitSfxCategory": "KnifeHit",
     "IconName": "soGUI/maps/Icons/gadjets/knifes/kitchen_1.dds",
@@ -402,7 +402,7 @@
       "knife_kitchen": "Default"
     },
     "TypeID": 320,
-    "Weight": 0.16000000000000000333,
+    "Weight": 0.16,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505165
@@ -414,11 +414,11 @@
   },
   {
     "Action": 0,
-    "Butching_speed": 0.69999999999999995559,
+    "Butching_speed": 0.7,
     "Category": 27,
     "Cost": 138315,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Equipable": 1,
     "HitSfxCategory": "KnifeHit",
     "IconName": "soGUI/maps/Icons/gadjets/knifes/skinning_1.dds",
@@ -438,7 +438,7 @@
       "knife_skinning": "Default"
     },
     "TypeID": 330,
-    "Weight": 0.17999999999999999334,
+    "Weight": 0.18,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505165
@@ -453,7 +453,7 @@
     "Category": 27,
     "Cost": 9000,
     "DevComment": "",
-    "DropPercent": 0.00500000000000000010,
+    "DropPercent": 0.005,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/crowbar.dds",
     "InconstantProperties": {
@@ -466,10 +466,10 @@
       "$i:0": "characters2/items/grenades/molotov_cocktail.model"
     },
     "QualityDistribution": "WEAPON_REGULAR",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": 5,
     "TypeID": 350,
-    "Weight": 1.30000000000000004441,
+    "Weight": 1.3,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671196932
@@ -482,7 +482,7 @@
     "Category": 27,
     "Cost": 9000,
     "DevComment": "",
-    "DropPercent": 0.00500000000000000010,
+    "DropPercent": 0.005,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/axe.dds",
     "InconstantProperties": {
@@ -495,10 +495,10 @@
       "$i:0": "characters2/items/grenades/molotov_cocktail.model"
     },
     "QualityDistribution": "WEAPON_REGULAR",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": 6,
     "TypeID": 355,
-    "Weight": 1.50000000000000000000,
+    "Weight": 1.5,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671196922
@@ -511,7 +511,7 @@
     "Category": 27,
     "Cost": 9000,
     "DevComment": "",
-    "DropPercent": 0.00500000000000000010,
+    "DropPercent": 0.005,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/maul.dds",
     "InconstantProperties": {
@@ -524,10 +524,10 @@
       "$i:0": "characters2/items/grenades/molotov_cocktail.model"
     },
     "QualityDistribution": "WEAPON_REGULAR",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": 7,
     "TypeID": 360,
-    "Weight": 6.25000000000000000000,
+    "Weight": 6.25,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671196912
@@ -540,10 +540,10 @@
     "Category": 31,
     "Cost": 353304,
     "DevComment": "",
-    "DropPercent": 0.01000000000000000021,
-    "FuelConsumption": 20.00000000000000000000,
-    "FuelConsumptionActive": 80.00000000000000000000,
-    "FuelMax": 600000.00000000000000000000,
+    "DropPercent": 0.01,
+    "FuelConsumption": 20.0,
+    "FuelConsumptionActive": 80.0,
+    "FuelMax": 600000.0,
     "IconName": "soGUI/maps/Icons/items/radio/r_44.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -556,11 +556,11 @@
       "$i:0": "characters2/items/radio/r44/r44_lod1.model"
     },
     "QualityDistribution": "NORMAL",
-    "RepairDifficulty": 50.00000000000000000000,
+    "RepairDifficulty": 50.0,
     "SoundsPath": "items/radio/r_44/",
     "SubType": 8,
     "TypeID": 380,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505305
@@ -572,10 +572,10 @@
     "Action": 3,
     "Category": 31,
     "Cost": 190360,
-    "DropPercent": 0.01000000000000000021,
-    "FuelConsumption": 15.00000000000000000000,
-    "FuelConsumptionActive": 80.00000000000000000000,
-    "FuelMax": 600000.00000000000000000000,
+    "DropPercent": 0.01,
+    "FuelConsumption": 15.0,
+    "FuelConsumptionActive": 80.0,
+    "FuelMax": 600000.0,
     "IconName": "soGUI/maps/Icons/items/radio/rn_18b.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -588,11 +588,11 @@
       "$i:0": "characters2/items/radio/rn18b/rn18b_lod1.model"
     },
     "QualityDistribution": "BAD",
-    "RepairDifficulty": 20.00000000000000000000,
+    "RepairDifficulty": 20.0,
     "SoundsPath": "items/radio/rn_18b/",
     "SubType": 9,
     "TypeID": 385,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670505305
@@ -605,7 +605,7 @@
     "Category": 31,
     "Cost": 26967,
     "DevComment": "",
-    "DropPercent": 0.01000000000000000021,
+    "DropPercent": 0.01,
     "IconName": "soGUI/maps/Icons/items/radio/rn_18b_remote_tangent.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -617,10 +617,10 @@
       "$i:0": "characters2/items/radio/rn18b/rn_18b_tangent_lod1.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 20.00000000000000000000,
+    "RepairDifficulty": 20.0,
     "SubType": 10,
     "TypeID": 386,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1684927297
@@ -633,10 +633,10 @@
     "Category": 31,
     "Cost": 115370,
     "DevComment": "",
-    "DropPercent": 0.01000000000000000021,
-    "FuelConsumption": 15.00000000000000000000,
-    "FuelConsumptionActive": 80.00000000000000000000,
-    "FuelMax": 600000.00000000000000000000,
+    "DropPercent": 0.01,
+    "FuelConsumption": 15.0,
+    "FuelConsumptionActive": 80.0,
+    "FuelMax": 600000.0,
     "IconName": "soGUI/maps/Icons/items/radio/rsd_70.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -649,11 +649,11 @@
       "$i:0": "characters2/items/radio/rsd70/rsd70_lod1.model"
     },
     "QualityDistribution": "BAD",
-    "RepairDifficulty": 20.00000000000000000000,
+    "RepairDifficulty": 20.0,
     "SoundsPath": "items/radio/rsd_70/",
     "SubType": 9,
     "TypeID": 390,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1696329740
@@ -666,7 +666,7 @@
     "Category": 31,
     "Cost": 17830,
     "DevComment": "",
-    "DropPercent": 0.01000000000000000021,
+    "DropPercent": 0.01,
     "IconName": "soGUI/maps/Icons/items/radio/rsd_70_remote_tangent.dds",
     "InconstantProperties": {
       "$i:31": 0,
@@ -678,10 +678,10 @@
       "$i:0": "characters2/items/radio/rsd70/rsd_70_tangent_lod1.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 20.00000000000000000000,
+    "RepairDifficulty": 20.0,
     "SubType": 10,
     "TypeID": 391,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "modif_author": "anna_beyzler",
       "modif_time": 1684927305
@@ -699,14 +699,14 @@
     "Action_movement_block": false,
     "Action_use_cast_local": "Items.GUIStrings.DRINKING",
     "Action_use_name_local": "Items.GUIStrings.DRINKWATERSIPS",
-    "Action_use_time": 4.00000000000000000000,
+    "Action_use_time": 4.0,
     "Category": 13,
     "CookingSpendCondition": 250,
-    "CookingTime": 100.00000000000000000000,
+    "CookingTime": 100.0,
     "CookingTo": 307,
     "Cost": 3150,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Effect": {
       "$i:3": 1,
       "Effect": 807,
@@ -716,39 +716,39 @@
       {
         "Effect": 214,
         "EffectPower": 1,
-        "chance": 0.14999999999999999445
+        "chance": 0.15
       },
       {
         "Effect": 61,
         "EffectPower": 1,
-        "chance": 0.25000000000000000000
+        "chance": 0.25
       },
       {
         "Effect": 505,
         "EffectPower": 1,
-        "chance": 0.25000000000000000000
+        "chance": 0.25
       },
       {
         "Effect": 66,
         "EffectPower": -1,
-        "chance": 0.05000000000000000278
+        "chance": 0.05
       }
     ],
     "EffectDirty": [
       {
         "Effect": 409,
         "EffectPower": 2,
-        "chance": 0.50000000000000000000
+        "chance": 0.5
       },
       {
         "Effect": 238,
         "EffectPower": 50,
-        "chance": 1.00000000000000000000
+        "chance": 1.0
       },
       {
         "Effect": 400,
         "EffectPower": 3,
-        "chance": 0.90000000000000002220
+        "chance": 0.9
       }
     ],
     "Equipable": 0,
@@ -763,13 +763,13 @@
       "$i:0": "characters2/items/drink/pot_lod1.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": null,
     "TypeID": 310003,
-    "Weight": 0.29999999999999998890,
+    "Weight": 0.3,
     "_meta_": {
       "create_author": "anna_beyzler",
-      "create_time": 1580817490.22000002861022949219,
+      "create_time": 1580817490.22,
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1671194755
     },
@@ -783,7 +783,7 @@
     "Category": 15,
     "Cost": 6850,
     "DevComment": "",
-    "DropPercent": 0.00500000000000000010,
+    "DropPercent": 0.005,
     "IconName": "soGUI/maps/Icons/craft/icon_accumulator.dds",
     "InconstantProperties": {
       "$i:33": 0
@@ -794,10 +794,10 @@
       "$i:0": "characters2/items/loot/equipment_misc/car_accumulator.model"
     },
     "QualityDistribution": "WEAPON_REGULAR",
-    "RepairDifficulty": 25.00000000000000000000,
+    "RepairDifficulty": 25.0,
     "SubType": null,
     "TypeID": 310006,
-    "Weight": 12.00000000000000000000,
+    "Weight": 12.0,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1594029321,
@@ -813,7 +813,7 @@
     "Category": 27,
     "Cost": 15472,
     "DevComment": "",
-    "DropPercent": 0.00500000000000000010,
+    "DropPercent": 0.005,
     "IconName": "soGUI/maps/Icons/craft/icon_tool.dds",
     "InconstantProperties": {
       "$i:33": 0
@@ -824,10 +824,10 @@
       "$i:0": "characters2/items/loot/shells_box.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 25.00000000000000000000,
+    "RepairDifficulty": 25.0,
     "SubType": null,
     "TypeID": 310007,
-    "Weight": 4.29999999999999982236,
+    "Weight": 4.3,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1594029513,
@@ -842,7 +842,7 @@
     "Category": 27,
     "Cost": 32363,
     "DevComment": "",
-    "DropPercent": 0.00500000000000000010,
+    "DropPercent": 0.005,
     "IconName": "soGUI/maps/Icons/craft/icon_high_tool.dds",
     "InconstantProperties": {
       "$i:33": 0
@@ -853,10 +853,10 @@
       "$i:0": "characters2/items/loot/shells_box.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 25.00000000000000000000,
+    "RepairDifficulty": 25.0,
     "SubType": null,
     "TypeID": 310008,
-    "Weight": 2.60000000000000008882,
+    "Weight": 2.6,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1594030027,
@@ -874,7 +874,7 @@
     "CookingSpendCondition": 250,
     "Cost": 5790,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "IconName": "soGUI/maps/Icons/crokery/military_pot_open.dds",
     "IconName128": "soGUI/maps/Icons/crokery/military_pot_open_128.dds",
     "InconstantProperties": {
@@ -887,10 +887,10 @@
       "$i:0": "characters2/items/crockery/military_pot/military_pot_close_cooking.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": null,
     "TypeID": 310009,
-    "Weight": 0.50000000000000000000,
+    "Weight": 0.5,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1599645459,
@@ -909,7 +909,7 @@
     "CookingSpendCondition": 250,
     "Cost": 7820,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "IconName": "soGUI/maps/Icons/crokery/tourist_pot.dds",
     "IconName128": "soGUI/maps/Icons/crokery/tourist_pot_128.dds",
     "InconstantProperties": {
@@ -922,10 +922,10 @@
       "$i:0": "characters2/items/crockery/tourist_pot/tourist_pot_close.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 5.00000000000000000000,
+    "RepairDifficulty": 5.0,
     "SubType": null,
     "TypeID": 310010,
-    "Weight": 1.00000000000000000000,
+    "Weight": 1.0,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1599645459,
@@ -938,11 +938,11 @@
   },
   {
     "Action": 0,
-    "Butching_speed": 0.69999999999999995559,
+    "Butching_speed": 0.7,
     "Category": 27,
     "Cost": 138315,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Equipable": 1,
     "HitSfxCategory": "KnifeHit",
     "IconName": "soGUI/maps/Icons/gadjets/sapper_shovel.dds",
@@ -963,7 +963,7 @@
       "Shovel": "Default"
     },
     "TypeID": 310011,
-    "Weight": 0.25000000000000000000,
+    "Weight": 0.25,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1632471847,
@@ -977,11 +977,11 @@
   },
   {
     "Action": 0,
-    "Butching_speed": 0.80000000000000004441,
+    "Butching_speed": 0.8,
     "Category": 27,
     "Cost": 478420,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Equipable": 1,
     "HitSfxCategory": "KnifeHit",
     "IconName": "soGUI/maps/Icons/gadjets/knifes/knife_m9.dds",
@@ -1002,7 +1002,7 @@
       "knife": "Default"
     },
     "TypeID": 310012,
-    "Weight": 0.38000000000000000444,
+    "Weight": 0.38,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1639400789,
@@ -1019,7 +1019,7 @@
     "Category": 66,
     "Cost": 9320,
     "DevComment": "",
-    "DropPercent": 0.10000000000000000555,
+    "DropPercent": 0.1,
     "Equipable": false,
     "IconName": "soGUI/maps/Icons/gadjets/jewelry/icon_wristwatch.dds",
     "InconstantProperties": {
@@ -1037,7 +1037,7 @@
     "RepairDifficulty": 101,
     "SubType": null,
     "TypeID": 310013,
-    "Weight": 0.06199999999999999956,
+    "Weight": 0.062,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1653028628,
@@ -1052,7 +1052,7 @@
     "Category": 66,
     "Cost": 74380,
     "DevComment": "",
-    "DropPercent": 0.10000000000000000555,
+    "DropPercent": 0.1,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/jewelry/icon_silver_chain.dds",
     "InconstantProperties": {
@@ -1070,7 +1070,7 @@
     "RepairDifficulty": 101,
     "SubType": null,
     "TypeID": 310014,
-    "Weight": 0.01000000000000000021,
+    "Weight": 0.01,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1653028629,
@@ -1085,7 +1085,7 @@
     "Category": 66,
     "Cost": 172311,
     "DevComment": "",
-    "DropPercent": 0.10000000000000000555,
+    "DropPercent": 0.1,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/jewelry/icon_golden_chain.dds",
     "InconstantProperties": {
@@ -1103,7 +1103,7 @@
     "RepairDifficulty": 101,
     "SubType": null,
     "TypeID": 310015,
-    "Weight": 0.01000000000000000021,
+    "Weight": 0.01,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1653028629,
@@ -1118,7 +1118,7 @@
     "Category": 66,
     "Cost": 40530,
     "DevComment": "",
-    "DropPercent": 0.10000000000000000555,
+    "DropPercent": 0.1,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/jewelry/icon_amber_beads.dds",
     "InconstantProperties": {
@@ -1136,7 +1136,7 @@
     "RepairDifficulty": 101,
     "SubType": null,
     "TypeID": 310016,
-    "Weight": 0.08000000000000000167,
+    "Weight": 0.08,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1653028630,
@@ -1151,7 +1151,7 @@
     "Category": 13,
     "Cost": 21410,
     "DevComment": "",
-    "DropPercent": 0.10000000000000000555,
+    "DropPercent": 0.1,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/jewelry/icon_silver_spoons.dds",
     "InconstantProperties": {
@@ -1169,7 +1169,7 @@
     "RepairDifficulty": 101,
     "SubType": null,
     "TypeID": 310017,
-    "Weight": 0.12600000000000000089,
+    "Weight": 0.126,
     "_meta_": {
       "create_author": "anna_beyzler/AnnaBeyzler",
       "create_time": 1653028631,
@@ -1184,7 +1184,7 @@
     "Category": 12,
     "Cost": 0,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Equipable": false,
     "IconName": "soGUI/maps/Icons/event/extractor_ivent.dds",
     "InconstantProperties": {
@@ -1197,12 +1197,12 @@
       "$i:0": "characters2/items/loot/shells_box.model"
     },
     "QualityDistribution": "PERFECT",
-    "RepairDifficulty": 40.00000000000000000000,
+    "RepairDifficulty": 40.0,
     "SubType": null,
     "TTL": 3456000,
     "TradeNotExpose": true,
     "TypeID": 310018,
-    "Weight": 0.23000000000000000999,
+    "Weight": 0.23,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1684920392,
@@ -1223,11 +1223,11 @@
   },
   {
     "Action": 0,
-    "Butching_speed": 1.00000000000000000000,
+    "Butching_speed": 1.0,
     "Category": 27,
     "Cost": 0,
-    "DevComment": "сектантский нож",
-    "DropPercent": -1.00000000000000000000,
+    "DevComment": "\u0441\u0435\u043A\u0442\u0430\u043D\u0442\u0441\u043A\u0438\u0439 \u043D\u043E\u0436",
+    "DropPercent": -1.0,
     "Equipable": 1,
     "HitSfxCategory": "KnifeHit",
     "IconName": "soGUI/maps/Icons/gadjets/knifes/kitchen_1.dds",
@@ -1247,7 +1247,7 @@
       "knife_kitchen": "red_blood"
     },
     "TypeID": 310019,
-    "Weight": 0.16000000000000000333,
+    "Weight": 0.16,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1718011221,
@@ -1264,7 +1264,7 @@
     "Category": 12,
     "Cost": 29,
     "DevComment": "",
-    "DropPercent": -1.00000000000000000000,
+    "DropPercent": -1.0,
     "Equipable": false,
     "IconName": "soGUI/maps/Icons/misc/icon_broken_detector.dds",
     "InconstantProperties": {
@@ -1277,10 +1277,10 @@
       "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
     },
     "QualityDistribution": "WEAPON_OLD",
-    "RepairDifficulty": 30.00000000000000000000,
+    "RepairDifficulty": 30.0,
     "SubType": null,
     "TypeID": 310020,
-    "Weight": 0.54000000000000003553,
+    "Weight": 0.54,
     "_meta_": {
       "create_author": "anna_beyzler",
       "create_time": 1730881511,
@@ -1295,7 +1295,7 @@
     "Category": 66,
     "Cost": 13486,
     "DevComment": "",
-    "DropPercent": 0.10000000000000000555,
+    "DropPercent": 0.1,
     "Equipable": true,
     "IconName": "soGUI/maps/Icons/gadjets/jewelry/ring_silver.dds",
     "InconstantProperties": {
@@ -1313,7 +1313,7 @@
     "RepairDifficulty": 101,
     "SubType": null,
     "TypeID": 310500,
-    "Weight": 0.01000000000000000021,
+    "Weight": 0.01,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670514191
@@ -1326,7 +1326,7 @@
     "Category": 66,
     "Cost": 107246,
     "DevComment": "",
-    "DropPercent": 0.10000000000000000555,
+    "DropPercent": 0.1,
     "Equipable": 1,
     "IconName": "soGUI/maps/Icons/gadjets/jewelry/ring_gold.dds",
     "InconstantProperties": {
@@ -1344,7 +1344,7 @@
     "RepairDifficulty": 101,
     "SubType": null,
     "TypeID": 310501,
-    "Weight": 0.01000000000000000021,
+    "Weight": 0.01,
     "_meta_": {
       "modif_author": "igor_hudoley/igor_khudoley",
       "modif_time": 1670514191

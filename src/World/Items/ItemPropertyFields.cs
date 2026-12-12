@@ -222,6 +222,7 @@ namespace ZoneReborn.World.Items
                     break;
 
                 case ItemClass.Cloth:
+                    AddScalar("UseBaseModelOnly", "Использовать только базовые модели (без альтернатив)", false);
                     AddTree("SlotType", "Equipment slots (101–133)");
                     AddScalar(
                         "SupportsHeadDevice",
@@ -366,7 +367,7 @@ namespace ZoneReborn.World.Items
             AddScalar("IconShopItem", "Shop DDS icon", "");
 
             {
-                if (isCustom && (!data.TryGetValue("ModelNames", out object? existingModels) || existingModels is Dictionary<object, object?> { Count: 0 }))
+                if ((isCustom || itemClass == ItemClass.Cloth) && (!data.TryGetValue("ModelNames", out object? existingModels) || existingModels is Dictionary<object, object?> { Count: 0 }))
                     data["ModelNames"] = new Dictionary<object, object?> { [0L] = "" };
                 AddScalar(
                     "ModelPath",
@@ -786,7 +787,9 @@ namespace ZoneReborn.World.Items
 
                 if (resource.Length == 0)
                 {
-                    if (equipmentModel && !allowIncompleteResources)
+                    // Empty optional entries are ignored by both clothing consumers.
+                    // The integration audit still requires at least one clothing model.
+                    if (equipmentModel && binding.Root != "ModelNames" && !allowIncompleteResources)
                     {
                         throw new InvalidDataException(
                             "Модель экипировки не может быть пустой.");

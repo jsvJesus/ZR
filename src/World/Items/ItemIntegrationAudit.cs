@@ -83,7 +83,7 @@ public static class ItemIntegrationAudit
         var models = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (string model in (group == null ? new[] { item.ModelPath, item.FloorModelPath } : Array.Empty<string>()).Concat(item.ModelNames))
             if (!string.IsNullOrWhiteSpace(model)) models.Add(model);
-        CollectAlternativeModels(item.Source.GetValueOrDefault("AlternativeModelsList"));
+        if (!item.ReadBool("UseBaseModelOnly")) CollectAlternativeModels(item.Source.GetValueOrDefault("AlternativeModelsList"));
         foreach (string model in models)
         {
             try { ItemResourceAudit.InspectModel(assets, model, issues); }
