@@ -64,9 +64,9 @@ public static partial class CharacterFbxImporter
         var stagingAssets = new AssetPaths(stagingRoot);
         string stagingDirectory = AssetPathResolver.Resolve(stagingRoot, relativeDirectory);
         string destination = AssetPathResolver.Resolve(assets.Root, relativeDirectory);
-        Directory.CreateDirectory(stagingDirectory);
         try
         {
+            Directory.CreateDirectory(stagingDirectory);
             string baseVisual = AssetPathResolver.Resolve(stagingRoot, AvatarVisual);
             Directory.CreateDirectory(Path.GetDirectoryName(baseVisual)!);
             File.Copy(AssetPathResolver.Resolve(assets.Root, AvatarVisual), baseVisual);
@@ -103,7 +103,15 @@ public static partial class CharacterFbxImporter
             string packsRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(assets.Root)) + Path.DirectorySeparatorChar;
             if (checkedRoot.StartsWith(packsRoot, StringComparison.OrdinalIgnoreCase)
                 && Path.GetFileName(checkedRoot) == ".item-import-" + revision && Directory.Exists(checkedRoot))
-                Directory.Delete(checkedRoot, recursive: true);
+            {
+                try { Directory.Delete(checkedRoot, recursive: true); }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+                {
+                    // Cleanup must not replace the original import error or turn a
+                    // completed publication into an apparent failed import.
+                    System.Diagnostics.Trace.TraceWarning($"FBX import temporary cleanup: {checkedRoot}: {error.Message}");
+                }
+            }
         }
     }
 

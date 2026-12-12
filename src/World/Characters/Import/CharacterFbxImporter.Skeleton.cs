@@ -37,9 +37,14 @@ public static partial class CharacterFbxImporter
             float scaleX = new Vector3(root.M11, root.M12, root.M13).Length();
             float scaleY = new Vector3(root.M21, root.M22, root.M23).Length();
             float scaleZ = new Vector3(root.M31, root.M32, root.M33).Length();
+            var axisX = new Vector3(root.M11, root.M12, root.M13) / scaleX;
+            var axisY = new Vector3(root.M21, root.M22, root.M23) / scaleY;
+            var axisZ = new Vector3(root.M31, root.M32, root.M33) / scaleZ;
             if (!float.IsFinite(scaleX) || scaleX < 1e-8f || Math.Abs(scaleX - scaleY) > scaleX * 1e-4f
-                || Math.Abs(scaleX - scaleZ) > scaleX * 1e-4f)
-                throw new InvalidDataException("Корень FBX должен иметь одинаковый масштаб по трём осям.");
+                || Math.Abs(scaleX - scaleZ) > scaleX * 1e-4f
+                || Math.Abs(Vector3.Dot(axisX, axisY)) > 1e-4f || Math.Abs(Vector3.Dot(axisX, axisZ)) > 1e-4f
+                || Math.Abs(Vector3.Dot(axisY, axisZ)) > 1e-4f)
+                throw new InvalidDataException("Корень FBX должен иметь одинаковый масштаб по трём осям и не содержать shear.");
             _toGameUnits = Matrix4x4.CreateScale(scaleX);
             _fromGameUnits = Matrix4x4.CreateScale(1 / scaleX);
             Read(scene.RootNode, -1, 0);

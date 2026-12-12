@@ -177,16 +177,40 @@ public sealed partial class CharacterEditorPanel : UserControl
         }
     }
 
+    private bool IsEquipmentItem(CharacterEquipmentItem item)
+    {
+        return _catalog?.IsInventoryEquipment(item.TypeId) == true;
+    }
+
     private void BindCatalog()
     {
-        if (_catalog == null) return;
+        if (_catalog == null)
+        {
+            return;
+        }
+
         string? category = _category.SelectedItem as string;
-        var categories = new[] { "Все вещи" }.Concat(_catalog.Items.Select(i => i.Category)
-            .Distinct().Order(StringComparer.CurrentCultureIgnoreCase)).ToArray();
+
+        var categories = new[] { "Все вещи" }
+            .Concat(
+                _catalog.Items
+                    .Where(IsEquipmentItem)
+                    .Select(item => item.Category)
+                    .Distinct()
+                    .Order(StringComparer.CurrentCultureIgnoreCase))
+            .ToArray();
+
         _binding = true;
+
         _category.ItemsSource = categories;
-        _category.SelectedItem = category != null && categories.Contains(category) ? category : categories[0];
+
+        _category.SelectedItem =
+            category != null && categories.Contains(category)
+                ? category
+                : categories[0];
+
         _binding = false;
+
         Filter();
         RefreshEquipped();
     }
@@ -195,13 +219,40 @@ public sealed partial class CharacterEditorPanel : UserControl
     {
         string query = _search.Text?.Trim() ?? "";
         string? category = _category.SelectedItem as string;
+
         var selected = _catalogList.SelectedItem;
-        var items = _catalog?.Items.Where(i => (category == null || category == "Все вещи" || i.Category == category)
-            && (query.Length == 0 || i.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
-                || i.TypeId.ToString().Contains(query, StringComparison.Ordinal)))
-            .OrderBy(i => i.Name, StringComparer.CurrentCultureIgnoreCase).ToArray() ?? [];
+
+        var items = _catalog?.Items
+            .Where(IsEquipmentItem)
+            .Where(item =>
+                category == null ||
+                category == "Все вещи" ||
+                item.Category == category)
+            .Where(item =>
+                query.Length == 0 ||
+                item.Name.Contains(
+                    query,
+                    StringComparison.OrdinalIgnoreCase) ||
+                item.TypeId.ToString().Contains(
+                    query,
+                    StringComparison.Ordinal))
+            .OrderBy(
+                item => item.Name,
+                StringComparer.CurrentCultureIgnoreCase)
+            .ToArray() ?? [];
+
         _catalogList.ItemsSource = items;
-        if (selected is CharacterEquipmentItem item && items.Contains(item)) _catalogList.SelectedItem = selected;
+
+        if (selected is CharacterEquipmentItem item &&
+            items.Contains(item))
+        {
+            _catalogList.SelectedItem = selected;
+        }
+        else
+        {
+            _catalogList.SelectedItem = null;
+        }
+
         SelectionChanged();
     }
 
@@ -216,18 +267,34 @@ public sealed partial class CharacterEditorPanel : UserControl
 
     private void RefreshEquipped()
     {
-        if (_catalog == null || _viewport?.CurrentCharacterOutfit is not { } outfit) return;
-        var selected = _equippedList.SelectedItem as CharacterEquipmentItem;
+        if (_catalog == null ||
+            _viewport?.CurrentCharacterOutfit is not { } outfit)
+        {
+            return;
+        }
+
+        var selected =
+            _equippedList.SelectedItem as CharacterEquipmentItem;
+
         var ids = outfit.ItemTypes.ToHashSet();
-        if (outfit.WeaponType is { } weapon) ids.Add(weapon);
+
+        if (outfit.WeaponType is { } weapon)
+        {
+            ids.Add(weapon);
+        }
 
         var items = _catalog.AllItems
             .Where(item => ids.Contains(item.TypeId))
+            .Where(IsEquipmentItem)
             .OrderBy(item => item.Category)
             .ToArray();
 
         _equippedList.ItemsSource = items;
-        if (selected != null) _equippedList.SelectedItem = items.FirstOrDefault(i => i.TypeId == selected.TypeId);
+
+        _equippedList.SelectedItem = selected == null
+            ? null
+            : items.FirstOrDefault(
+                item => item.TypeId == selected.TypeId);
     }
 
     private void RefreshState()
