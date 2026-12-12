@@ -19,4 +19,6 @@ public sealed record CharacterSurfaceMaterial
     public bool DoubleSided { get; init; }
     public bool UsesAlpha { get; init; }
     public float AlphaCutoff { get; init; }
+    public bool UsesSkinTint { get; init; }
+    public bool UseIrisTint { get; init; }
 }

@@ -67,8 +67,16 @@ namespace Network.Messages
         public int MustacheType { get; set; }
 
         [Key(20)]
-        public string HairColor { get; set; } =
-            CharacterFaceRules.DefaultHairColor;
+        public string HairColor { get; set; } = CharacterFaceRules.DefaultHairColor;
+
+        [Key(21)]
+        public string FaceShape { get; set; } = CharacterFaceDetailsRules.DefaultShape;
+
+        [Key(22)]
+        public string SkinColor { get; set; } = CharacterFaceDetailsRules.DefaultColor;
+
+        [Key(23)]
+        public string EyeColor { get; set; } = CharacterFaceDetailsRules.DefaultColor;
     }
 
     [MessagePackObject]
@@ -115,6 +123,15 @@ namespace Network.Messages
 
         [Key(13)]
         public long ExpectedRevision { get; set; }
+
+        [Key(14)]
+        public string FaceShape { get; set; } = CharacterFaceDetailsRules.DefaultShape;
+
+        [Key(15)]
+        public string SkinColor { get; set; } = CharacterFaceDetailsRules.DefaultColor;
+
+        [Key(16)]
+        public string EyeColor { get; set; } = CharacterFaceDetailsRules.DefaultColor;
     }
 
     [MessagePackObject]

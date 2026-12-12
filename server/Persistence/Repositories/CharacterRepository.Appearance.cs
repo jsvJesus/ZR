@@ -114,7 +114,10 @@ namespace Server.Persistence.Repositories
                     hair_type = @hairType,
                     beard_type = @beardType,
                     mustache_type = @mustacheType,
-                    hair_color = @hairColor
+                    hair_color = @hairColor,
+                    face_shape = @faceShape,
+                    skin_color = @skinColor,
+                    eye_color = @eyeColor
                 WHERE character_id = @characterId;
                 """;
 
@@ -161,6 +164,18 @@ namespace Server.Persistence.Repositories
             command.Parameters.AddWithValue(
                 "@hairColor",
                 request.HairColor);
+
+            command.Parameters.AddWithValue(
+                "@faceShape",
+                request.FaceShape);
+
+            command.Parameters.AddWithValue(
+                "@skinColor",
+                request.SkinColor);
+
+            command.Parameters.AddWithValue(
+                "@eyeColor",
+                request.EyeColor);
 
             await command.ExecuteNonQueryAsync(
                 cancellationToken);

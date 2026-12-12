@@ -488,14 +488,14 @@ public static class CharacterLoader
                 OpacityMaskPath = hair ? Texture("hairMask") : null,
                 ColourR = Colour(material, "colouriseR"), ColourG = Colour(material, "colouriseG"),
                 ColourB = Colour(material, "colouriseB"), ColourA = Colour(material, "colouriseA"),
-                PatternScaleShift = new(scale * Scalar(material, "gScaleU", 1), scale * Scalar(material, "gScaleV", 1),
-                    Scalar(material, "gShiftMaskU", 0), Scalar(material, "gShiftMaskV", 0)),
+                PatternScaleShift = new(scale * Scalar(material, "gScaleU", 1), scale * Scalar(material, "gScaleV", 1), Scalar(material, "gShiftMaskU", 0), Scalar(material, "gShiftMaskV", 0)),
                 PatternRotation = new(MathF.Cos(rotation), MathF.Sin(rotation)),
                 ColourByUv2 = fx.Contains("colourise_by_uv2", StringComparison.OrdinalIgnoreCase),
                 OpacityScaleShift = new(Scalar(material, "hairScaleU", 1), 1, 0, Scalar(material, "hairShiftV", 0)),
                 DoubleSided = Boolean(material, "doubleSided", false),
                 UsesAlpha = alpha || alphaTest,
-                AlphaCutoff = alphaTest ? Math.Clamp(Scalar(material, "alphaReference", 128) / 255f, 0, 1) : alpha ? 0.001f : 0
+                AlphaCutoff = alphaTest ? Math.Clamp(Scalar(material, "alphaReference", 128) / 255f, 0, 1) : alpha ? 0.001f : 0,
+                UsesSkinTint = fx.Contains("/head_", StringComparison.OrdinalIgnoreCase) && Property( material, "skinColour") is not null,
             };
         }
     }

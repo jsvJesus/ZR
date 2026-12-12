@@ -404,8 +404,13 @@ internal sealed partial class CharacterRenderer : IDisposable
 
             float patternMode = 0f;
 
-            if (surface.ColourMaskPath is not null &&
+            if (surface.UseIrisTint &&
                 surface.DiffuseMaskPath is not null)
+            {
+                patternMode = 3f;
+            }
+            else if (surface.ColourMaskPath is not null &&
+                     surface.DiffuseMaskPath is not null)
             {
                 patternMode = surface.UseCamouflageBackground
                     ? 2f

@@ -461,6 +461,70 @@ Object.assign(window.MainMenuLocalization.ru, {
         "Доступна одежда только выбранной фракции."
 });
 
+Object.assign(window.MainMenuLocalization.en, {
+    faceGeometry: "Face Geometry",
+    resetFaceShape: "Reset Face Geometry",
+    originalColor: "Original Color",
+
+    skinColor: "Skin Color",
+    eyeColor: "Eye Color",
+
+    faceShapeNoseWidth: "Nose Width",
+    faceShapeNoseDepth: "Nose Depth",
+    faceShapeNoseBridge: "Nose Bridge",
+
+    faceShapeJawHeight: "Jaw Height",
+    faceShapeJawDepth: "Jaw Depth",
+
+    faceShapeCheekWidth: "Cheek Width",
+    faceShapeCheekboneHeight: "Cheekbone Height",
+    faceShapeCheekboneDepth: "Cheekbone Depth",
+
+    faceShapeMouthWidth: "Mouth Width",
+    faceShapeUpperLip: "Upper Lip Volume",
+    faceShapeLowerLip: "Lower Lip Volume",
+
+    faceShapeEyeSpacing: "Eye Spacing",
+    faceShapeEyeCornerDepth: "Eye Corner Depth",
+
+    faceShapeBrowHeight: "Brow Height",
+    faceShapeBrowDepth: "Brow Depth",
+
+    faceShapeChinDepth: "Chin Depth"
+});
+
+Object.assign(window.MainMenuLocalization.ru, {
+    faceGeometry: "Геометрия лица",
+    resetFaceShape: "Сбросить геометрию лица",
+    originalColor: "Оригинальный цвет",
+
+    skinColor: "Цвет кожи",
+    eyeColor: "Цвет глаз",
+
+    faceShapeNoseWidth: "Ширина носа",
+    faceShapeNoseDepth: "Глубина крыльев носа",
+    faceShapeNoseBridge: "Переносица",
+
+    faceShapeJawHeight: "Высота челюсти",
+    faceShapeJawDepth: "Глубина челюсти",
+
+    faceShapeCheekWidth: "Ширина щёк",
+    faceShapeCheekboneHeight: "Высота скул",
+    faceShapeCheekboneDepth: "Глубина скул",
+
+    faceShapeMouthWidth: "Ширина рта",
+    faceShapeUpperLip: "Объём верхней губы",
+    faceShapeLowerLip: "Объём нижней губы",
+
+    faceShapeEyeSpacing: "Расстояние между глазами",
+    faceShapeEyeCornerDepth: "Глубина уголков глаз",
+
+    faceShapeBrowHeight: "Высота бровей",
+    faceShapeBrowDepth: "Глубина бровей",
+
+    faceShapeChinDepth: "Глубина подбородка"
+});
+
 window.MainMenuTranslate = function (language, key) {
     return window.MainMenuLocalization[language]?.[key]
         ?? window.MainMenuLocalization.en[key]

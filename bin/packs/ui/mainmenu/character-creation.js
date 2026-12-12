@@ -25,7 +25,10 @@
             value.hairType,
             value.beardType,
             value.mustacheType,
-            value.hairColor
+            value.hairColor,
+            value.faceShape,
+            value.skinColor,
+            value.eyeColor
         ].join(":")
         : "";
     const normalizedName = () => input.value.trim().normalize("NFKC");
@@ -79,14 +82,6 @@
             "aria-pressed",
             String(!face)
         );
-
-        if (opened) {
-            post(
-                face
-                    ? "menu:camera:face"
-                    : "menu:camera:body"
-            );
-        }
     }
     function previewNow() {
         clearTimeout(previewTimer);
@@ -146,7 +141,16 @@
 
             hairColor: draft?.hairColor
                 ?? state.faceCatalog?.defaultHairColor
-                ?? "534a40"
+                ?? "534a40",
+
+            faceShape: draft?.faceShape
+                ?? state.faceCatalog.details.defaultShape,
+
+            skinColor: draft?.skinColor
+                ?? state.faceCatalog.details.defaultColor,
+
+            eyeColor: draft?.eyeColor
+                ?? state.faceCatalog.details.defaultColor
         };
 
         renderClothing();
@@ -197,12 +201,263 @@
             ? `${color}+${camouflage}`
             : color;
     }
+    function readShapeValue(index) {
+        const offset = index * 2;
+
+        return Number(
+            draft.faceShape.slice(
+                offset,
+                offset + 2
+            )
+        );
+    }
+    function writeShapeValue(index, value) {
+        if (!Number.isInteger(value) ||
+            value < 0 ||
+            value > 99) {
+            return;
+        }
+
+        const offset = index * 2;
+
+        const encoded =
+            String(value).padStart(2, "0");
+
+        draft.faceShape =
+            draft.faceShape.slice(0, offset) +
+            encoded +
+            draft.faceShape.slice(offset + 2);
+    }
+    function renderShapeControls() {
+        const container =
+            byId("creation-face-shape");
+
+        container.replaceChildren();
+
+        const details =
+            state.faceCatalog?.details;
+
+        if (!draft || !details) {
+            return;
+        }
+
+        for (const control of details.controls) {
+            const row = node(
+                "label",
+                "face-shape-control"
+            );
+
+            const label = node(
+                "span",
+                "face-shape-label",
+                text(control.label)
+            );
+
+            const value = readShapeValue(
+                control.index
+            );
+
+            const output = node(
+                "span",
+                "face-shape-value",
+                formatShapeValue(
+                    value,
+                    control.neutral
+                )
+            );
+
+            const slider = node(
+                "input"
+            );
+
+            slider.type = "range";
+
+            slider.min = "0";
+            slider.max = "99";
+            slider.step = "1";
+
+            slider.value = String(value);
+
+            slider.dataset.shapeIndex =
+                String(control.index);
+
+            slider.setAttribute(
+                "aria-label",
+                text(control.label)
+            );
+
+            slider.addEventListener("input", () => {
+                if (state.characterPending ||
+                    submitted) {
+                    return;
+                }
+
+                const next = Number(
+                    slider.value
+                );
+
+                writeShapeValue(
+                    control.index,
+                    next
+                );
+
+                output.textContent =
+                    formatShapeValue(
+                        next,
+                        control.neutral
+                    );
+
+                changedAppearance();
+            });
+
+            row.append(
+                label,
+                output,
+                slider
+            );
+
+            container.append(row);
+        }
+    }
+    function formatShapeValue(value, neutral) {
+        const offset =
+            value - neutral;
+
+        return offset > 0
+            ? `+${offset}`
+            : String(offset);
+    }
+    function renderDetailColors(
+        containerId,
+        colors,
+        property
+    ) {
+        const container =
+            byId(containerId);
+
+        container.replaceChildren();
+
+        const defaultColor =
+            state.faceCatalog.details.defaultColor;
+
+        for (const color of colors) {
+            const original =
+                color === defaultColor;
+
+            const button = node(
+                "button",
+                "creation-swatch"
+            );
+
+            button.type = "button";
+
+            button.dataset.colorId = color;
+
+            button.classList.toggle(
+                "face-color-default",
+                original
+            );
+
+            if (!original) {
+                button.style.setProperty(
+                    "--swatch",
+                    `#${color}`
+                );
+            }
+
+            const name = original
+                ? text("originalColor")
+                : `#${color}`;
+
+            button.title = name;
+
+            button.setAttribute(
+                "aria-label",
+                name
+            );
+
+            const active =
+                draft[property] === color;
+
+            button.classList.toggle(
+                "is-active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+            button.addEventListener("click", () => {
+                if (state.characterPending ||
+                    submitted) {
+                    return;
+                }
+
+                draft[property] = color;
+
+                renderDetailColors(
+                    containerId,
+                    colors,
+                    property
+                );
+
+                changedAppearance();
+
+                byId(containerId)
+                    .querySelector(
+                        `[data-color-id="${color}"]`
+                    )?.focus();
+            });
+
+            container.append(button);
+        }
+    }
+    function renderFaceDetails() {
+        const details =
+            state.faceCatalog?.details;
+
+        if (!draft || !details) {
+            return;
+        }
+
+        renderShapeControls();
+
+        renderDetailColors(
+            "creation-skin-colors",
+            details.skinColors,
+            "skinColor"
+        );
+
+        renderDetailColors(
+            "creation-eye-colors",
+            details.eyeColors,
+            "eyeColor"
+        );
+    }
+    function resetFaceShape() {
+        if (!draft ||
+            !state.faceCatalog?.details ||
+            state.characterPending ||
+            submitted) {
+            return;
+        }
+
+        draft.faceShape =
+            state.faceCatalog.details.defaultShape;
+
+        renderShapeControls();
+
+        changedAppearance();
+    }
     function renderFace() {
         if (!draft || !state.faceCatalog) {
             return;
         }
 
-        const catalog = state.faceCatalog;
+        const catalog =
+            state.faceCatalog;
 
         renderFaceOptions(
             "creation-hair",
@@ -223,6 +478,8 @@
         );
 
         renderHairColors();
+
+        renderFaceDetails();
     }
     function renderFaceOptions(
         containerId,
@@ -340,23 +597,24 @@
     }
     function randomFace() {
         if (!draft ||
-            !state.faceCatalog ||
+            !state.faceCatalog?.details ||
             state.characterPending ||
             submitted) {
             return;
         }
 
-        const catalog = state.faceCatalog;
+        const catalog =
+            state.faceCatalog;
+
+        const details =
+            catalog.details;
 
         const randomItem = items =>
-            items[Math.floor(Math.random() * items.length)];
-
-        if (!catalog.hair?.length ||
-            !catalog.beards?.length ||
-            !catalog.mustaches?.length ||
-            !catalog.hairColors?.length) {
-            return;
-        }
+            items[
+                Math.floor(
+                    Math.random() * items.length
+                )
+                ];
 
         draft.hairType =
             randomItem(catalog.hair).typeId;
@@ -370,7 +628,38 @@
         draft.hairColor =
             randomItem(catalog.hairColors);
 
+        draft.skinColor =
+            randomItem(
+                details.skinColors.filter(
+                    color => color !== details.defaultColor
+                )
+            );
+
+        draft.eyeColor =
+            randomItem(
+                details.eyeColors.filter(
+                    color => color !== details.defaultColor
+                )
+            );
+
+        draft.faceShape =
+            details.controls
+                .map(control => {
+                    const random =
+                        (Math.random() + Math.random()) / 2;
+
+                    const value =
+                        control.neutral === 0
+                            ? Math.round(random * 60)
+                            : Math.round(20 + random * 59);
+
+                    return String(value)
+                        .padStart(2, "0");
+                })
+                .join("");
+
         renderFace();
+
         changedAppearance();
     }
     function renderClothing() {
@@ -661,7 +950,11 @@
             hairType: profile.hairType,
             beardType: profile.beardType,
             mustacheType: profile.mustacheType,
-            hairColor: profile.hairColor
+            hairColor: profile.hairColor,
+
+            faceShape: profile.faceShape,
+            skinColor: profile.skinColor,
+            eyeColor: profile.eyeColor
         };
 
         input.value = draft.name;
@@ -909,8 +1202,6 @@
 
         menu.classList.remove("creation-open");
 
-        post("menu:camera:body");
-
         if (!accepted || wasEditing) {
             post("menu:clearPreview");
         }
@@ -952,6 +1243,7 @@
             close(false, false);
         }
     }
+    // Обработчики
     byId("start-character-creation").addEventListener("click", open);
     byId("cancel-character-creation").addEventListener("click", () => close());
     byId("retry-character-profile").addEventListener("click", () => post("menu:refreshCharacter"));
@@ -961,6 +1253,7 @@
     byId("appearance-tab-face").addEventListener("click", () => {selectTab("face");});
     byId("appearance-tab-clothing").addEventListener("click", () => {selectTab("clothing");});
     byId("reset-character-appearance").addEventListener("click", resetAppearance);
+    byId("reset-face-shape").addEventListener("click", resetFaceShape);
     input.addEventListener("input", () => { if (draft) draft.name = input.value; lastError = null; refreshStatus(); });
     form.addEventListener("submit", event => {
         event.preventDefault();

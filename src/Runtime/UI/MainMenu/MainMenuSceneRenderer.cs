@@ -23,7 +23,6 @@ public sealed class MainMenuSceneRenderer : IDisposable
         (0, 1.8f, 0.4f);
 
     private bool _hasCharacter;
-    private bool _faceFocus;
     private bool _disposed;
 
     private int _width;
@@ -56,19 +55,6 @@ public sealed class MainMenuSceneRenderer : IDisposable
 
             throw;
         }
-    }
-
-    public void SetFaceFocus(bool enabled)
-    {
-        if (_faceFocus == enabled)
-        {
-            return;
-        }
-
-        _faceFocus = enabled;
-
-        _width = 0;
-        _height = 0;
     }
 
     public void SetCharacter(
@@ -191,33 +177,18 @@ public sealed class MainMenuSceneRenderer : IDisposable
             0.5f,
             _bounds.MaxY - _bounds.MinY);
 
-        float distance;
-        float centerHeight;
+        float centerHeight =
+            (_bounds.MinY + _bounds.MaxY) * 0.5f;
 
-        if (_faceFocus)
-        {
-            centerHeight =
-                _bounds.MaxY - bodyHeight * 0.09f;
+        float distance = MathF.Max(
+            1.75f,
+            bodyHeight /
+            (2f * tangent * available * 0.86f));
 
-            distance = MathF.Max(
-                0.58f,
-                bodyHeight * 0.32f);
-        }
-        else
-        {
-            centerHeight =
-                (_bounds.MinY + _bounds.MaxY) * 0.5f;
-
-            distance = MathF.Max(
-                1.75f,
-                bodyHeight /
-                (2f * tangent * available * 0.86f));
-
-            distance = MathF.Max(
-                distance,
-                _bounds.Radius /
-                (tangent * (width / (float)height) * 0.6f));
-        }
+        distance = MathF.Max(
+            distance,
+            _bounds.Radius /
+            (tangent * (width / (float)height) * 0.6f));
 
         Vector3 center =
             _scene.PlayerPosition +

@@ -106,7 +106,6 @@ namespace Runtime.UI.MainMenu
         private int _sceneVisible = 1;
 
         public bool IsReady => Volatile.Read(ref _ready) == 1;
-        public bool FaceFocus => Volatile.Read(ref _faceFocus) == 1;
         public bool SceneVisible => Volatile.Read(ref _sceneVisible) == 1;
 
         public MainMenuBrowser(AssetPaths assets)
@@ -168,7 +167,6 @@ namespace Runtime.UI.MainMenu
         {
             if (e.Frame.IsMain)
             {
-                Interlocked.Exchange(ref _faceFocus, 0);
                 Interlocked.Exchange(ref _appearanceUpdateRequest, null);
                 Interlocked.Exchange(ref _chatRequest, null);
                 Interlocked.Exchange(ref _sceneVisible, 1);
@@ -286,24 +284,6 @@ namespace Runtime.UI.MainMenu
                 case "menu:ready":
                 {
                     Interlocked.Exchange(ref _ready, 1);
-                    break;
-                }
-
-                case "menu:camera:face":
-                {
-                    Interlocked.Exchange(
-                        ref _faceFocus,
-                        1);
-
-                    break;
-                }
-
-                case "menu:camera:body":
-                {
-                    Interlocked.Exchange(
-                        ref _faceFocus,
-                        0);
-
                     break;
                 }
 
@@ -503,7 +483,6 @@ namespace Runtime.UI.MainMenu
                 null);
         }
         private CharacterCreateRequest? _appearanceUpdateRequest;
-        private int _faceFocus;
         public bool TakePreviewClearRequest() => Interlocked.Exchange(ref _clearPreview, 0) != 0;
         public bool TakeCharacterRefreshRequest() => Interlocked.Exchange(ref _refreshCharacter, 0) != 0;
         public string? TakeChatRequest() => Interlocked.Exchange(ref _chatRequest, null);

@@ -193,3 +193,143 @@
         padding: 0.9rem;
     }
 }
+
+.face-detail-section {
+    margin-top: 0.8rem;
+
+    border: 1px solid #ffffff12;
+
+    background: #171c21;
+}
+
+.face-detail-section summary {
+    padding: 0.8rem;
+
+    cursor: pointer;
+
+    color: #d3d5d1;
+
+    font-size: 0.9rem;
+
+    text-transform: uppercase;
+}
+
+.face-detail-section summary:hover {
+    background: #252b31;
+
+    color: #f1e7dd;
+}
+
+.face-detail-section[open] > summary {
+    border-bottom: 1px solid #ffffff12;
+
+    background: #292d32;
+
+    color: #e1c6b7;
+}
+
+.face-shape-controls {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.9rem;
+
+    padding: 0.8rem;
+}
+
+.face-shape-control {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+
+    gap: 0.35rem 0.5rem;
+}
+
+.face-shape-label {
+    color: #c4c8c8;
+
+    font-size: 0.8rem;
+}
+
+.face-shape-value {
+    min-width: 2.5rem;
+
+    color: #ce9d87;
+
+    text-align: right;
+
+    font-size: 0.8rem;
+}
+
+#character-creation .face-shape-control input[type="range"] {
+    grid-column: 1 / -1;
+
+    appearance: none;
+
+    width: 100%;
+    height: 1.15rem;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.face-shape-control input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+
+    background: #43484c;
+}
+
+.face-shape-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+
+    width: 8px;
+    height: 15px;
+
+    margin-top: -5.5px;
+
+    background: #bd7763;
+
+    border: 1px solid #e3b1a0;
+}
+
+.face-shape-control input[type="range"]:disabled {
+    opacity: 0.4;
+
+    cursor: default;
+}
+
+#reset-face-shape {
+    width: calc(100% - 1.6rem);
+
+    min-height: 2rem;
+
+    margin: 0 0.8rem 0.8rem;
+}
+
+#creation-face-fields .face-color-options {
+    padding: 0.8rem;
+}
+
+.face-color-default {
+    background:
+        linear-gradient(
+            135deg,
+            #535a60 50%,
+            #282d33 50%
+        ) !important;
+}
+
+.face-color-default::after {
+    content: "—";
+
+    color: #f0eeea;
+}

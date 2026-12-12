@@ -67,6 +67,8 @@ public sealed record CharacterAsset(
     public string? WeaponHolsterNode { get; init; }
 
     public Matrix4x4? ActiveScopeSight { get; init; }
+
+    public IReadOnlyDictionary<string, Matrix4x4>? FaceTransforms { get; init; }
 }
 
 [StructLayout(LayoutKind.Sequential)]
@@ -276,6 +278,14 @@ public sealed partial class CharacterPose
                 }
 
                 _locals[rig][i] = local;
+
+                if (_asset.FaceTransforms is { } faceTransforms &&
+                    faceTransforms.TryGetValue(
+                        node.Name,
+                        out Matrix4x4 faceTransform))
+                {
+                    local = faceTransform * local;
+                }
 
                 if (node.Name == "Root")
                 {

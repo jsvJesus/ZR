@@ -683,7 +683,11 @@ public sealed class ClientConnection : IDisposable
                     HairType = request.HairType,
                     BeardType = request.BeardType,
                     MustacheType = request.MustacheType,
-                    HairColor = request.HairColor
+                    HairColor = request.HairColor,
+
+                    FaceShape = request.FaceShape,
+                    SkinColor = request.SkinColor,
+                    EyeColor = request.EyeColor
                 }));
 
         return true;
@@ -749,7 +753,11 @@ public sealed class ClientConnection : IDisposable
             HairType = request.HairType,
             BeardType = request.BeardType,
             MustacheType = request.MustacheType,
-            HairColor = request.HairColor
+            HairColor = request.HairColor,
+
+            FaceShape = request.FaceShape,
+            SkinColor = request.SkinColor,
+            EyeColor = request.EyeColor
         };
 
         SendProtected(
@@ -885,7 +893,11 @@ public sealed class ClientConnection : IDisposable
             HairType = character.HairType,
             BeardType = character.BeardType,
             MustacheType = character.MustacheType,
-            HairColor = character.HairColor
+            HairColor = character.HairColor,
+
+            FaceShape = character.FaceShape,
+            SkinColor = character.SkinColor,
+            EyeColor = character.EyeColor
         };
 
         if (!CharacterCreationRules.TryValidate(

@@ -467,9 +467,6 @@ namespace Client.Views.MainMenu
                 return;
             }
 
-            _sceneRenderer.SetFaceFocus(
-                _browser.FaceFocus);
-
             RenderSceneFrame();
 
             _sceneImage.IsVisible = true;

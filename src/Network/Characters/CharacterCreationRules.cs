@@ -125,6 +125,16 @@ public static class CharacterCreationRules
             return false;
         }
 
+        if (!CharacterFaceDetailsRules.IsValid(
+                request.FaceShape,
+                request.SkinColor,
+                request.EyeColor))
+        {
+            errorCode = "invalid_appearance";
+
+            return false;
+        }
+
         CharacterFactionOptions? faction =
             FindFaction(request.FactionId);
 

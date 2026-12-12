@@ -29,8 +29,13 @@ namespace Server.Characters
 
         public int MustacheType { get; init; }
 
-        public string HairColor { get; init; } =
-            CharacterFaceRules.DefaultHairColor;
+        public string HairColor { get; init; } = CharacterFaceRules.DefaultHairColor;
+
+        public string FaceShape { get; init; } = CharacterFaceDetailsRules.DefaultShape;
+
+        public string SkinColor { get; init; } = CharacterFaceDetailsRules.DefaultColor;
+
+        public string EyeColor { get; init; } = CharacterFaceDetailsRules.DefaultColor;
 
         public CharacterProfile ToNetwork()
         {
@@ -58,6 +63,10 @@ namespace Server.Characters
                 BeardType = BeardType,
                 MustacheType = MustacheType,
                 HairColor = HairColor,
+
+                FaceShape = FaceShape,
+                SkinColor = SkinColor,
+                EyeColor = EyeColor,
 
                 OwnedSkinIds = OwnedSkinIds.ToArray(),
                 SelectedSkinIds = SelectedSkinIds.ToArray()

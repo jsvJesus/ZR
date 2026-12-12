@@ -64,7 +64,10 @@ internal sealed partial class MainMenuView
             $"{selection.HairType}:" +
             $"{selection.BeardType}:" +
             $"{selection.MustacheType}:" +
-            $"{selection.HairColor}";
+            $"{selection.HairColor}:" +
+            $"{selection.FaceShape}:" +
+            $"{selection.SkinColor}:" +
+            $"{selection.EyeColor}";
     }
 
     private void ProcessCharacterCommands()
@@ -234,7 +237,11 @@ internal sealed partial class MainMenuView
             HairType = selection.HairType,
             BeardType = selection.BeardType,
             MustacheType = selection.MustacheType,
-            HairColor = selection.HairColor
+            HairColor = selection.HairColor,
+
+            FaceShape = selection.FaceShape,
+            SkinColor = selection.SkinColor,
+            EyeColor = selection.EyeColor
         };
 
         if (!CharacterCreationRules.TryValidate(
@@ -255,11 +262,12 @@ internal sealed partial class MainMenuView
             return;
         }
 
-        string key = GetAppearanceKey(validation);
+        string key = GetAppearanceKey(
+            validation);
 
         if (key == _appearanceKey &&
-            (_appearanceBuild != null ||
-             _state.PreviewError == null))
+            (_appearanceBuild is not null ||
+             _state.PreviewError is null))
         {
             return;
         }
@@ -287,28 +295,36 @@ internal sealed partial class MainMenuView
                 token.ThrowIfCancellationRequested();
 
                 CharacterPartSelection[] faceParts =
-                    CharacterFaceCatalog.BuildParts(validation);
+                    CharacterFaceCatalog.BuildParts(
+                        validation);
 
                 var hairColor =
                     CharacterFaceCatalog.GetHairColor(
                         validation.HairColor);
 
-                return StarterAppearanceBuilder.Build(
+                CharacterAsset character =
+                    StarterAppearanceBuilder.Build(
+                        _resources.Assets,
+                        _resources.Equipment,
+                        _resources.DefaultCharacter,
+
+                        validation.TorsoType,
+                        validation.LegsType,
+                        validation.BootsType,
+
+                        validation.TorsoColor,
+                        validation.LegsColor,
+                        validation.BootsColor,
+
+                        token,
+                        faceParts,
+                        hairColor);
+
+                return CharacterFaceDetails.Apply(
                     _resources.Assets,
-                    _resources.Equipment,
-                    _resources.DefaultCharacter,
-
-                    validation.TorsoType,
-                    validation.LegsType,
-                    validation.BootsType,
-
-                    validation.TorsoColor,
-                    validation.LegsColor,
-                    validation.BootsColor,
-
-                    token,
-                    faceParts,
-                    hairColor);
+                    character,
+                    validation,
+                    token);
             },
             token);
     }
@@ -349,7 +365,11 @@ internal sealed partial class MainMenuView
             HairType = character.HairType,
             BeardType = character.BeardType,
             MustacheType = character.MustacheType,
-            HairColor = character.HairColor
+            HairColor = character.HairColor,
+
+            FaceShape = character.FaceShape,
+            SkinColor = character.SkinColor,
+            EyeColor = character.EyeColor
         };
     }
 }

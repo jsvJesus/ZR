@@ -75,7 +75,22 @@ SurfaceOutput PSMain(PixelInput input)
 
     color.rgb *= DiffuseColor.rgb;
 
-    if (PatternOptions.w > 0.5)
+    if (PatternOptions.w > 2.5)
+    {
+        float3 irisMask = saturate(
+            DiffuseMask.Sample(
+                SurfaceSampler,
+                input.Uv
+            ).rgb
+        );
+
+        color.rgb *= lerp(
+            float3(1.0, 1.0, 1.0),
+            ColourR.rgb,
+            irisMask
+        );
+    }
+    else if (PatternOptions.w > 0.5)
     {
         float2 uv = lerp(
             input.Uv,

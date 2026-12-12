@@ -21,10 +21,14 @@ internal static class CharacterFaceCatalog
             Mustaches = BuildOptions(
                 CharacterFaceRules.Mustaches),
 
-            HairColors = CharacterFaceRules.HairColors,
+            HairColors =
+                CharacterFaceRules.HairColors,
 
             DefaultHairColor =
-                CharacterFaceRules.DefaultHairColor
+                CharacterFaceRules.DefaultHairColor,
+
+            Details =
+                CharacterFaceDetails.BuildCatalog()
         };
     }
 
