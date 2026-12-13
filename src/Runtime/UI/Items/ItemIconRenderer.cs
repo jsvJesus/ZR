@@ -27,9 +27,12 @@ public static class ItemIconRenderer
         string modelPath,
         int width,
         int height,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        ItemIconSettings? settings = null)
     {
         ArgumentNullException.ThrowIfNull(assets);
+        settings ??= ItemIconSettings.Default;
+        settings.Validate();
 
         ValidateResolution(
             width,
@@ -62,10 +65,16 @@ public static class ItemIconRenderer
                 $"Cannot load model: {normalizedPath}\n" +
                 string.Join("\n", scene.Warnings));
 
+        Matrix4x4 modelTransform = CreateModelTransform(
+            model.Bounds,
+            settings);
+
         var camera = CreateCamera(
             model.Bounds,
+            modelTransform,
             width,
-            height);
+            height,
+            settings);
 
         cancellationToken.ThrowIfCancellationRequested();
 
@@ -200,7 +209,9 @@ public static class ItemIconRenderer
                 model,
                 camera.Position,
                 camera.ViewProjection,
-                cancellationToken);
+                cancellationToken,
+                modelTransform,
+                settings.Exposure);
 
             context.ClearState();
 
@@ -290,19 +301,38 @@ public static class ItemIconRenderer
         }
     }
 
+    private static Matrix4x4 CreateModelTransform(
+        SceneBounds bounds,
+        ItemIconSettings settings)
+    {
+        const float degreesToRadians = MathF.PI / 180f;
+
+        Vector3 center = bounds.Center;
+
+        Matrix4x4 rotation =
+            Matrix4x4.CreateRotationX(
+                settings.RotationX * degreesToRadians) *
+            Matrix4x4.CreateRotationY(
+                settings.RotationY * degreesToRadians) *
+            Matrix4x4.CreateRotationZ(
+                settings.RotationZ * degreesToRadians);
+
+        return Matrix4x4.CreateTranslation(-center) *
+               rotation *
+               Matrix4x4.CreateTranslation(center);
+    }
+
     private static IconCamera CreateCamera(
         SceneBounds bounds,
+        Matrix4x4 modelTransform,
         int width,
-        int height)
+        int height,
+        ItemIconSettings settings)
     {
-        Vector3 size =
-            bounds.Maximum - bounds.Minimum;
+        Vector3 size = bounds.Maximum - bounds.Minimum;
+        Vector3 center = bounds.Center;
 
-        Vector3 center =
-            bounds.Center;
-
-        float radius =
-            bounds.Radius;
+        float radius = bounds.Radius;
 
         if (!float.IsFinite(radius) ||
             !float.IsFinite(center.X) ||
@@ -317,9 +347,7 @@ public static class ItemIconRenderer
                 "Invalid item model bounds.");
         }
 
-        radius = Math.Max(
-            radius,
-            MinimumRadius);
+        radius = Math.Max(radius, MinimumRadius);
 
         float yaw = size.X >= size.Z
             ? 0.18f
@@ -332,45 +360,38 @@ public static class ItemIconRenderer
             MathF.Sin(pitch),
             MathF.Cos(yaw) * MathF.Cos(pitch));
 
-        float distance =
-            radius * 3f + 0.05f;
+        float distance = radius * 3f + 0.05f;
 
-        Vector3 position =
-            center - forward * distance;
+        Vector3 position = center - forward * distance;
 
-        Matrix4x4 view =
-            Matrix4x4.CreateLookAtLeftHanded(
-                position,
-                center,
-                Vector3.UnitY);
+        Matrix4x4 view = Matrix4x4.CreateLookAtLeftHanded(
+            position,
+            center,
+            Vector3.UnitY);
 
-        SceneBounds projected =
-            bounds.Transform(view);
+        SceneBounds projected = bounds.Transform(
+            modelTransform * view);
 
         Vector3 projectedSize =
             projected.Maximum - projected.Minimum;
 
-        float aspect =
-            width / (float)height;
+        float aspect = width / (float)height;
 
         float viewHeight = Math.Max(
             projectedSize.Y,
             projectedSize.X / aspect);
 
         viewHeight = Math.Max(
-            viewHeight * Padding,
+            viewHeight * Padding / settings.Scale,
             0.001f);
 
-        float viewWidth =
-            viewHeight * aspect;
+        float viewWidth = viewHeight * aspect;
 
-        float near =
-            Math.Max(
-                0.001f,
-                distance - radius * 1.5f);
+        float near = Math.Max(
+            0.001f,
+            distance - radius * 1.5f);
 
-        float far =
-            distance + radius * 1.5f + 0.1f;
+        float far = distance + radius * 1.5f + 0.1f;
 
         Matrix4x4 projection =
             Matrix4x4.CreateOrthographicLeftHanded(
@@ -379,9 +400,14 @@ public static class ItemIconRenderer
                 near,
                 far);
 
+        Matrix4x4 offset = Matrix4x4.CreateTranslation(
+            settings.OffsetX * 2f,
+            settings.OffsetY * 2f,
+            0f);
+
         return new IconCamera(
             position,
-            view * projection);
+            view * projection * offset);
     }
 
     private static byte[] ReadPixels(

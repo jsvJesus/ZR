@@ -14,7 +14,9 @@ internal sealed partial class SceneRenderer
         SceneModel source,
         Vector3 cameraPosition,
         Matrix4x4 viewProjection,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        Matrix4x4? modelTransform = null,
+        float exposure = 1f)
     {
         ObjectDisposedException.ThrowIf(
             _disposed,
@@ -63,7 +65,7 @@ internal sealed partial class SceneRenderer
             using (stream)
             {
                 stream.WriteRange(
-                    new[] { Matrix4x4.Identity });
+                    new[] { modelTransform ?? Matrix4x4.Identity });
             }
         }
         finally
@@ -97,7 +99,8 @@ internal sealed partial class SceneRenderer
                     count: 1,
                     mirrored: false,
                     camera: cameraPosition,
-                    viewProjection: viewProjection);
+                    viewProjection: viewProjection,
+                    itemIconExposure: exposure);
             }
 
             _context.OutputMerger.SetDepthStencilState(
@@ -121,7 +124,8 @@ internal sealed partial class SceneRenderer
                     count: 1,
                     mirrored: false,
                     camera: cameraPosition,
-                    viewProjection: viewProjection);
+                    viewProjection: viewProjection,
+                    itemIconExposure: exposure);
             }
         }
         finally

@@ -91,8 +91,13 @@ float4 PSItemIcon(
         saturate(Parameters.w) *
         key * 0.18f;
 
+    float exposure = clamp(
+    CameraPosition.w,
+    0.25f,
+    2.0f);
+
     color.rgb = saturate(
-        color.rgb * lighting + specular);
+        (color.rgb * lighting + specular) * exposure);
 
     return color;
 }

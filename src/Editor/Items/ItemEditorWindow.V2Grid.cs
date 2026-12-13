@@ -22,6 +22,8 @@ public sealed partial class ItemEditorWindow
         bool editable =
             database.CanEditV2Grid(item.TypeId);
 
+        V2IconControls? iconControls = null;
+
         var assigned = new CheckBox
         {
             Content = "Размер назначен",
@@ -62,14 +64,14 @@ public sealed partial class ItemEditorWindow
 
         var preview = new StackPanel
         {
-            MinHeight = 150,
+            MinHeight = 180,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
         };
 
         var previewBorder = new Border
         {
-            Padding = new Thickness(10),
+            Padding = new Thickness(16),
             Background = new SolidColorBrush(
                 Color.Parse("#151A1E")),
             Child = preview
@@ -110,8 +112,7 @@ public sealed partial class ItemEditorWindow
 
         void RefreshPreview()
         {
-            bool hasGrid =
-                assigned.IsChecked == true;
+            bool hasGrid = assigned.IsChecked == true;
 
             width.IsEnabled = editable && hasGrid;
             height.IsEnabled = editable && hasGrid;
@@ -140,21 +141,24 @@ public sealed partial class ItemEditorWindow
             {
                 CatalogV2Grid grid = ReadDimensions();
 
-                CatalogV2Grid shown =
-                    rotated && grid.CanRotate
-                        ? CatalogV2GridRules.Rotate(grid)
-                        : grid;
+                bool showRotated =
+                    rotated && grid.CanRotate;
+
+                CatalogV2Grid shown = showRotated
+                    ? CatalogV2GridRules.Rotate(grid)
+                    : grid;
 
                 double cellSize = Math.Min(
-                    36.0,
+                    64.0,
                     Math.Min(
-                        240.0 / shown.Width,
-                        140.0 / shown.Height));
+                        512.0 / shown.Width,
+                        320.0 / shown.Height));
 
                 var cells = new Grid
                 {
                     Width = shown.Width * cellSize,
                     Height = shown.Height * cellSize,
+                    ClipToBounds = true,
 
                     ColumnDefinitions = new ColumnDefinitions(
                         string.Join(
@@ -168,10 +172,10 @@ public sealed partial class ItemEditorWindow
                 };
 
                 var fill = new SolidColorBrush(
-                    Color.Parse("#414C40"));
+                    Color.Parse("#354036"));
 
                 var outline = new SolidColorBrush(
-                    Color.Parse("#89967B"));
+                    Color.Parse("#788570"));
 
                 for (int y = 0; y < shown.Height; y++)
                 {
@@ -181,8 +185,8 @@ public sealed partial class ItemEditorWindow
                         {
                             Background = fill,
                             BorderBrush = outline,
-                            BorderThickness = new Thickness(1),
-                            Margin = new Thickness(0.5)
+                            BorderThickness = new Thickness(0.5),
+                            IsHitTestVisible = false
                         };
 
                         Grid.SetColumn(cell, x);
@@ -192,6 +196,10 @@ public sealed partial class ItemEditorWindow
                     }
                 }
 
+                iconControls?.AttachPreview(
+                    cells,
+                    showRotated);
+
                 preview.Children.Add(cells);
 
                 summary.Text =
@@ -199,6 +207,8 @@ public sealed partial class ItemEditorWindow
                     $"Занимает клеток: " +
                     $"{CatalogV2GridRules.GetArea(grid)}\n" +
                     $"Предпросмотр: {shown.Width} × {shown.Height}\n" +
+                    $"Разрешение PNG: {grid.Width * 128} × " +
+                    $"{grid.Height * 128} px\n" +
                     $"Поворот: {(grid.CanRotate ? "Да" : "Нет")}";
             }
             catch (InvalidDataException exception)
@@ -207,17 +217,29 @@ public sealed partial class ItemEditorWindow
             }
         }
 
+        void DimensionsChanged()
+        {
+            if (iconControls != null)
+            {
+                iconControls.Invalidate();
+            }
+            else
+            {
+                RefreshPreview();
+            }
+        }
+
         assigned.IsCheckedChanged += (_, _) =>
         {
             rotated = false;
-            RefreshPreview();
+            DimensionsChanged();
         };
 
         width.ValueChanged += (_, _) =>
-            RefreshPreview();
+            DimensionsChanged();
 
         height.ValueChanged += (_, _) =>
-            RefreshPreview();
+            DimensionsChanged();
 
         canRotate.IsCheckedChanged += (_, _) =>
         {
@@ -227,7 +249,13 @@ public sealed partial class ItemEditorWindow
 
         rotatePreview.Click += (_, _) =>
         {
+            if (canRotate.IsChecked != true)
+            {
+                return;
+            }
+
             rotated = !rotated;
+
             RefreshPreview();
         };
 
@@ -250,8 +278,7 @@ public sealed partial class ItemEditorWindow
 
         var dimensions = new Grid
         {
-            ColumnDefinitions =
-                new ColumnDefinitions("*,*")
+            ColumnDefinitions = new ColumnDefinitions("*,*")
         };
 
         var widthPanel = new StackPanel
@@ -278,6 +305,15 @@ public sealed partial class ItemEditorWindow
 
         dimensions.Children.Add(heightPanel);
 
+        iconControls = BuildV2IconGenerator(
+            item,
+            () => assigned.IsChecked == true
+                ? ReadDimensions()
+                : null,
+            RefreshPreview);
+
+        _renderV2Icon = iconControls.Render;
+
         var panel = new StackPanel
         {
             Spacing = 8,
@@ -287,6 +323,10 @@ public sealed partial class ItemEditorWindow
         panel.Children.Add(assigned);
         panel.Children.Add(dimensions);
         panel.Children.Add(canRotate);
+
+        panel.Children.Add(iconControls.Panel);
+
+        panel.Children.Add(Header("ICON GRID PREVIEW"));
         panel.Children.Add(previewBorder);
         panel.Children.Add(rotatePreview);
         panel.Children.Add(summary);

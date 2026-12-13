@@ -341,7 +341,14 @@ internal sealed partial class SceneRenderer : IDisposable
         _context.PixelShader.SetSampler(0, _sampler);
     }
 
-    private void Draw(MeshResources mesh, int start, int count, bool mirrored, Vector3 camera, Matrix4x4 viewProjection)
+    private void Draw(
+        MeshResources mesh,
+        int start,
+        int count,
+        bool mirrored,
+        Vector3 camera,
+        Matrix4x4 viewProjection,
+        float itemIconExposure = 1f)
     {
         var material = mesh.Material;
         var diffuse = Texture(material.Diffuse, _white, out bool diffuseReady);
@@ -350,7 +357,11 @@ internal sealed partial class SceneRenderer : IDisposable
         var constants = new Constants
         {
             ViewProjection = viewProjection, Color = material.Color,
-            CameraPosition = new Vector4(camera, DistanceFadeEnd),
+            CameraPosition = new Vector4(
+                camera,
+                _itemIconMode
+                    ? itemIconExposure
+                    : DistanceFadeEnd),
             Parameters = new Vector4(material.AlphaTest || ForceCutout ? 0.4f : 0,
                 material.Transparent && !ForceCutout ? 1 : 0, normalReady ? 1 : 0, material.Specular)
         };

@@ -140,7 +140,9 @@ namespace Editor.Items
             Closed += (_, _) =>
             {
                 _closed = true;
-
+                _disposeV2Icon?.Invoke();
+                _disposeV2Icon = null;
+                _renderV2Icon = null;
                 _modelImportCancellation?.Cancel();
 
                 ClearIcon();
@@ -445,6 +447,10 @@ namespace Editor.Items
 
         private void ShowSelected()
         {
+            _disposeV2Icon?.Invoke();
+            _disposeV2Icon = null;
+            _renderV2Icon = null;
+
             ClearIcon();
 
             _modelImportInfo.Text = "";
