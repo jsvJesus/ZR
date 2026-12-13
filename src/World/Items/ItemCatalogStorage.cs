@@ -112,25 +112,6 @@ internal sealed partial class ItemCatalogStorage
 
         LoadAttachmentProfiles(profiles, attachmentPath);
 
-        foreach (object? value in profiles)
-        {
-            if (value is not Dictionary<object, object?> profile || profile.GetValueOrDefault("Name") is not string name ||
-                string.IsNullOrWhiteSpace(name) || profile.GetValueOrDefault("groups") is not List<object?> groups || AttachmentProfiles.ContainsKey(name))
-                throw new InvalidDataException($"{attachmentPath}: invalid/duplicate profile name.");
-            var references = new List<int>();
-            foreach (object? groupValue in groups)
-            {
-                if (groupValue is not Dictionary<object, object?> group || group.GetValueOrDefault("items") is not List<object?> groupItems)
-                    throw new InvalidDataException($"{attachmentPath}, profile {name}: invalid component group.");
-                foreach (object? itemValue in groupItems)
-                {
-                    if (itemValue is not Dictionary<object, object?> component || component.GetValueOrDefault("itemID") is not long typeId || typeId < 0 || typeId > int.MaxValue)
-                        throw new InvalidDataException($"{attachmentPath}, profile {name}: invalid itemID.");
-                    references.Add((int)typeId);
-                }
-            }
-            AttachmentProfiles.Add(name, references);
-        }
         if (Manifest["packageKind"]?.GetValue<string>() == "server")
         {
             string integrationPath = VerifiedPath(Manifest, "integrationPath", "integrationSha256");
