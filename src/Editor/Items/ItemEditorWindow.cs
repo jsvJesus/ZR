@@ -143,6 +143,7 @@ namespace Editor.Items
                 _disposeV2Icon?.Invoke();
                 _disposeV2Icon = null;
                 _renderV2Icon = null;
+                _readV2IconSettings = null;
                 _modelImportCancellation?.Cancel();
 
                 ClearIcon();
@@ -448,8 +449,10 @@ namespace Editor.Items
         private void ShowSelected()
         {
             _disposeV2Icon?.Invoke();
+
             _disposeV2Icon = null;
             _renderV2Icon = null;
+            _readV2IconSettings = null;
 
             ClearIcon();
 
@@ -648,7 +651,14 @@ namespace Editor.Items
                 };
 
                 ItemDatabase database = _database;
-                CatalogV2GridEdit? gridEdit = ReadV2GridEdit();
+
+                CatalogV2GridEdit? gridEdit =
+                    ReadV2GridEdit();
+
+                CatalogV2IconSettings? iconSettings =
+                    IsV2Mode
+                        ? _readV2IconSettings?.Invoke()
+                        : null;
 
                 await Task.Run(() =>
                 {
@@ -658,7 +668,8 @@ namespace Editor.Items
                             _assets,
                             item.TypeId,
                             itemOverride,
-                            gridEdit: gridEdit);
+                            gridEdit: gridEdit,
+                            iconSettings: iconSettings);
                     }
                     else
                     {

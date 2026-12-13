@@ -241,6 +241,12 @@ public sealed class CatalogV2Format
                 continue;
             }
 
+            if (section.Key == CatalogV2IconSettings.SectionName)
+            {
+                _ = CatalogV2IconSettings.Read(item);
+                continue;
+            }
+
             if (!AllowedGroups.Contains(section.Key) ||
                 section.Value is not JsonObject group)
             {

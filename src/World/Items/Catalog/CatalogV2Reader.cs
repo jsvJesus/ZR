@@ -173,7 +173,10 @@ internal static class CatalogV2Reader
                 itemClass,
                 categoryId,
                 entry.Key,
-                grid);
+                grid)
+            {
+                IconSettings = CatalogV2IconSettings.Read(document)
+            };
 
             if (!items.TryAdd(typeId, info))
             {

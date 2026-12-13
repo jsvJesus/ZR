@@ -15,7 +15,8 @@ internal sealed partial class ItemCatalogStorage
 
     internal void SaveV2ExistingItem(
         int typeId,
-        CatalogV2GridEdit? gridEdit = null)
+        CatalogV2GridEdit? gridEdit = null,
+        CatalogV2IconSettings? iconSettings = null)
     {
         if (!IsV2)
         {
@@ -97,6 +98,18 @@ internal sealed partial class ItemCatalogStorage
             SetV2Grid(
                 converted,
                 gridEdit.Grid);
+        }
+
+        if (iconSettings != null)
+        {
+            converted[CatalogV2IconSettings.SectionName] =
+                iconSettings.ToJson();
+        }
+        else if (original[CatalogV2IconSettings.SectionName]
+                 is JsonObject existingIconSettings)
+        {
+            converted[CatalogV2IconSettings.SectionName] =
+                existingIconSettings.DeepClone();
         }
 
         JsonObject restored = format.ConvertToLegacy(converted);

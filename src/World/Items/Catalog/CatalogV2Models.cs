@@ -29,4 +29,7 @@ public sealed record CatalogV2ItemInfo(
     ItemClass Class,
     int CategoryId,
     string RelativePath,
-    CatalogV2Grid? Grid);
+    CatalogV2Grid? Grid)
+{
+    public CatalogV2IconSettings? IconSettings { get; init; }
+}

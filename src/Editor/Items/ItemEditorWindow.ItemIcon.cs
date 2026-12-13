@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Avalonia;
+using Avalonia.Threading;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -15,6 +16,8 @@ public sealed partial class ItemEditorWindow
 {
     private Func<Task>? _renderV2Icon;
     private Action? _disposeV2Icon;
+    private static readonly SemaphoreSlim IconRenderGate = new(1, 1);
+    private Func<CatalogV2IconSettings?>? _readV2IconSettings;
 
     private sealed record V2IconControls(
         Control Panel,
@@ -41,25 +44,93 @@ public sealed partial class ItemEditorWindow
     private V2IconControls BuildV2IconGenerator(
         ItemDefinition item,
         Func<CatalogV2Grid?> readGrid,
-        Action refreshPreview)
+        Action refreshPreview,
+        Border previewSurface,
+        Func<Grid?> getPreviewGrid,
+        Func<bool> isPreviewRotated)
     {
+        CatalogV2IconSettings? original =
+            _database!.CatalogV2Items
+                .GetValueOrDefault(item.TypeId)?.IconSettings;
+
         ItemIconFrame? frame = null;
+
         WriteableBitmap? bitmap = null;
         WriteableBitmap? rotatedBitmap = null;
+
+        Image? attachedImage = null;
+
         CancellationTokenSource? pending = null;
 
         bool disposed = false;
-        bool resetting = false;
+        bool updating = false;
+        bool settingsEdited = false;
 
-        var rotationX = CreateIconNumber(-180, 180, 0, 5);
-        var rotationY = CreateIconNumber(-180, 180, 0, 5);
-        var rotationZ = CreateIconNumber(-180, 180, 0, 5);
+        long revision = 0;
+        long renderedRevision = -1;
 
-        var scale = CreateIconNumber(0.25m, 2m, 1m, 0.05m);
-        var offsetX = CreateIconNumber(-0.5m, 0.5m, 0m, 0.025m);
-        var offsetY = CreateIconNumber(-0.5m, 0.5m, 0m, 0.025m);
+        var timer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(180)
+        };
 
-        var exposure = CreateIconNumber(0.25m, 2m, 1m, 0.05m);
+        var rotationX = CreateIconNumber(
+            -180, 180, (decimal)(original?.RotationX ?? 0f), 5);
+
+        var rotationY = CreateIconNumber(
+            -180, 180, (decimal)(original?.RotationY ?? 0f), 5);
+
+        var rotationZ = CreateIconNumber(
+            -180, 180, (decimal)(original?.RotationZ ?? 0f), 5);
+
+        var scale = CreateIconNumber(
+            0.25m, 2m, (decimal)(original?.Scale ?? 1f), 0.05m);
+
+        var offsetX = CreateIconNumber(
+            -0.5m, 0.5m, (decimal)(original?.OffsetX ?? 0f), 0.025m);
+
+        var offsetY = CreateIconNumber(
+            -0.5m, 0.5m, (decimal)(original?.OffsetY ?? 0f), 0.025m);
+
+        var exposure = CreateIconNumber(
+            0.25m, 2m, (decimal)(original?.Exposure ?? 1f), 0.05m);
+
+        string[] availableModels = new[]
+            {
+                item.ModelPath,
+                item.FloorModelPath
+            }
+            .Concat(item.ModelNames)
+            .Where(path => !string.IsNullOrWhiteSpace(path))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        var modelSelector = new ComboBox
+        {
+            ItemsSource = new[] { "Автоматически" }
+                .Concat(availableModels)
+                .ToArray(),
+
+            SelectedIndex = 0,
+
+            HorizontalAlignment = HorizontalAlignment.Stretch
+        };
+
+        var modelPathInput = new TextBox
+        {
+            Text = original?.ModelPath ?? "",
+
+            PlaceholderText =
+                "Пустой путь — стандартная модель предмета",
+
+            HorizontalAlignment = HorizontalAlignment.Stretch
+        };
+
+        var autoRender = new CheckBox
+        {
+            Content = "Автоматически обновлять иконку",
+            IsChecked = true
+        };
 
         var render = new Button
         {
@@ -86,9 +157,19 @@ public sealed partial class ItemEditorWindow
         var warnings = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
+
             Foreground = new SolidColorBrush(
-                Color.Parse("#D1A76A")),
-            IsVisible = false
+                Color.Parse("#D1A76A"))
+        };
+
+        var diagnostics = new Expander
+        {
+            Header = "Render Diagnostics",
+            Content = warnings,
+            IsExpanded = false,
+            IsVisible = false,
+
+            HorizontalAlignment = HorizontalAlignment.Stretch
         };
 
         var settingsPanel = new WrapPanel
@@ -99,6 +180,7 @@ public sealed partial class ItemEditorWindow
         AddSetting("Rotation X", rotationX);
         AddSetting("Rotation Y", rotationY);
         AddSetting("Rotation Z", rotationZ);
+
         AddSetting("Scale", scale);
         AddSetting("Offset X", offsetX);
         AddSetting("Offset Y", offsetY);
@@ -112,21 +194,51 @@ public sealed partial class ItemEditorWindow
         foreach (Button button in new[] { render, save, reset })
         {
             button.Margin = new Thickness(0, 0, 6, 4);
+
             buttons.Children.Add(button);
         }
 
         var panel = new StackPanel
         {
             Spacing = 8,
+
             Margin = new Thickness(0, 8, 0, 4)
         };
 
         panel.Children.Add(new Separator());
+
         panel.Children.Add(Header("ITEM ICON GENERATOR"));
+
+        panel.Children.Add(Text("Модели предмета"));
+        panel.Children.Add(modelSelector);
+
+        panel.Children.Add(Text("Путь модели для иконки"));
+        panel.Children.Add(modelPathInput);
+
         panel.Children.Add(settingsPanel);
+        panel.Children.Add(autoRender);
         panel.Children.Add(buttons);
         panel.Children.Add(status);
-        panel.Children.Add(warnings);
+        panel.Children.Add(diagnostics);
+
+        panel.Children.Add(Text(
+            "ЛКМ — вращение | ПКМ — перемещение | " +
+            "Колесо — масштаб"));
+
+        modelSelector.SelectionChanged += (_, _) =>
+        {
+            if (modelSelector.SelectedItem is not string selected)
+            {
+                return;
+            }
+
+            modelPathInput.Text = modelSelector.SelectedIndex == 0
+                ? ""
+                : selected;
+        };
+
+        modelPathInput.TextChanged += (_, _) =>
+            SettingsChanged();
 
         foreach (NumericUpDown input in new[]
                  {
@@ -140,41 +252,122 @@ public sealed partial class ItemEditorWindow
                  })
         {
             input.ValueChanged += (_, _) =>
-            {
-                if (!resetting)
-                {
-                    Invalidate();
-                }
-            };
+                SettingsChanged();
         }
+
+        autoRender.IsCheckedChanged += (_, _) =>
+        {
+            timer.Stop();
+
+            if (autoRender.IsChecked == true &&
+                renderedRevision != revision)
+            {
+                timer.Start();
+            }
+        };
+
+        timer.Tick += async (_, _) =>
+        {
+            timer.Stop();
+
+            await RenderAsync();
+        };
 
         render.Click += async (_, _) =>
             await RenderAsync();
 
         save.Click += async (_, _) =>
-            await SaveAsync();
+            await SaveIconAsync();
 
         reset.Click += (_, _) =>
         {
-            resetting = true;
-
-            try
+            UpdateSettings(() =>
             {
                 rotationX.Value = 0;
                 rotationY.Value = 0;
                 rotationZ.Value = 0;
 
                 scale.Value = 1;
+
                 offsetX.Value = 0;
                 offsetY.Value = 0;
+
                 exposure.Value = 1;
-            }
-            finally
+            });
+        };
+
+        BindIconPreviewInput(
+            previewSurface,
+            getPreviewGrid,
+            isPreviewRotated,
+
+            rotate: (x, y) =>
             {
-                resetting = false;
+                UpdateSettings(() =>
+                {
+                    rotationX.Value = WrapIconAngle(
+                        (rotationX.Value ?? 0) + (decimal)x);
+
+                    rotationY.Value = WrapIconAngle(
+                        (rotationY.Value ?? 0) + (decimal)y);
+                });
+            },
+
+            move: (x, y) =>
+            {
+                UpdateSettings(() =>
+                {
+                    offsetX.Value = Math.Clamp(
+                        (offsetX.Value ?? 0) + (decimal)x,
+                        -0.5m,
+                        0.5m);
+
+                    offsetY.Value = Math.Clamp(
+                        (offsetY.Value ?? 0) + (decimal)y,
+                        -0.5m,
+                        0.5m);
+                });
+            },
+
+            zoom: delta =>
+            {
+                UpdateSettings(() =>
+                {
+                    double current = (double)(scale.Value ?? 1);
+
+                    double next = current * Math.Pow(1.1, delta);
+
+                    scale.Value = (decimal)Math.Clamp(
+                        next,
+                        0.25,
+                        2.0);
+                });
+            });
+
+        _readV2IconSettings = () =>
+        {
+            if (disposed || !settingsEdited)
+            {
+                return null;
             }
 
-            Invalidate();
+            ItemIconSettings settings = ReadSettings();
+
+            var value = new CatalogV2IconSettings(
+                ReadModelPath(),
+                settings.RotationX,
+                settings.RotationY,
+                settings.RotationZ,
+                settings.Scale,
+                settings.OffsetX,
+                settings.OffsetY,
+                settings.Exposure);
+
+            value.Validate();
+
+            return value == original
+                ? null
+                : value;
         };
 
         _disposeV2Icon = DisposePreview;
@@ -193,6 +386,7 @@ public sealed partial class ItemEditorWindow
             {
                 Width = 130,
                 Spacing = 4,
+
                 Margin = new Thickness(0, 0, 8, 8)
             };
 
@@ -200,6 +394,13 @@ public sealed partial class ItemEditorWindow
             field.Children.Add(input);
 
             settingsPanel.Children.Add(field);
+        }
+
+        string ReadModelPath()
+        {
+            return (modelPathInput.Text ?? "")
+                .Trim()
+                .Replace('\\', '/');
         }
 
         ItemIconSettings ReadSettings()
@@ -218,29 +419,37 @@ public sealed partial class ItemEditorWindow
             return settings;
         }
 
-        void ClearFrame(bool refresh)
+        void UpdateSettings(Action update)
         {
-            WriteableBitmap? previous = bitmap;
-            WriteableBitmap? previousRotated = rotatedBitmap;
+            if (disposed || _busy)
+            {
+                return;
+            }
 
-            bitmap = null;
-            rotatedBitmap = null;
-            frame = null;
-
-            save.IsEnabled = false;
+            updating = true;
 
             try
             {
-                if (refresh && !disposed)
-                {
-                    refreshPreview();
-                }
+                update();
             }
             finally
             {
-                previous?.Dispose();
-                previousRotated?.Dispose();
+                updating = false;
             }
+
+            SettingsChanged();
+        }
+
+        void SettingsChanged()
+        {
+            if (disposed || updating)
+            {
+                return;
+            }
+
+            settingsEdited = true;
+
+            Invalidate();
         }
 
         void Invalidate()
@@ -250,13 +459,22 @@ public sealed partial class ItemEditorWindow
                 return;
             }
 
-            ClearFrame(true);
+            revision++;
 
-            warnings.Text = "";
-            warnings.IsVisible = false;
+            save.IsEnabled = false;
 
-            status.Text =
-                "Настройки изменены. Выполните Render Icon.";
+            pending?.Cancel();
+
+            timer.Stop();
+
+            status.Text = autoRender.IsChecked == true
+                ? "Ожидание обновления иконки..."
+                : "Настройки изменены. Выполните Render Icon.";
+
+            if (autoRender.IsChecked == true)
+            {
+                timer.Start();
+            }
         }
 
         void DisposePreview()
@@ -268,16 +486,52 @@ public sealed partial class ItemEditorWindow
 
             disposed = true;
 
+            timer.Stop();
+
             pending?.Cancel();
 
-            ClearFrame(false);
+            if (attachedImage != null)
+            {
+                attachedImage.Source = null;
+                attachedImage = null;
+            }
+
+            bitmap?.Dispose();
+            rotatedBitmap?.Dispose();
+
+            bitmap = null;
+            rotatedBitmap = null;
+            frame = null;
+
+            save.IsEnabled = false;
         }
 
         void AttachPreview(
             Grid cells,
             bool rotated)
         {
+            if (attachedImage != null)
+            {
+                attachedImage.Source = null;
+                attachedImage = null;
+            }
+
             if (disposed || frame == null || bitmap == null)
+            {
+                return;
+            }
+
+            int expectedWidth = cells.ColumnDefinitions.Count *
+                                ItemIconRenderer.PixelsPerCell;
+
+            int expectedHeight = cells.RowDefinitions.Count *
+                                 ItemIconRenderer.PixelsPerCell;
+
+            int shownWidth = rotated ? frame.Height : frame.Width;
+            int shownHeight = rotated ? frame.Width : frame.Height;
+
+            if (shownWidth != expectedWidth ||
+                shownHeight != expectedHeight)
             {
                 return;
             }
@@ -292,58 +546,78 @@ public sealed partial class ItemEditorWindow
                 source = rotatedBitmap;
             }
 
-            var image = new Image
+            attachedImage = new Image
             {
                 Source = source,
+
                 Stretch = Stretch.Uniform,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                VerticalAlignment = VerticalAlignment.Stretch,
+
+                HorizontalAlignment =
+                    HorizontalAlignment.Stretch,
+
+                VerticalAlignment =
+                    VerticalAlignment.Stretch,
+
                 IsHitTestVisible = false
             };
 
-            Grid.SetColumn(image, 0);
-            Grid.SetRow(image, 0);
+            Grid.SetColumn(attachedImage, 0);
+            Grid.SetRow(attachedImage, 0);
 
             Grid.SetColumnSpan(
-                image,
+                attachedImage,
                 cells.ColumnDefinitions.Count);
 
             Grid.SetRowSpan(
-                image,
+                attachedImage,
                 cells.RowDefinitions.Count);
 
-            cells.Children.Add(image);
+            cells.Children.Add(attachedImage);
         }
 
         async Task RenderAsync()
         {
-            if (_busy ||
-                _closed ||
+            timer.Stop();
+
+            if (_closed ||
                 disposed ||
                 !ReferenceEquals(_items.SelectedItem, item))
             {
                 return;
             }
 
-            CatalogV2Grid? grid;
+            if (_busy || pending != null)
+            {
+                timer.Start();
+                return;
+            }
+
             ItemIconSettings settings;
             string modelPath;
+
             (int Width, int Height) resolution;
 
             try
             {
-                grid = readGrid();
+                CatalogV2Grid? grid = readGrid();
 
                 if (grid == null)
                 {
-                    throw new InvalidDataException(
-                        "Сначала назначьте размер предмета.");
+                    status.Text = "Сначала назначьте размер предмета.";
+
+                    return;
                 }
 
                 settings = ReadSettings();
+
                 resolution = ItemIconRenderer.GetResolution(grid);
 
-                modelPath = item.ResolveWorldModel(_assets);
+                modelPath = ReadModelPath();
+
+                if (modelPath.Length == 0)
+                {
+                    modelPath = item.ResolveWorldModel(_assets);
+                }
 
                 if (string.IsNullOrWhiteSpace(modelPath))
                 {
@@ -354,49 +628,90 @@ public sealed partial class ItemEditorWindow
             catch (Exception exception)
             {
                 status.Text = exception.Message;
+
                 return;
             }
+
+            long requestRevision = revision;
 
             using var cancellation = new CancellationTokenSource();
 
             pending = cancellation;
 
-            SetBusy(true);
+            save.IsEnabled = false;
+
+            status.Text =
+                $"Рендер TypeID {item.TypeId}: " +
+                $"{resolution.Width} × {resolution.Height} px...";
 
             try
             {
-                ClearFrame(true);
+                ItemIconFrame result = await Task.Run(async () =>
+                {
+                    await IconRenderGate.WaitAsync(cancellation.Token);
 
-                warnings.Text = "";
-                warnings.IsVisible = false;
-
-                status.Text =
-                    $"Рендер TypeID {item.TypeId}: " +
-                    $"{resolution.Width} × {resolution.Height} px...";
-
-                _status.Text = status.Text;
-
-                ItemIconFrame result = await Task.Run(
-                    () => ItemIconRenderer.Render(
-                        _assets,
-                        modelPath,
-                        resolution.Width,
-                        resolution.Height,
-                        cancellation.Token,
-                        settings),
-                    cancellation.Token);
+                    try
+                    {
+                        return ItemIconRenderer.Render(
+                            _assets,
+                            modelPath,
+                            resolution.Width,
+                            resolution.Height,
+                            cancellation.Token,
+                            settings);
+                    }
+                    finally
+                    {
+                        IconRenderGate.Release();
+                    }
+                }, cancellation.Token);
 
                 if (_closed ||
                     disposed ||
-                    cancellation.IsCancellationRequested)
+                    cancellation.IsCancellationRequested ||
+                    requestRevision != revision)
                 {
                     return;
                 }
 
-                bitmap = CreateItemIconBitmap(result);
+                WriteableBitmap next = CreateItemIconBitmap(result);
+
+                WriteableBitmap? previous = bitmap;
+
+                WriteableBitmap? previousRotated = rotatedBitmap;
+
+                if (attachedImage != null)
+                {
+                    attachedImage.Source = null;
+                    attachedImage = null;
+                }
+
+                bitmap = next;
+                rotatedBitmap = null;
+
                 frame = result;
 
-                refreshPreview();
+                renderedRevision = requestRevision;
+
+                try
+                {
+                    refreshPreview();
+                }
+                finally
+                {
+                    previous?.Dispose();
+                    previousRotated?.Dispose();
+                }
+
+                warnings.Text = string.Join(
+                    "\n",
+                    result.Warnings);
+
+                diagnostics.Header =
+                    $"Render Diagnostics ({result.Warnings.Count})";
+
+                diagnostics.IsVisible =
+                    result.Warnings.Count > 0;
 
                 save.IsEnabled = true;
 
@@ -405,30 +720,21 @@ public sealed partial class ItemEditorWindow
                     $"{result.Height} px\n" +
                     $"Модель: {result.ModelPath}";
 
-                if (result.Warnings.Count > 0)
-                {
-                    warnings.Text = string.Join(
-                        "\n",
-                        result.Warnings.Take(10));
-
-                    warnings.IsVisible = true;
-                }
-
                 _status.Text =
                     $"Иконка TypeID {item.TypeId} готова.";
             }
             catch (OperationCanceledException)
             {
-                if (!_closed && !disposed)
-                {
-                    status.Text = "Рендер отменён.";
-                }
+                // Устаревший результат не применяется.
             }
             catch (Exception exception)
             {
-                if (!_closed && !disposed)
+                if (!_closed &&
+                    !disposed &&
+                    requestRevision == revision &&
+                    !cancellation.IsCancellationRequested)
                 {
-                    ClearFrame(true);
+                    renderedRevision = -1;
 
                     status.Text =
                         $"Ошибка рендера: {exception.Message}";
@@ -439,22 +745,24 @@ public sealed partial class ItemEditorWindow
             finally
             {
                 pending = null;
-
-                if (!_closed)
-                {
-                    SetBusy(false);
-                }
             }
         }
 
-        async Task SaveAsync()
+        async Task SaveIconAsync()
         {
-            if (_busy || disposed || frame == null || _closed)
+            if (_busy ||
+                disposed ||
+                _closed ||
+                pending != null ||
+                frame == null ||
+                renderedRevision != revision)
             {
                 return;
             }
 
             ItemIconFrame exportFrame = frame;
+
+            timer.Stop();
 
             SetBusy(true);
 

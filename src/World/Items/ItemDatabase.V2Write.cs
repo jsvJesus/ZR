@@ -9,7 +9,8 @@ public sealed partial class ItemDatabase
         int typeId,
         ItemOverride itemOverride,
         CancellationToken cancellationToken = default,
-        CatalogV2GridEdit? gridEdit = null)
+        CatalogV2GridEdit? gridEdit = null,
+        CatalogV2IconSettings? iconSettings = null)
     {
         ArgumentNullException.ThrowIfNull(assets);
         ArgumentNullException.ThrowIfNull(itemOverride);
@@ -21,6 +22,7 @@ public sealed partial class ItemDatabase
         }
 
         VerifyAssets(assets);
+        iconSettings?.Validate();
 
         if (gridEdit != null)
         {
@@ -94,7 +96,8 @@ public sealed partial class ItemDatabase
 
             storage.SaveV2ExistingItem(
                 typeId,
-                gridEdit);
+                gridEdit,
+                iconSettings);
 
             ItemCatalogStorage updated =
                 ItemCatalogStorage.ReadV2(

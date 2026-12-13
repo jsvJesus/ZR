@@ -64,7 +64,7 @@ public sealed partial class ItemEditorWindow
 
         var preview = new StackPanel
         {
-            MinHeight = 180,
+            MinHeight = 280,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -149,16 +149,20 @@ public sealed partial class ItemEditorWindow
                     : grid;
 
                 double cellSize = Math.Min(
-                    64.0,
+                    96.0,
                     Math.Min(
-                        512.0 / shown.Width,
-                        320.0 / shown.Height));
+                        768.0 / shown.Width,
+                        432.0 / shown.Height));
 
                 var cells = new Grid
                 {
                     Width = shown.Width * cellSize,
                     Height = shown.Height * cellSize,
+
                     ClipToBounds = true,
+
+                    Background = new SolidColorBrush(
+                        Color.Parse("#354036")),
 
                     ColumnDefinitions = new ColumnDefinitions(
                         string.Join(
@@ -171,11 +175,12 @@ public sealed partial class ItemEditorWindow
                             Enumerable.Repeat("*", shown.Height)))
                 };
 
-                var fill = new SolidColorBrush(
-                    Color.Parse("#354036"));
+                iconControls?.AttachPreview(
+                    cells,
+                    showRotated);
 
                 var outline = new SolidColorBrush(
-                    Color.Parse("#788570"));
+                    Color.Parse("#807F9078"));
 
                 for (int y = 0; y < shown.Height; y++)
                 {
@@ -183,9 +188,10 @@ public sealed partial class ItemEditorWindow
                     {
                         var cell = new Border
                         {
-                            Background = fill,
                             BorderBrush = outline,
+
                             BorderThickness = new Thickness(0.5),
+
                             IsHitTestVisible = false
                         };
 
@@ -195,10 +201,6 @@ public sealed partial class ItemEditorWindow
                         cells.Children.Add(cell);
                     }
                 }
-
-                iconControls?.AttachPreview(
-                    cells,
-                    showRotated);
 
                 preview.Children.Add(cells);
 
@@ -219,14 +221,9 @@ public sealed partial class ItemEditorWindow
 
         void DimensionsChanged()
         {
-            if (iconControls != null)
-            {
-                iconControls.Invalidate();
-            }
-            else
-            {
-                RefreshPreview();
-            }
+            iconControls?.Invalidate();
+
+            RefreshPreview();
         }
 
         assigned.IsCheckedChanged += (_, _) =>
@@ -307,10 +304,20 @@ public sealed partial class ItemEditorWindow
 
         iconControls = BuildV2IconGenerator(
             item,
+
             () => assigned.IsChecked == true
                 ? ReadDimensions()
                 : null,
-            RefreshPreview);
+
+            RefreshPreview,
+
+            previewBorder,
+
+            () => preview.Children
+                .OfType<Grid>()
+                .FirstOrDefault(),
+
+            () => rotated && canRotate.IsChecked == true);
 
         _renderV2Icon = iconControls.Render;
 
