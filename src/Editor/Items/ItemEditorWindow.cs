@@ -88,11 +88,19 @@ namespace Editor.Items
             IsEnabled = false
         };
 
-        public ItemEditorWindow(AssetPaths assets)
+        public ItemEditorWindow(
+            AssetPaths assets,
+            string? v2Directory = null)
         {
             _assets = assets;
 
-            Title = "Item Editor";
+            _v2Directory = v2Directory == null
+                ? null
+                : Path.GetFullPath(v2Directory);
+
+            Title = IsV2Mode
+                ? $"Item Editor — V2 — {_v2Directory}"
+                : "Item Editor — V1";
 
             Width = 1150;
             Height = 780;
@@ -337,7 +345,12 @@ namespace Editor.Items
             try
             {
                 ItemDatabase database = await Task.Run(
-                    () => ItemDatabase.ReadForEditor(_assets));
+                    () => IsV2Mode
+                        ? ItemDatabase.ReadV2Preview(
+                            _assets,
+                            _v2Directory!,
+                            "ru")
+                        : ItemDatabase.ReadForEditor(_assets));
 
                 if (_closed)
                 {
@@ -409,7 +422,8 @@ namespace Editor.Items
                         StringComparison.OrdinalIgnoreCase) ||
                     item.TypeId.ToString().Contains(
                         query,
-                        StringComparison.Ordinal))
+                        StringComparison.Ordinal) ||
+                    MatchesV2Search(item, query))
                 .OrderBy(item => item.Name)
                 .ThenBy(item => item.TypeId)
                 .ToArray();
@@ -476,6 +490,8 @@ namespace Editor.Items
                 string.IsNullOrWhiteSpace(item.Description)
                     ? "Описание отсутствует."
                     : item.Description;
+
+            _identity.Text += BuildV2ItemIdentity(item);
 
             _details.Text = BuildDetails(item);
 
@@ -625,18 +641,34 @@ namespace Editor.Items
                 };
 
                 ItemDatabase database = _database;
-                await Task.Run(() => database.SaveChanges(
-                    _assets,
-                    item.TypeId,
-                    itemOverride));
+
+                await Task.Run(() =>
+                {
+                    if (IsV2Mode)
+                    {
+                        _ = database.SaveV2Item(
+                            _assets,
+                            item.TypeId,
+                            itemOverride);
+                    }
+                    else
+                    {
+                        database.SaveChanges(
+                            _assets,
+                            item.TypeId,
+                            itemOverride);
+                    }
+                });
 
                 bool loaded = await ReloadAsync(item.TypeId);
 
                 if (!_closed && loaded)
                 {
-                    _status.Text =
-                        $"Предмет {item.TypeId} сохранён. " +
-                        "Изменения применятся при следующем запуске Play Mode.";
+                    _status.Text = IsV2Mode
+                        ? $"Предмет {item.TypeId} сохранён в каталоге V2. " +
+                          "Рабочий игровой каталог пока не изменён."
+                        : $"Предмет {item.TypeId} сохранён. " +
+                          "Изменения применятся при следующем запуске Play Mode.";
                 }
             }
             catch (Exception exception)

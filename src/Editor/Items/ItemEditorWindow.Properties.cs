@@ -114,6 +114,12 @@ namespace Editor.Items
                         HorizontalAlignment.Stretch
                 };
 
+                if (IsV2Mode &&
+                    field.Path is ("Category" or "GameplayCategory"))
+                {
+                    input.IsReadOnly = true;
+                }
+
                 ToolTip.SetTip(
                     input,
                     $"{field.Path}\nТип: {field.ValueType}");
@@ -263,10 +269,13 @@ namespace Editor.Items
                 _items.SelectedItem as ItemDefinition;
 
             _createItem.IsEnabled =
-                !_busy && _database != null;
+                !_busy &&
+                !IsV2Mode &&
+                _database != null;
 
             _copyItem.IsEnabled =
                 !_busy &&
+                !IsV2Mode &&
                 selected != null &&
                 !selected.IsProtected;
 
@@ -276,10 +285,14 @@ namespace Editor.Items
                 !selected.IsProtected;
 
             _propertyPanel.IsEnabled =
-                !_busy && selected != null;
+                !_busy &&
+                selected != null;
 
-            _importItemModel.IsEnabled = !_busy && selected is { IsProtected: false }
-                && selected.Class is ItemClass.Weapon or ItemClass.Cloth;
+            _importItemModel.IsEnabled =
+                !_busy &&
+                !IsV2Mode &&
+                selected is { IsProtected: false } &&
+                selected.Class is ItemClass.Weapon or ItemClass.Cloth;
         }
     }
 }

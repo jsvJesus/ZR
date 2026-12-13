@@ -29,12 +29,34 @@ public sealed partial class ItemEditorWindow
 
     private Control BuildCatalogFilters()
     {
-        var panel = new StackPanel { Spacing = 5, Margin = new Thickness(0, 0, 0, 8) };
-        foreach (ComboBox filter in new[] { _subcategory, _slotFilter, _appearanceFilter, _readinessFilter })
+        var panel = new StackPanel
+        {
+            Spacing = 5,
+            Margin = new Thickness(0, 0, 0, 8)
+        };
+
+        if (IsV2Mode)
+        {
+            panel.Children.Add(
+                BuildV2CategoryTree());
+        }
+
+        _subcategory.IsVisible = !IsV2Mode;
+
+        foreach (ComboBox filter in new[]
+                 {
+                     _subcategory,
+                     _slotFilter,
+                     _appearanceFilter,
+                     _readinessFilter
+                 })
         {
             panel.Children.Add(filter);
-            filter.SelectionChanged += (_, _) => Filter();
+
+            filter.SelectionChanged += (_, _) =>
+                Filter();
         }
+
         return panel;
     }
 
@@ -67,14 +89,42 @@ public sealed partial class ItemEditorWindow
 
     private void SetCatalogFiltersBusy(bool busy)
     {
-        foreach (ComboBox filter in new[] { _subcategory, _slotFilter, _appearanceFilter, _readinessFilter })
+        foreach (ComboBox filter in new[]
+                 {
+                     _subcategory,
+                     _slotFilter,
+                     _appearanceFilter,
+                     _readinessFilter
+                 })
+        {
             filter.IsEnabled = !busy;
-        foreach (Button button in _catalogActions) button.IsEnabled = !busy && _database != null;
+        }
+
+        _v2CategoryTree.IsEnabled = !busy;
+
+        foreach (Button button in _catalogActions)
+        {
+            bool supported = !IsV2Mode ||
+                             Equals(
+                                 button.Content,
+                                 "Диагностика");
+
+            button.IsEnabled =
+                !busy &&
+                _database != null &&
+                supported;
+        }
     }
 
     private void RefreshCatalogFilters()
     {
         if (_database == null) return;
+
+        if (IsV2Mode)
+        {
+            RefreshV2CategoryTree();
+        }
+
         int? category = (_subcategory.SelectedItem as CatalogChoice<int?>)?.Value;
         string? slot = (_slotFilter.SelectedItem as CatalogChoice<string?>)?.Value;
         string? appearance = (_appearanceFilter.SelectedItem as CatalogChoice<string?>)?.Value;
@@ -98,20 +148,43 @@ public sealed partial class ItemEditorWindow
         }
     }
 
-    private bool MatchesCatalogFilters(ItemDefinition item)
+    private bool MatchesCatalogFilters(
+        ItemDefinition item)
     {
-        int? category = (_subcategory.SelectedItem as CatalogChoice<int?>)?.Value;
-        string? slot = (_slotFilter.SelectedItem as CatalogChoice<string?>)?.Value;
-        string? appearance = (_appearanceFilter.SelectedItem as CatalogChoice<string?>)?.Value;
-        return (category == null || item.CategoryId == category) &&
-               (slot == null || item.Integration.Slots.Contains(slot)) &&
-               (appearance == null || item.Integration.CustomizationGroup == appearance) &&
+        int? category =
+            (_subcategory.SelectedItem as CatalogChoice<int?>)
+            ?.Value;
+
+        string? slot =
+            (_slotFilter.SelectedItem as CatalogChoice<string?>)
+            ?.Value;
+
+        string? appearance =
+            (_appearanceFilter.SelectedItem as CatalogChoice<string?>)
+            ?.Value;
+
+        bool categoryMatches = IsV2Mode
+            ? MatchesV2Category(item)
+            : category == null ||
+              item.CategoryId == category;
+
+        return categoryMatches &&
+               (slot == null ||
+                item.Integration.Slots.Contains(slot)) &&
+               (appearance == null ||
+                item.Integration.CustomizationGroup == appearance) &&
                (_readinessFilter.SelectedIndex switch
                {
                    1 => item.IsSpawnable,
-                   2 => item.IsEnabled && !item.Integration.IsReady,
+
+                   2 => item.IsEnabled &&
+                        !item.Integration.IsReady,
+
                    3 => !item.IsEnabled,
-                   4 => item.IsProtected || item.Integration.CustomizationGroup != null,
+
+                   4 => item.IsProtected ||
+                        item.Integration.CustomizationGroup != null,
+
                    _ => true
                });
     }

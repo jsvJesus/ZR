@@ -43,11 +43,28 @@ public sealed partial class ItemDatabase
                     $"Unknown V2 TypeID: {typeId}");
             }
 
+            Dictionary<object, object?> previousSource =
+                storage.Records[typeId].Data;
+
             ApplyChanges(
                 storage,
                 assets,
                 typeId,
                 itemOverride);
+
+            Dictionary<object, object?> updatedSource =
+                storage.Records[typeId].Data;
+
+            if (!previousSource.ContainsKey("GameplayCategory") &&
+                Equals(
+                    previousSource.GetValueOrDefault("Category"),
+                    updatedSource.GetValueOrDefault("Category")) &&
+                Equals(
+                    previousSource.GetValueOrDefault("Category"),
+                    updatedSource.GetValueOrDefault("GameplayCategory")))
+            {
+                updatedSource.Remove("GameplayCategory");
+            }
 
             foreach (var record in storage.Records)
             {
