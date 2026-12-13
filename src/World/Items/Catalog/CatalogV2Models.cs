@@ -20,6 +20,9 @@ public sealed record CatalogV2Grid(
     int Height,
     bool CanRotate);
 
+public sealed record CatalogV2GridEdit(
+    CatalogV2Grid? Grid);
+
 public sealed record CatalogV2ItemInfo(
     int TypeId,
     string Key,

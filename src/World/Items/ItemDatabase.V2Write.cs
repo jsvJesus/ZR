@@ -8,7 +8,8 @@ public sealed partial class ItemDatabase
         AssetPaths assets,
         int typeId,
         ItemOverride itemOverride,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        CatalogV2GridEdit? gridEdit = null)
     {
         ArgumentNullException.ThrowIfNull(assets);
         ArgumentNullException.ThrowIfNull(itemOverride);
@@ -20,6 +21,20 @@ public sealed partial class ItemDatabase
         }
 
         VerifyAssets(assets);
+
+        if (gridEdit != null)
+        {
+            if (!CanEditV2Grid(typeId))
+            {
+                throw new InvalidOperationException(
+                    $"Grid editing is not allowed for TypeID {typeId}.");
+            }
+
+            if (gridEdit.Grid is { } grid)
+            {
+                CatalogV2GridRules.Validate(grid);
+            }
+        }
 
         lock (SyncRoot)
         {
@@ -77,7 +92,9 @@ public sealed partial class ItemDatabase
 
             cancellationToken.ThrowIfCancellationRequested();
 
-            storage.SaveV2ExistingItem(typeId);
+            storage.SaveV2ExistingItem(
+                typeId,
+                gridEdit);
 
             ItemCatalogStorage updated =
                 ItemCatalogStorage.ReadV2(

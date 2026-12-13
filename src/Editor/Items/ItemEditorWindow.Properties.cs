@@ -79,6 +79,14 @@ namespace Editor.Items
             _propertyPanel.Children.Clear();
             _propertyInputs.Clear();
 
+            _readV2GridEdit = null;
+
+            if (IsV2Mode)
+            {
+                _propertyPanel.Children.Add(
+                    BuildV2GridEditor(item));
+            }
+
             string? currentGroup = null;
 
             StackPanel target = _propertyPanel;

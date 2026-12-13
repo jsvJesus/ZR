@@ -13,7 +13,9 @@ internal sealed partial class ItemCatalogStorage
             MaxDepth = 256
         };
 
-    internal void SaveV2ExistingItem(int typeId)
+    internal void SaveV2ExistingItem(
+        int typeId,
+        CatalogV2GridEdit? gridEdit = null)
     {
         if (!IsV2)
         {
@@ -84,9 +86,18 @@ internal sealed partial class ItemCatalogStorage
                 "changed through the existing item save operation.");
         }
 
-        PreserveV2Grid(
-            original,
-            converted);
+        if (gridEdit == null)
+        {
+            PreserveV2Grid(
+                original,
+                converted);
+        }
+        else
+        {
+            SetV2Grid(
+                converted,
+                gridEdit.Grid);
+        }
 
         JsonObject restored = format.ConvertToLegacy(converted);
 

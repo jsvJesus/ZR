@@ -452,6 +452,7 @@ namespace Editor.Items
             _propertyPanel.Children.Clear();
 
             _propertyInputs.Clear();
+            _readV2GridEdit = null;
 
             _enabled.IsChecked = false;
 
@@ -640,6 +641,7 @@ namespace Editor.Items
                 };
 
                 ItemDatabase database = _database;
+                CatalogV2GridEdit? gridEdit = ReadV2GridEdit();
 
                 await Task.Run(() =>
                 {
@@ -648,7 +650,8 @@ namespace Editor.Items
                         _ = database.SaveV2Item(
                             _assets,
                             item.TypeId,
-                            itemOverride);
+                            itemOverride,
+                            gridEdit: gridEdit);
                     }
                     else
                     {

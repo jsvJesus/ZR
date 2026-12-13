@@ -307,6 +307,12 @@ public sealed class CatalogV2Format
             throw new InvalidDataException(
                 "Invalid inventory grid definition.");
         }
+
+        CatalogV2GridRules.Validate(
+            new CatalogV2Grid(
+                ReadRequiredInt(inventory, "gridWidth"),
+                ReadRequiredInt(inventory, "gridHeight"),
+                inventory["canRotate"]!.GetValue<bool>()));
     }
 
     private static JsonObject ReadRequiredObject(
