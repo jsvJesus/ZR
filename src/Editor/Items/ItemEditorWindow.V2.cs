@@ -94,7 +94,15 @@ public sealed partial class ItemEditorWindow
                     node,
                     $"ID: {category.Id}\n" +
                     $"Key: {category.Key}\n" +
-                    $"EN: {category.NameEn}");
+                    $"EN: {category.NameEn}\n" +
+                    $"RU: {category.NameRu}\n" +
+                    $"Порядок: {category.SortOrder}\n" +
+                    $"Классы: {string.Join(", ", category.AllowedClasses)}\n" +
+                    $"Icon: {category.Icon ?? "Не назначена"}\n" +
+                    $"Inventory: {category.VisibleInInventory}\n" +
+                    $"Editor: {category.VisibleInEditor}\n" +
+                    $"Shop: {category.VisibleInShop}\n\n" +
+                    category.DescriptionRu);
 
                 _v2CategoryNodes.Add(
                     category.Id,

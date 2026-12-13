@@ -357,10 +357,9 @@ namespace Editor.Items
                     return false;
                 }
 
+                LoadV2PropertyGroups(database);
                 _database = database;
-
                 RefreshCatalogFilters();
-
                 Filter(selectedTypeId);
 
                 _status.Text =

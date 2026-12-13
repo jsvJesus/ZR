@@ -77,12 +77,51 @@ namespace Editor.Items
             ItemDefinition item)
         {
             _propertyPanel.Children.Clear();
-
             _propertyInputs.Clear();
 
+            string? currentGroup = null;
+
+            StackPanel target = _propertyPanel;
+
             foreach (ItemPropertyField field in
-                     item.GetEditableFields())
+                     GetOrderedV2PropertyFields(item))
             {
+                if (IsV2Mode)
+                {
+                    string group = GetV2PropertyGroup(field);
+
+                    if (group != currentGroup)
+                    {
+                        currentGroup = group;
+
+                        target = new StackPanel
+                        {
+                            Spacing = 6,
+
+                            Margin =
+                                new Thickness(4, 8, 4, 8)
+                        };
+
+                        var section = new Expander
+                        {
+                            Header =
+                                V2PropertyGroupNames[group],
+
+                            Content = target,
+
+                            IsExpanded = group != "source",
+
+                            HorizontalAlignment =
+                                HorizontalAlignment.Stretch,
+
+                            Margin =
+                                new Thickness(0, 4, 0, 4)
+                        };
+
+                        _propertyPanel.Children.Add(section);
+                    }
+                }
+
                 var row = new Grid
                 {
                     ColumnDefinitions =
@@ -92,6 +131,7 @@ namespace Editor.Items
                 var label = new TextBlock
                 {
                     Text = field.Label,
+
                     TextWrapping = TextWrapping.Wrap,
 
                     VerticalAlignment =
@@ -107,15 +147,17 @@ namespace Editor.Items
                 {
                     Text = field.Value,
 
-                    PlaceholderText =
-                        "Не задано",
+                    PlaceholderText = "Не задано",
 
                     HorizontalAlignment =
                         HorizontalAlignment.Stretch
                 };
 
                 if (IsV2Mode &&
-                    field.Path is ("Category" or "GameplayCategory"))
+                    field.Path is
+                        ("TypeID" or
+                         "Category" or
+                         "GameplayCategory"))
                 {
                     input.IsReadOnly = true;
                 }
@@ -134,7 +176,7 @@ namespace Editor.Items
                     field.Path,
                     (field, input));
 
-                _propertyPanel.Children.Add(row);
+                target.Children.Add(row);
             }
         }
 

@@ -106,7 +106,9 @@ public sealed partial class ItemEditorWindow
         {
             bool supported = !IsV2Mode ||
                              Equals(button.Content, "Диагностика") ||
-                             Equals(button.Content, "Перенести предмет");
+                             Equals(button.Content, "Перенести предмет") ||
+                             Equals(button.Content, "Новая подкатегория") ||
+                             Equals(button.Content, "Изменить подкатегорию");
 
             button.IsEnabled =
                 !busy &&
@@ -190,7 +192,17 @@ public sealed partial class ItemEditorWindow
 
     private async Task EditCategoryAsync(bool edit)
     {
-        if (_database == null) return;
+        if (_database == null)
+        {
+            return;
+        }
+
+        if (IsV2Mode)
+        {
+            await EditV2CategoryAsync(edit);
+
+            return;
+        }
         int? selectedId = (_subcategory.SelectedItem as CatalogChoice<int?>)?.Value;
         selectedId ??= (_items.SelectedItem as ItemDefinition)?.CategoryId;
         ItemCategoryDefinition? original = edit
