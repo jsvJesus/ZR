@@ -31,6 +31,10 @@ public sealed partial class ItemDatabase
         _assets = assets;
         SourceDirectory = storage.Directory;
 
+        IsV2Preview = storage.IsV2;
+        CatalogV2Categories = storage.V2Categories;
+        CatalogV2Items = storage.V2Items;
+
         var warnings = new List<string>();
 
         _localization = ItemLocalization.Read(

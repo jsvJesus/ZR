@@ -7,7 +7,7 @@ using ZoneReborn.World.Data;
 namespace ZoneReborn.World.Items;
 
 /// <summary>One validated disk snapshot. Mutations are made on a fresh private copy.</summary>
-internal sealed class ItemCatalogStorage
+internal sealed partial class ItemCatalogStorage
 {
     internal static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -96,9 +96,22 @@ internal sealed class ItemCatalogStorage
         if (Manifest["originalItems"]?.GetValue<int>() != originalCount ||
             Manifest["totalItems"] is JsonNode total && total.GetValue<int>() != Records.Count)
             throw new InvalidDataException($"{manifestPath}: original/total item count mismatch.");
-        string attachmentPath = VerifiedPath(Manifest, "attachmentsPath", "attachmentsSha256");
-        if (TypedJson.Read(attachmentPath, cancellationToken) is not List<object?> profiles)
-            throw new InvalidDataException($"{attachmentPath}: expected profile array.");
+
+        string attachmentPath = VerifiedPath(
+            Manifest,
+            "attachmentsPath",
+            "attachmentsSha256");
+
+        if (TypedJson.Read(
+                attachmentPath,
+                cancellationToken) is not List<object?> profiles)
+        {
+            throw new InvalidDataException(
+                $"{attachmentPath}: expected profile array.");
+        }
+
+        LoadAttachmentProfiles(profiles, attachmentPath);
+
         foreach (object? value in profiles)
         {
             if (value is not Dictionary<object, object?> profile || profile.GetValueOrDefault("Name") is not string name ||
@@ -194,6 +207,12 @@ internal sealed class ItemCatalogStorage
 
     internal void Save()
     {
+        if (IsV2)
+        {
+            throw new InvalidOperationException(
+                "V2 catalog is read-only until V2 storage is enabled.");
+        }
+
         if (PublishedIntegration != null) throw new InvalidOperationException("Published server catalogs are read-only; edit and republish the source catalog.");
         using var writeLock = AcquireWriteLock(Directory);
         if (_loadedFingerprint != ReadFingerprint(Directory)) throw new InvalidOperationException("The catalog changed on disk. Reload it before saving.");
@@ -287,7 +306,12 @@ internal sealed class ItemCatalogStorage
         System.IO.Directory.Delete(path); // Empty, verified child; never recursively delete.
     }
 
-    internal string Fingerprint() => Fingerprint(Directory, Manifest);
+    internal string Fingerprint()
+    {
+        return IsV2
+            ? _loadedFingerprint
+            : Fingerprint(Directory, Manifest);
+    }
 
     internal static string ReadFingerprint(string directory)
     {
