@@ -105,9 +105,8 @@ public sealed partial class ItemEditorWindow
         foreach (Button button in _catalogActions)
         {
             bool supported = !IsV2Mode ||
-                             Equals(
-                                 button.Content,
-                                 "Диагностика");
+                             Equals(button.Content, "Диагностика") ||
+                             Equals(button.Content, "Перенести предмет");
 
             button.IsEnabled =
                 !busy &&
@@ -240,6 +239,13 @@ public sealed partial class ItemEditorWindow
 
     private async Task ChangeCategoryAsync()
     {
+        if (IsV2Mode)
+        {
+            await MoveV2ItemAsync();
+
+            return;
+        }
+
         if (_database == null || _items.SelectedItem is not ItemDefinition item) return;
         var choices = _database.Categories.Categories.Where(value => value.Classes.Contains(item.Class))
             .Select(value => new CatalogChoice<int>(value.Id, $"[{value.Id}] {_database.GetCategoryName(value.Id)}")).ToArray();

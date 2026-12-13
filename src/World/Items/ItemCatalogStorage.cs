@@ -246,31 +246,119 @@ internal sealed partial class ItemCatalogStorage
     private static FileStream AcquireWriteLock(string directory) =>
         new(TypedJson.ResolveChildPath(directory, ".catalog-write.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
 
-    private static void RecoverInterruptedSave(string directory, bool alreadyLocked = false)
+    private static void RecoverInterruptedSave(
+        string directory,
+        bool alreadyLocked = false)
     {
-        string journal = TypedJson.ResolveChildPath(directory, ".catalog-pending.json");
-        if (!File.Exists(journal)) return;
-        using var writeLock = alreadyLocked ? null : AcquireWriteLock(directory);
+        string journal = TypedJson.ResolveChildPath(
+            directory,
+            ".catalog-pending.json");
+
+        if (!File.Exists(journal))
+        {
+            return;
+        }
+
+        using var writeLock = alreadyLocked
+            ? null
+            : AcquireWriteLock(directory);
+
         JsonObject pending = ReadObject(journal);
-        string backupDirectory = pending["backupDirectory"]?.GetValue<string>() ?? "";
-        if (pending["schemaVersion"]?.GetValue<int>() != 1 || !backupDirectory.StartsWith(".catalog-backup-", StringComparison.Ordinal) || backupDirectory.Contains('/') || backupDirectory.Contains('\\'))
-            throw new InvalidDataException($"{journal}: invalid rollback journal.");
-        var entries = pending["files"]?.AsArray() ?? throw new InvalidDataException($"{journal}: missing rollback entries.");
-        var restore = new Dictionary<string, byte[]>();
+
+        int version = pending["schemaVersion"]?.GetValue<int>() ?? 0;
+
+        string backupDirectory =
+            pending["backupDirectory"]?.GetValue<string>() ?? "";
+
+        if (version is not (1 or 2) ||
+            !backupDirectory.StartsWith(
+                ".catalog-backup-",
+                StringComparison.Ordinal) ||
+            backupDirectory.Contains('/') ||
+            backupDirectory.Contains('\\'))
+        {
+            throw new InvalidDataException(
+                $"{journal}: invalid rollback journal.");
+        }
+
+        JsonArray entries = pending["files"]?.AsArray()
+            ?? throw new InvalidDataException(
+                $"{journal}: missing rollback entries.");
+
+        var restore = new Dictionary<string, byte[]?>(
+            StringComparer.OrdinalIgnoreCase);
+
+        var backups = new HashSet<string>(
+            StringComparer.OrdinalIgnoreCase);
+
         foreach (JsonNode? entry in entries)
         {
-            string relative = entry?["path"]?.GetValue<string>() ?? "";
-            string backup = entry?["backup"]?.GetValue<string>() ?? "";
-            if (!backup.StartsWith(backupDirectory + "/", StringComparison.Ordinal) || relative.StartsWith(".", StringComparison.Ordinal))
-                throw new InvalidDataException($"{journal}: invalid rollback path.");
-            string path = TypedJson.ResolveChildPath(directory, relative);
-            byte[] bytes = File.ReadAllBytes(TypedJson.ResolveChildPath(directory, backup));
-            if (!Hash(bytes).Equals(entry?["sha256"]?.GetValue<string>(), StringComparison.OrdinalIgnoreCase) || !restore.TryAdd(path, bytes))
-                throw new InvalidDataException($"{journal}: corrupt or duplicate rollback file {backup}.");
+            string relative =
+                entry?["path"]?.GetValue<string>() ?? "";
+
+            string backup =
+                entry?["backup"]?.GetValue<string>() ?? "";
+
+            bool missing =
+                entry?["missing"]?.GetValue<bool>() ?? false;
+
+            if (!backup.StartsWith(
+                    backupDirectory + "/",
+                    StringComparison.Ordinal) ||
+                relative.StartsWith(".", StringComparison.Ordinal) ||
+                relative.Contains('\\') ||
+                relative.Split('/').Any(
+                    part => part is "" or "." or "..") ||
+                missing && version != 2)
+            {
+                throw new InvalidDataException(
+                    $"{journal}: invalid rollback path.");
+            }
+
+            string path = TypedJson.ResolveChildPath(
+                directory,
+                relative);
+
+            string backupPath = TypedJson.ResolveChildPath(
+                directory,
+                backup);
+
+            byte[] bytes = File.ReadAllBytes(backupPath);
+
+            if (!backups.Add(backupPath) ||
+                !Hash(bytes).Equals(
+                    entry?["sha256"]?.GetValue<string>(),
+                    StringComparison.OrdinalIgnoreCase) ||
+                missing && bytes.Length != 0 ||
+                !restore.TryAdd(
+                    path,
+                    missing ? null : bytes))
+            {
+                throw new InvalidDataException(
+                    $"{journal}: corrupt or duplicate rollback entry.");
+            }
         }
-        foreach (var file in restore) TypedJson.WriteAtomic(file.Key, file.Value);
+
+        foreach (var file in restore)
+        {
+            if (file.Value == null)
+            {
+                File.Delete(file.Key);
+            }
+            else
+            {
+                TypedJson.WriteAtomic(
+                    file.Key,
+                    file.Value);
+            }
+        }
+
         File.Delete(journal);
-        TryCleanupBackup(directory, backupDirectory, entries);
+
+        TryCleanupBackup(
+            directory,
+            backupDirectory,
+            entries);
     }
 
     private static void TryCleanupBackup(string directory, string backupDirectory, JsonArray entries)
@@ -279,12 +367,29 @@ internal sealed partial class ItemCatalogStorage
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException) { /* Committed data remains valid; retain harmless backup. */ }
     }
 
-    private static void CleanupBackup(string directory, string backupDirectory, JsonArray entries)
+    private static void CleanupBackup(
+        string directory,
+        string backupDirectory,
+        JsonArray entries)
     {
         foreach (JsonNode? entry in entries)
-            File.Delete(TypedJson.ResolveChildPath(directory, entry!["backup"]!.GetValue<string>()));
-        string path = TypedJson.ResolveChildPath(directory, backupDirectory);
-        System.IO.Directory.Delete(path); // Empty, verified child; never recursively delete.
+        {
+            string relative =
+                entry!["backup"]!.GetValue<string>();
+
+            string path = TypedJson.ResolveChildPath(
+                directory,
+                relative);
+
+            File.Delete(path);
+            File.Delete(path + ".next");
+        }
+
+        string backupPath = TypedJson.ResolveChildPath(
+            directory,
+            backupDirectory);
+
+        System.IO.Directory.Delete(backupPath);
     }
 
     internal string Fingerprint()

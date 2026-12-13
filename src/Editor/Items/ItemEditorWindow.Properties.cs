@@ -183,6 +183,13 @@ namespace Editor.Items
                 return;
             }
 
+            if (IsV2Mode)
+            {
+                await CreateV2ItemAsync(copy);
+
+                return;
+            }
+
             ItemDefinition? selected =
                 _items.SelectedItem as ItemDefinition;
 
@@ -270,12 +277,11 @@ namespace Editor.Items
 
             _createItem.IsEnabled =
                 !_busy &&
-                !IsV2Mode &&
                 _database != null;
 
             _copyItem.IsEnabled =
                 !_busy &&
-                !IsV2Mode &&
+                _database != null &&
                 selected != null &&
                 !selected.IsProtected;
 
