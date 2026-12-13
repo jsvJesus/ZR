@@ -2,6 +2,7 @@
   "format": "ZoneReborn.Level",
   "version": 1,
   "name": "lvl_01_start",
+  "hasTerrain": true,
   "layersFile": "layers.json",
   "overviewFile": "terrain/overview.terrain",
   "terrain": {
@@ -599,11 +600,11 @@
     }
   ],
   "camera": {
-    "x": 537.66943,
-    "y": -27.658485,
-    "z": 243.7012,
-    "yaw": -175.14705,
-    "pitch": -0.6330006,
-    "speed": 7.752415
+    "x": 737.4047,
+    "y": 95.19992,
+    "z": 204.06212,
+    "yaw": -181.06158,
+    "pitch": -0.41699997,
+    "speed": 119.44184
   }
 }

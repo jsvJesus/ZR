@@ -18,7 +18,7 @@
                   TargetType="Button">
 
       <Setter Property="Template">
-        <ControlTemplate>
+        <ControlTemplate TargetType="Button">
           <Grid>
 
             <ContentPresenter
