@@ -144,6 +144,15 @@ internal sealed partial class ItemCatalogStorage
     {
         try
         {
+            directory = Path.GetFullPath(directory);
+
+            using FileStream writeLock =
+                AcquireWriteLock(directory);
+
+            RecoverInterruptedSave(
+                directory,
+                alreadyLocked: true);
+
             CatalogV2ReadResult source = CatalogV2Reader.Read(
                 directory,
                 cancellationToken);
@@ -154,9 +163,9 @@ internal sealed partial class ItemCatalogStorage
         }
         catch (Exception exception) when (
             exception is JsonException or
-            InvalidOperationException or
-            FormatException or
-            OverflowException)
+                InvalidOperationException or
+                FormatException or
+                OverflowException)
         {
             throw new InvalidDataException(
                 $"Invalid V2 catalog '{directory}': " +

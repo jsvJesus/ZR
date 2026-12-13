@@ -1,0 +1,76 @@
+using ZoneReborn.World.Assets;
+
+namespace ZoneReborn.World.Items;
+
+public sealed partial class ItemDatabase
+{
+    public ItemDatabase SaveV2Item(
+        AssetPaths assets,
+        int typeId,
+        ItemOverride itemOverride,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(assets);
+        ArgumentNullException.ThrowIfNull(itemOverride);
+
+        if (!IsV2Preview)
+        {
+            throw new InvalidOperationException(
+                "Expected a V2 catalog snapshot.");
+        }
+
+        VerifyAssets(assets);
+
+        lock (SyncRoot)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            ItemCatalogStorage storage =
+                ItemCatalogStorage.ReadV2(
+                    SourceDirectory,
+                    cancellationToken);
+
+            if (storage.Fingerprint() != _fingerprint)
+            {
+                throw new InvalidOperationException(
+                    "The V2 catalog changed on disk. Reload it before saving.");
+            }
+
+            if (!storage.V2Items.ContainsKey(typeId) ||
+                !storage.Records.ContainsKey(typeId))
+            {
+                throw new KeyNotFoundException(
+                    $"Unknown V2 TypeID: {typeId}");
+            }
+
+            ApplyChanges(
+                storage,
+                assets,
+                typeId,
+                itemOverride);
+
+            foreach (var record in storage.Records)
+            {
+                ValidateCategory(
+                    storage,
+                    record.Value.Data,
+                    record.Value.Class,
+                    record.Key);
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+
+            storage.SaveV2ExistingItem(typeId);
+
+            ItemCatalogStorage updated =
+                ItemCatalogStorage.ReadV2(
+                    SourceDirectory);
+
+            return new ItemDatabase(
+                assets,
+                updated,
+                CancellationToken.None,
+                language: _localization.Language);
+        }
+    }
+}
