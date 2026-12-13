@@ -32,6 +32,7 @@ internal sealed partial class SceneRenderer : IDisposable
     private readonly AssetPaths _assets;
     private readonly SceneData _scene;
     private readonly bool _objectPreview;
+    private readonly bool _itemIconMode;
     private readonly Dictionary<string, ModelResources> _models = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, TextureResources> _textures = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, Task<TextureResult>> _pendingTextures = new(StringComparer.OrdinalIgnoreCase);
@@ -59,17 +60,38 @@ internal sealed partial class SceneRenderer : IDisposable
     public float DistanceFadeEnd { get; set; }
     public bool ForceCutout { get; set; }
 
-    public SceneRenderer(Device device, DeviceContext context, AssetPaths assets, SceneData scene, bool objectPreview = false)
+    public SceneRenderer(
+        Device device,
+        DeviceContext context,
+        AssetPaths assets,
+        SceneData scene,
+        bool objectPreview = false,
+        bool itemIconMode = false)
     {
-        _device = device; _context = context; _assets = assets; _scene = scene; _objectPreview = objectPreview;
+        _device = device;
+        _context = context;
+        _assets = assets;
+        _scene = scene;
+        _objectPreview = objectPreview;
+        _itemIconMode = itemIconMode;
+
         try
         {
             var compiler = new ShaderCompiler(assets);
-            using var vs = compiler.Compile("Scene/Scene.hlsl", "VSMain", "vs_4_0");
+            using var vs = compiler.Compile(
+                "Scene/Scene.hlsl",
+                "VSMain",
+                "vs_4_0");
 
             using var ps = compiler.Compile(
-                "Scene/Scene.hlsl",
-                "PSMain",
+                _itemIconMode
+                    ? "Scene/ItemIcon.hlsl"
+                    : "Scene/Scene.hlsl",
+
+                _itemIconMode
+                    ? "PSItemIcon"
+                    : "PSMain",
+
                 "ps_5_0");
 
             _vertex = new(device, vs.Bytecode); _pixel = new(device, ps.Bytecode);
@@ -117,7 +139,10 @@ internal sealed partial class SceneRenderer : IDisposable
             _alpha = new(device, blend);
             _white = TerrainTexture.Solid(device, 255, 255, 255);
             _flatNormal = TerrainTexture.Solid(device, 128, 128, 255);
-            InitializeShadowPipeline(assets);
+            if (!_itemIconMode)
+            {
+                InitializeShadowPipeline(assets);
+            }
         }
         catch { Dispose(); throw; }
     }
@@ -338,7 +363,17 @@ internal sealed partial class SceneRenderer : IDisposable
         _context.PixelShader.SetShaderResource(0, diffuse.View);
         _context.PixelShader.SetShaderResource(1, normal.View);
         _context.DrawIndexedInstanced(mesh.IndexCount, count, 0, 0, start);
-        RecordVelocityDraw(mesh, diffuse, normal, start, count, mirrored, constants);
+        if (!_itemIconMode)
+        {
+            RecordVelocityDraw(
+                mesh,
+                diffuse,
+                normal,
+                start,
+                count,
+                mirrored,
+                constants);
+        }
     }
 
     private TerrainTexture Texture(string path, TerrainTexture fallback, out bool ready)

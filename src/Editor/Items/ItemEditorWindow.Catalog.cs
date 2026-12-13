@@ -69,6 +69,7 @@ public sealed partial class ItemEditorWindow
         Add("Импорт JSON", ImportDefinitionsAsync);
         Add("Сопоставить ресурсы", MapResourcesAsync);
         Add("Диагностика", ShowDiagnosticsAsync);
+        Add("Рендер иконки", RenderSelectedItemIconAsync);
         Add("Перенести overrides", MigrateOverridesAsync);
         Add("Подготовить пакеты", PublishCatalogAsync);
         return panel;
@@ -104,11 +105,13 @@ public sealed partial class ItemEditorWindow
 
         foreach (Button button in _catalogActions)
         {
-            bool supported = !IsV2Mode ||
-                             Equals(button.Content, "Диагностика") ||
-                             Equals(button.Content, "Перенести предмет") ||
-                             Equals(button.Content, "Новая подкатегория") ||
-                             Equals(button.Content, "Изменить подкатегорию");
+            bool supported = IsV2Mode
+                ? Equals(button.Content, "Диагностика") ||
+                  Equals(button.Content, "Перенести предмет") ||
+                  Equals(button.Content, "Новая подкатегория") ||
+                  Equals(button.Content, "Изменить подкатегорию") ||
+                  Equals(button.Content, "Рендер иконки")
+                : !Equals(button.Content, "Рендер иконки");
 
             button.IsEnabled =
                 !busy &&

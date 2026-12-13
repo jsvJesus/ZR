@@ -52,6 +52,12 @@ namespace ZoneReborn.World.Items
 
         public float CarryWeightBonus { get; }
 
+        public BackpackCapacity? BackpackCapacity => _editorMetadata.BackpackCapacity;
+
+        public bool IsBackpack => BackpackCapacityRules.IsBackpack(this);
+
+        public bool HasBackpackCapacity => BackpackCapacity != null;
+
         public decimal? Cost { get; }
 
         public double? MaxCondition { get; }
@@ -236,6 +242,13 @@ namespace ZoneReborn.World.Items
             ModelNames = ReadModels();
 
             InitialUses = ReadInitialUses();
+
+            if (BackpackCapacity is { } backpackCapacity)
+            {
+                BackpackCapacityRules.Validate(
+                    this,
+                    backpackCapacity);
+            }
 
             if (IsProtected && !IsEnabled)
             {

@@ -80,11 +80,18 @@ namespace Editor.Items
             _propertyInputs.Clear();
 
             _readV2GridEdit = null;
+            _readV2BackpackCapacity = null;
 
             if (IsV2Mode)
             {
                 _propertyPanel.Children.Add(
                     BuildV2GridEditor(item));
+
+                if (item.IsBackpack)
+                {
+                    _propertyPanel.Children.Add(
+                        BuildV2BackpackEditor(item));
+                }
             }
 
             string? currentGroup = null;

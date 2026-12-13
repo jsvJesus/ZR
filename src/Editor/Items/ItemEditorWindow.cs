@@ -453,6 +453,7 @@ namespace Editor.Items
 
             _propertyInputs.Clear();
             _readV2GridEdit = null;
+            _readV2BackpackCapacity = null;
 
             _enabled.IsChecked = false;
 
@@ -636,8 +637,8 @@ namespace Editor.Items
                     DropOnDeath =
                     _dropOnDeath.IsChecked == true,
 
-                    Properties =
-                    ReadPropertyChanges(previous)
+                    BackpackCapacity = ReadV2BackpackCapacity(previous),
+                    Properties = ReadPropertyChanges(previous)
                 };
 
                 ItemDatabase database = _database;

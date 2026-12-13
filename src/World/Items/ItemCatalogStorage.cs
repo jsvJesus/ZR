@@ -164,12 +164,36 @@ internal sealed partial class ItemCatalogStorage
             ?? throw new InvalidDataException("Invalid _editor metadata.");
     }
 
-    internal static void SetMetadata(Dictionary<object, object?> source, ItemOverride metadata)
+    internal static void SetMetadata(
+        Dictionary<object, object?> source,
+        ItemOverride metadata)
     {
-        var updated = (Dictionary<object, object?>)TypedJson.Decode(JsonSerializer.SerializeToElement(metadata with { Properties = null }, JsonOptions))!;
-        if (source.GetValueOrDefault("_editor") is Dictionary<object, object?> previous)
+        var updated =
+            (Dictionary<object, object?>)TypedJson.Decode(
+                JsonSerializer.SerializeToElement(
+                    metadata with
+                    {
+                        Properties = null
+                    },
+                    JsonOptions))!;
+
+        if (source.GetValueOrDefault("_editor")
+            is Dictionary<object, object?> previous)
+        {
             foreach (var pair in previous)
-                if (!updated.ContainsKey(pair.Key)) updated[pair.Key] = pair.Value;
+            {
+                if (!updated.ContainsKey(pair.Key))
+                {
+                    updated[pair.Key] = pair.Value;
+                }
+            }
+        }
+
+        if (metadata.BackpackCapacity == null)
+        {
+            updated.Remove("backpackCapacity");
+        }
+
         source["_editor"] = updated;
     }
 

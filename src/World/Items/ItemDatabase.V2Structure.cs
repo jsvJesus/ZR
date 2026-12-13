@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using ZoneReborn.World.Assets;
+using ZoneReborn.World.Items.Inventory;
 
 namespace ZoneReborn.World.Items;
 
@@ -101,7 +102,7 @@ public sealed partial class ItemDatabase
                     Name = name,
 
                     Description = template?.Description,
-
+                    BackpackCapacity = template?.BackpackCapacity,
                     DropOnDeath = template?.DropOnDeath ?? true,
 
                     MaxStack = template?.MaxStack ??
