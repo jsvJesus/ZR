@@ -227,7 +227,7 @@ public static class SourceModelReader
         void Cancel(int index) { if ((index & 1023) == 0) cancellationToken.ThrowIfCancellationRequested(); }
     }
 
-    internal static string Normalize(string file)
+    public static string Normalize(string file)
     {
         string normalized = file
             .Trim()
@@ -279,7 +279,7 @@ public static class SourceModelReader
         return normalized;
     }
 
-    internal static string Resolve(
+    public static string Resolve(
         AssetPaths assets,
         string file)
     {
