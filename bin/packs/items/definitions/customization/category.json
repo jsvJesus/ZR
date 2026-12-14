@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1006,
+    "key": "customization",
+    "parentId": null,
+    "name": {
+        "en": "Customization",
+        "ru": "Кастомизация"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 150,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

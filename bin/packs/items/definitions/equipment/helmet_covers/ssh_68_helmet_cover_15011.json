@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 15011,
+    "key": "ssh_68_helmet_cover_15011",
+    "itemClass": "Cloth",
+    "categoryId": 1044,
+    "legacyCategoryId": 67
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconAttachName": "soGUI/maps/Icons/clothing/cap/icon_cap_ssh68_cover.dds",
+    "IconName": "soGUI/maps/Icons/clothing/cap/helmet_cover_ssh68.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_15011.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_ssh68_cover/cap_ssh68_cover.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 23253
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": []
+  },
+  "durability": {
+    "MaxCondition": 1000,
+    "RepairDifficulty": 0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ParentItemTypes": [
+      15010
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Tint": {
+      "cap_helmet_ssh68_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1734093147
+    },
+    "_script_name_": "SSH_68_HELMET_COVER",
+    "donat_tag": 3,
+    "exp_Level": 2,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": true,
+    "onStepSoundAdditional": ""
+  }
+}

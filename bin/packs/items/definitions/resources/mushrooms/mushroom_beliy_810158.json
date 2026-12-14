@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810158,
+    "key": "mushroom_beliy_810158",
+    "itemClass": "Loot",
+    "categoryId": 1074,
+    "legacyCategoryId": 59
+  },
+  "rules": {
+    "Action_use_time": 2.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.3,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 50
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 1,
+        "chance": 0.5
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 240
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/floral/icon_mushroom_boletus_edulis.dds",
+    "InventorySound": "food_buff",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/grib_beliy.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 5,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40123,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 80,
+    "CookingPotIngredientTime": 40,
+    "CookingTime": 20.0,
+    "CookingTo": 810171,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513997
+    },
+    "_script_name_": "MUSHROOM_BELIY",
+    "exp_Level": 3
+  }
+}

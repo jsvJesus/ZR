@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1060,
+    "key": "modules.underbarrel",
+    "parentId": 1053,
+    "name": {
+        "en": "Underbarrel modules",
+        "ru": "Подствольные модули"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 60,
+    "allowedClasses": [
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

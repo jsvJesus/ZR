@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 411190,
+    "key": "event_badge_srd_411190",
+    "itemClass": "Buff",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/badge_srd.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/props/ng/fireworks_01_lod1.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "EVENT_BADGE_SRD",
+    "donat_shop_blackbox_line": false,
+    "emblem_id": 2132,
+    "exp_Level": 1,
+    "is_emblem_badge": true,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "modelName": ""
+  }
+}

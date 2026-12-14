@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 30020,
+    "key": "jacket_outdoor_stiff_30020",
+    "itemClass": "Cloth",
+    "categoryId": 1036,
+    "legacyCategoryId": 19
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          0,
+          [
+            "characters2/clothing/body/body_spetsovka/body_spetsovka.model"
+          ]
+        ]
+      },
+      {
+        "$tuple": [
+          "no_hood",
+          [
+            "characters2/clothing/body/body_spetsovka/body_spetsovka_nh.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_spetsovka.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_spetsovka/body_spetsovka_woh.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 179800
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      }
+    ],
+    "SlotType": [
+      117
+    ]
+  },
+  "durability": {
+    "MaxCondition": 30000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 0.7
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 150,
+        "$i:2": 50,
+        "$i:18": 150
+      },
+      "$i:5": {
+        "$i:18": 150
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 2,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_spetsovka_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504893
+    },
+    "_script_name_": "JACKET_OUTDOOR_STIFF",
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": true,
+    "onStepSoundAdditional": ""
+  }
+}

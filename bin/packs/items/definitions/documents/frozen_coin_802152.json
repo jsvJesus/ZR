@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802152,
+    "key": "frozen_coin_802152",
+    "itemClass": "Loot",
+    "categoryId": 1029,
+    "legacyCategoryId": 41
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isOldItem": true,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 1,
+    "GoldCost": 0.0,
+    "SoldForGold": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/frozencoin.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "models/misc/containers/diplomat_01.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1671002062,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772689725
+    },
+    "exp_Level": 3,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802152
+  }
+}

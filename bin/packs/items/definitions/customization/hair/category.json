@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1018,
+    "key": "customization.hair",
+    "parentId": 1006,
+    "name": {
+        "en": "Hair",
+        "ru": "Волосы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 60,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1072,
+    "key": "resources.grenade_parts",
+    "parentId": 1065,
+    "name": {
+        "en": "Grenade parts",
+        "ru": "Компоненты гранат"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 60,
+    "allowedClasses": [
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

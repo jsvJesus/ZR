@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1084,
+    "key": "weapons.battle_rifles",
+    "parentId": 1082,
+    "name": {
+        "en": "Battle rifles",
+        "ru": "Боевые винтовки"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

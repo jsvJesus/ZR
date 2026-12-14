@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 15111,
+    "key": "helmet_pasgt_cover_15111",
+    "itemClass": "Cloth",
+    "categoryId": 1044,
+    "legacyCategoryId": 67
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconAttachName": "soGUI/maps/Icons/clothing/cap/icon_cap_pasgt_cover.dds",
+    "IconName": "soGUI/maps/Icons/clothing/cap/helmet_cover_pasgt.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_15111.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_pasgt/cap_pasgt_cover.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 51288
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": []
+  },
+  "durability": {
+    "MaxCondition": 1000,
+    "RepairDifficulty": 0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ParentItemTypes": [
+      15110
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Tint": {
+      "cap_pasgt_cover_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1734093224
+    },
+    "_script_name_": "HELMET_PASGT_COVER",
+    "donat_tag": 3,
+    "exp_Level": 3,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": true,
+    "onStepSoundAdditional": ""
+  }
+}

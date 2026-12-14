@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1003,
+    "key": "artifacts",
+    "parentId": null,
+    "name": {
+        "en": "Artifacts",
+        "ru": "Артефакты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 60,
+    "allowedClasses": [
+        "Artifact",
+        "Buff"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

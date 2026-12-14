@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402174,
+    "key": "box_with_bulletproof_jackets_402174",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 39
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/402174.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_402174.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 4
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "armor_2020",
+    "_meta_": {
+      "create_author": "alexandr_popov",
+      "create_time": 1589453295,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726477405
+    },
+    "donat_shop_blackbox_line": true,
+    "donat_tag": 3,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "item_type": 402174,
+    "modelName": ""
+  }
+}

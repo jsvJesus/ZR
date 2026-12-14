@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402382,
+    "key": "knives_roll_up_bag_402382",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 3900
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/402382.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_402382.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/armor_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.5
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "bb_knife_2022",
+    "_meta_": {
+      "create_author": "maria_peresypkina/Maria Peresypkina",
+      "create_time": 1657195804,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726477414
+    },
+    "donat_shop_blackbox_line": true,
+    "donat_tag": 2,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "item_type": 402382,
+    "modelName": ""
+  }
+}

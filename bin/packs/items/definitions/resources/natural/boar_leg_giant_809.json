@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 809,
+    "key": "boar_leg_giant_809",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 6525
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_boar-mutant_knee.dds",
+    "InventorySound": "mob_loot_flesh",
+    "ModelNames": {
+      "$i:0": "characters/creatures/boar-mutant/loot_boar-mutant_leg.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.4
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Mid",
+    "CookingPotIngredientMaxStack": 1,
+    "CookingPotIngredientPoison": true,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40126,
+      "EffectPower": 2
+    },
+    "CookingPotIngredientSatiety": 450,
+    "CookingPotIngredientTime": 120,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506131
+    },
+    "_script_name_": "BOAR_LEG_GIANT",
+    "exp_Level": 3
+  }
+}

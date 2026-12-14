@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802104,
+    "key": "black_verliock_leg_802104",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 5624
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_black_verlioka_lapa.dds",
+    "InventorySound": "mob_loot_hard",
+    "ModelNames": {
+      "$i:0": "characters/creatures/verlioka/loot_verlioka_lapa.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.4
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Mid",
+    "CookingPotIngredientMaxStack": 1,
+    "CookingPotIngredientPoison": true,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40125,
+      "EffectPower": 2
+    },
+    "CookingPotIngredientSatiety": 300,
+    "CookingPotIngredientTime": 80,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1643111266,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506280
+    },
+    "exp_Level": 4,
+    "item_type": 802104
+  }
+}

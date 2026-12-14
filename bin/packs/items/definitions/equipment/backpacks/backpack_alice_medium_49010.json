@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 49010,
+    "key": "backpack_alice_medium_49010",
+    "itemClass": "Cloth",
+    "categoryId": 1032,
+    "legacyCategoryId": 24
+  },
+  "inventory": {
+    "AddInventorySlots": 100,
+    "Weight": 2.9
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/backpack/icon_backpack_alice.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/backpack_alice.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/backpack/backpack_alice/backpack_alice.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 6497880
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {
+      "Effect": 205,
+      "EffectPower": 1
+    },
+    "OverrideSlots": [],
+    "SlotType": [
+      127
+    ]
+  },
+  "durability": {
+    "MaxCondition": 60000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "BACKPACK_ALICE_MEDIUM"
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "backpack_alice1_skinned": "stock"
+    },
+    "WeightModifyer": 15.0,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1698928241
+    },
+    "_script_name_": "BACKPACK_ALICE_MEDIUM",
+    "disassemblesTo": "-CLOTH_BIG-",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

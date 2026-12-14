@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1055,
+    "key": "modules.magazines",
+    "parentId": 1053,
+    "name": {
+        "en": "Magazines",
+        "ru": "Магазины"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

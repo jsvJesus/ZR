@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 553,
+    "key": "barrett_m82a1_carry_handle_553",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 639134
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle_am/barrett/m82a1_carry_handle.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle_am/barrett/m82a1_carry_handle_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.015,
+        -0.03
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.01,
+        -0.01
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1676270784
+    },
+    "_script_name_": "BARRETT_M82A1_CARRY_HANDLE",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

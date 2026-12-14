@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 815,
+    "key": "bear_head_giant_815",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 19600
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_bear_head.dds",
+    "InventorySound": "mob_loot_flesh",
+    "ModelNames": {
+      "$i:0": "characters/creatures/bear/loot_bear_head.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 6.0
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {
+      "bear_texture": "snow"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506131
+    },
+    "_script_name_": "BEAR_HEAD_GIANT",
+    "exp_Level": 3
+  }
+}

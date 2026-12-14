@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510049,
+    "key": "glock_magazine_3_510049",
+    "itemClass": "Part",
+    "categoryId": 1055,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "AmmoClass": 2,
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "MagazineClass": "GLOCK_9x19_MAGAZINE",
+    "PartType": 2
+  },
+  "economy": {
+    "Cost": 127100
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/pistol/glock/magazine_3.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/pistol/glock/mag_17_rnd_9x19_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "soundPath": "guns/pistol/pm/magazine"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.13
+  },
+  "source": {
+    "AmmoCapacity": 33,
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LOD_COLOR": {
+      "$tuple": [
+        0,
+        0,
+        0,
+        255
+      ]
+    },
+    "LOD_VISIBLE": false,
+    "LoadAmmoAnim": [
+      "fill_magazine_carbine_1_in",
+      "fill_magazine_carbine_1_loop",
+      "fill_magazine_carbine_1_out"
+    ],
+    "ModelOrigin": "HP_magazine",
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670503642
+    },
+    "_script_name_": "GLOCK_MAGAZINE_3",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false
+  }
+}

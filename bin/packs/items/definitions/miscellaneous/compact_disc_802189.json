@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802189,
+    "key": "compact_disc_802189",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/cd.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/entities/event/cd.model"
+    },
+    "OnFlorModel": "models/entities/event/cd.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.15
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1732194678,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1732198448
+    },
+    "exp_Level": 2,
+    "isDungeon": true,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802189
+  }
+}

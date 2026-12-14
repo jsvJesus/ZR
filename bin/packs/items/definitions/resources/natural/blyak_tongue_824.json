@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 824,
+    "key": "blyak_tongue_824",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 4382
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_blyak_tongue.dds",
+    "InventorySound": "mob_loot_flesh",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.088
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Mid",
+    "CookingPotIngredientMaxStack": 4,
+    "CookingPotIngredientPoison": true,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 190,
+      "EffectPower": 2
+    },
+    "CookingPotIngredientSatiety": 210,
+    "CookingPotIngredientTime": 240,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506131
+    },
+    "_script_name_": "BLYAK_TONGUE",
+    "exp_Level": 2
+  }
+}

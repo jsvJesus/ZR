@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 48010,
+    "key": "backpack_rd_54_48010",
+    "itemClass": "Cloth",
+    "categoryId": 1032,
+    "legacyCategoryId": 24
+  },
+  "inventory": {
+    "AddInventorySlots": 70,
+    "Weight": 1.7
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          "no_hood",
+          [
+            "characters2/clothing/backpack/backpack_rd54/backpack_rd54_armor.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/backpack/icon_backpack_rd54.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/backpack_rd54.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/backpack/backpack_rd54/backpack_rd54.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 46507
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {
+      "Effect": 203,
+      "EffectPower": 1
+    },
+    "OverrideSlots": [],
+    "SlotType": [
+      127,
+      133
+    ]
+  },
+  "durability": {
+    "MaxCondition": 50000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "BACKPACK_RD_54"
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 50,
+        "$i:2": 50,
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 1,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "backpack_rd54_skinned": "stock"
+    },
+    "WeightModifyer": 15.0,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505056
+    },
+    "_script_name_": "BACKPACK_RD_54",
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

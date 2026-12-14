@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 350,
+    "key": "crowbar_1_350",
+    "itemClass": "Gadget",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "economy": {
+    "Cost": 9000
+  },
+  "rules": {
+    "DropPercent": 0.005
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/crowbar.dds",
+    "InventorySound": "metal",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/molotov_cocktail.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 5.0
+  },
+  "inventory": {
+    "Weight": 1.3
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "WEAPON_REGULAR",
+    "SubType": 5,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671196932
+    },
+    "_script_name_": "CROWBAR_1",
+    "exp_Level": 1
+  }
+}

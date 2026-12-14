@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 531,
+    "key": "pbs_1_531",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 6
+  },
+  "economy": {
+    "Cost": 514933
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/muzzle_device/pbs_1.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/muzzle_device/pbs_1_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.45
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      3
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.97,
+    "ShotSFX": "sfx/weapons/silenced/pbs1_shoot.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.03,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504579
+    },
+    "_script_name_": "PBS_1",
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

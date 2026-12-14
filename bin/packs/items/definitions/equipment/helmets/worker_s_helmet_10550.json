@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10550,
+    "key": "worker_s_helmet_10550",
+    "itemClass": "Cloth",
+    "categoryId": 1045,
+    "legacyCategoryId": 43
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_work_helmet.dds",
+    "IconShopItem": "",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_work_helmet/cap_work_helmet.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          115,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          130,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          116,
+          "helmet_hat"
+        ]
+      }
+    ],
+    "SlotType": [
+      105,
+      108
+    ]
+  },
+  "durability": {
+    "MaxCondition": 30000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.43
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Head": "characters2/clothing/cap/cap_6b7/cap_6b7_phy.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 400,
+        "$i:2": 200,
+        "$i:10": 100
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      105
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "work_helmet_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1727071783,
+      "modif_author": "sergey_busygin/Busygin",
+      "modif_time": 1727259569
+    },
+    "bodyzone_sturdiness": {
+      "$i:0": 80
+    },
+    "exp_Level": 2,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10550,
+    "onStepSoundAdditional": ""
+  }
+}

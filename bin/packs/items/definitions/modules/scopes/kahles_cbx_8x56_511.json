@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 511,
+    "key": "kahles_cbx_8x56_511",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 55
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 11216380
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isOldItem": true,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/kahles_cbx_8.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:7": "characters2/items/weapons/scope/nato_sniper1_lod1.model"
+    },
+    "ModelPath": "characters2/weapons/scope/leupold/cbx_8.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.9
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "SpreadMod": 1.02,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772694289
+    },
+    "_script_name_": "KAHLES_CBX_8x56",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true
+  }
+}

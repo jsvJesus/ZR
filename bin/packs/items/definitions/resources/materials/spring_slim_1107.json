@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1107,
+    "key": "spring_slim_1107",
+    "itemClass": "Loot",
+    "categoryId": 1073,
+    "legacyCategoryId": 40
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 750
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_spring_1.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/spring.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1701670359
+    },
+    "_script_name_": "SPRING_SLIM",
+    "exp_Level": 1
+  }
+}

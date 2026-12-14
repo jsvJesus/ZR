@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 42610,
+    "key": "vest_chicom_42610",
+    "itemClass": "Cloth",
+    "categoryId": 1033,
+    "legacyCategoryId": 21
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          "no_hood",
+          [
+            "characters2/clothing/vest/chicom/chicom_armor.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/vest/icon_chicom.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/vest/chicom/chicom.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "attachments": {
+    "AttachSlots": [
+      "radio"
+    ]
+  },
+  "economy": {
+    "Cost": 23253
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [],
+    "SlotType": [
+      133
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.57
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 100
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 2,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "Material_57_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504940
+    },
+    "_script_name_": "VEST_CHICOM",
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

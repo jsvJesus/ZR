@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 411158,
+    "key": "quest_sliz_box_411158",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {}
+  },
+  "economy": {
+    "Cost": 10000
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_questReward.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/armor_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 5.0
+  },
+  "source": {
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "quest_sliz",
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "QUEST_SLIZ_BOX",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": true
+  }
+}

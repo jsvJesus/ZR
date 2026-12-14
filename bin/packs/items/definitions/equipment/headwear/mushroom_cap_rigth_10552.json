@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10552,
+    "key": "mushroom_cap_rigth_10552",
+    "itemClass": "Cloth",
+    "categoryId": 1043,
+    "legacyCategoryId": 17
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/loot/icon_mushroom_outgrowth.dds",
+    "IconShopItem": "",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_mushroom/cap_mushroom_right.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          130,
+          "crop"
+        ]
+      }
+    ],
+    "SlotType": [
+      115
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 30,
+    "RepairSpentItems": "HAT_KNITTED"
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 100,
+        "$i:18": 300
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      115
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "mushrooms_right_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1727072957,
+      "modif_author": "sergey_busygin/Busygin",
+      "modif_time": 1729856326
+    },
+    "disassemblesTo": "-CLOTH_SMALLER-",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 10552,
+    "onStepSoundAdditional": ""
+  }
+}

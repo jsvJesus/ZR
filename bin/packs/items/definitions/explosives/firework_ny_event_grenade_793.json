@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 793,
+    "key": "firework_ny_event_grenade_793",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 1500
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        150.0,
+        250.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "models/props/ng/firework.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "DamageRadius": 3.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          0
+        ]
+      }
+    ],
+    "DevComment": "Ивентовая граната на НГ локах",
+    "ExplodeEffectRadius": 9.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "GrenadeFireVelosity": 10.0,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TimeBeforeExplode": 3.0,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1771406153
+    },
+    "_script_name_": "FIREWORK_NY_EVENT_GRENADE",
+    "allowed_targets": {
+      "$tuple": [
+        "Avatar",
+        "NPC",
+        "Creature",
+        "CreatureWithBubbles",
+        "CreatureBoss",
+        "Tank"
+      ]
+    },
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/ny_event/firework_expl.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 2,
+    "maxBounces": 3,
+    "modelName": "models/props/ng/firework.model",
+    "modelSFX": "sfx/ny_event/firework_trail.xml"
+  }
+}

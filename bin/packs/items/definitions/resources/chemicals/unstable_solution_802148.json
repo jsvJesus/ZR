@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802148,
+    "key": "unstable_solution_802148",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 18027
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_decoction_10.dds",
+    "InventorySound": "glass",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/unstable_solute.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "CookingTime": 200.0,
+    "CookingTo": 410510,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1660719648,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684996121
+    },
+    "disassemblesTo": "-BOTTLE-",
+    "exp_Level": 2,
+    "item_type": 802148
+  }
+}

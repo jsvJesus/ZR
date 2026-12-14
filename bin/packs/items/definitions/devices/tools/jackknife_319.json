@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 319,
+    "key": "jackknife_319",
+    "itemClass": "Gadget",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "economy": {
+    "Cost": 579
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/knifes/kitchen_folding.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/knife/kitchen_folding_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 1000,
+    "RepairDifficulty": 50
+  },
+  "inventory": {
+    "Weight": 0.12
+  },
+  "source": {
+    "Action": 0,
+    "Butching_speed": 1.2,
+    "DevComment": "",
+    "HitSfxCategory": "KnifeHit",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "WEAPON_OLD",
+    "SubType": 3,
+    "Tint": {
+      "folding_knife": "Default"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505165
+    },
+    "_script_name_": "JACKKNIFE",
+    "exp_Level": 1,
+    "melee_shoot_condition": 10,
+    "melee_skill_name": "jack_knife"
+  }
+}

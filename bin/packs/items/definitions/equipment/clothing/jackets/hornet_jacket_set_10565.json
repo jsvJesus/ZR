@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10565,
+    "key": "hornet_jacket_set_10565",
+    "itemClass": "Cloth",
+    "categoryId": 1036,
+    "legacyCategoryId": 19
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      [
+        0,
+        [
+          "characters2/clothing/body/body_support/body_support.model"
+        ]
+      ],
+      [
+        "no_hood",
+        [
+          "characters2/clothing/body/body_support/body_support_woh.model"
+        ]
+      ]
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_support.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_support/body_support_woh.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 711790
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 363,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 326,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      }
+    ],
+    "SetEquip": "SetTrenoga",
+    "SlotType": [
+      117,
+      118
+    ]
+  },
+  "durability": {
+    "MaxCondition": 40000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 0.75
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 200,
+        "$i:2": 100,
+        "$i:8": 450,
+        "$i:9": 300,
+        "$i:10": 550,
+        "$i:12": 400,
+        "$i:18": 50,
+        "$i:19": 350
+      },
+      "$i:5": {
+        "$i:0": 200,
+        "$i:2": 100,
+        "$i:8": 450,
+        "$i:9": 300,
+        "$i:10": 550,
+        "$i:12": 400,
+        "$i:18": 100,
+        "$i:19": 350
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 2,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      117
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_support_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1756271527,
+      "modif_author": "evgeny_yashkin/Takado",
+      "modif_time": 1774882956
+    },
+    "disassemblesTo": "-CLOTH_BIG-",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10565,
+    "onStepSoundAdditional": ""
+  }
+}

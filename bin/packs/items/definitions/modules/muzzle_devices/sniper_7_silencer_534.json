@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 534,
+    "key": "sniper_7_silencer_534",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 6
+  },
+  "economy": {
+    "Cost": 76805116,
+    "GoldCost": 700
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isOldItem": true,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/muzzle_device/icon_sniper_7.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.9
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.9,
+    "ShotSFX": "sfx/weapons/silenced/sniper_7_silenced_shoot.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.15,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772694095
+    },
+    "_script_name_": "SNIPER_7_SILENCER",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true
+  }
+}

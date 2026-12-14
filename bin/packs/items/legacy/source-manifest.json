@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "catalogFormat": "typed-json-v1",
+  "originalItems": 2227,
+  "effects": 484,
+  "files": [
+    {
+      "class": "AMMO",
+      "path": "definitions/ammo.json",
+      "sourcePath": "bin/packs/items/AMMO.pyson",
+      "sourceSha256": "853de723720b571445192b32a4115cfb00262610c31c95e0663dafb5166ef601",
+      "sha256": "ceafd8293e0d379fba431668d6da2582a6630c017ad08a794acf03b5aec90e90",
+      "count": 105
+    },
+    {
+      "class": "ARTIFACT",
+      "path": "definitions/artifacts.json",
+      "sourcePath": "bin/packs/items/ARTIFACT.pyson",
+      "sourceSha256": "6d4a18c5aa8c3db6aa86c27928cc2d0f2f07fbf78c653ca4b9d56e929af978ab",
+      "sha256": "672f2bea8f4a8ec62c828cff466241fcfcf7f1e9094408ea3a03938d5f6eaa71",
+      "count": 70
+    },
+    {
+      "class": "BUFF",
+      "path": "definitions/consumables.json",
+      "sourcePath": "bin/packs/items/BUFF.pyson",
+      "sourceSha256": "a1d6a93b67744b3a20584edc7e6e74b0bdf082976b67705ecc88b0a475bcd4e8",
+      "sha256": "93ea59990e9969907769a14edc25dca1f43cdf30f09845f2ee2e210a97a22157",
+      "count": 820
+    },
+    {
+      "class": "CLOTH",
+      "path": "definitions/clothing.json",
+      "sourcePath": "bin/packs/items/CLOTH.pyson",
+      "sourceSha256": "5298de7ab7d009442d5bc16911f4fc7dde5e4e383eff66589fab8a0a1ba876bf",
+      "sha256": "40f6b1698ec391da16b7d00ed1b2e404508035bf8e9deb046f83adeead09a8d2",
+      "count": 210
+    },
+    {
+      "class": "EXPLOSION",
+      "path": "definitions/explosives.json",
+      "sourcePath": "bin/packs/items/EXPLOSION.pyson",
+      "sourceSha256": "ac6ac0280a38e7c85e96c0fe5ace874145c30f863d669f0c4c9f3d7895a77039",
+      "sha256": "320a46f31dbe72f4b2d8f15e1ba268867620ed450c824e55ef2de228a20a3483",
+      "count": 35
+    },
+    {
+      "class": "GADGET",
+      "path": "definitions/gadgets.json",
+      "sourcePath": "bin/packs/items/GADGET.pyson",
+      "sourceSha256": "3890ec84e5958d68070d36d8fec65efdf262e369661ec0f8ad0ac53d83b49473",
+      "sha256": "5685c59e744be406cc28431277339130829ca5425667e36c867ef608fdb2971e",
+      "count": 37
+    },
+    {
+      "class": "LOOT",
+      "path": "definitions/loot.json",
+      "sourcePath": "bin/packs/items/LOOT.pyson",
+      "sourceSha256": "91214374caddf224c4814f2ae0ed0f0fb729e50d2e5c38131b419c5995a4ab41",
+      "sha256": "bf0360d625a6f7d7809cba7e55a38a35e2c27aa81729b7500f110d5b3d93dd1a",
+      "count": 671
+    },
+    {
+      "class": "PART",
+      "path": "definitions/parts.json",
+      "sourcePath": "bin/packs/items/PART.pyson",
+      "sourceSha256": "7e1973c398bb2098c1db8807e5b9536edd1d85c883ce7fb59ed1e60ae8a000a8",
+      "sha256": "92f85e29bef27662361862a538f1096559d9253652ae8dc5fbf8668d4ea5869d",
+      "count": 201
+    },
+    {
+      "class": "WEAPON",
+      "path": "definitions/weapons.json",
+      "sourcePath": "bin/packs/items/WEAPON.pyson",
+      "sourceSha256": "05a9f9f0b01d3ef436e860f5f9165de79a7162717dc175875a3c98f0b3387dd1",
+      "sha256": "89ed25c9791b08bd2657b0831aa3a776fb4aaf087c1f10d2e8b6493a89c1facc",
+      "count": 80
+    },
+    {
+      "class": "EFFECTS",
+      "path": "effects.json",
+      "sourcePath": "bin/packs/items/effects.pyson",
+      "sourceSha256": "23e41e6a4ddccefb6e0f14d64b0414dcb00e240bd26cb3e9a45a635ec046253f",
+      "sha256": "917ddbeb17ed30fb21af5804333d896274d6454df0c28994787d1f3ba44a3588",
+      "count": 484
+    }
+  ],
+  "categoriesPath": "categories.json",
+  "categoriesSha256": "9d165e67f9a4012ef0ee6edbb8e5936487b773b27f6fe3b536f3fe699b55c5cb",
+  "catalogVersion": "123cc255a39843fa979aa529249db617",
+  "attachmentsPath": "shopAttaches.json",
+  "attachmentsSha256": "c1f53122ab0ca6a8f90433606dd78055516aad0eea552a75e178bd2d47ca4d8d",
+  "schemaFiles": [
+    {
+      "path": "schemas/categories.schema.json",
+      "sha256": "94c66c81e1f13a2845c03a2e8f3fe0374f6c733983d30d473404ef984fd73203"
+    },
+    {
+      "path": "schemas/effects.schema.json",
+      "sha256": "6a1da00ba62c3d32b495e55cfeca7957cb121c0923bbcb36a930892fac76d657"
+    },
+    {
+      "path": "schemas/integration.schema.json",
+      "sha256": "ccd56f98c425a599fa7b55be2cd465953cfa48066880a253e780c7b16a883b32"
+    },
+    {
+      "path": "schemas/item.schema.json",
+      "sha256": "a8f878e4e0142f7c691e44e485597eedeaa0ba63bcfdf34b1037bae165f568c3"
+    },
+    {
+      "path": "schemas/manifest.schema.json",
+      "sha256": "6ddaa9832583d27a7cfac3d831ab306d6eb4a958bc142d15d930057b0def00dd"
+    },
+    {
+      "path": "schemas/typed-json.schema.json",
+      "sha256": "a0fcf75ddcfbf42335fb22fad5dc5c57ca1b956138b7587f905766f603b3cfd8"
+    }
+  ],
+  "totalItems": 2229
+}

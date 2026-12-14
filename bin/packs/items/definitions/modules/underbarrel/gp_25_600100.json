@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 600100,
+    "key": "gp_25_600100",
+    "itemClass": "Part",
+    "categoryId": 1060,
+    "legacyCategoryId": 7
+  },
+  "attachments": {
+    "AmmoClass": 30,
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 3
+  },
+  "economy": {
+    "Cost": 1441555
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/launcher/gp_25.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/launcher/gp_25_30_34/gp_25_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "soundPath": "guns/launch/gp_25"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 1.5
+  },
+  "source": {
+    "AmmoCapacity": 1,
+    "AttachModelSize": {
+      "$tuple": [
+        0.1,
+        -0.1
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "IncompatibleItemsOnFireGrenade": [
+      531
+    ],
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      9
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.97,
+    "ShakeCameraOnFire": {
+      "$tuple": [
+        0.3,
+        {
+          "$tuple": [
+            0.02,
+            0.01,
+            0.01
+          ]
+        }
+      ]
+    },
+    "ShotSFX": "sfx/weapons/shot/gp25.xml",
+    "SoundSightAssemblyClick": "guns/launch/gp_25/Sight_assembly_click",
+    "SpreadMod": 1.05,
+    "_meta_": {
+      "modif_author": "evgeny_yashkin/Yashkin",
+      "modif_time": 1709621788
+    },
+    "_script_name_": "GP_25",
+    "enable_rotate_greandesight": true,
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "reload_weapon_animation": "script:ReloadLauncher:reload_GP25",
+    "reload_weapon_animation_insert": "script:ReloadLauncher:reload_GP25",
+    "reload_weapon_animation_pull_out": "script:ReloadLauncherPullOut:reload_GP25_pull_out",
+    "sightPitchList": [
+      -0.0,
+      -0.06,
+      -0.12,
+      -0.18,
+      -0.24,
+      -0.3,
+      -0.36,
+      -0.42,
+      -0.48,
+      -0.54,
+      -0.6,
+      -0.6599999999999999
+    ],
+    "tracker_from": 10025
+  }
+}

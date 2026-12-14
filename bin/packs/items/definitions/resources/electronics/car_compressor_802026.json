@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802026,
+    "key": "car_compressor_802026",
+    "itemClass": "Loot",
+    "categoryId": 1070,
+    "legacyCategoryId": 34
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/compressor.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 1.45
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1587975235,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684999554
+    },
+    "exp_Level": 4,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802026
+  }
+}

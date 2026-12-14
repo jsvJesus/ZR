@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 60025,
+    "key": "old_rain_coat_60025",
+    "itemClass": "Cloth",
+    "categoryId": 1048,
+    "legacyCategoryId": 45
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      [
+        0,
+        [
+          "characters2/clothing/body/body_raincoat_mushroom/body_raincoat_mushroom.model"
+        ]
+      ],
+      [
+        "no_hood",
+        [
+          "characters2/clothing/body/body_raincoat_mushroom/body_raincoat_mushroom_woh.model"
+        ]
+      ]
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_raincoat.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_raincoat_mushroom/body_raincoat_mushroom_woh.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          126,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      118
+    ]
+  },
+  "durability": {
+    "MaxCondition": 30000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 1.2
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 50,
+        "$i:2": 50,
+        "$i:18": 100
+      },
+      "$i:5": {
+        "$i:18": 100
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "raincoat_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1716208201,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1716358513
+    },
+    "disassemblesTo": "-CLOTH_BIG-",
+    "exp_Level": 2,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 60025,
+    "onStepSoundAdditional": ""
+  }
+}

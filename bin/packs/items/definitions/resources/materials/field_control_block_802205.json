@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802205,
+    "key": "field_control_block_802205",
+    "itemClass": "Loot",
+    "categoryId": 1073,
+    "legacyCategoryId": 40
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 7500
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/field_control_unit.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1758097389,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1770185810
+    },
+    "exp_Level": 2,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 802205
+  }
+}

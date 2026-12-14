@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402062,
+    "key": "herbal_bandage_recipe_402062",
+    "itemClass": "Buff",
+    "categoryId": 1067,
+    "legacyCategoryId": 29
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:2": 402062
+    },
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 2460
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_scheme_medicine.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "models/misc/stuffs/garbage_paper_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "CraftChance": 0.9,
+    "CraftExpirience": 35,
+    "CraftResult": {
+      "$i:402061": 1
+    },
+    "CraftTime": 1000.0,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "FireWood": 5,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "NeededPerk": 56,
+    "NeededResourcess": {
+      "$i:802001": 4,
+      "$i:810003": 1,
+      "$i:810095": 3
+    },
+    "NeededSkill": {
+      "Medicine": 10
+    },
+    "WorkbenchType": 0,
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585652883,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 2,
+    "item_type": 402062,
+    "modelName": ""
+  }
+}

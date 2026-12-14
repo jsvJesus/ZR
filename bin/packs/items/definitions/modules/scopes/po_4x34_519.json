@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 519,
+    "key": "po_4x34_519",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 55
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 2635833
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/po4x34.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/po4x34/po4x34.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "CanSwitchScopeSnipingMode": false,
+    "DevComment": "",
+    "DisableStandardSight": true,
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      160
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "ScopeType": "SCOPE_PO4x34",
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513736
+    },
+    "_script_name_": "PO_4X34",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510044,
+    "key": "pm_magazine_1_510044",
+    "itemClass": "Part",
+    "categoryId": 1055,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "AmmoClass": 1,
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "MagazineClass": "PM_MAGAZINE",
+    "PartType": 2
+  },
+  "economy": {
+    "Cost": 2875
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/pistol/pm/magazine_1.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/pistol/pm/pm_mag_8_rnd.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "soundPath": "guns/pistol/pm/magazine"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.045
+  },
+  "source": {
+    "AmmoCapacity": 8,
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LOD_COLOR": {
+      "$tuple": [
+        0,
+        0,
+        0,
+        255
+      ]
+    },
+    "LOD_VISIBLE": false,
+    "LoadAmmoAnim": [
+      "fill_magazine_carbine_2_in",
+      "fill_magazine_carbine_2_loop",
+      "fill_magazine_carbine_2_out"
+    ],
+    "ModelOrigin": "HP_magazine",
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670503642
+    },
+    "_script_name_": "PM_MAGAZINE_1",
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false
+  }
+}

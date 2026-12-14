@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802195,
+    "key": "teapot_802195",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/teapot_quest.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/teapot.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 2.0
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "arman_avagyan",
+      "create_time": 1750657828,
+      "modif_author": "arman_avagyan",
+      "modif_time": 1752217313
+    },
+    "exp_Level": 1,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802195
+  }
+}

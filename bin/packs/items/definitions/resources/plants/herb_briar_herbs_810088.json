@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810088,
+    "key": "herb_briar_herbs_810088",
+    "itemClass": "Loot",
+    "categoryId": 1076,
+    "legacyCategoryId": 58
+  },
+  "rules": {
+    "Action_use_time": 2.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.3,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 40
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/floral/icon_herb_briar.dds",
+    "InventorySound": "herb_buff",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/bush_shipovnik_01.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 100,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 173,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 1,
+    "CookingPotIngredientTime": 10,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685000014
+    },
+    "_script_name_": "HERB_BRIAR_HERBS",
+    "exp_Level": 2
+  }
+}

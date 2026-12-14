@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 504,
+    "key": "as_val_magazine_504",
+    "itemClass": "Part",
+    "categoryId": 1055,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 2
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isOldItem": true,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "resources": {
+    "IconName": "",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "AmmoCapacity": 20,
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772694330
+    },
+    "_script_name_": "AS_VAL_MAGAZINE",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true
+  }
+}

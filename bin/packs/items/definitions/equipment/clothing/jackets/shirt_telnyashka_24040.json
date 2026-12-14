@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 24040,
+    "key": "shirt_telnyashka_24040",
+    "itemClass": "Cloth",
+    "categoryId": 1036,
+    "legacyCategoryId": 19
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          "neck",
+          [
+            "characters2/clothing/body/body_telnyashka/body_telnyashka_vorot.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_telnyashka.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/body_telnyashka.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_telnyashka/body_telnyashka.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 123550
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      112
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 30,
+    "RepairSpentItems": "HAT_BASIC"
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:18": 50
+      },
+      "$i:5": {
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "telnayshka_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684995974
+    },
+    "_script_name_": "SHIRT_TELNYASHKA",
+    "disassemblesTo": "-CLOTH_SMALLER-",
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

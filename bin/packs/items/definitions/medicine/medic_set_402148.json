@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402148,
+    "key": "medic_set_402148",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 5.0,
+    "CanUse": true,
+    "CanUseOnTarget": 1,
+    "DropPercent": 0.03,
+    "Effect": {
+      "$i:0": 120
+    },
+    "SubEffects": [
+      {
+        "Effect": 153,
+        "EffectPower": 3,
+        "chance": 1.0
+      },
+      {
+        "Effect": 419,
+        "EffectPower": 2,
+        "chance": 1.0
+      },
+      {
+        "Effect": 214,
+        "EffectPower": 3,
+        "chance": 1.0
+      },
+      {
+        "Effect": 505,
+        "EffectPower": 3,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 23930
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_medkit.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/misc/containers/med_box_04.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 6,
+    "Weight": 0.74
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "Action_use_time_target": 6.5,
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "InconstantProperties": {
+      "$i:0": 6
+    },
+    "RessurectOrder": 16,
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585898434,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 4,
+    "item_type": 402148,
+    "modelName": ""
+  }
+}

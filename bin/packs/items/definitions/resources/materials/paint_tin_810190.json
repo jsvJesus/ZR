@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810190,
+    "key": "paint_tin_810190",
+    "itemClass": "Loot",
+    "categoryId": 1073,
+    "legacyCategoryId": 40
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 96
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_cans_paint_1.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/paint_tin.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.15
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "evgeny_yashkin/Yashkin",
+      "modif_time": 1656509377
+    },
+    "_script_name_": "PAINT_TIN",
+    "exp_Level": 1
+  }
+}

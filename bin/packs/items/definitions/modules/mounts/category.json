@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1056,
+    "key": "modules.mounts",
+    "parentId": 1053,
+    "name": {
+        "en": "Mounts",
+        "ru": "Крепления"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 20,
+    "allowedClasses": [
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

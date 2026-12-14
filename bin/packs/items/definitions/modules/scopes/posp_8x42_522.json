@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 522,
+    "key": "posp_8x42_522",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 55
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:121": [
+        {
+          "$tuple": [
+            0,
+            0
+          ]
+        },
+        0,
+        1
+      ]
+    },
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 375193
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/posp_8x42.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/pso_po_posp/posp_8x42_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.9
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.18,
+        -0.134
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.01,
+        -0.01
+      ]
+    },
+    "CanSwitchScopeSnipingMode": true,
+    "DevComment": "",
+    "DisableStandardSight": false,
+    "InconstantProperties": {},
+    "LOD_COLOR": {
+      "$tuple": [
+        192,
+        192,
+        192,
+        255
+      ]
+    },
+    "ParentNodeIDs": [
+      15
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "ScopeType": "SCOPE_POSP_8X42_CONFIG",
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513736
+    },
+    "_script_name_": "POSP_8X42",
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

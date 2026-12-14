@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1157,
+    "key": "cloth_piece_tarpaulin_1157",
+    "itemClass": "Loot",
+    "categoryId": 1071,
+    "legacyCategoryId": 57
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 720
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_tarpaulin.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/dirty_rag.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 20,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513834
+    },
+    "_script_name_": "CLOTH_PIECE_TARPAULIN",
+    "exp_Level": 1
+  }
+}

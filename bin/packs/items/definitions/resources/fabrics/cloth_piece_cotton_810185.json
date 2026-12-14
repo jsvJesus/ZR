@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810185,
+    "key": "cloth_piece_cotton_810185",
+    "itemClass": "Loot",
+    "categoryId": 1071,
+    "legacyCategoryId": 57
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 170,
+        "EffectPower": 1,
+        "chance": 1.0
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 1,
+        "chance": 0.85
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 21
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_cloth.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/dirty_rag.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.02
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "DevComment": "",
+    "FireWood": 50,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513834
+    },
+    "_script_name_": "CLOTH_PIECE_COTTON",
+    "exp_Level": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1135,
+    "key": "redcap_bottle_1135",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1200
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_chem_6.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/redcap_bottle.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194450
+    },
+    "_script_name_": "REDCAP_BOTTLE",
+    "exp_Level": 1
+  }
+}

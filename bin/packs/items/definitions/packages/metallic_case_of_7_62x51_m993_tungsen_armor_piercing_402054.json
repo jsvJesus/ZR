@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402054,
+    "key": "metallic_case_of_7_62x51_m993_tungsen_armor_piercing_402054",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 155610,
+    "GoldCost": 2
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/icon_ammo_700.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/ammo_700.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/entities/containers/supplybox01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 12.726
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "762x51_bbv_700_average",
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1583845796,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 4,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "item_type": 402054,
+    "modelName": ""
+  }
+}

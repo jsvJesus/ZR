@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802153,
+    "key": "transformer_802153",
+    "itemClass": "Loot",
+    "categoryId": 1070,
+    "legacyCategoryId": 34
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 12510
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_transformator.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/transformator.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 1.2
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1679992659,
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1679993481
+    },
+    "exp_Level": 2,
+    "item_type": 802153
+  }
+}

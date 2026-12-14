@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1130,
+    "key": "red_salt_1130",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:3": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 10,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 960
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_chem_1.dds",
+    "InventorySound": "glass",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/red_salt.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671193477
+    },
+    "_script_name_": "RED_SALT",
+    "exp_Level": 1
+  }
+}

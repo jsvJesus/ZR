@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810090,
+    "key": "herb_sprue_cones_810090",
+    "itemClass": "Loot",
+    "categoryId": 1076,
+    "legacyCategoryId": 58
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 15
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/floral/icon_fetus_spruce_cones.dds",
+    "InventorySound": "herb_buff",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/grib_zvezda.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 80,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513960
+    },
+    "_script_name_": "HERB_SPRUE_CONES",
+    "exp_Level": 3
+  }
+}

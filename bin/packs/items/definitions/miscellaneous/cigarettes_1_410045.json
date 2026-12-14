@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410045,
+    "key": "cigarettes_1_410045",
+    "itemClass": "Buff",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "Action_use_time": 30.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.1,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 600
+    },
+    "SubEffects": [],
+    "isOldItem": true
+  },
+  "economy": {
+    "Cost": 500
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_cigarettes_belamor.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/smoking/sigarette_1_lod1.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 25,
+    "Weight": 2.0
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "Smoke",
+    "Action_model_in_hands": {
+      "$i:1": "characters2/items/smoking/sigarette_1_lod1.model",
+      "$i:2": ""
+    },
+    "Action_movement_block": true,
+    "Action_use_cast_local": "Items.GUIStrings.SMOKING",
+    "Action_use_name_local": "Items.GUIStrings.SMOKE",
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 25
+    },
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772687685
+    },
+    "_script_name_": "CIGARETTES_1",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "modelName": ""
+  }
+}

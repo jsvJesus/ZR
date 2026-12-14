@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1052,
+    "key": "miscellaneous",
+    "parentId": null,
+    "name": {
+        "en": "Miscellaneous",
+        "ru": "Разное"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 140,
+    "allowedClasses": [
+        "Buff",
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

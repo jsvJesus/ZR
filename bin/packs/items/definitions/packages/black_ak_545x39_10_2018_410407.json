@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410407,
+    "key": "black_ak_545x39_10_2018_410407",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 125
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/410406.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410406.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.5
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "AK100_blackbox_545x39",
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1737632165
+    },
+    "_script_name_": "BLACK_AK_545X39_10_2018",
+    "donat_shop_blackbox_line": true,
+    "donat_tag": 2,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "modelName": ""
+  }
+}

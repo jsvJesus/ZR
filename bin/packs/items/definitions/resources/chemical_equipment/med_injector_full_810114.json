@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810114,
+    "key": "med_injector_full_810114",
+    "itemClass": "Loot",
+    "categoryId": 1068,
+    "legacyCategoryId": 50
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 130
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_syringe_old.dds",
+    "InventorySound": "med_buff",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671195502
+    },
+    "_script_name_": "MED_INJECTOR_FULL",
+    "exp_Level": 1
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810193,
+    "key": "battery_4_5v_810193",
+    "itemClass": "Loot",
+    "categoryId": 1025,
+    "legacyCategoryId": 15
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isOldItem": true
+  },
+  "economy": {
+    "Cost": 2200
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/consumables/icon_battery_4_5v.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/battery_4_5v.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.18
+  },
+  "source": {
+    "DevComment": "Меняется",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772692827
+    },
+    "_script_name_": "BATTERY_4_5V",
+    "exp_Level": 1
+  }
+}

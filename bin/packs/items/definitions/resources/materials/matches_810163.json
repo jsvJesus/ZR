@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810163,
+    "key": "matches_810163",
+    "itemClass": "Loot",
+    "categoryId": 1073,
+    "legacyCategoryId": 40
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 23,
+    "DisableBuying": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/matches03.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/matches_bad.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.001
+  },
+  "source": {
+    "BurningTime": 60,
+    "DevComment": "",
+    "FireWood": 1.0,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "IsCandle": true,
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1643359461
+    },
+    "_script_name_": "MATCHES",
+    "exp_Level": 1
+  }
+}

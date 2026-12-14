@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1089,
+    "key": "weapons.rifles",
+    "parentId": 1082,
+    "name": {
+        "en": "Rifles",
+        "ru": "Винтовки"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 60,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

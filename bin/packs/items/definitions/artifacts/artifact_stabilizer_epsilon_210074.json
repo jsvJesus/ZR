@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210074,
+    "key": "artifact_stabilizer_epsilon_210074",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 487464
+  },
+  "rules": {
+    "DropPercent": 0.3,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 2075,
+      "EffectPower": 1
+    }
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_stabilizator_5.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_stabilizator.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.16
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {},
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 6,
+    "ArtSubGroup": 5,
+    "BarterableTTL": 49,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 86400,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/stabilizer.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 86400,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1687334941
+    },
+    "_script_name_": "ARTIFACT_STABILIZER_EPSILON",
+    "art_id": 38,
+    "exp_Level": 5
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810083,
+    "key": "materials_peat_810083",
+    "itemClass": "Loot",
+    "categoryId": 1073,
+    "legacyCategoryId": 40
+  },
+  "economy": {
+    "Cost": 30
+  },
+  "rules": {
+    "DropPercent": 0.4
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/materials/icon_peat.dds",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/stone_lod1.model"
+    }
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "FireWood": 30.0,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "_meta_": {
+      "modif_author": "Home",
+      "modif_time": 1587469030
+    },
+    "_script_name_": "MATERIALS_PEAT",
+    "exp_Level": 1
+  }
+}

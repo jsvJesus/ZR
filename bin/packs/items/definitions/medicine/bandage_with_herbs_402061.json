@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402061,
+    "key": "bandage_with_herbs_402061",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 1,
+    "DropPercent": 0.04,
+    "Effect": {
+      "$i:0": 10
+    },
+    "SubEffects": [
+      {
+        "Effect": 419,
+        "EffectPower": 3,
+        "chance": 1.0
+      },
+      {
+        "Effect": 414,
+        "EffectPower": 3,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 1230
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_bandage_plantain.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/bandage.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 4,
+    "Weight": 0.024
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "FireWood": 70,
+    "InconstantProperties": {
+      "$i:0": 4
+    },
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585652569,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "disassemblesTo": "-BANDAGES-",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 2,
+    "item_type": 402061,
+    "modelName": ""
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402188,
+    "key": "case_with_wa_2000_reward_402188",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 290
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/wa2000_box.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/wa2000_box.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 5
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "WA2000_02_2020_2",
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1602065338,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 402188,
+    "modelName": ""
+  }
+}

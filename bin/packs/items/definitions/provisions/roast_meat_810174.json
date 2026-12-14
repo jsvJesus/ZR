@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810174,
+    "key": "roast_meat_810174",
+    "itemClass": "Loot",
+    "categoryId": 1064,
+    "legacyCategoryId": 36
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.1,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 220
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 417,
+        "EffectPower": 1,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 938
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_meat_steak_cooked.dds",
+    "InventorySound": "food_buff",
+    "ModelNames": {
+      "$i:0": "characters2/items/crockery/military_pot/military_pot_close.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.07
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505832
+    },
+    "_script_name_": "ROAST_MEAT",
+    "exp_Level": 1
+  }
+}

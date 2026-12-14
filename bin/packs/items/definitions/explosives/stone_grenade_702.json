@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 702,
+    "key": "stone_grenade_702",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        1.0,
+        1.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_antigrav.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/stone_lod1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "DamageRadius": 0.0,
+    "DevComment": "Камень для броска",
+    "ExplodeEffectRadius": 0.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TimeBeforeExplode": 5.0,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1771495505
+    },
+    "_script_name_": "STONE_GRENADE",
+    "allowed_targets": {
+      "$tuple": [
+        "Avatar",
+        "NPC",
+        "Creature",
+        "CreatureWithBubbles",
+        "CreatureBoss",
+        "Tank"
+      ]
+    },
+    "elasticity": 0.2,
+    "entityClassName": "Stone",
+    "exp_Level": 5,
+    "explodeInWater": false,
+    "explodeSFX": "",
+    "explodeSFXNoRotate": false,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": null,
+    "modelName": "characters2/items/grenades/stone_lod1.model"
+  }
+}

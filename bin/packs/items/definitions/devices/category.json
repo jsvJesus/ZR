@@ -1,0 +1,25 @@
+{
+    "schemaVersion": 2,
+    "id": 1021,
+    "key": "devices",
+    "parentId": null,
+    "name": {
+        "en": "Devices",
+        "ru": "Приборы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 70,
+    "allowedClasses": [
+        "Ammo",
+        "Buff",
+        "Gadget",
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

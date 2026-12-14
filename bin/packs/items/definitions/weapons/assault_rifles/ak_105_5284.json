@@ -1,0 +1,3496 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 5284,
+    "key": "ak_105_5284",
+    "itemClass": "Weapon",
+    "categoryId": 1083,
+    "legacyCategoryId": 5
+  },
+  "attachments": {
+    "AttachShopBB": "AK105",
+    "BuiltinMagazine": 0,
+    "ChildrenNodes": {
+      "$i:4": {
+        "$tuple": [
+          {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          },
+          0.0,
+          1
+        ]
+      },
+      "$i:8": {
+        "$tuple": [
+          {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          },
+          0.0,
+          1
+        ]
+      },
+      "$i:9": {
+        "$tuple": [
+          {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          },
+          0.0,
+          1
+        ]
+      },
+      "$i:10": {
+        "$tuple": [
+          {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          },
+          0.0,
+          1
+        ]
+      },
+      "$i:15": {
+        "$tuple": [
+          {
+            "$tuple": [
+              0.012,
+              -0.015
+            ]
+          },
+          0.068,
+          1
+        ]
+      },
+      "$i:164": {
+        "$tuple": [
+          {
+            "$tuple": [
+              -0.046,
+              -0.087
+            ]
+          },
+          0.001,
+          1
+        ]
+      }
+    },
+    "MagazineClassList": {
+      "$tuple": [
+        "AK_545_MAGAZINE"
+      ]
+    }
+  },
+  "economy": {
+    "Cost": 3204700,
+    "GoldCost": 1800
+  },
+  "weapon": {
+    "DamageMain": {},
+    "DamageMainWeapon": {
+      "BULLET": [
+        -5.0,
+        0.0
+      ]
+    },
+    "FireType": 2,
+    "GunType": 6,
+    "Penetration": 0.0,
+    "Range": 200.0,
+    "ShootingMode": {
+      "$tuple": [
+        0,
+        1
+      ]
+    },
+    "gun_bulletSpreadGrad": 0.08,
+    "rateOfFireSM": 530.0,
+    "weaponSlot": 1
+  },
+  "rules": {
+    "DropPercent": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle/ak_rpk_groza/ak105_2.dds",
+    "InventorySound": "weapon",
+    "LOD_MODEL": "characters2/basemodel/Basem/carabine_LOD.model",
+    "ModelPath": "characters2/weapons/rifle/ak_rpk_groza/ak100_s_lod1.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/weapon/ak105.dds",
+    "soundPath": "guns/rifle/ak100s"
+  },
+  "durability": {
+    "MaxCondition": 1400000.0,
+    "MinCondition": 1500,
+    "RepairCost": 40000,
+    "RepairDifficulty": 40,
+    "RepairSpentCondition": 16500,
+    "RepairSpentItems": "AK102_104_105"
+  },
+  "inventory": {
+    "Weight": 3.2,
+    "gabarite_depth": 0.67,
+    "gabarite_height": 0.1,
+    "gabarite_width": 0.05
+  },
+  "localization": {
+    "nameEN": "AK-105|AK-105",
+    "nameRU": "АК-105|АК-105"
+  },
+  "source": {
+    "AddDamageKinetic": {
+      "1": [
+        5.0,
+        5.0
+      ]
+    },
+    "AddDamageMain": {
+      "1": [
+        0.0,
+        0.0
+      ]
+    },
+    "AddDetaining": 0.2,
+    "AddDetainingChance": 0.15,
+    "AddShotSpentCondition": 10,
+    "AddTracerFriction": 2.22,
+    "AddTracerGravity": 24.2,
+    "AddTracerLength": 0.0,
+    "AddTracerSpeed": 400,
+    "BarterableCondition": 0,
+    "CanBelly": 1,
+    "ConditionReliabilityAffection": [
+      {
+        "$tuple": [
+          100,
+          0.0
+        ]
+      },
+      {
+        "$tuple": [
+          80,
+          0.0
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          0.02
+        ]
+      },
+      {
+        "$tuple": [
+          40,
+          0.08
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          0.4
+        ]
+      },
+      {
+        "$tuple": [
+          0,
+          100
+        ]
+      }
+    ],
+    "DamageDistanceAvatar": "short muzzle",
+    "DamageDistanceMod": "DAMAGE_DISTANCE_MOD_SNIPER",
+    "DevComment": "",
+    "FailTolerance": 1,
+    "Grade_cond_corrupt": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "Grade_data": {
+      "$i:0": {
+        "chance_points": [
+          {
+            "$tuple": [
+              0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              52.0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              53,
+              50.0
+            ]
+          },
+          {
+            "$tuple": [
+              54,
+              25.0
+            ]
+          },
+          {
+            "$tuple": [
+              56,
+              5.0
+            ]
+          },
+          {
+            "$tuple": [
+              57,
+              2.5
+            ]
+          },
+          {
+            "$tuple": [
+              58.0,
+              0
+            ]
+          }
+        ],
+        "count": 60,
+        "max_value": 0.0,
+        "min_value": 0.6,
+        "params": [
+          18.0,
+          9.0,
+          29.0
+        ]
+      },
+      "$i:1": {
+        "chance_points": [
+          {
+            "$tuple": [
+              0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              24,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              25,
+              50.0
+            ]
+          },
+          {
+            "$tuple": [
+              26,
+              25.0
+            ]
+          },
+          {
+            "$tuple": [
+              35,
+              5.0
+            ]
+          },
+          {
+            "$tuple": [
+              36,
+              2.5
+            ]
+          },
+          {
+            "$tuple": [
+              37.0,
+              0
+            ]
+          }
+        ],
+        "count": 48,
+        "max_value": 1010.0,
+        "min_value": 50.0,
+        "params": [
+          13.0,
+          15.0,
+          4.0
+        ]
+      },
+      "$i:2": {
+        "chance_points": [
+          {
+            "$tuple": [
+              0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              12.0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              13,
+              50.0
+            ]
+          },
+          {
+            "$tuple": [
+              14,
+              25.0
+            ]
+          },
+          {
+            "$tuple": [
+              25,
+              5.0
+            ]
+          },
+          {
+            "$tuple": [
+              26,
+              2.5
+            ]
+          },
+          {
+            "$tuple": [
+              27.0,
+              0
+            ]
+          }
+        ],
+        "count": 40,
+        "max_value": 0,
+        "min_value": 2.0,
+        "params": [
+          13.0,
+          3.0,
+          11.0
+        ],
+        "value_index": 12
+      },
+      "$i:3": {
+        "chance_points": [
+          {
+            "$tuple": [
+              0,
+              50.0
+            ]
+          },
+          {
+            "$tuple": [
+              8.0,
+              25.0
+            ]
+          },
+          {
+            "$tuple": [
+              16,
+              10.0
+            ]
+          },
+          {
+            "$tuple": [
+              27.0,
+              5.0
+            ]
+          },
+          {
+            "$tuple": [
+              32.0,
+              1.0
+            ]
+          },
+          {
+            "$tuple": [
+              33.0,
+              0
+            ]
+          }
+        ],
+        "count": 40,
+        "max_value": 0,
+        "min_value": 2.0,
+        "params": [
+          8.0,
+          19.0,
+          5.0
+        ],
+        "value_index": 15
+      },
+      "$i:4": {
+        "chance_points": [
+          {
+            "$tuple": [
+              0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              20.0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              21,
+              50.0
+            ]
+          },
+          {
+            "$tuple": [
+              22,
+              25.0
+            ]
+          },
+          {
+            "$tuple": [
+              31,
+              5.0
+            ]
+          },
+          {
+            "$tuple": [
+              32,
+              2.5
+            ]
+          },
+          {
+            "$tuple": [
+              33.0,
+              0
+            ]
+          }
+        ],
+        "count": 40,
+        "max_value": 100,
+        "min_value": -100,
+        "params": [
+          18.0,
+          9.0,
+          5.0
+        ]
+      },
+      "$i:5": {
+        "chance_points": [
+          {
+            "$tuple": [
+              0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              14.0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              15,
+              50.0
+            ]
+          },
+          {
+            "$tuple": [
+              16,
+              25.0
+            ]
+          },
+          {
+            "$tuple": [
+              27,
+              5.0
+            ]
+          },
+          {
+            "$tuple": [
+              28,
+              2.5
+            ]
+          },
+          {
+            "$tuple": [
+              29.0,
+              0
+            ]
+          }
+        ],
+        "count": 40,
+        "max_value": 0,
+        "min_value": 2.0,
+        "params": [
+          12.0,
+          8.0,
+          8.0
+        ],
+        "value_index": 14
+      },
+      "$i:6": {
+        "chance_points": [
+          {
+            "$tuple": [
+              0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              14.0,
+              100
+            ]
+          },
+          {
+            "$tuple": [
+              15,
+              50.0
+            ]
+          },
+          {
+            "$tuple": [
+              16,
+              25.0
+            ]
+          },
+          {
+            "$tuple": [
+              27,
+              5.0
+            ]
+          },
+          {
+            "$tuple": [
+              28,
+              2.5
+            ]
+          },
+          {
+            "$tuple": [
+              29.0,
+              0
+            ]
+          }
+        ],
+        "count": 40,
+        "max_value": 0,
+        "min_value": 2.0,
+        "params": [
+          12.0,
+          8.0,
+          8.0
+        ],
+        "value_index": 14
+      },
+      "$i:7": {
+        "chance_points": [
+          {
+            "$tuple": [
+              0.0,
+              75
+            ]
+          },
+          {
+            "$tuple": [
+              42.0,
+              50
+            ]
+          },
+          {
+            "$tuple": [
+              63.0,
+              25
+            ]
+          },
+          {
+            "$tuple": [
+              83.0,
+              0
+            ]
+          }
+        ],
+        "count": 140,
+        "max_value": 1400000.0,
+        "min_value": 0,
+        "params": [
+          14.0,
+          14.0,
+          82.0
+        ]
+      }
+    },
+    "Grade_exp_lose": [
+      100,
+      125,
+      150,
+      175
+    ],
+    "Grade_exp_win": [
+      200,
+      250,
+      300,
+      350
+    ],
+    "Grade_npc_cost": [
+      10,
+      15,
+      17,
+      20
+    ],
+    "Grade_relations": {
+      "$i:0": [
+        {
+          "$tuple": [
+            2,
+            1,
+            5
+          ]
+        },
+        {
+          "$tuple": [
+            4,
+            1,
+            5
+          ]
+        },
+        {
+          "$tuple": [
+            5,
+            1,
+            4
+          ]
+        },
+        {
+          "$tuple": [
+            6,
+            1,
+            4
+          ]
+        },
+        {
+          "$tuple": [
+            7,
+            1,
+            2
+          ]
+        }
+      ],
+      "$i:1": [
+        {
+          "$tuple": [
+            2,
+            1,
+            16
+          ]
+        },
+        {
+          "$tuple": [
+            3,
+            1,
+            15
+          ]
+        },
+        {
+          "$tuple": [
+            5,
+            1,
+            15
+          ]
+        },
+        {
+          "$tuple": [
+            6,
+            1,
+            15
+          ]
+        },
+        {
+          "$tuple": [
+            7,
+            1,
+            2
+          ]
+        }
+      ],
+      "$i:2": [
+        {
+          "$tuple": [
+            1,
+            1,
+            15
+          ]
+        },
+        {
+          "$tuple": [
+            3,
+            1,
+            14
+          ]
+        },
+        {
+          "$tuple": [
+            7,
+            1,
+            3
+          ]
+        }
+      ],
+      "$i:3": [
+        {
+          "$tuple": [
+            7,
+            1,
+            3
+          ]
+        }
+      ],
+      "$i:4": [
+        {
+          "$tuple": [
+            2,
+            1,
+            8
+          ]
+        },
+        {
+          "$tuple": [
+            3,
+            1,
+            7
+          ]
+        },
+        {
+          "$tuple": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "$tuple": [
+            6,
+            1,
+            6
+          ]
+        },
+        {
+          "$tuple": [
+            7,
+            1,
+            0
+          ]
+        }
+      ],
+      "$i:5": [
+        {
+          "$tuple": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "$tuple": [
+            1,
+            1,
+            5
+          ]
+        },
+        {
+          "$tuple": [
+            4,
+            1,
+            5
+          ]
+        }
+      ],
+      "$i:6": [
+        {
+          "$tuple": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "$tuple": [
+            1,
+            1,
+            5
+          ]
+        },
+        {
+          "$tuple": [
+            4,
+            1,
+            5
+          ]
+        }
+      ]
+    },
+    "ItemQuality": 95,
+    "ItemRarity": 1.0,
+    "LOD_COLOR_WEAPON_BARREL": {
+      "$tuple": [
+        51,
+        51,
+        51,
+        255
+      ]
+    },
+    "LOD_COLOR_WEAPON_BODY": {
+      "$tuple": [
+        51,
+        51,
+        51,
+        255
+      ]
+    },
+    "LOD_COLOR_WEAPON_BUTT": {
+      "$tuple": [
+        100,
+        100,
+        100
+      ]
+    },
+    "LOD_COLOR_WEAPON_FOREEND": {
+      "$tuple": [
+        100,
+        100,
+        100
+      ]
+    },
+    "PenetrationDistanceMod": "DAMAGE_DISTANCE_MOD_SNIPER",
+    "PenetrationMod": 1.0,
+    "QualityDistribution": "WEAPON_NEW",
+    "ScorchinGrowth": 0.0,
+    "ScorchingReliabilityAffection": [
+      {
+        "$tuple": [
+          0,
+          0.0
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          0.0
+        ]
+      },
+      {
+        "$tuple": [
+          40,
+          0.01
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          0.01
+        ]
+      },
+      {
+        "$tuple": [
+          80,
+          0.03
+        ]
+      },
+      {
+        "$tuple": [
+          100,
+          10.0
+        ]
+      }
+    ],
+    "ShotSFX": "sfx/weapons/shot/no_muzzle_device_big.xml",
+    "ShotSFXInWater": "",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SortID": -1200,
+    "UnjammSFX": "sfx/weapons/ammo/545x39.xml",
+    "WaterFireType": "WATER_FIRE_DISABLE",
+    "WaterRange": 0.0,
+    "WeaponVersion": 1,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1749105850
+    },
+    "add_aim_speed": 0.3,
+    "boltAnimation": "",
+    "boltAnimationAfterReload": 0,
+    "boltAnimationCanAim": 0,
+    "boltAnimationDelay": 0.4,
+    "boltAnimationLeftHand": 0,
+    "disable_aim": 0,
+    "disable_aim_camera": 0,
+    "disassemblesTo": "-AK_105-",
+    "equip_speed_mod": 0.12,
+    "exp_Level": 3,
+    "isColorizableByNPC": 1,
+    "pistolHolsterVisible": 1,
+    "rec_moa_add": 0.005,
+    "rec_mult": 4.5,
+    "recoil_and_spread": {
+      "camera_shake_amount": [
+        0.005500000000000005,
+        0.009999999999999995,
+        0.0010000000000000009
+      ],
+      "camera_shake_amount_mul": 0.3,
+      "camera_shake_time": 0.1,
+      "delay_burst_end": 0.25,
+      "rec_paint": [
+        [
+          {
+            "$tuple": [
+              0.0,
+              0.0
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0,
+              -0.001936363636363626
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0002,
+              -0.003736363636363626
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0006,
+              -0.005336363636363626
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0012,
+              -0.0071363636363636265
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0018,
+              -0.008836363636363627
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0019,
+              -0.010736363636363625
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0018,
+              -0.012436363636363626
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0013,
+              -0.014036363636363626
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              0.0006,
+              -0.015436363636363627
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0003,
+              -0.017036363636363627
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0011,
+              -0.018636363636363625
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0019,
+              -0.020136363636363626
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0024,
+              -0.021936363636363625
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0028,
+              -0.023836363636363628
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.003,
+              -0.025636363636363627
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0035,
+              -0.027736363636363625
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0047,
+              -0.029436363636363625
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0055,
+              -0.030836363636363627
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0064,
+              -0.03253636363636363
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0071,
+              -0.03373636363636363
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0079,
+              -0.035336363636363624
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0085,
+              -0.03723636363636362
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0087,
+              -0.039436363636363624
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0088,
+              -0.041236363636363634
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0089,
+              -0.04323636363636363
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0095,
+              -0.04483636363636363
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0107,
+              -0.046236363636363624
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0115,
+              -0.04803636363636363
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0121,
+              -0.05003636363636363
+            ]
+          },
+          0.0,
+          0.0
+        ],
+        [
+          {
+            "$tuple": [
+              -0.0121,
+              -0.05193636363636363
+            ]
+          },
+          0.0,
+          0.0
+        ]
+      ],
+      "rec_paint_back": 0.0,
+      "rec_paint_incombat_on": 1,
+      "recoil_circle": [
+        0.015,
+        0.06
+      ],
+      "recoil_drop_circle": 0.045,
+      "recoil_fire_circle": 0.025,
+      "recoil_pos_gun_x": [
+        -0.018174999999999997,
+        -0.01625
+      ],
+      "recoil_pos_gun_y": [
+        -0.00145,
+        9.99999999999994E-05
+      ],
+      "recoil_pos_gun_z": {
+        "$tuple": [
+          -0.0,
+          0.0
+        ]
+      },
+      "recoil_rotate_gunRW_pitch_lim": [
+        -0.011450000000000071,
+        -0.003050000000000108,
+        -0.05399999999999994,
+        0.014000000000000012
+      ],
+      "recoil_rotate_gunRW_roll_lim": [
+        -0.012,
+        0.0025,
+        -0.02925,
+        0.018
+      ],
+      "recoil_rotate_gunRW_speed": 0.15,
+      "recoil_rotate_gunRW_yaw_lim": [
+        -0.00425,
+        0.0075,
+        -0.02475,
+        0.0225
+      ],
+      "spread_ypr_gun": [
+        5.0,
+        5.25,
+        4.5
+      ],
+      "spread_ypr_gun_rw": [
+        1.0,
+        1.375,
+        0.4
+      ],
+      "spread_ypr_gun_speed": [
+        0.660325,
+        0.65285,
+        0.1894
+      ],
+      "spread_ypr_gun_speed_rw": [
+        0.31647500000000006,
+        0.48092500000000005,
+        0.24172500000000002
+      ],
+      "torso_recoil_addPitchSpeed": 32.0,
+      "torso_recoil_addPitch_LIM": [
+        -2.7,
+        -1.9,
+        -7.25,
+        1.2
+      ],
+      "torso_recoil_addYawSpeed": 32.0,
+      "torso_recoil_addYaw_LIM": [
+        0.0,
+        3.5,
+        -8.1,
+        8.7
+      ],
+      "weapon_motion_sens": 0.4
+    },
+    "reload_speed_mod": 0.2,
+    "reload_weapon_animation": "reload_AK",
+    "reload_weapon_animation_clip": "",
+    "reload_weapon_animation_crawl": "",
+    "reload_weapon_animation_insert": "reload_AK_insert",
+    "reload_weapon_animation_pull_out": "reload_AK_pull_out",
+    "reload_weapon_can_aim": 0,
+    "shellSFXOnFire": 1,
+    "sight_offset_add": 0.03,
+    "sight_offset_scope_add": -0.03,
+    "sight_offset_user_limit": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "speed_gun_limits": 5.9,
+    "switch_shooting_hand_animation": "shot",
+    "switch_shooting_mode_pos": [
+      -0.04249999999999998,
+      0.012499999999999956,
+      0.0
+    ],
+    "switch_shooting_mode_rot": [
+      0.030000000000000027,
+      -0.014999999999999902,
+      0.405
+    ],
+    "tracker": {
+      "aim": {
+        "crawl_idle": {
+          "GUNPOS": [
+            0.0675,
+            0.09750000000000003,
+            0.022499999999999964
+          ],
+          "GUNPOS_coll": [
+            0.27,
+            0.0,
+            0.125
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.020000000000000018,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.95,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": {
+            "$tuple": [
+              -1,
+              1
+            ]
+          },
+          "gun_pitch_coll": [
+            0.0,
+            0.0
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.49567351000000004,
+              0.42149700999999995
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.25209921,
+              -1.25209921
+            ]
+          },
+          "hand_L_angleRoll": [
+            2.9908,
+            3.0222
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.015000000000000013,
+            -0.01200000000000001,
+            -0.0020000000000000018
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.10999999999999988,
+            -0.010000000000000009,
+            -0.10999999999999988
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_ak",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": -0.37,
+          "torso_add_yaw": 0.0
+        },
+        "crawl_walk": {
+          "GUNPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNPOS_coll": [
+            0.27,
+            0.0,
+            0.125
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.95,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": {
+            "$tuple": [
+              -1,
+              1
+            ]
+          },
+          "gun_pitch_coll": [
+            0.0,
+            0.0
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.0,
+              1.0
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.25209921,
+              -1.25209921
+            ]
+          },
+          "hand_L_angleRoll": [
+            2.9908,
+            3.0222
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.015000000000000013,
+            -0.01200000000000001,
+            -0.0020000000000000018
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.10999999999999988,
+            -0.010000000000000009,
+            -0.10999999999999988
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_ak",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "crouch_idle": {
+          "GUNPOS": [
+            0.050000000000000044,
+            0.11250000000000004,
+            -0.024999999999999967
+          ],
+          "GUNPOS_coll": [
+            0.13750000000000007,
+            -0.2925,
+            0.09750000000000003
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            -0.6665,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.35525,
+            -1.29725
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.959931088596881,
+              0.9599310885968813
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.3
+        },
+        "crouch_run": {
+          "GUNPOS": [
+            0.04749999999999999,
+            0.10750000000000004,
+            -0.015000000000000013
+          ],
+          "GUNPOS_coll": [
+            0.13750000000000007,
+            -0.2925,
+            0.09750000000000003
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            -0.6665,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.35525,
+            -1.29725
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.29199358,
+              0.31468286
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": -0.195,
+          "torso_add_yaw": 0.3
+        },
+        "crouch_walk": {
+          "GUNPOS": [
+            0.04749999999999999,
+            0.10750000000000004,
+            -0.015000000000000013
+          ],
+          "GUNPOS_coll": [
+            0.13750000000000007,
+            -0.2925,
+            0.09750000000000003
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            -0.6665,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.35525,
+            -1.29725
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.959931088596881,
+              0.9599310885968813
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.4932,
+            3.4304
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": -0.195,
+          "torso_add_yaw": 0.3
+        },
+        "idle": {
+          "GUNPOS": [
+            0.040000000000000036,
+            0.12,
+            -0.07250000000000001
+          ],
+          "GUNPOS_coll": [
+            0.10250000000000004,
+            -0.22250000000000003,
+            0.0
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            -0.06499999999999995,
+            -0.07000000000000017
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": -0.46,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -0.81875,
+            -0.81875
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.959931088596881,
+              0.9599310885968813
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.70162236,
+              -0.70162236
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.22
+        },
+        "run": {
+          "GUNPOS": [
+            0.057499999999999996,
+            0.10999999999999999,
+            -0.06
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.7853981633974483,
+              0.7853981633974483
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.0,
+              -1.0
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "walk": {
+          "GUNPOS": [
+            0.03249999999999997,
+            0.12,
+            -0.08000000000000002
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.6981317007977319,
+              0.6981317007977318
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.0,
+              -1.0
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.22
+        }
+      },
+      "bored": {
+        "crawl_idle": {
+          "GUNPOS": [
+            0.265,
+            0.04749999999999999,
+            0.17000000000000004
+          ],
+          "GUNPOS_coll": [
+            0.27,
+            0.0,
+            0.125
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.95,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": {
+            "$tuple": [
+              -1,
+              1
+            ]
+          },
+          "gun_pitch_coll": [
+            0.0,
+            0.0
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.2534954699999998,
+              -1.2534954699999998
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.25209921,
+              -1.25209921
+            ]
+          },
+          "hand_L_angleRoll": {
+            "$tuple": [
+              2.5,
+              2.9
+            ]
+          },
+          "hand_L_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": {
+            "$tuple": [
+              4.0,
+              3.6
+            ]
+          },
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "",
+          "hand_actionHvatR": "",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 0.1175,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "crawl_walk": {
+          "GUNPOS": [
+            0.265,
+            0.04749999999999999,
+            0.17000000000000004
+          ],
+          "GUNPOS_coll": [
+            0.27,
+            0.0,
+            0.125
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.95,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": {
+            "$tuple": [
+              -1,
+              1
+            ]
+          },
+          "gun_pitch_coll": [
+            0.0,
+            0.0
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.2534954699999998,
+              -1.2534954699999998
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.25209921,
+              -1.25209921
+            ]
+          },
+          "hand_L_angleRoll": {
+            "$tuple": [
+              2.5,
+              2.9
+            ]
+          },
+          "hand_L_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": {
+            "$tuple": [
+              4.0,
+              3.6
+            ]
+          },
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "",
+          "hand_actionHvatR": "",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 0.1175,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "crouch_idle": {
+          "GUNPOS": [
+            0.19000000000000006,
+            0.16749999999999998,
+            -0.022499999999999964
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.42,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            0.7255,
+            0.8125
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.2257447336756178,
+              -0.9367182095453566
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.0,
+              -1.0
+            ]
+          },
+          "hand_L_angleRoll": [
+            4.0072,
+            3.1512
+          ],
+          "hand_L_weapon_add_pos": [
+            0.04272127000000003,
+            0.08974360999999997,
+            0.003931050000000047
+          ],
+          "hand_L_weapon_add_rotate": [
+            -0.6594793800000003,
+            0.49123006999999985,
+            -0.5819436900000001
+          ],
+          "hand_R_angleRoll": [
+            3.1522,
+            3.0662
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_bored_relaxV2",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.098775,
+          "hand_angleRollStep": 0.06225,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": -0.23,
+          "torso_add_yaw": 0.0
+        },
+        "crouch_run": {
+          "GUNPOS": [
+            0.17000000000000004,
+            0.16749999999999998,
+            -0.024999999999999967
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.59,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            0.885,
+            0.95025
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.07634455,
+              -0.8655087799999999
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.0,
+              -1.0
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.5362,
+            3.4024
+          ],
+          "hand_L_weapon_add_pos": [
+            0.04812384000000003,
+            0.10675049000000003,
+            -0.0015564000000000688
+          ],
+          "hand_L_weapon_add_rotate": [
+            -0.6594793800000003,
+            0.49123006999999985,
+            -0.5819436900000001
+          ],
+          "hand_R_angleRoll": [
+            4.0942,
+            3.7256
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_bored_relaxV2",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.098775,
+          "hand_angleRollStep": 0.06225,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 0.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "crouch_walk": {
+          "GUNPOS": [
+            0.17000000000000004,
+            0.16749999999999998,
+            -0.024999999999999967
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.59,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            0.885,
+            0.95025
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.07634455,
+              -0.8655087799999999
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.0,
+              -1.0
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.5362,
+            3.4024
+          ],
+          "hand_L_weapon_add_pos": [
+            0.04812384000000003,
+            0.10675049000000003,
+            -0.0015564000000000688
+          ],
+          "hand_L_weapon_add_rotate": [
+            -0.6594793800000003,
+            0.49123006999999985,
+            -0.5819436900000001
+          ],
+          "hand_R_angleRoll": [
+            3.6546,
+            3.3802
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_bored_relaxV2",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.098775,
+          "hand_angleRollStep": 0.06225,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 0.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "idle": {
+          "GUNPOS": [
+            0.15749999999999997,
+            0.05249999999999999,
+            -0.0025000000000000022
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.64,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            0.81975,
+            0.81975
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.9892526200000002,
+              -0.9892526200000002
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.00007366,
+              -1.00007366
+            ]
+          },
+          "hand_L_angleRoll": [
+            4.0072,
+            3.1512
+          ],
+          "hand_L_weapon_add_pos": [
+            0.044631960000000026,
+            0.08970261000000002,
+            0.006072999999999995
+          ],
+          "hand_L_weapon_add_rotate": [
+            -0.6594793800000003,
+            0.49123006999999985,
+            -0.5819436900000001
+          ],
+          "hand_R_angleRoll": [
+            3.843,
+            3.286
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_bored_relaxV2",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.098775,
+          "hand_angleRollStep": 0.06225,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "run": {
+          "GUNPOS": [
+            0.19000000000000006,
+            0.01749999999999996,
+            -0.044999999999999984
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.67,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            0.39925,
+            0.45
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.8089601100000001,
+              -0.8089601100000001
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.00007366,
+              -1.00007366
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.285,
+            3.2454
+          ],
+          "hand_L_weapon_add_pos": [
+            0.07304955000000002,
+            0.10335541000000004,
+            0.01471328999999999
+          ],
+          "hand_L_weapon_add_rotate": [
+            -0.9893373300000001,
+            0.4698961100000001,
+            -0.6290727899999999
+          ],
+          "hand_R_angleRoll": [
+            3.4976,
+            3.3174
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_ak_bored",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "sprint": {
+          "GUNPOS": [
+            0.23750000000000004,
+            0.04749999999999999,
+            -0.024999999999999967
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            -0.027664180000000038,
+            -0.009532149999999961,
+            0.02050017999999998
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 1.27,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            0.276,
+            0.34125
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.01525803,
+              -1.01525803
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.0,
+              -1.0
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.442,
+            3.4024
+          ],
+          "hand_L_weapon_add_pos": [
+            0.052579759999999975,
+            0.14078998999999992,
+            0.03482246
+          ],
+          "hand_L_weapon_add_rotate": [
+            -1.06045234,
+            0.6116018300000001,
+            -1.01929605
+          ],
+          "hand_R_angleRoll": [
+            3.4662,
+            3.4116
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_bored_relaxV2",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 0.2,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.005,
+          "torso_add_yaw": 0.0
+        },
+        "walk": {
+          "GUNPOS": [
+            0.15749999999999997,
+            0.05249999999999999,
+            -0.0025000000000000022
+          ],
+          "GUNPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.64,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.1665175,
+          "gun_accelerationStep": 0.0845825,
+          "gun_pitch": [
+            0.81975,
+            0.81975
+          ],
+          "gun_pitch_coll": {
+            "$tuple": [
+              -1,
+              -1
+            ]
+          },
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.00227178,
+              -1.00227178
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.00007366,
+              -1.00007366
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.285,
+            3.2768
+          ],
+          "hand_L_weapon_add_pos": [
+            0.04812384000000003,
+            0.10675049000000003,
+            -0.0015564000000000688
+          ],
+          "hand_L_weapon_add_rotate": [
+            -0.6594793800000003,
+            0.49123006999999985,
+            -0.5819436900000001
+          ],
+          "hand_R_angleRoll": [
+            3.6546,
+            3.6
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_bored_relaxV2",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.098775,
+          "hand_angleRollStep": 0.06225,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        }
+      },
+      "incombat": {
+        "crawl_idle": {
+          "GUNPOS": [
+            0.0,
+            -0.0050000000000000044,
+            0.0
+          ],
+          "GUNPOS_coll": [
+            0.27,
+            0.0,
+            0.125
+          ],
+          "GUNRWPOS": [
+            0.0,
+            -0.0050000000000000044,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.95,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -0.28225,
+            0.5795
+          ],
+          "gun_pitch_coll": [
+            0.0,
+            0.0
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.9998991300000002,
+              0.25795966000000004
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.25209921,
+              -1.25209921
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0338,
+            3.4338
+          ],
+          "hand_L_weapon_add_pos": [
+            0.0024999999999999467,
+            0.0675,
+            0.0
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.009999999999999787,
+            0.4500000000000002,
+            0.3799999999999999
+          ],
+          "hand_R_angleRoll": [
+            3.372,
+            2.972
+          ],
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "",
+          "hand_actionHvatR": "handgrip_right_pistol_grip",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "crawl_walk": {
+          "GUNPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNPOS_coll": [
+            0.27,
+            0.0,
+            0.125
+          ],
+          "GUNRWPOS": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.95,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": {
+            "$tuple": [
+              -1,
+              1
+            ]
+          },
+          "gun_pitch_coll": [
+            0.0,
+            0.0
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -1.0,
+              1.0
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -1.25209921,
+              -1.25209921
+            ]
+          },
+          "hand_L_angleRoll": {
+            "$tuple": [
+              2.5,
+              2.9
+            ]
+          },
+          "hand_L_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": {
+            "$tuple": [
+              4.0,
+              3.6
+            ]
+          },
+          "hand_R_weapon_add_pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "",
+          "hand_actionHvatR": "",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Right",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "crouch_idle": {
+          "GUNPOS": [
+            0.07499999999999996,
+            0.07999999999999996,
+            -0.012500000000000011
+          ],
+          "GUNPOS_coll": [
+            0.13750000000000007,
+            -0.2925,
+            0.09750000000000003
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.35525,
+            -1.29725
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.6864379899999999,
+              0.3198743799999999
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.3
+        },
+        "crouch_run": {
+          "GUNPOS": [
+            0.07499999999999996,
+            0.12749999999999995,
+            -0.02749999999999997
+          ],
+          "GUNPOS_coll": [
+            0.13750000000000007,
+            -0.2925,
+            0.09750000000000003
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": -0.3,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.35525,
+            -1.29725
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.6864379899999999,
+              0.5206317199999999
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            4.2512,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": -0.195,
+          "torso_add_yaw": 0.3
+        },
+        "crouch_walk": {
+          "GUNPOS": [
+            0.07499999999999996,
+            0.07999999999999996,
+            -0.02749999999999997
+          ],
+          "GUNPOS_coll": [
+            0.13750000000000007,
+            -0.2925,
+            0.09750000000000003
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.35525,
+            -1.29725
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.8726646259971647,
+              0.8726646259971648
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": -0.195,
+          "torso_add_yaw": 0.3
+        },
+        "idle": {
+          "GUNPOS": [
+            0.07000000000000006,
+            0.07750000000000001,
+            -0.09999999999999998
+          ],
+          "GUNPOS_coll": [
+            0.10999999999999999,
+            -0.3,
+            0.05249999999999999
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.261,
+            -1.12325
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.6981317007977319,
+              0.6981317007977318
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.22
+        },
+        "run": {
+          "GUNPOS": [
+            0.07000000000000006,
+            0.10750000000000004,
+            -0.065
+          ],
+          "GUNPOS_coll": [
+            0.10999999999999999,
+            -0.3,
+            0.05249999999999999
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.261,
+            -1.12325
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.6981317000000002,
+              0.35181668
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.0,
+          "torso_add_yaw": 0.0
+        },
+        "walk": {
+          "GUNPOS": [
+            0.07000000000000006,
+            0.09999999999999998,
+            -0.08749999999999997
+          ],
+          "GUNPOS_coll": [
+            0.10999999999999999,
+            -0.3,
+            0.05249999999999999
+          ],
+          "GUNRWPOS": [
+            -0.0050000000000000044,
+            0.010000000000000009,
+            0.0
+          ],
+          "GUNRWPOS_coll": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "GUNRWROLL": 0.0,
+          "GUNRWROLL_coll": 0.0,
+          "gun_accelerationPorog": 0.028045,
+          "gun_accelerationStep": 0.013475,
+          "gun_pitch": [
+            -1.06575,
+            1.45
+          ],
+          "gun_pitch_coll": [
+            -1.261,
+            -1.12325
+          ],
+          "gun_yaw_limits": {
+            "$tuple": [
+              -0.6981317000000002,
+              0.33523721000000006
+            ]
+          },
+          "gun_yaw_limits_coll": {
+            "$tuple": [
+              -0.3547056500000001,
+              -0.3547056500000001
+            ]
+          },
+          "hand_L_angleRoll": [
+            3.0536,
+            3.2106
+          ],
+          "hand_L_weapon_add_pos": [
+            -0.009208680000000025,
+            -0.007003780000000015,
+            -0.0007762900000000128
+          ],
+          "hand_L_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_R_angleRoll": [
+            3.4348,
+            3.129
+          ],
+          "hand_R_weapon_add_pos": [
+            -0.0013236999999999832,
+            -0.011053319999999978,
+            -0.006248470000000006
+          ],
+          "hand_R_weapon_add_rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hand_actionHvatL": "handgrip_left_cevie_incombat",
+          "hand_actionHvatR": "handgrip_right_pistol_grip_bored",
+          "hand_angleRollPorog": 0.1,
+          "hand_angleRollStep": 0.05,
+          "left_hand_free": 0,
+          "spine_blendFaktor": 1.0,
+          "to_attach_weapon": "Track",
+          "torso_add_pitch": 0.2,
+          "torso_add_yaw": 0.22
+        }
+      }
+    },
+    "triggering_time": 0.0,
+    "triggering_time_one_shot": 0.0,
+    "unjamm_animation": "reload_AK_klin",
+    "weapon_motion_sens": 0.5
+  }
+}

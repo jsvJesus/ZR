@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510130,
+    "key": "famas_picatini_mount_510130",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:20": [
+        {
+          "$tuple": [
+            0.13,
+            -0.086
+          ]
+        },
+        0.01,
+        3
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 142108
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle/giat_industries/famas_picatinny.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle/giat_industries/famas_pikatini.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      158
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 1.0,
+    "SpreadMod": 1.0,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1649242996,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685009829
+    },
+    "_script_name_": "FAMAS_PICATINI_MOUNT",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 510130
+  }
+}

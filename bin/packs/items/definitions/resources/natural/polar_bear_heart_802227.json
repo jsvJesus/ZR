@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802227,
+    "key": "polar_bear_heart_802227",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 139750
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/polar_bear_heart.dds",
+    "InventorySound": "mob_loot_flesh",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1759234917,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1765513367
+    },
+    "exp_Level": 3,
+    "item_type": 802227
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10510,
+    "key": "medical_mask_10510",
+    "itemClass": "Cloth",
+    "categoryId": 1046,
+    "legacyCategoryId": 18
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/mask/icon_mask_vata.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/mask/mask_vata/mask_vata.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 54,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          131,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      107
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 20,
+    "RepairSpentItems": "",
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.35
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "IgnoreBones": [
+      "Nose",
+      "Nose_Center",
+      "Nose_Left",
+      "Nose_Right",
+      "Jaw_Chin",
+      "Lip_Right",
+      "Lip_Left",
+      "Lip_Top_Right",
+      "Lip_Top_Left",
+      "Lip_Top_Center",
+      "Lip_Bottom_Right",
+      "Lip_Bottom_Left",
+      "Lip_Bottom_Center",
+      "CheekBones_Bottom_Left",
+      "CheekBones_Bottom_Right",
+      "Cheek_Left",
+      "Cheek_Right"
+    ],
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "TTL": 7200,
+    "Tint": {
+      "mask_vata_skinned": "stock"
+    },
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1606131882,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685020981
+    },
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 10510,
+    "onStepSoundAdditional": ""
+  }
+}

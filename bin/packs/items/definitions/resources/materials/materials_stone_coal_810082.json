@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810082,
+    "key": "materials_stone_coal_810082",
+    "itemClass": "Loot",
+    "categoryId": 1073,
+    "legacyCategoryId": 40
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 30
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/materials/icon_coal.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/stone_lod1.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 320,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1668676823
+    },
+    "_script_name_": "MATERIALS_STONE_COAL",
+    "exp_Level": 2
+  }
+}

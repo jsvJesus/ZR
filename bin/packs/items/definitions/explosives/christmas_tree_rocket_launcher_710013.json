@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 710013,
+    "key": "christmas_tree_rocket_launcher_710013",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 1500
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        100.0,
+        150.0
+      ]
+    },
+    "Penetration": 100.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "models/props/ng/firework.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "DamageRadius": 3.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          0
+        ]
+      }
+    ],
+    "DevComment": "",
+    "ExplodeEffectRadius": 9.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "GrenadeFireVelosity": 10.0,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 10,
+    "TimeBeforeExplode": 3.0,
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1763720063,
+      "modif_author": "biriukov_stanislav/stanislav biriukov",
+      "modif_time": 1765347918
+    },
+    "allowed_targets": [
+      "Creature",
+      "CreatureBoss"
+    ],
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/ny_event/firework_expl.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 2,
+    "item_type": 710013,
+    "maxBounces": 3,
+    "modelName": "models/props/ng/firework.model",
+    "modelSFX": "sfx/ny_event/firework_trail.xml"
+  }
+}

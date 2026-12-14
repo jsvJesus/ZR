@@ -1,0 +1,122 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:items:category-v2",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schemaVersion",
+        "id",
+        "key",
+        "parentId",
+        "name",
+        "description",
+        "icon",
+        "sortOrder",
+        "allowedClasses",
+        "visibleInInventory",
+        "visibleInEditor",
+        "visibleInShop"
+    ],
+    "properties": {
+        "schemaVersion": {
+            "const": 2
+        },
+        "id": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 2147483647
+        },
+        "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+        },
+        "parentId": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "minimum": 1000,
+            "maximum": 2147483647
+        },
+        "name": {
+            "$ref": "#/$defs/localized"
+        },
+        "description": {
+            "$ref": "#/$defs/localizedOptional"
+        },
+        "icon": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1
+        },
+        "sortOrder": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "allowedClasses": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+                "enum": [
+                    "Ammo",
+                    "Artifact",
+                    "Buff",
+                    "Cloth",
+                    "Explosion",
+                    "Gadget",
+                    "Loot",
+                    "Part",
+                    "Weapon"
+                ]
+            }
+        },
+        "visibleInInventory": {
+            "type": "boolean"
+        },
+        "visibleInEditor": {
+            "type": "boolean"
+        },
+        "visibleInShop": {
+            "type": "boolean"
+        }
+    },
+    "$defs": {
+        "localized": {
+            "type": "object",
+            "required": [
+                "en",
+                "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "en": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ru": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "localizedOptional": {
+            "type": "object",
+            "required": [
+                "en",
+                "ru"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "en": {
+                    "type": "string"
+                },
+                "ru": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

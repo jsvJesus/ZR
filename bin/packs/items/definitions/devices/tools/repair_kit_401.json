@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 401,
+    "key": "repair_kit_401",
+    "itemClass": "Buff",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.1,
+    "Effect": {},
+    "SubEffects": [],
+    "isOldItem": true
+  },
+  "economy": {
+    "Cost": 42500
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_repair-kit.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 3,
+    "Weight": 1.0
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "BarterableUses": 0,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "InconstantProperties": {
+      "$i:0": 3
+    },
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772689673
+    },
+    "_script_name_": "REPAIR_KIT",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "modelName": ""
+  }
+}

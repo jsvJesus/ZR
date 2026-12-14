@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 551,
+    "key": "fnc_picatinny_mount_551",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:20": [
+        {
+          "$tuple": [
+            0.095,
+            -0.085
+          ]
+        },
+        0.01,
+        3
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 1022715
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle/fn/fnc_picatinny_mount.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle/fn/fnc_picatinny_mount_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      147
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 1.0,
+    "SpreadMod": 1.0,
+    "_meta_": {
+      "modif_author": "evgeny_yashkin/Yashkin",
+      "modif_time": 1675864359
+    },
+    "_script_name_": "FNC_PICATINNY_MOUNT",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

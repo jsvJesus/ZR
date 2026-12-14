@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 710003,
+    "key": "jelly_spore_grenade1_710003",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 1500
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        120.0,
+        150.0
+      ]
+    },
+    "Penetration": 300.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "DamageRadius": 10.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "ExplodeEffectRadius": 5.0,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 3
+      }
+    ],
+    "ExplodeEffectsShelter": [],
+    "GrenadeFireVelosity": 30,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TimeBeforeExplode": 20.0,
+    "_meta_": {
+      "create_author": "danil_lepeshkov/daniel",
+      "create_time": 1660807101,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764565224
+    },
+    "_script_name_": "JELLY_SPORE_GRENADE1",
+    "allowed_targets": {
+      "$tuple": [
+        "Avatar",
+        "NPC",
+        "Creature",
+        "CreatureWithBubbles",
+        "CreatureBoss",
+        "Tank"
+      ]
+    },
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/Mob/jelly_range_spore_expl_blue.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 1,
+    "hideModelSfxAfterExplode": true,
+    "item_type": 710003,
+    "maxBounces": 3,
+    "modelName": "",
+    "modelSFX": "sfx/Mob/jelly_range_spore _blue.xml"
+  }
+}

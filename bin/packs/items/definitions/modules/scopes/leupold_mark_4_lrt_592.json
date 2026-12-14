@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 592,
+    "key": "leupold_mark_4_lrt_592",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 55
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:121": [
+        {
+          "$tuple": [
+            0,
+            0
+          ]
+        },
+        0,
+        1
+      ],
+      "$i:131": [
+        {
+          "$tuple": [
+            0,
+            0
+          ]
+        },
+        0,
+        1
+      ]
+    },
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 8020247
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/leupold_mark_4_lrt.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/leupold/mark_4_lrt_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.38,
+        -0.16
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        -0.04,
+        -0.06
+      ]
+    },
+    "DevComment": "",
+    "DisableStandardSight": true,
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      67
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "RequiredDoubleClamping": {
+      "$tuple": [
+        0.07,
+        0.1
+      ]
+    },
+    "ScopeType": "SCOPE_LEUPOLD_MARK_4_LRT",
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1741081206
+    },
+    "_script_name_": "LEUPOLD_MARK_4_LRT",
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

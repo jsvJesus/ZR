@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 206,
+    "key": "artifact_noob_206",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": 0.25,
+    "Effect": {},
+    "PickupEffect": {},
+    "isOldItem": true
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": false
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_ekran.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_ekran.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.09
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {},
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 4,
+    "ArtSubGroup": 0,
+    "BarterableTTL": 49,
+    "DevComment": "Меняется",
+    "EffectVariaty": 10,
+    "EquippedTimeToLive": 3600.0,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/screen.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 36000.0,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772694355
+    },
+    "_script_name_": "ARTIFACT_NOOB",
+    "art_id": 2,
+    "exp_Level": 1
+  }
+}

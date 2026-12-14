@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310019,
+    "key": "old_knife_310019",
+    "itemClass": "Gadget",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/knifes/kitchen_1.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/knife/rust_knife.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 2500,
+    "RepairDifficulty": 60
+  },
+  "inventory": {
+    "Weight": 0.16
+  },
+  "source": {
+    "Action": 0,
+    "Butching_speed": 1.0,
+    "DevComment": "сектантский нож",
+    "HitSfxCategory": "KnifeHit",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "WEAPON_OLD",
+    "SubType": 3,
+    "Tint": {
+      "knife_kitchen": "red_blood"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1718011221,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1720592197
+    },
+    "exp_Level": 2,
+    "item_type": 310019,
+    "melee_shoot_condition": 10,
+    "melee_skill_name": "sect_knife"
+  }
+}

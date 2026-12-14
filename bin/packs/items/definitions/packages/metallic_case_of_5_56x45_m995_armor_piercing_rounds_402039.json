@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402039,
+    "key": "metallic_case_of_5_56x45_m995_armor_piercing_rounds_402039",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 49210,
+    "GoldCost": 9.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/icon_ammo_700.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/ammo_700.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/entities/containers/supplybox01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 6.1425
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "556x45_bb_700_average",
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1583842637,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 4,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "item_type": 402039,
+    "modelName": ""
+  }
+}

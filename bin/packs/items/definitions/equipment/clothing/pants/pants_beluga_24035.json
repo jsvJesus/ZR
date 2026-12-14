@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 24035,
+    "key": "pants_beluga_24035",
+    "itemClass": "Cloth",
+    "categoryId": 1037,
+    "legacyCategoryId": 20
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/legs/icon_legs_beluga.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/legs/legs_beluga/legs_beluga.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 1295
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      111
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 20,
+    "RepairSpentItems": "HAT_BASIC"
+  },
+  "inventory": {
+    "Weight": 0.4
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:7": {
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "legs_beluga": "stock"
+    },
+    "Tuckable": true,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1734341840
+    },
+    "_script_name_": "PANTS_BELUGA",
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

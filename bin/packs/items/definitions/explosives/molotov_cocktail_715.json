@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 715,
+    "key": "molotov_cocktail_715",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 5957
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:9": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:9": [
+        15.0,
+        20.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/crafted/icon_grenade_molotov.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/molotov_cocktail.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/molotov_cocktail.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "DamageRadius": 6.0,
+    "DamageZone": {
+      "effects": [
+        {
+          "id": 803,
+          "stacks": 2
+        }
+      ],
+      "height": 3.5,
+      "life_time": 10.0,
+      "radius": 4.0,
+      "sfx": "sfx/weapons/grenades/molotov_burn.xml"
+    },
+    "DevComment": "",
+    "ExplodeEffectRadius": 3.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TimeBeforeExplode": 20.0,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764565054
+    },
+    "_script_name_": "MOLOTOV_COCKTAIL",
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank",
+      "CreatureWithBubbles"
+    ],
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/weapons/grenades/explosion_molotov.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 1,
+    "hideModelSfxAfterExplode": true,
+    "maxBounces": 3,
+    "modelName": "characters2/items/grenades/molotov_cocktail.model",
+    "modelSFX": "sfx/weapons/grenades/molotov.xml",
+    "playSoundContact": false
+  }
+}

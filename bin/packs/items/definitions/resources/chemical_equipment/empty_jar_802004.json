@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802004,
+    "key": "empty_jar_802004",
+    "itemClass": "Loot",
+    "categoryId": 1068,
+    "legacyCategoryId": 50
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 450
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_glass_jar.dds",
+    "InventorySound": "glass",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/empty_vial.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585816637,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671195521
+    },
+    "exp_Level": 2,
+    "item_type": 802004
+  }
+}

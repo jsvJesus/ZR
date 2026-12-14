@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1044,
+    "key": "equipment.helmet_covers",
+    "parentId": 1030,
+    "name": {
+        "en": "Helmet covers",
+        "ru": "Чехлы шлемов"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 110,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

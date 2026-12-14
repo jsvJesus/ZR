@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310009,
+    "key": "airborne_pot_310009",
+    "itemClass": "Gadget",
+    "categoryId": 1024,
+    "legacyCategoryId": 13
+  },
+  "economy": {
+    "Cost": 5790
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/crokery/military_pot_open.dds",
+    "IconName128": "soGUI/maps/Icons/crokery/military_pot_open_128.dds",
+    "InventorySound": "flask",
+    "ModelNames": {
+      "$i:0": "characters2/items/crockery/military_pot/military_pot_close_cooking.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 15000,
+    "RepairDifficulty": 5.0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "Action": 0,
+    "CookingPotResultItem": 402166,
+    "CookingPotResultItemPackageSize": 3,
+    "CookingSpendCondition": 250,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "PERFECT",
+    "SubType": null,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1599645459,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685000288
+    },
+    "exp_Level": 1,
+    "item_type": 310009
+  }
+}

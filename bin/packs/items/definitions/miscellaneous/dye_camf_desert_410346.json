@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410346,
+    "key": "dye_camf_desert_410346",
+    "itemClass": "Buff",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "SubEffects": [],
+    "isOldItem": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 100.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_camf_desert.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "inventory": {
+    "NoStack": true,
+    "PackageSize": 1,
+    "Weight": 1.4
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772693594
+    },
+    "_script_name_": "DYE_CAMF_DESERT",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "modelName": ""
+  }
+}

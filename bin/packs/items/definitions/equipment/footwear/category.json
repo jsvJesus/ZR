@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1039,
+    "key": "equipment.footwear",
+    "parentId": 1030,
+    "name": {
+        "en": "Footwear",
+        "ru": "Обувь"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 60,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

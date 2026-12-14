@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 31020,
+    "key": "jacket_leather_thick_wool_31020",
+    "itemClass": "Cloth",
+    "categoryId": 1036,
+    "legacyCategoryId": 19
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          "no_hood",
+          [
+            "characters2/clothing/body/body_kojanka_pilot/body_kojanka_pilot_nh.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_kojanka_pilot.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_kojanka_pilot/body_kojanka_pilot.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 1030237
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      }
+    ],
+    "SlotType": [
+      117
+    ]
+  },
+  "durability": {
+    "MaxCondition": 40000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 0.8
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 150,
+        "$i:2": 100,
+        "$i:12": 100,
+        "$i:18": 400
+      },
+      "$i:5": {
+        "$i:18": 400
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 1,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_kojanka_skinned": "stock",
+      "body_kojanka_vorot_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504893
+    },
+    "_script_name_": "JACKET_LEATHER_THICK_WOOL",
+    "disassemblesTo": "-CLOTH_BIG-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": true,
+    "onStepSoundAdditional": ""
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1134,
+    "key": "hydrogen_peroxide_h2o2_1134",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 170,
+        "EffectPower": 1,
+        "chance": 0.5
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 75
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_chem_hydrogen_peroxide.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/bluecap_bottle.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194457
+    },
+    "_script_name_": "HYDROGEN_PEROXIDE_H2O2",
+    "exp_Level": 1
+  }
+}

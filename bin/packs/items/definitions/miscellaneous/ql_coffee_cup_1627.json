@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1627,
+    "key": "ql_coffee_cup_1627",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isOldItem": true
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_coffee_cup.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772689604
+    },
+    "_script_name_": "QL_COFFEE_CUP",
+    "exp_Level": 1,
+    "isnotPlaceableAtBB": true
+  }
+}

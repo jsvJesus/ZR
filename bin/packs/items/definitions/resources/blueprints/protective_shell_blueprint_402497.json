@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402497,
+    "key": "protective_shell_blueprint_402497",
+    "itemClass": "Buff",
+    "categoryId": 1067,
+    "legacyCategoryId": 29
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:2": 402497
+    },
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 179772
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_scheme_electronics.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "models/misc/stuffs/garbage_paper_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "CraftChance": 0.05,
+    "CraftExpirience": 2400,
+    "CraftResult": {
+      "$i:802212": 1
+    },
+    "CraftTime": 2000.0,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "FireWood": 5,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "NeededPerk": 622,
+    "NeededResourcess": {
+      "$i:1119": 6,
+      "$i:1158": 5,
+      "$i:802075": 5,
+      "$i:802083": 3,
+      "$i:802216": 4,
+      "$i:802217": 4,
+      "$i:802218": 1
+    },
+    "NeededSkill": {
+      "Modification": 40
+    },
+    "WorkbenchType": 1,
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1759298526,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1774614512
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 4,
+    "item_type": 402497,
+    "modelName": ""
+  }
+}

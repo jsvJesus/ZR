@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1080,
+    "key": "valuables",
+    "parentId": null,
+    "name": {
+        "en": "Valuables",
+        "ru": "Ценности"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 120,
+    "allowedClasses": [
+        "Gadget"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

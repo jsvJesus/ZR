@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1074,
+    "key": "resources.mushrooms",
+    "parentId": 1065,
+    "name": {
+        "en": "Mushrooms",
+        "ru": "Грибы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 80,
+    "allowedClasses": [
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

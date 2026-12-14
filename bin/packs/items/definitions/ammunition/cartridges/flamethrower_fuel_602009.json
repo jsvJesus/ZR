@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 602009,
+    "key": "flamethrower_fuel_602009",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 34
+  },
+  "economy": {
+    "Cost": 45
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:9": [
+        80.0,
+        100.0
+      ]
+    },
+    "Penetration": 500
+  },
+  "rules": {
+    "DropPercent": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_flask_yellow.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/flask_orange.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0015
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.8,
+    "AddDetainingChance": 0.0,
+    "AddShotSpentCondition": 0.0,
+    "AddTracerFriction": 0.4,
+    "AddTracerGravity": 30.0,
+    "AddTracerLength": 0.017,
+    "AddTracerSpeed": 720.0,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [
+      {
+        "chance": 1.0,
+        "id": 803,
+        "stacks": 1
+      }
+    ],
+    "DamageKinetic": {
+      "$i:1": [
+        130.0,
+        150.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          5,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          15,
+          4
+        ]
+      },
+      {
+        "$tuple": [
+          25,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          35,
+          5
+        ]
+      },
+      {
+        "$tuple": [
+          45,
+          9
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          70,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.0,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.0,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_rifle",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerSpiralRicochet": "ricochet_rifle",
+    "TracerVisible": false,
+    "_meta_": {
+      "create_author": "valeria_poly/polilova_valeriya",
+      "create_time": 1744118819,
+      "modif_author": "valeria_poly/polilova_valeriya",
+      "modif_time": 1752055087
+    },
+    "cloud_live_time": 1.0,
+    "cloud_move_speed": 15.0,
+    "cloud_move_time": 1.5,
+    "cloud_particle": "particles/weapons/poison_thrower/poison_thrower_spray.xml",
+    "cloud_scale_init": 0.3,
+    "cloud_scale_speed": 0.8,
+    "cloud_sink_time": 0.1,
+    "exp_Level": 2,
+    "item_type": 602009,
+    "max_cloud_scale": 1.0,
+    "shellSFX": "sfx/weapons/shells/762x39.xml"
+  }
+}

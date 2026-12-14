@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 13040,
+    "key": "hat_ear_flaps_military_13040",
+    "itemClass": "Cloth",
+    "categoryId": 1045,
+    "legacyCategoryId": 17
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_ushanka_military.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/cap_ushanka_military.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_ushanka_military/cap_ushanka_military.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          130,
+          "crop"
+        ]
+      }
+    ],
+    "SlotType": [
+      115,
+      105,
+      108
+    ]
+  },
+  "durability": {
+    "MaxCondition": 30000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": "HAT_USHANKA"
+  },
+  "inventory": {
+    "Weight": 0.4
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      115
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "cap_ushanka_military_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671197412
+    },
+    "_script_name_": "HAT_EAR_FLAPS_MILITARY",
+    "disassemblesTo": "-CLOTH_SMALL-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

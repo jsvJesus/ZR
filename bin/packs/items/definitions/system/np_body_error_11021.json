@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 11021,
+    "key": "np_body_error_11021",
+    "itemClass": "Cloth",
+    "categoryId": 1078,
+    "legacyCategoryId": 48
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "characters2/clothing/ManNude/ManBody.thumbnail.jpg",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_error/body_error.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": [
+      102
+    ]
+  },
+  "durability": {
+    "MaxCondition": 1000,
+    "RepairDifficulty": 200.0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "PERFECT",
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1652337630
+    },
+    "_script_name_": "NP_BODY_ERROR",
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

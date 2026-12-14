@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10544,
+    "key": "jacket_ural_10544",
+    "itemClass": "Cloth",
+    "categoryId": 1036,
+    "legacyCategoryId": 19
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      [
+        0,
+        [
+          "characters2/clothing/body/body_ural/body_ural.model"
+        ]
+      ],
+      [
+        "no_hood",
+        [
+          "characters2/clothing/body/body_ural/body_ural_nh.model"
+        ]
+      ]
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_survival.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_10544.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_ural/body_ural_woh.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 750615
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      }
+    ],
+    "SlotType": [
+      117
+    ]
+  },
+  "durability": {
+    "MaxCondition": 30000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 0.54
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 200,
+        "$i:2": 100,
+        "$i:8": 150,
+        "$i:10": 50,
+        "$i:12": 100,
+        "$i:18": 250
+      },
+      "$i:5": {
+        "$i:0": 200,
+        "$i:2": 100,
+        "$i:8": 100,
+        "$i:10": 50,
+        "$i:12": 50,
+        "$i:18": 250
+      }
+    },
+    "DevComment": "только магазин",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 2,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_ural_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1669292488,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1758090470
+    },
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "donat_tag": 3,
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": true,
+    "item_type": 10544,
+    "onStepSoundAdditional": ""
+  }
+}

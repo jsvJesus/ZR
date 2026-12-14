@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402421,
+    "key": "supply_of_artifacts_reward_402421",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isOldItem": true,
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 39
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/clan_reward_artifact.dds",
+    "IconShopItem": "",
+    "InventorySound": "weapon_plastic_part",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 4
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "BlackBoxPersonalResult": true,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "start_station_warehouse",
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1719236813,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1773133705
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 402421,
+    "modelName": ""
+  }
+}

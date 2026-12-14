@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810541,
+    "key": "arh_bones_01_810541",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": false
+  },
+  "economy": {
+    "Cost": 1295,
+    "GoldCost": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_bones_01.dds",
+    "InventorySound": "mob_loot_hard",
+    "ModelNames": {
+      "$i:0": "models/entities/quest/openers_gibs/bones_01.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670507470
+    },
+    "_script_name_": "ARH_BONES_01",
+    "exp_Level": 1,
+    "isnonDonatBaseStorable": true
+  }
+}

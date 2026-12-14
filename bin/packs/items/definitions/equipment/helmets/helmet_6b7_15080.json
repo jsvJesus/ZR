@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 15080,
+    "key": "helmet_6b7_15080",
+    "itemClass": "Cloth",
+    "categoryId": 1045,
+    "legacyCategoryId": 43
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_6b7.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_6b7/cap_6b7.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 1888967
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          115,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          130,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          116,
+          "helmet_hat"
+        ]
+      }
+    ],
+    "SlotType": [
+      105,
+      108
+    ]
+  },
+  "durability": {
+    "MaxCondition": 65000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 1.25
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Head": "characters2/clothing/cap/cap_6b7/cap_6b7_phy.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 600,
+        "$i:2": 400,
+        "$i:10": 150,
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      105
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "cap_6b7_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1749643144
+    },
+    "_script_name_": "HELMET_6B7",
+    "bodyzone_sturdiness": {
+      "$i:0": 170
+    },
+    "exp_Level": 3,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

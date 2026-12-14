@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 593,
+    "key": "trijicon_acog_ta01_593",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 54
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 6366884
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/trijicon_acog_ta01.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/trijicon/acog_ta01_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.055,
+        -0.124
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0015,
+        -0.0015
+      ]
+    },
+    "CanSwitchScopeSnipingMode": false,
+    "DevComment": "",
+    "DisableStandardSight": true,
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      78,
+      79
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "ScopeType": "SCOPE_TRIJICON_ACOG_TA01_CONFIG",
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513721
+    },
+    "_script_name_": "TRIJICON_ACOG_TA01",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "tint_off": {
+      "lens": "Default"
+    },
+    "tint_on": {
+      "lens": "transparent"
+    }
+  }
+}

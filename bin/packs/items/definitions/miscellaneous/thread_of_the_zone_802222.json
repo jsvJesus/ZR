@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802222,
+    "key": "thread_of_the_zone_802222",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 153410
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/thread_zone.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1759234321,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1765513266
+    },
+    "exp_Level": 3,
+    "item_type": 802222
+  }
+}

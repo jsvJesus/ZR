@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 64010,
+    "key": "hev_ozk_64010",
+    "itemClass": "Cloth",
+    "categoryId": 1048,
+    "legacyCategoryId": 46
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          0,
+          [
+            "characters2/clothing/body/body_ozk/body_ozk.model",
+            "characters2/clothing/gloves/glove_ozk/glove_ozk.model",
+            "characters2/clothing/legs/legs_ozk/legs_ozk.model",
+            "characters2/clothing/boots/boots_ozk/boots_ozk.model"
+          ]
+        ]
+      },
+      {
+        "$tuple": [
+          "no_hood",
+          [
+            "characters2/clothing/body/body_ozk/body_ozk_nh.model",
+            "characters2/clothing/gloves/glove_ozk/glove_ozk.model",
+            "characters2/clothing/legs/legs_ozk/legs_ozk.model",
+            "characters2/clothing/boots/boots_ozk/boots_ozk.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_ozk.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_ozk/body_ozk_woh.model",
+      "feet": "characters2/clothing/boots/boots_ozk/boots_ozk.model",
+      "hands": "characters2/clothing/gloves/glove_ozk/glove_ozk.model",
+      "legs": "characters2/clothing/legs/legs_ozk/legs_ozk.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 63690
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 126,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          111,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          119,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          104,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          121,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          128,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          113,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          123,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      118,
+      122,
+      120,
+      124
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 3.15
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:8": 300,
+        "$i:9": 200,
+        "$i:10": 400,
+        "$i:12": 300,
+        "$i:18": 50,
+        "$i:19": 300
+      },
+      "$i:2": {
+        "$i:8": 300,
+        "$i:9": 200,
+        "$i:10": 400,
+        "$i:12": 300,
+        "$i:18": 50,
+        "$i:19": 300
+      },
+      "$i:5": {
+        "$i:8": 300,
+        "$i:9": 200,
+        "$i:10": 400,
+        "$i:12": 300,
+        "$i:18": 50,
+        "$i:19": 300
+      },
+      "$i:6": {
+        "$i:8": 300,
+        "$i:9": 200,
+        "$i:10": 400,
+        "$i:12": 300,
+        "$i:18": 50,
+        "$i:19": 300
+      },
+      "$i:7": {
+        "$i:8": 300,
+        "$i:9": 200,
+        "$i:10": 400,
+        "$i:12": 300,
+        "$i:18": 50,
+        "$i:19": 300
+      },
+      "$i:8": {
+        "$i:8": 300,
+        "$i:9": 200,
+        "$i:10": 400,
+        "$i:12": 300,
+        "$i:18": 50,
+        "$i:19": 300
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": true,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_ozk_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1720439585
+    },
+    "_script_name_": "HEV_OZK",
+    "disassemblesTo": "-HEV_OZK-",
+    "exp_Level": 2,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": "players/ozk_movement"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 673,
+    "key": "ammo_energy_9v_a_673",
+    "itemClass": "Ammo",
+    "categoryId": 1025,
+    "legacyCategoryId": 15
+  },
+  "attachments": {
+    "AmmoClass": 23
+  },
+  "economy": {
+    "Cost": 600
+  },
+  "weapon": {
+    "DamageMain": {},
+    "Penetration": 0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/consumables/icon_battery_9v.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/equipment_misc/battery_9_v.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddShotSpentCondition": 0.0,
+    "ChargeAmount": 650000,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [],
+    "DamageKinetic": {},
+    "DevComment": "",
+    "Drawable": 0,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 27
+    },
+    "LeadingGrowth": 0.0,
+    "NumShots": 0,
+    "ScorchinGrowth": 0.0,
+    "SpiralRicochet": "",
+    "SubType": 0,
+    "Supersonic": false,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504789
+    },
+    "_script_name_": "AMMO_ENERGY_9V_A",
+    "exp_Level": 1,
+    "shellSFX": ""
+  }
+}

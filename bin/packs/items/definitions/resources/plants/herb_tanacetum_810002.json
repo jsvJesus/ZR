@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810002,
+    "key": "herb_tanacetum_810002",
+    "itemClass": "Loot",
+    "categoryId": 1076,
+    "legacyCategoryId": 58
+  },
+  "rules": {
+    "Action_use_time": 2.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.3,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 197,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 2,
+        "chance": 0.75
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 115
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/floral/icon_herb_tanacetum.dds",
+    "InventorySound": "herb_buff",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/pizhma_02.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "CookingPotIngredientDifficult": "Hight",
+    "CookingPotIngredientMaxStack": 100,
+    "CookingPotIngredientPoison": true,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 171,
+      "EffectPower": 4
+    },
+    "CookingPotIngredientSatiety": 1,
+    "CookingPotIngredientTime": 9,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685000080
+    },
+    "_script_name_": "HERB_TANACETUM",
+    "exp_Level": 1
+  }
+}

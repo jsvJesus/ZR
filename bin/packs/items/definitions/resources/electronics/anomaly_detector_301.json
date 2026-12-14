@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 301,
+    "key": "anomaly_detector_301",
+    "itemClass": "Gadget",
+    "categoryId": 1070,
+    "legacyCategoryId": 34
+  },
+  "economy": {
+    "Cost": 5000
+  },
+  "rules": {
+    "DropPercent": 0.1,
+    "isOldItem": true
+  },
+  "equipment": {
+    "Equipable": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/icon_detector.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 5.0
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "SubType": null,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772686809
+    },
+    "_script_name_": "ANOMALY_DETECTOR",
+    "exp_Level": 2
+  }
+}

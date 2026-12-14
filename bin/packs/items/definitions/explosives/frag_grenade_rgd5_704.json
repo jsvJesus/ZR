@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 704,
+    "key": "frag_grenade_rgd5_704",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 16998
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        40.0,
+        90.0
+      ]
+    },
+    "Penetration": 320.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/704.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_704.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/rgd5_lod1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/rgd5.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.315
+  },
+  "source": {
+    "DamageRadius": 8.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          15,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "ExplodeEffectRadius": 5.3,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 2
+      }
+    ],
+    "ExplodeEffectsShelter": [
+      {
+        "id": 5,
+        "stacks": 1
+      }
+    ],
+    "HitSfxCategory": "Grenade",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 50,
+    "TimeBeforeExplode": 4.2,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764565142
+    },
+    "_script_name_": "FRAG_GRENADE_RGD5",
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank"
+    ],
+    "donat_tag": 4,
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/explosion.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "sfx/weapons/grenades/explode_underwater.xml",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 0,
+    "modelName": "characters2/items/grenades/rgd5_lod1.model"
+  }
+}

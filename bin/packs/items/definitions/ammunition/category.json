@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1000,
+    "key": "ammunition",
+    "parentId": null,
+    "name": {
+        "en": "Ammunition",
+        "ru": "Боеприпасы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Ammo"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

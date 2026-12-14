@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1081,
+    "key": "valuables.jewelry",
+    "parentId": 1080,
+    "name": {
+        "en": "Jewelry",
+        "ru": "Украшения"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Gadget"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810515,
+    "key": "ql_flower_grave_810515",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isOldItem": true
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_qw_Grave.dds",
+    "InventorySound": "herb_buff",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/romashka.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772689039
+    },
+    "_script_name_": "QL_FLOWER_GRAVE",
+    "exp_Level": 1,
+    "isnotPlaceableAtBB": true
+  }
+}

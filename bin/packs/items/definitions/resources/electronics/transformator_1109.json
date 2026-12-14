@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1109,
+    "key": "transformator_1109",
+    "itemClass": "Loot",
+    "categoryId": 1070,
+    "legacyCategoryId": 34
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isOldItem": true,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 12510
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_transformator-coil.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/transformator.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 1.2
+  },
+  "source": {
+    "DevComment": "квестовый",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "TradeNotExpose": true,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772689635
+    },
+    "_script_name_": "TRANSFORMATOR",
+    "exp_Level": 2,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": false
+  }
+}

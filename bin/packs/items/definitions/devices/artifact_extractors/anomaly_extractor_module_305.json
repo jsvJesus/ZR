@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 305,
+    "key": "anomaly_extractor_module_305",
+    "itemClass": "Gadget",
+    "categoryId": 1022,
+    "legacyCategoryId": 12
+  },
+  "economy": {
+    "Cost": 225169,
+    "GoldCost": 400
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/icon_detector.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/detector.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 60000,
+    "RepairDifficulty": 40.0
+  },
+  "inventory": {
+    "Weight": 0.41
+  },
+  "source": {
+    "Action": 1,
+    "ConsumptionExtraction": 400000.0,
+    "ConsumptionSpoiled": 2.0,
+    "DevComment": "",
+    "ExtractTime": 1.0,
+    "FailConsumptionExtraction": 10000,
+    "FuelConsumption": 1500.0,
+    "FuelMax": 5000000.0,
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "ManualFuel": 23,
+    "PreparationTime": 2.5,
+    "QualityDistribution": "PERFECT",
+    "SpoilPerExtraction": 200,
+    "SpoilPerExtractionFail": 200,
+    "SpoilPerSecond": 1.8,
+    "SubType": 1,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504604
+    },
+    "_script_name_": "ANOMALY_EXTRACTOR_MODULE",
+    "disassemblesTo": "-MGD-",
+    "exp_Level": 3
+  }
+}

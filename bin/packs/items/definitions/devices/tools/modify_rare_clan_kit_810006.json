@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810006,
+    "key": "modify_rare_clan_kit_810006",
+    "itemClass": "Loot",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isOldItem": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 250
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_repair-kit.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772693148
+    },
+    "_script_name_": "MODIFY_RARE_CLAN_KIT",
+    "exp_Level": 1
+  }
+}

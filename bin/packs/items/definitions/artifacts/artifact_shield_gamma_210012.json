@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210012,
+    "key": "artifact_shield_gamma_210012",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 227720
+  },
+  "rules": {
+    "DropPercent": 0.3,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 2013,
+      "EffectPower": 1
+    }
+  },
+  "equipment": {
+    "EquipEffect": {
+      "Effect": 2013,
+      "EffectPower": 1
+    },
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_shit_3.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_shit.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.23
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {
+      "$i:0": 14,
+      "$i:1": 14,
+      "$i:2": 14
+    },
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 5,
+    "ArtSubGroup": 3,
+    "BarterableTTL": 49,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 86400,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/shield.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 115200,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1716288594
+    },
+    "_script_name_": "ARTIFACT_SHIELD_GAMMA",
+    "art_id": 21,
+    "exp_Level": 3
+  }
+}

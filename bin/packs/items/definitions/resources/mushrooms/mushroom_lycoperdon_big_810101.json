@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810101,
+    "key": "mushroom_lycoperdon_big_810101",
+    "itemClass": "Loot",
+    "categoryId": 1074,
+    "legacyCategoryId": 59
+  },
+  "rules": {
+    "Action_use_time": 2.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.3,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 25
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 2,
+        "chance": 0.7
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 40
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/floral/icon_mushroom_lycoperdon_big.dds",
+    "InventorySound": "food_buff",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/dozhdevik_big_01.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "CookingPotIngredientDifficult": "Mid",
+    "CookingPotIngredientMaxStack": 6,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40124,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 25,
+    "CookingPotIngredientTime": 25,
+    "CookingTime": 25,
+    "CookingTo": 810171,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513997
+    },
+    "_script_name_": "MUSHROOM_LYCOPERDON_BIG",
+    "exp_Level": 2
+  }
+}

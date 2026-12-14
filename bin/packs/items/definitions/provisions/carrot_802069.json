@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802069,
+    "key": "carrot_802069",
+    "itemClass": "Loot",
+    "categoryId": 1064,
+    "legacyCategoryId": 36
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.1,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 60
+    },
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1180
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_carrot.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/crockery/military_pot/military_pot_close.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 4,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 178,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 60,
+    "CookingPotIngredientTime": 30,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1622093793,
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1669711075
+    },
+    "exp_Level": 2,
+    "item_type": 802069
+  }
+}

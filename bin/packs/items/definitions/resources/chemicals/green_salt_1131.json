@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1131,
+    "key": "green_salt_1131",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:3": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 500
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_chem_2.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/green_salt.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194483
+    },
+    "_script_name_": "GREEN_SALT",
+    "exp_Level": 1
+  }
+}

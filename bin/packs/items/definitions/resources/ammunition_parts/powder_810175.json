@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810175,
+    "key": "powder_810175",
+    "itemClass": "Loot",
+    "categoryId": 1066,
+    "legacyCategoryId": 28
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 250
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_powder.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/powder.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.001
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1773224402
+    },
+    "_script_name_": "POWDER",
+    "exp_Level": 1
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802187,
+    "key": "punch_card_802187",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/icon_perfocard.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "models/entities/event/perfocard.model"
+    },
+    "OnFlorModel": "models/entities/event/perfocard.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.004
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1729684580,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1735022996
+    },
+    "exp_Level": 1,
+    "isDungeon": true,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 802187
+  }
+}

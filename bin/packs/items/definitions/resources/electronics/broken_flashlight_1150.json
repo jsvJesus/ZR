@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1150,
+    "key": "broken_flashlight_1150",
+    "itemClass": "Loot",
+    "categoryId": 1070,
+    "legacyCategoryId": 34
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 100
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/icon_flashlight.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/empty_vial.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505487
+    },
+    "_script_name_": "BROKEN_FLASHLIGHT",
+    "exp_Level": 1
+  }
+}

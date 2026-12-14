@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310006,
+    "key": "car_battery_310006",
+    "itemClass": "Gadget",
+    "categoryId": 1025,
+    "legacyCategoryId": 15
+  },
+  "economy": {
+    "Cost": 6850
+  },
+  "rules": {
+    "DropPercent": 0.005
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_accumulator.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/car_accumulator.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 25000,
+    "RepairDifficulty": 25.0
+  },
+  "inventory": {
+    "Weight": 12.0
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "QualityDistribution": "WEAPON_REGULAR",
+    "SubType": null,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1594029321,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685000382
+    },
+    "disassemblesTo": "-CAR_ACCUMULATOR-",
+    "exp_Level": 2,
+    "item_type": 310006
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410064,
+    "key": "health_ryabinovka_injected_big_410064",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": true,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:0": 30
+    },
+    "SubEffects": [
+      {
+        "Effect": 564,
+        "EffectPower": 1,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 184919,
+    "GoldCost": 99
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/410064.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410064.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/syringe_full.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 18,
+    "Weight": 0.86
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_injector",
+    "Action_anim_action_on_target": [
+      "use_injector_other_in",
+      "use_injector_other_loop",
+      "use_injector_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 18
+    },
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "HEALTH_RYABINOVKA_INJECTED_BIG",
+    "disassemblesTo": "-INJECTOR-",
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 5,
+    "exp_Level": 4,
+    "modelName": ""
+  }
+}

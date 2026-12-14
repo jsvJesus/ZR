@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1034,
+    "key": "equipment.breathing_systems",
+    "parentId": 1030,
+    "name": {
+        "en": "Breathing systems",
+        "ru": "Дыхательные системы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 30,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

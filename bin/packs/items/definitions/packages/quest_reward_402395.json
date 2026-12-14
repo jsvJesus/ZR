@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402395,
+    "key": "quest_reward_402395",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 5000
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/icon_suitcase_02.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/armor_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.325
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "Paukan_3",
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1670490464,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 2,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 402395,
+    "modelName": ""
+  }
+}

@@ -1,0 +1,339 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:items:definition-v2",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schemaVersion",
+        "identity",
+        "source"
+    ],
+    "properties": {
+        "schemaVersion": {
+            "const": 2
+        },
+        "iconRender": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["modelPath", "rotationX", "rotationY", "rotationZ", "scale", "offsetX", "offsetY", "exposure"],
+            "properties": {
+                "modelPath": { "type": "string", "maxLength": 1024 },
+                "rotationX": { "type": "number", "minimum": -180, "maximum": 180 },
+                "rotationY": { "type": "number", "minimum": -180, "maximum": 180 },
+                "rotationZ": { "type": "number", "minimum": -180, "maximum": 180 },
+                "scale": { "type": "number", "minimum": 0.25, "maximum": 2 },
+                "offsetX": { "type": "number", "minimum": -0.5, "maximum": 0.5 },
+                "offsetY": { "type": "number", "minimum": -0.5, "maximum": 0.5 },
+                "exposure": { "type": "number", "minimum": 0.25, "maximum": 2 }
+            }
+        },
+        "identity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "typeId",
+                "key",
+                "itemClass",
+                "categoryId",
+                "legacyCategoryId"
+            ],
+            "properties": {
+                "typeId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                },
+                "key": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                },
+                "itemClass": {
+                    "enum": [
+                        "Ammo",
+                        "Artifact",
+                        "Buff",
+                        "Cloth",
+                        "Explosion",
+                        "Gadget",
+                        "Loot",
+                        "Part",
+                        "Weapon"
+                    ]
+                },
+                "categoryId": {
+                    "type": "integer",
+                    "minimum": 1000,
+                    "maximum": 2147483647
+                },
+                "legacyCategoryId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                },
+                "gameplayCategoryId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                }
+            }
+        },
+        "source": {
+            "type": "object",
+            "propertyNames": {
+                "not": {
+                    "enum": [
+                        "TypeID",
+                        "Category",
+                        "GameplayCategory",
+                        "nameEN",
+                        "nameRU",
+                        "descriptionEN",
+                        "descriptionRU",
+                        "Weight",
+                        "PackageSize",
+                        "NoStack",
+                        "AddInventorySlots",
+                        "gabarite_width",
+                        "gabarite_height",
+                        "gabarite_depth",
+                        "IconName",
+                        "IconName128",
+                        "IconShopItem",
+                        "IconAttachName",
+                        "IconByStack",
+                        "IconShopItemByStack",
+                        "SilhouetteIconName",
+                        "ModelPath",
+                        "ModelNames",
+                        "OnFlorModel",
+                        "AlternativeModelsList",
+                        "LOD_MODEL",
+                        "InventorySound",
+                        "SoundShot",
+                        "SoundShotSS",
+                        "SoundShotSilence",
+                        "SoundShotSSSilence",
+                        "SoundsPath",
+                        "soundPath",
+                        "soundsReload",
+                        "SlotType",
+                        "OverrideSlots",
+                        "SetEquip",
+                        "Equipable",
+                        "EquipEffect",
+                        "SetEquipCharge",
+                        "MaxCondition",
+                        "MinCondition",
+                        "RepairDifficulty",
+                        "RepairCost",
+                        "RepairPower",
+                        "RepairSpentCondition",
+                        "RepairSpentItems",
+                        "isnotRepairable",
+                        "GunType",
+                        "weaponSlot",
+                        "DamageMain",
+                        "DamageAdditional",
+                        "DamageMainWeapon",
+                        "RateOfFire",
+                        "rateOfFireSM",
+                        "gun_bulletSpreadGrad",
+                        "Penetration",
+                        "Range",
+                        "FireType",
+                        "ShootingMode",
+                        "AmmoClass",
+                        "BuiltinMagazine",
+                        "MagazineClass",
+                        "MagazineClassList",
+                        "AttachShopBB",
+                        "PartType",
+                        "CanDetach",
+                        "ChildrenNodes",
+                        "AttachSlots",
+                        "Cost",
+                        "GoldCost",
+                        "SoldForGold",
+                        "DisableBuying",
+                        "DropPercent",
+                        "CanUse",
+                        "CanUseOnTarget",
+                        "Action_use_time",
+                        "Effect",
+                        "SubEffects",
+                        "PickupEffect",
+                        "RandomEffect",
+                        "isOldItem",
+                        "isnotDropable",
+                        "isnotTradeable",
+                        "isnonStorable",
+                        "gridWidth",
+                        "gridHeight",
+                        "canRotate"
+                    ]
+                }
+            }
+        },
+        "localization": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "nameEN": {},
+                "nameRU": {},
+                "descriptionEN": {},
+                "descriptionRU": {}
+            }
+        },
+        "inventory": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Weight": {},
+                "PackageSize": {},
+                "NoStack": {},
+                "AddInventorySlots": {},
+                "gabarite_width": {},
+                "gabarite_height": {},
+                "gabarite_depth": {},
+                "gridWidth": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "gridHeight": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "canRotate": {
+                    "type": "boolean"
+                }
+            },
+            "dependentRequired": {
+                "gridWidth": [
+                    "gridHeight",
+                    "canRotate"
+                ],
+                "gridHeight": [
+                    "gridWidth",
+                    "canRotate"
+                ],
+                "canRotate": [
+                    "gridWidth",
+                    "gridHeight"
+                ]
+            }
+        },
+        "resources": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "IconName": {},
+                "IconName128": {},
+                "IconShopItem": {},
+                "IconAttachName": {},
+                "IconByStack": {},
+                "IconShopItemByStack": {},
+                "SilhouetteIconName": {},
+                "ModelPath": {},
+                "ModelNames": {},
+                "OnFlorModel": {},
+                "AlternativeModelsList": {},
+                "LOD_MODEL": {},
+                "InventorySound": {},
+                "SoundShot": {},
+                "SoundShotSS": {},
+                "SoundShotSilence": {},
+                "SoundShotSSSilence": {},
+                "SoundsPath": {},
+                "soundPath": {},
+                "soundsReload": {}
+            }
+        },
+        "equipment": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "SlotType": {},
+                "OverrideSlots": {},
+                "SetEquip": {},
+                "Equipable": {},
+                "EquipEffect": {},
+                "SetEquipCharge": {}
+            }
+        },
+        "durability": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "MaxCondition": {},
+                "MinCondition": {},
+                "RepairDifficulty": {},
+                "RepairCost": {},
+                "RepairPower": {},
+                "RepairSpentCondition": {},
+                "RepairSpentItems": {},
+                "isnotRepairable": {}
+            }
+        },
+        "weapon": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "GunType": {},
+                "weaponSlot": {},
+                "DamageMain": {},
+                "DamageAdditional": {},
+                "DamageMainWeapon": {},
+                "RateOfFire": {},
+                "rateOfFireSM": {},
+                "gun_bulletSpreadGrad": {},
+                "Penetration": {},
+                "Range": {},
+                "FireType": {},
+                "ShootingMode": {}
+            }
+        },
+        "attachments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "AmmoClass": {},
+                "BuiltinMagazine": {},
+                "MagazineClass": {},
+                "MagazineClassList": {},
+                "AttachShopBB": {},
+                "PartType": {},
+                "CanDetach": {},
+                "ChildrenNodes": {},
+                "AttachSlots": {}
+            }
+        },
+        "economy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Cost": {},
+                "GoldCost": {},
+                "SoldForGold": {},
+                "DisableBuying": {}
+            }
+        },
+        "rules": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "DropPercent": {},
+                "CanUse": {},
+                "CanUseOnTarget": {},
+                "Action_use_time": {},
+                "Effect": {},
+                "SubEffects": {},
+                "PickupEffect": {},
+                "RandomEffect": {},
+                "isOldItem": {},
+                "isnotDropable": {},
+                "isnotTradeable": {},
+                "isnonStorable": {}
+            }
+        }
+    }
+}

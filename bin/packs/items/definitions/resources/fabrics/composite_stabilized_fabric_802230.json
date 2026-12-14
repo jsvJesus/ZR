@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802230,
+    "key": "composite_stabilized_fabric_802230",
+    "itemClass": "Loot",
+    "categoryId": 1071,
+    "legacyCategoryId": 57
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 588686
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/composite_stabilized_fabric.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/dirty_rag.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 50,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1759236190,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1774614976
+    },
+    "exp_Level": 3,
+    "item_type": 802230
+  }
+}

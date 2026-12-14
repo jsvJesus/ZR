@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10562,
+    "key": "hornet_boots_set_10562",
+    "itemClass": "Cloth",
+    "categoryId": 1039,
+    "legacyCategoryId": 23
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/boots/icon_boots_support.dds",
+    "InventorySound": "footwear",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/boots/boots_support/boots_support.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 23253
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 363,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 326,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          128,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          113,
+          null
+        ]
+      }
+    ],
+    "SetEquip": "SetTrenoga",
+    "SlotType": [
+      123,
+      124
+    ]
+  },
+  "durability": {
+    "MaxCondition": 60000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "BOOTS"
+  },
+  "inventory": {
+    "Weight": 0.7
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:8": {
+        "$i:0": 400,
+        "$i:2": 150,
+        "$i:7": 450,
+        "$i:8": 650,
+        "$i:9": 350,
+        "$i:10": 550,
+        "$i:12": 700,
+        "$i:18": 100,
+        "$i:19": 450
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      123
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "boots_support_skinned": "stock"
+    },
+    "TuckAnimation": "tuck_sapog",
+    "TuckForce": true,
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1756271485,
+      "modif_author": "evgeny_yashkin/Takado",
+      "modif_time": 1774882948
+    },
+    "disassemblesTo": "-BOOTS-",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10562,
+    "onStepSoundAdditional": ""
+  }
+}

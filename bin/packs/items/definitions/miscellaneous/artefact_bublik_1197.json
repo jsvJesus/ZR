@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1197,
+    "key": "artefact_bublik_1197",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 500
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_bublik.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_bublik.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670508859
+    },
+    "_script_name_": "ARTEFACT_BUBLIK",
+    "exp_Level": 1
+  }
+}

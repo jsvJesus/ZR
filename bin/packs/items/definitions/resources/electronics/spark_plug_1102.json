@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1102,
+    "key": "spark_plug_1102",
+    "itemClass": "Loot",
+    "categoryId": 1070,
+    "legacyCategoryId": 34
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.04,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 840
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_spark-plug.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/spark_plug.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.04
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505487
+    },
+    "_script_name_": "SPARK_PLUG",
+    "exp_Level": 2
+  }
+}

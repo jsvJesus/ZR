@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1078,
+    "key": "system",
+    "parentId": null,
+    "name": {
+        "en": "System",
+        "ru": "Системные записи"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 160,
+    "allowedClasses": [
+        "Cloth",
+        "Weapon"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": false,
+    "visibleInShop": false
+}

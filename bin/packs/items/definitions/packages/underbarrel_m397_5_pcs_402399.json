@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402399,
+    "key": "underbarrel_m397_5_pcs_402399",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/402399.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_402399.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 1.15
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "m397_pack_with_5",
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1698732627,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1732894743
+    },
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 4,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnotSellableToNPC": true,
+    "item_type": 402399,
+    "modelName": ""
+  }
+}

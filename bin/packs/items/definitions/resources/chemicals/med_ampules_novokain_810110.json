@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810110,
+    "key": "med_ampules_novokain_810110",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 380
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_ampules_3.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/med_ampules.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194188
+    },
+    "_script_name_": "MED_AMPULES_NOVOKAIN",
+    "exp_Level": 2
+  }
+}

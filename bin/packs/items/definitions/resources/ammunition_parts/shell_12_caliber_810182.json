@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810182,
+    "key": "shell_12_caliber_810182",
+    "itemClass": "Loot",
+    "categoryId": 1066,
+    "legacyCategoryId": 28
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 7
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/parts/icon_hunted_shells.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/hunted_shells.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505215
+    },
+    "_script_name_": "SHELL_12_CALIBER",
+    "exp_Level": 1
+  }
+}

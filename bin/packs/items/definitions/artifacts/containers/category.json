@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1004,
+    "key": "artifacts.containers",
+    "parentId": 1003,
+    "name": {
+        "en": "Artifact containers",
+        "ru": "Контейнеры артефактов"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Buff"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

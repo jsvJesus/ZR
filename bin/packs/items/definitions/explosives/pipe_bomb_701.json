@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 701,
+    "key": "pipe_bomb_701",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 765
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        3.0,
+        35.0
+      ]
+    },
+    "Penetration": 20.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/crafted/icon_pipebomb_2.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/pipebomb.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/pipebomb.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "DamageRadius": 9.0,
+    "DevComment": "",
+    "ExplodeEffectRadius": 8.9,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 2
+      }
+    ],
+    "ExplodeEffectsShelter": [
+      {
+        "id": 5,
+        "stacks": 1
+      }
+    ],
+    "HitSfxCategory": "Grenade",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 130,
+    "TimeBeforeExplode": 3.5,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764565135
+    },
+    "_script_name_": "PIPE_BOMB",
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank",
+      "CreatureWithBubbles"
+    ],
+    "elasticity": 0.2,
+    "exp_Level": 1,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/explosion.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "sfx/weapons/grenades/explode_underwater.xml",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 0,
+    "modelName": "characters2/items/grenades/pipebomb.model"
+  }
+}

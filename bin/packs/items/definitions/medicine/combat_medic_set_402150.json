@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402150,
+    "key": "combat_medic_set_402150",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 4,
+    "CanUse": true,
+    "CanUseOnTarget": 1,
+    "DropPercent": 0.02,
+    "Effect": {
+      "$i:0": 180
+    },
+    "SubEffects": [
+      {
+        "Effect": 250,
+        "EffectPower": 3,
+        "chance": 1.0
+      },
+      {
+        "Effect": 419,
+        "EffectPower": 1,
+        "chance": 1.0
+      },
+      {
+        "Effect": 50,
+        "EffectPower": 3,
+        "chance": 1.0
+      },
+      {
+        "Effect": 25,
+        "EffectPower": 2,
+        "chance": 1.0
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 2,
+        "chance": 1.0
+      },
+      {
+        "Effect": 348,
+        "EffectPower": 3,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 84009
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_medkit_combat_medic.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/medkit_combat_medic.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/misc/containers/med_box_04.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 8,
+    "Weight": 0.94
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "Action_use_time_target": 5,
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "InconstantProperties": {
+      "$i:0": 8
+    },
+    "RessurectOrder": 20,
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585898674,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1769152106
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 4,
+    "item_type": 402150,
+    "modelName": ""
+  }
+}

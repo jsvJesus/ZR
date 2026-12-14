@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 41130,
+    "key": "armor_6b13_41130",
+    "itemClass": "Cloth",
+    "categoryId": 1031,
+    "legacyCategoryId": 62
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/armor/icon_armor_6b13.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/armor/armor_6b13/armor_6b13.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "attachments": {
+    "AttachSlots": [
+      "radio"
+    ]
+  },
+  "economy": {
+    "Cost": 3282622
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          107,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          125,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          127,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          133,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          118,
+          "no_hood"
+        ]
+      }
+    ],
+    "SlotType": [
+      126,
+      125
+    ]
+  },
+  "durability": {
+    "MaxCondition": 170000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "BODYARMOR_6B13"
+  },
+  "inventory": {
+    "Weight": 11.0
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Spine1": "characters2/skeleton_box/armor_bsp/armor_bottom.model",
+      "Spine2": "characters2/skeleton_box/armor_bsp/armor_center.model",
+      "Spine3": "characters2/skeleton_box/armor_bsp/armor_top.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 700,
+        "$i:2": 600,
+        "$i:8": 100,
+        "$i:9": 100,
+        "$i:10": 150,
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FireWood": 320,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "armor_6b13_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1749643145
+    },
+    "_script_name_": "ARMOR_6B13",
+    "bodyzone_sturdiness": {
+      "$i:2": 235
+    },
+    "disassemblesTo": "-CLOTH_BIG-",
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": true,
+    "onStepSoundAdditional": ""
+  }
+}

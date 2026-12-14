@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802093,
+    "key": "absolute_alcohol_bottle_802093",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 6176,
+    "DisableBuying": 1,
+    "GoldCost": 5
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_tincture_11.dds",
+    "InventorySound": "glass",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.04
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 320,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1629271522,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684997014
+    },
+    "disassemblesTo": "-TINCTURE-",
+    "exp_Level": 2,
+    "item_type": 802093
+  }
+}

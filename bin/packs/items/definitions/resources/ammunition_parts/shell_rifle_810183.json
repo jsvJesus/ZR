@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810183,
+    "key": "shell_rifle_810183",
+    "itemClass": "Loot",
+    "categoryId": 1066,
+    "legacyCategoryId": 28
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 6
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/parts/icon_weapon_shells.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/weapon_shells.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684999804
+    },
+    "_script_name_": "SHELL_RIFLE",
+    "exp_Level": 1
+  }
+}

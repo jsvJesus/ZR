@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1015,
+    "key": "customization.faces",
+    "parentId": 1006,
+    "name": {
+        "en": "Faces",
+        "ru": "Лица"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 30,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

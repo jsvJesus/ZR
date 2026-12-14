@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802164,
+    "key": "mailbox_8_kg_802164",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/mailbox.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 8.0
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1697027593,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1697027593
+    },
+    "exp_Level": 1,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802164
+  }
+}

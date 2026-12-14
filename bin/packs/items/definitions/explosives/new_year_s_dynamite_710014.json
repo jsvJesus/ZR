@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 710014,
+    "key": "new_year_s_dynamite_710014",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 7540
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        50000.0,
+        50000.0
+      ]
+    },
+    "Penetration": 320.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/700.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_700.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/f1_lod1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/f1.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "DamageRadius": 8.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          15,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "ExplodeEffectRadius": 8.0,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 2
+      }
+    ],
+    "ExplodeEffectsShelter": [
+      {
+        "id": 5,
+        "stacks": 1
+      }
+    ],
+    "HitSfxCategory": "Grenade",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 70,
+    "TimeBeforeExplode": 4.2,
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1764142978,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764564939
+    },
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank"
+    ],
+    "donat_tag": 4,
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/explosion_tank.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "sfx/weapons/grenades/explode_underwater.xml",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 0,
+    "item_type": 710014,
+    "modelName": "characters2/items/grenades/f1_lod1.model"
+  }
+}

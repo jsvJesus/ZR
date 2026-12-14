@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 473,
+    "key": "preserves_food_473",
+    "itemClass": "Buff",
+    "categoryId": 1064,
+    "legacyCategoryId": 36
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 15695
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_stew_box.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 2.772
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "PRESERVES_FOOD",
+    "disassemblesTo": "-PRESERVES_FOOD-",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "modelName": ""
+  }
+}

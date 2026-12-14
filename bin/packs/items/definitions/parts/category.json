@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1062,
+    "key": "parts",
+    "parentId": null,
+    "name": {
+        "en": "Parts",
+        "ru": "Детали"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 130,
+    "allowedClasses": [
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

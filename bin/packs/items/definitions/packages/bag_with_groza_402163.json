@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402163,
+    "key": "bag_with_groza_402163",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {}
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 39
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/groza_bag_64.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/groza_bag.dds",
+    "InventorySound": "weapon_plastic_part",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 4
+  },
+  "source": {
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "Groza_bb_2020_cheap ",
+    "_meta_": {
+      "create_author": "alexandr_popov",
+      "create_time": 1586869574,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "item_type": 402163
+  }
+}

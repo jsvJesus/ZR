@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 530,
+    "key": "gemtech_m4_96d_old_530",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 6
+  },
+  "economy": {
+    "Cost": 8576003,
+    "GoldCost": 700
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isOldItem": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/muzzle_device/gemtech_m4_96d.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/muzzle_device/gemtech/m4_96d_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.703
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "СТАРОЕ! ЗАМЕНЯЕМ НА ID - 594",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      17
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.97,
+    "ShotSFX": "sfx/weapons/silenced/ars_5_silenced_shoot.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.03,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772694142
+    },
+    "_script_name_": "GEMTECH_M4_96D_OLD",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

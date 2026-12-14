@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 46020,
+    "key": "backpack_kolobok_46020",
+    "itemClass": "Cloth",
+    "categoryId": 1032,
+    "legacyCategoryId": 24
+  },
+  "inventory": {
+    "AddInventorySlots": 80,
+    "Weight": 0.42,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/backpack/icon_backpack_kolobok.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/backpack_kolobok.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/backpack/backpack_kolobok/backpack_kolobok.model"
+    },
+    "OnFlorModel": "characters2/clothing/backpack/backpack_kolobok/backpack_kolobok.model"
+  },
+  "economy": {
+    "Cost": 15077
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {
+      "Effect": 201,
+      "EffectPower": 1
+    },
+    "OverrideSlots": [],
+    "SlotType": [
+      127
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 30,
+    "RepairSpentItems": "BACKPACK_KOLOBOK"
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "backpack_kolobok_skinned": "stock"
+    },
+    "WeightModifyer": 10.0,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1757399567
+    },
+    "_script_name_": "BACKPACK_KOLOBOK",
+    "disassemblesTo": "-CLOTH_SMALLER-",
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  }
+}

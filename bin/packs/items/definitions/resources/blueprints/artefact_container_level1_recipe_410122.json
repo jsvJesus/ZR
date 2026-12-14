@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410122,
+    "key": "artefact_container_level1_recipe_410122",
+    "itemClass": "Buff",
+    "categoryId": 1067,
+    "legacyCategoryId": 29
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:2": 410122
+    },
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 3304
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_scheme_mechanics.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "models/misc/stuffs/garbage_paper_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "CraftChance": 0.45,
+    "CraftExpirience": 550,
+    "CraftResult": {
+      "$i:410250": 1
+    },
+    "CraftTime": 2000,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "FireWood": 5,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "NeededPerk": 622,
+    "NeededResourcess": {
+      "$i:673": 8,
+      "$i:1107": 8,
+      "$i:1111": 5,
+      "$i:1119": 1,
+      "$i:1121": 2,
+      "$i:802004": 1,
+      "$i:802086": 1,
+      "$i:810178": 180,
+      "$i:810190": 1
+    },
+    "NeededSkill": {
+      "Modification": 15
+    },
+    "WorkbenchType": 2,
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "ARTEFACT_CONTAINER_LEVEL1_RECIPE",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 2,
+    "modelName": ""
+  }
+}

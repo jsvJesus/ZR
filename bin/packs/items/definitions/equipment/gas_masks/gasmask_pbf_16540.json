@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 16540,
+    "key": "gasmask_pbf_16540",
+    "itemClass": "Cloth",
+    "categoryId": 1041,
+    "legacyCategoryId": 64
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/mask/icon_mask_pbf.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/mask/mask_pbf/mask_pbf.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 341591
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 99,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          130,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          131,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          132,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      106,
+      107
+    ]
+  },
+  "durability": {
+    "MaxCondition": 4500,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.9
+  },
+  "source": {
+    "Action_anim_action": "use_mask_filter",
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 50,
+        "$i:8": 150,
+        "$i:10": 100,
+        "$i:12": 600,
+        "$i:18": 50,
+        "$i:19": 600
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": true,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "GasMaskFilterClass": "9.2/13.8",
+    "GasMaskFilterVissible": false,
+    "GasMaskSoundBreathing": true,
+    "IgnoreBones": [
+      "Nose",
+      "Nose_Center",
+      "Nose_Left",
+      "Nose_Right",
+      "Jaw_Chin",
+      "Lip_Right",
+      "Lip_Left",
+      "Lip_Top_Right",
+      "Lip_Top_Left",
+      "Lip_Top_Center",
+      "Lip_Bottom_Right",
+      "Lip_Bottom_Left",
+      "Lip_Bottom_Center",
+      "CheekBones_Bottom_Left",
+      "CheekBones_Bottom_Right",
+      "Cheek_Left",
+      "Cheek_Right",
+      "CheekBones_Top_Right",
+      "CheekBones_Top_Left",
+      "Cheekbones_Front_Right",
+      "Cheekbones_Front_Left",
+      "Chin",
+      "Chin_Bottom",
+      "Cheek_Bottom_Right",
+      "Cheek_Bottom_Left"
+    ],
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LockVisor": true,
+    "OverridePutAnimation": [
+      107
+    ],
+    "ProhibitAction": {
+      "equiped": [
+        "use_water",
+        "use_food"
+      ]
+    },
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "mask_pbf_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1758090354
+    },
+    "_script_name_": "GASMASK_PBF",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

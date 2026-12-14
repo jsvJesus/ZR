@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1085,
+    "key": "weapons.grenade_launchers",
+    "parentId": 1082,
+    "name": {
+        "en": "Grenade launchers",
+        "ru": "Гранатомёты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 20,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

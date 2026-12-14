@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810107,
+    "key": "herb_roots_big_810107",
+    "itemClass": "Loot",
+    "categoryId": 1076,
+    "legacyCategoryId": 58
+  },
+  "rules": {
+    "Action_use_time": 5,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 4
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 51,
+        "EffectPower": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 315
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/floral/icon_roots_3.dds",
+    "InventorySound": "herb_buff",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/yavor_01.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "CookingPotIngredientDifficult": "Hight",
+    "CookingPotIngredientMaxStack": 10,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 173,
+      "EffectPower": 4
+    },
+    "CookingPotIngredientSatiety": 2,
+    "CookingPotIngredientTime": 15,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513960
+    },
+    "_script_name_": "HERB_ROOTS_BIG",
+    "exp_Level": 3
+  }
+}

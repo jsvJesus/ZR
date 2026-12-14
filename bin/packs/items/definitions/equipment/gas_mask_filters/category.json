@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1040,
+    "key": "equipment.gas_mask_filters",
+    "parentId": 1030,
+    "name": {
+        "en": "Gas mask filters",
+        "ru": "Фильтры противогазов"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 70,
+    "allowedClasses": [
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

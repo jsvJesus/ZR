@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": 0,
+      "parentId": null,
+      "name": "\u0412\u043E\u043E\u0440\u0443\u0436\u0435\u043D\u0438\u0435",
+      "localizationKey": "WEAPON",
+      "classes": [
+        "Ammo",
+        "Buff",
+        "Explosion",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 1,
+      "parentId": 0,
+      "name": "\u041F\u0438\u0441\u0442\u043E\u043B\u0435\u0442",
+      "localizationKey": "PISTOL",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 2,
+      "parentId": 0,
+      "name": "\u041F\u0438\u0441\u0442\u043E\u043B\u0435\u0442-\u043F\u0443\u043B\u0435\u043C\u0435\u0442",
+      "localizationKey": "SUBMACHINEGUN",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 3,
+      "parentId": 0,
+      "name": "\u0413\u043B\u0430\u0434\u043A\u043E\u0441\u0442\u0432\u043E\u043B\u044C\u043D\u043E\u0435",
+      "localizationKey": "SMOOTHBORE",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 4,
+      "parentId": 70,
+      "name": "\u041A\u0440\u0443\u043F\u043D\u043E\u043A\u0430\u043B\u0438\u0431\u0435\u0440\u043D\u043E\u0435",
+      "localizationKey": "HEAVY",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 5,
+      "parentId": 0,
+      "name": "\u0412\u0438\u043D\u0442\u043E\u0432\u043A\u0430",
+      "localizationKey": "TREADED_BAR",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 6,
+      "parentId": 0,
+      "name": "\u041F\u0443\u043B\u0435\u043C\u0435\u0442",
+      "localizationKey": "MACHINEGUN",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 7,
+      "parentId": 0,
+      "name": "\u0413\u0440\u0430\u043D\u0430\u0442\u043E\u043C\u0451\u0442",
+      "localizationKey": "LAUNCHER",
+      "classes": [
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 8,
+      "parentId": 0,
+      "name": "\u041F\u0430\u0442\u0440\u043E\u043D\u044B",
+      "localizationKey": "CARTRIDGE",
+      "classes": [
+        "Ammo"
+      ]
+    },
+    {
+      "id": 9,
+      "parentId": 14,
+      "name": "\u041C\u0430\u0433\u0430\u0437\u0438\u043D\u044B \u0438 \u0442.\u043F.",
+      "localizationKey": "MAGAZINE",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 10,
+      "parentId": 25,
+      "name": "\u041A\u043E\u043D\u0442\u0435\u0439\u043D\u0435\u0440 \u0430\u0440\u0442\u0435\u0444\u0430\u043A\u0442\u043E\u0432",
+      "localizationKey": "ARTIFACT_CONTAINER",
+      "classes": [
+        "Buff"
+      ]
+    },
+    {
+      "id": 11,
+      "parentId": 14,
+      "name": "\u0414\u0443\u043B\u044C\u043D\u044B\u0435 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430",
+      "localizationKey": "MUZZLE_DEVICE",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 12,
+      "parentId": 25,
+      "name": "\u041C\u0430\u0433\u043D\u0438\u0442\u043D\u044B\u0439 \u0437\u0430\u0445\u0432\u0430\u0442",
+      "localizationKey": "ARTIFACT_EXTRACTOR",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 13,
+      "parentId": 60,
+      "name": "\u0421\u0442\u043E\u043B\u043E\u0432\u0430\u044F \u043F\u043E\u0441\u0443\u0434\u0430",
+      "localizationKey": "CROCKERY",
+      "classes": [
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 14,
+      "parentId": 0,
+      "name": "\u0414\u0435\u0442\u0430\u043B\u0438",
+      "localizationKey": "PARTS_GUN",
+      "classes": [
+        "Buff",
+        "Loot",
+        "Part"
+      ]
+    },
+    {
+      "id": 15,
+      "parentId": 25,
+      "name": "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438 \u043F\u0438\u0442\u0430\u043D\u0438\u044F",
+      "localizationKey": "BATTERY",
+      "classes": [
+        "Ammo",
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 16,
+      "parentId": null,
+      "name": "\u041E\u0434\u0435\u0436\u0434\u0430",
+      "localizationKey": "CLOTHING",
+      "classes": [
+        "Cloth",
+        "Loot",
+        "Part"
+      ]
+    },
+    {
+      "id": 17,
+      "parentId": 16,
+      "name": "\u0428\u0430\u043F\u043A\u0438",
+      "localizationKey": "HAT",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 18,
+      "parentId": 16,
+      "name": "\u041C\u0430\u0441\u043A\u0438",
+      "localizationKey": "MASK",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 19,
+      "parentId": 16,
+      "name": "\u041A\u0443\u0440\u0442\u043A\u0438",
+      "localizationKey": "JACKET",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 20,
+      "parentId": 16,
+      "name": "\u0428\u0442\u0430\u043D\u044B",
+      "localizationKey": "PANTS",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 21,
+      "parentId": 16,
+      "name": "\u0416\u0438\u043B\u0435\u0442\u044B",
+      "localizationKey": "VEST",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 22,
+      "parentId": 16,
+      "name": "\u041F\u0435\u0440\u0447\u0430\u0442\u043A\u0438",
+      "localizationKey": "GLOVES",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 23,
+      "parentId": 16,
+      "name": "\u0411\u043E\u0442\u0438\u043D\u043A\u0438",
+      "localizationKey": "BOOTS",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 24,
+      "parentId": 16,
+      "name": "\u0420\u044E\u043A\u0437\u0430\u043A\u0438",
+      "localizationKey": "BACKPACK",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 25,
+      "parentId": null,
+      "name": "\u041F\u0440\u0438\u0431\u043E\u0440\u044B",
+      "localizationKey": "DEVICES",
+      "classes": [
+        "Ammo",
+        "Buff",
+        "Cloth",
+        "Gadget",
+        "Loot",
+        "Part"
+      ]
+    },
+    {
+      "id": 26,
+      "parentId": 25,
+      "name": "\u0420\u0430\u0434\u0438\u0430\u0446\u0438\u043E\u043D\u043D\u044B\u0439 \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044C",
+      "localizationKey": "RADIOMETER",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 27,
+      "parentId": null,
+      "name": "\u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B",
+      "localizationKey": "TOOL",
+      "classes": [
+        "Buff",
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 28,
+      "parentId": 0,
+      "name": "\u041A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u043F\u0430\u0442\u0440\u043E\u043D\u0430",
+      "localizationKey": "CARTRIDGE_PARTS",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 29,
+      "parentId": 41,
+      "name": "\u0421\u0445\u0435\u043C\u044B \u0438 \u0447\u0435\u0440\u0442\u0435\u0436\u0438",
+      "localizationKey": "SCHEME",
+      "classes": [
+        "Buff"
+      ]
+    },
+    {
+      "id": 30,
+      "parentId": 25,
+      "name": "\u0424\u043E\u043D\u0430\u0440\u0438",
+      "localizationKey": "FLASHLIGHT",
+      "classes": [
+        "Cloth",
+        "Part"
+      ]
+    },
+    {
+      "id": 31,
+      "parentId": 25,
+      "name": "\u0420\u0430\u0434\u0438\u043E\u0441\u0442\u0430\u043D\u0446\u0438\u0438",
+      "localizationKey": "RADIO",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 32,
+      "parentId": 25,
+      "name": "\u041E\u043F\u0442\u0438\u043A\u0430 \u0438 \u043F\u0440\u0438\u0446\u0435\u043B\u044B",
+      "localizationKey": "SIGHT_AND_OPTICS",
+      "classes": [
+        "Gadget",
+        "Part"
+      ]
+    },
+    {
+      "id": 33,
+      "parentId": 0,
+      "name": "\u0413\u0440\u0430\u043D\u0430\u0442\u044B",
+      "localizationKey": "GRENADE",
+      "classes": [
+        "Ammo",
+        "Explosion"
+      ]
+    },
+    {
+      "id": 34,
+      "parentId": 25,
+      "name": "\u0414\u0435\u0442\u0430\u043B\u0438 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u0438\u043A\u0438",
+      "localizationKey": "ELECTRIC_PARTS",
+      "classes": [
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 35,
+      "parentId": null,
+      "name": "\u041C\u0435\u0434\u0438\u0446\u0438\u043D\u0430",
+      "localizationKey": "MEDICINE",
+      "classes": [
+        "Buff",
+        "Loot"
+      ]
+    },
+    {
+      "id": 36,
+      "parentId": null,
+      "name": "\u041F\u0438\u0449\u0430",
+      "localizationKey": "FOOD",
+      "classes": [
+        "Buff",
+        "Loot"
+      ]
+    },
+    {
+      "id": 37,
+      "parentId": null,
+      "name": "\u0410\u0440\u0442\u0435\u0444\u0430\u043A\u0442\u044B",
+      "localizationKey": "ARTIFACT",
+      "classes": [
+        "Artifact",
+        "Buff"
+      ]
+    },
+    {
+      "id": 38,
+      "parentId": null,
+      "name": "\u041F\u0440\u0438\u0440\u043E\u0434\u043D\u044B\u0435",
+      "localizationKey": "NATURE",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 39,
+      "parentId": 38,
+      "name": "\u0416\u0438\u0432\u043E\u0442\u043D\u044B\u0435",
+      "localizationKey": "CREATURE",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 40,
+      "parentId": null,
+      "name": "\u0422\u0435\u0445\u043D\u0438\u0447\u0435\u0441\u043A\u0438\u0435",
+      "localizationKey": "TECHNICAL",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 41,
+      "parentId": null,
+      "name": "\u0414\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u044B",
+      "localizationKey": "DOCUMENTS",
+      "classes": [
+        "Buff",
+        "Loot"
+      ]
+    },
+    {
+      "id": 42,
+      "parentId": 48,
+      "name": "undefined",
+      "localizationKey": "UNDEFINED",
+      "classes": [
+        "Weapon"
+      ]
+    },
+    {
+      "id": 43,
+      "parentId": 16,
+      "name": "\u0411\u0440\u043E\u043D\u0435\u0448\u043B\u0435\u043C\u044B",
+      "localizationKey": "HELMET",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 44,
+      "parentId": 16,
+      "name": "\u041E\u0447\u043A\u0438",
+      "localizationKey": "GLASSES",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 45,
+      "parentId": 16,
+      "name": "\u041A\u043E\u0441\u0442\u044E\u043C\u044B",
+      "localizationKey": "SUITE",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 46,
+      "parentId": 16,
+      "name": "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u043A\u043E\u0441\u0442\u044E\u043C\u044B",
+      "localizationKey": "HE_SUITE",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 47,
+      "parentId": null,
+      "name": "Support",
+      "localizationKey": "SUPPORT",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 48,
+      "parentId": null,
+      "name": "\u0420\u0430\u0437\u043D\u043E\u0435",
+      "localizationKey": "MISC",
+      "classes": [
+        "Ammo",
+        "Buff",
+        "Cloth",
+        "Loot",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 49,
+      "parentId": null,
+      "name": "\u0425\u0438\u043C.\u0432\u0435\u0449\u0435\u0441\u0442\u0432\u0430",
+      "localizationKey": "SUBSTANCE_CHEM",
+      "classes": [
+        "Buff",
+        "Loot"
+      ]
+    },
+    {
+      "id": 50,
+      "parentId": 60,
+      "name": "\u0425\u0438\u043C.\u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435",
+      "localizationKey": "EQUIPMENT_CHEM",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 51,
+      "parentId": null,
+      "name": "Aaaaaaaaaaa",
+      "localizationKey": "AAAAAAAAAAA",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 52,
+      "parentId": null,
+      "name": "\u0423\u043F\u0430\u043A\u043E\u0432\u043A\u0438 \u0438 \u0441\u0432\u0435\u0440\u0442\u043A\u0438",
+      "localizationKey": "PACKAGE",
+      "classes": [
+        "Buff"
+      ]
+    },
+    {
+      "id": 53,
+      "parentId": 32,
+      "name": "\u0411\u0438\u043D\u043E\u043A\u043B\u0438",
+      "localizationKey": "BINOCULARS",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 54,
+      "parentId": 32,
+      "name": "\u041A\u043E\u043B\u043B\u0438\u043C\u0430\u0442\u043E\u0440\u043D\u044B\u0435 \u043F\u0440\u0438\u0446\u0435\u043B\u044B",
+      "localizationKey": "COLLIMATOR",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 55,
+      "parentId": 32,
+      "name": "\u041E\u043F\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u043F\u0440\u0438\u0446\u0435\u043B\u044B",
+      "localizationKey": "OPTICAL",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 56,
+      "parentId": 0,
+      "name": "\u041A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u0433\u0440\u0430\u043D\u0430\u0442",
+      "localizationKey": "GRENADE_PARTS",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 57,
+      "parentId": 16,
+      "name": "\u0422\u043A\u0430\u043D\u0438",
+      "localizationKey": "CLOTH_PARTS",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 58,
+      "parentId": 38,
+      "name": "\u0426\u0432\u0435\u0442\u044B \u0438 \u0440\u0430\u0441\u0442\u0435\u043D\u0438\u044F",
+      "localizationKey": "PLANT",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 59,
+      "parentId": 38,
+      "name": "\u0413\u0440\u0438\u0431\u044B",
+      "localizationKey": "MUSHROOM",
+      "classes": [
+        "Loot"
+      ]
+    },
+    {
+      "id": 60,
+      "parentId": null,
+      "name": "\u041F\u043E\u0441\u0443\u0434\u0430",
+      "localizationKey": "TABLEWARE",
+      "classes": [
+        "Gadget",
+        "Loot"
+      ]
+    },
+    {
+      "id": 61,
+      "parentId": 14,
+      "name": "\u041A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435",
+      "localizationKey": "MOUNT",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 62,
+      "parentId": 16,
+      "name": "\u0411\u0440\u043E\u043D\u0435\u0436\u0438\u043B\u0435\u0442\u044B",
+      "localizationKey": "BODYARMOR",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 63,
+      "parentId": 14,
+      "name": "\u041F\u0440\u043E\u0447\u0438\u0435 \u0434\u0435\u0442\u0430\u043B\u0438",
+      "localizationKey": "MISC_GUN_PARTS",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 64,
+      "parentId": 16,
+      "name": "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0433\u0430\u0437\u044B",
+      "localizationKey": "GASMASK",
+      "classes": [
+        "Cloth",
+        "Part"
+      ]
+    },
+    {
+      "id": 65,
+      "parentId": 25,
+      "name": "\u041D\u0430\u0443\u0448\u043D\u0438\u043A\u0438",
+      "localizationKey": "HEADPHONES",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 66,
+      "parentId": null,
+      "name": "\u0411\u0438\u0436\u0443\u0442\u0435\u0440\u0438\u044F",
+      "localizationKey": "JEWELRY",
+      "classes": [
+        "Gadget"
+      ]
+    },
+    {
+      "id": 67,
+      "parentId": 16,
+      "name": "\u0427\u0435\u0445\u043B\u044B",
+      "localizationKey": "CLOTH_ATTACH",
+      "classes": [
+        "Cloth"
+      ]
+    },
+    {
+      "id": 68,
+      "parentId": 70,
+      "name": "\u0410\u043C\u0443\u043B\u0435\u0442",
+      "localizationKey": "AMULET",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    },
+    {
+      "id": 69,
+      "parentId": 64,
+      "name": "\u0424\u0438\u043B\u044C\u0442\u0440\u044B",
+      "localizationKey": "GASMASK_FILTER",
+      "classes": [
+        "Part"
+      ]
+    },
+    {
+      "id": 70,
+      "parentId": null,
+      "name": "\u0421\u043A\u0440\u044B\u0442\u043E",
+      "localizationKey": "HIDDEN",
+      "classes": [
+        "Ammo",
+        "Artifact",
+        "Buff",
+        "Cloth",
+        "Explosion",
+        "Gadget",
+        "Loot",
+        "Part",
+        "Weapon"
+      ]
+    }
+  ],
+  "source": {
+    "path": "sdk/scripts/common/ItemCategories.pyc_dis",
+    "sha256": "671b080afb6afb1d3f77668cbeaf60d609c0f41a3176c19b0abdd72c4b3c1b7e",
+    "localizationPath": "bin/packs/local/Russian/ItemCategories.xml",
+    "localizationSha256": "7b540b55d5d0eb1b204049dd1367f737d958d51a2577a564281542d48c8771cd"
+  }
+}

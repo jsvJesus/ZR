@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410815,
+    "key": "small_20_762x39_trace_green_410815",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1200,
+    "GoldCost": 4.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/icon_ammo_20_green.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/box_ammo_green.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "models/misc/furniture/village/box02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.2934
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "762x39_greentrace_20_small",
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "SMALL_20_762x39_TRACE_GREEN",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "modelName": ""
+  }
+}

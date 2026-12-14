@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 16000,
+    "key": "eye_patch_left_16000",
+    "itemClass": "Cloth",
+    "categoryId": 1038,
+    "legacyCategoryId": 44
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/glasses/16000.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_16000.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/mask/mask_eyepatch/mask_eyepatch.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 309
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [],
+    "SlotType": [
+      106
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 55,
+    "RepairSpentItems": "HAT_BASIC"
+  },
+  "inventory": {
+    "Weight": 0.002
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:18": 100
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LOD_VISIBLE": false,
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1669711075
+    },
+    "_script_name_": "EYE_PATCH_LEFT",
+    "disassemblesTo": "-CLOTH_SMALLEST-",
+    "donat_tag": 3,
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

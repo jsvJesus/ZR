@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 45510,
+    "key": "belt_military_ussr_general_45510",
+    "itemClass": "Cloth",
+    "categoryId": 1014,
+    "legacyCategoryId": 20
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/belt/icon_belt_military.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/belt/belt_military/belt_military.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 4650
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [],
+    "SlotType": [
+      119
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "",
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.2
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "Material_159_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1682407778
+    },
+    "_script_name_": "BELT_MILITARY_USSR_GENERAL",
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

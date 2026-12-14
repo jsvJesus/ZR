@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 30015,
+    "key": "pants_padded_30015",
+    "itemClass": "Cloth",
+    "categoryId": 1037,
+    "legacyCategoryId": 20
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/legs/icon_legs_telogreyka.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/legs/legs_telogreyka/legs_telogreyka.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 199598
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          111,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      119
+    ]
+  },
+  "durability": {
+    "MaxCondition": 50000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": "PANTS"
+  },
+  "inventory": {
+    "Weight": 1.2
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:7": {
+        "$i:0": 200,
+        "$i:2": 200,
+        "$i:12": 50,
+        "$i:18": 450
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 1,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "legs_telogreika2_skinned": "stock"
+    },
+    "Tuckable": true,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504922
+    },
+    "_script_name_": "PANTS_PADDED",
+    "disassemblesTo": "-CLOTH_SMALL-",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

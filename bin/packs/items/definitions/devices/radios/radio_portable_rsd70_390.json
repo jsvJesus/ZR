@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 390,
+    "key": "radio_portable_rsd70_390",
+    "itemClass": "Gadget",
+    "categoryId": 1027,
+    "legacyCategoryId": 31
+  },
+  "economy": {
+    "Cost": 115370
+  },
+  "rules": {
+    "DropPercent": 0.01
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/items/radio/rsd_70.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/radio/rsd70/rsd70_lod1.model"
+    },
+    "SoundsPath": "items/radio/rsd_70/"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 20.0
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "Action": 3,
+    "DevComment": "",
+    "FuelConsumption": 15.0,
+    "FuelConsumptionActive": 80.0,
+    "FuelMax": 600000.0,
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "ManualFuel": 23,
+    "QualityDistribution": "BAD",
+    "SubType": 9,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1696329740
+    },
+    "_script_name_": "RADIO_PORTABLE_RSD70",
+    "exp_Level": 2
+  }
+}

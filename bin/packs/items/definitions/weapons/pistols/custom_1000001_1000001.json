@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1000001,
+    "key": "custom_1000001_1000001",
+    "itemClass": "Weapon",
+    "categoryId": 1087,
+    "legacyCategoryId": 0
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "durability": {
+    "MaxCondition": 0
+  },
+  "resources": {
+    "IconName": "",
+    "ModelPath": "",
+    "OnFlorModel": "",
+    "ModelNames": {
+      "$i:0": ""
+    }
+  },
+  "weapon": {
+    "GunType": 1,
+    "weaponSlot": 2
+  },
+  "attachments": {
+    "BuiltinMagazine": 0,
+    "MagazineClassList": [
+      ""
+    ],
+    "AttachShopBB": ""
+  },
+  "rules": {
+    "isOldItem": false
+  },
+  "source": {
+    "_script_name_": "CUSTOM_1000001",
+    "_editor": {
+      "name": "New item 1000001",
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": false,
+      "customClass": "Weapon",
+      "templateTypeId": null,
+      "properties": null
+    }
+  }
+}

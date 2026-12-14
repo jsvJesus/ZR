@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1147,
+    "key": "coffee_can_1147",
+    "itemClass": "Loot",
+    "categoryId": 1024,
+    "legacyCategoryId": 13
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 375
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_cofe.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/empty_vial.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504702
+    },
+    "_script_name_": "COFFEE_CAN",
+    "exp_Level": 1
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 36020,
+    "key": "jacket_military_field_ussr_36020",
+    "itemClass": "Cloth",
+    "categoryId": 1036,
+    "legacyCategoryId": 19
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          "no_hood",
+          [
+            "characters2/clothing/body/body_afganka/body_afganka_nh.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_afganka.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_afganka/body_afganka.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 519186
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      }
+    ],
+    "SlotType": [
+      117
+    ]
+  },
+  "durability": {
+    "MaxCondition": 30000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 1.2
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 200,
+        "$i:2": 100,
+        "$i:10": 50,
+        "$i:12": 50,
+        "$i:18": 400
+      },
+      "$i:5": {
+        "$i:0": 200,
+        "$i:18": 400
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 1,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_afganka_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685017236
+    },
+    "_script_name_": "JACKET_MILITARY_FIELD_USSR",
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": true,
+    "onStepSoundAdditional": ""
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10903,
+    "key": "beard_4_10903",
+    "itemClass": "Cloth",
+    "categoryId": 1010,
+    "legacyCategoryId": 48
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": [
+      107
+    ]
+  },
+  "resources": {
+    "IconName": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/ManNude/Beard/Beard_3/Beard_3.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LOD_VISIBLE": false,
+    "LengthLimits": {
+      "$tuple": [
+        0.9,
+        0.9
+      ]
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Substrate": "characters2/clothing/ManNude/Beard/Beard_3/Beard_3.dds",
+    "Tint": {
+      "beard_skinned": "BeardCustomizable"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1635234832
+    },
+    "_script_name_": "BEARD_4",
+    "exp_Level": 0,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

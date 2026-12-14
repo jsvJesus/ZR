@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802197,
+    "key": "item_802197",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnotDropable": true
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/items/radio/r_44.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/wires.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "квестовый",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "arman_avagyan",
+      "create_time": 1750769631,
+      "modif_author": "arman_avagyan",
+      "modif_time": 1750769715
+    },
+    "exp_Level": 4,
+    "isDungeon": true,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802197
+  }
+}

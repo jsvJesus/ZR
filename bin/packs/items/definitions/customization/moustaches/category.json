@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1020,
+    "key": "customization.moustaches",
+    "parentId": 1006,
+    "name": {
+        "en": "Moustaches",
+        "ru": "Усы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 80,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 411160,
+    "key": "postbox_411160",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isOldItem": true
+  },
+  "economy": {
+    "Cost": 100
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_questReward.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/armor_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.5
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "postbox_origins",
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772687493
+    },
+    "_script_name_": "POSTBOX",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": true,
+    "modelName": ""
+  }
+}

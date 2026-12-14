@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 15010,
+    "key": "ssh_68_helmet_15010",
+    "itemClass": "Cloth",
+    "categoryId": 1045,
+    "legacyCategoryId": 43
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_ssh68.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_ssh68/cap_ssh68.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 46507
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          115,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          130,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          116,
+          "helmet_hat"
+        ]
+      }
+    ],
+    "SlotType": [
+      105,
+      108
+    ]
+  },
+  "durability": {
+    "MaxCondition": 45000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 1.3
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Head": "characters2/clothing/cap/cap_ssh68/cap_ssh68_phy.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 400,
+        "$i:2": 400,
+        "$i:10": 150,
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      105
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "cap_helmet_ssh68_cover_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1749643145
+    },
+    "_script_name_": "SSH_68_HELMET",
+    "bodyzone_sturdiness": {
+      "$i:0": 125
+    },
+    "exp_Level": 2,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

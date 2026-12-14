@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802,
+    "key": "verliok_hand_802",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1233
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_verlioka_lapa_young.dds",
+    "InventorySound": "mob_loot_hard",
+    "ModelNames": {
+      "$i:0": "characters/creatures/verlioka/loot_verlioka_lapa.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 3,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40125,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 100,
+    "CookingPotIngredientTime": 60,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506280
+    },
+    "_script_name_": "VERLIOK_HAND",
+    "exp_Level": 2
+  }
+}

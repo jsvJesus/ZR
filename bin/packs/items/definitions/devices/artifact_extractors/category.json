@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1022,
+    "key": "devices.artifact_extractors",
+    "parentId": 1021,
+    "name": {
+        "en": "Artifact extractors",
+        "ru": "Магнитные захваты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Gadget"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

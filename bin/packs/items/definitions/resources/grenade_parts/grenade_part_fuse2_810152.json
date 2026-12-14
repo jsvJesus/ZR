@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810152,
+    "key": "grenade_part_fuse2_810152",
+    "itemClass": "Loot",
+    "categoryId": 1072,
+    "legacyCategoryId": 56
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 300
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/parts/icon_parts_grenade_fuse_rgn.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513805
+    },
+    "_script_name_": "GRENADE_PART_FUSE2",
+    "exp_Level": 1
+  }
+}

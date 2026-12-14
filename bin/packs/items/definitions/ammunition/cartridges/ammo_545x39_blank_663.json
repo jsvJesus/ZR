@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 663,
+    "key": "ammo_545x39_blank_663",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 11
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        0.0,
+        0.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/icon_ammo_545x39_standart.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0102
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.15,
+    "AddDetainingChance": 0.2,
+    "AddShotSpentCondition": 10,
+    "AddTracerFriction": 0.27,
+    "AddTracerGravity": 15.0,
+    "AddTracerLength": 0.017,
+    "AddTracerSpeed": 500,
+    "CopperingGrowth": 0.025,
+    "DamageEffects": [
+      {
+        "chance": 1.0,
+        "id": 403,
+        "stacks": 5
+      }
+    ],
+    "DamageKinetic": {
+      "$i:1": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          2
+        ]
+      },
+      {
+        "$tuple": [
+          10,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          2
+        ]
+      },
+      {
+        "$tuple": [
+          35,
+          7
+        ]
+      },
+      {
+        "$tuple": [
+          50,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HideFromINFO": true,
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.03,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.5,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_rifle",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerSpiralRicochet": "ricochet_rifle",
+    "TracerVisible": false,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1739191187
+    },
+    "_script_name_": "AMMO_545x39_BLANK",
+    "exp_Level": 2,
+    "shellSFX": "sfx/weapons/shells/545x39.xml"
+  }
+}

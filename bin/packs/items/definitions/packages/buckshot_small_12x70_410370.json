@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410370,
+    "key": "buckshot_small_12x70_410370",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": false,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 700,
+    "GoldCost": 2.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/icon_25.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "12x70_buckshot_small",
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "BUCKSHOT_SMALL_12x70",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "modelName": ""
+  }
+}

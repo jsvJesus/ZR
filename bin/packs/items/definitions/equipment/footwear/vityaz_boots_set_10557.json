@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10557,
+    "key": "vityaz_boots_set_10557",
+    "itemClass": "Cloth",
+    "categoryId": 1039,
+    "legacyCategoryId": 23
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/boots/icon_boots_adrenalin.dds",
+    "InventorySound": "footwear",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/boots/boots_adrenalin/boots_adrenalin.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 23253
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 325,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          128,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          113,
+          null
+        ]
+      }
+    ],
+    "SetEquip": "SetAdrenalin",
+    "SlotType": [
+      123
+    ]
+  },
+  "durability": {
+    "MaxCondition": 70000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "BOOTS"
+  },
+  "inventory": {
+    "Weight": 0.9
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:8": {
+        "$i:0": 450,
+        "$i:2": 200,
+        "$i:7": 400,
+        "$i:8": 300,
+        "$i:9": 50,
+        "$i:10": 100,
+        "$i:12": 300,
+        "$i:18": 400
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "boots_adrenalin_skinned": "stock"
+    },
+    "TuckAnimation": "tuck_sapog",
+    "TuckForce": true,
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1755670587,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1765860478
+    },
+    "disassemblesTo": "-BOOTS-",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10557,
+    "onStepSoundAdditional": ""
+  }
+}

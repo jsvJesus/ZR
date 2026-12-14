@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510133,
+    "key": "m249_magazine_2_510133",
+    "itemClass": "Part",
+    "categoryId": 1055,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "AmmoClass": 12,
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "MagazineClass": "M249_MAGAZINE",
+    "PartType": 2
+  },
+  "economy": {
+    "Cost": 1307220
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/machinegun/fn/m249_magazine_200.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/machinegun/fn/m249_saw_box_100rnd_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "soundPath": "guns/rifle/akm/magazine_plastic"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.7
+  },
+  "source": {
+    "AmmoCapacity": 200,
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LoadAmmoAnim": [
+      "fill_magazine_carbine_1_in",
+      "fill_magazine_carbine_1_loop",
+      "fill_magazine_carbine_1_out"
+    ],
+    "ModelOrigin": "HP_magazine",
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1688017950
+    },
+    "_script_name_": "M249_MAGAZINE_2",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false
+  }
+}

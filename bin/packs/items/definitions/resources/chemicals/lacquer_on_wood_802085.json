@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802085,
+    "key": "lacquer_on_wood_802085",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 620
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_decoction_4.dds",
+    "InventorySound": "glass",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1623918752,
+      "modif_author": "danil_lepeshkov/daniel",
+      "modif_time": 1734092821
+    },
+    "disassemblesTo": "-BOTTLE-",
+    "exp_Level": 1,
+    "item_type": 802085
+  }
+}

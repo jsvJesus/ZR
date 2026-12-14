@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 386,
+    "key": "radio_portable_rn18b_remote_tangent_386",
+    "itemClass": "Gadget",
+    "categoryId": 1027,
+    "legacyCategoryId": 31
+  },
+  "economy": {
+    "Cost": 26967
+  },
+  "rules": {
+    "DropPercent": 0.01
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/items/radio/rn_18b_remote_tangent.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/radio/rn18b/rn_18b_tangent_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 20.0
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "QualityDistribution": "PERFECT",
+    "SubType": 10,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684927297
+    },
+    "_script_name_": "RADIO_PORTABLE_RN18B_REMOTE_TANGENT",
+    "exp_Level": 2
+  }
+}

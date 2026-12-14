@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1005,
+    "key": "artifacts.special",
+    "parentId": 1003,
+    "name": {
+        "en": "Special artifacts",
+        "ru": "Особые артефакты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Buff"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

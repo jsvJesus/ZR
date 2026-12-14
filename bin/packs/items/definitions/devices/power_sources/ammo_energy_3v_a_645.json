@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 645,
+    "key": "ammo_energy_3v_a_645",
+    "itemClass": "Ammo",
+    "categoryId": 1025,
+    "legacyCategoryId": 15
+  },
+  "attachments": {
+    "AmmoClass": 22
+  },
+  "economy": {
+    "Cost": 520
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/consumables/icon_battery_1_5v.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "inventory": {
+    "Weight": 0.003
+  },
+  "source": {
+    "ChargeAmount": 400000,
+    "Drawable": 0,
+    "InconstantProperties": {
+      "$i:1": 27
+    },
+    "SubType": 0,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504789
+    },
+    "_script_name_": "AMMO_ENERGY_3V_A",
+    "exp_Level": 1
+  }
+}

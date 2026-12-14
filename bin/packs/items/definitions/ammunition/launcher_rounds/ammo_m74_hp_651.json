@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 651,
+    "key": "ammo_m74_hp_651",
+    "itemClass": "Ammo",
+    "categoryId": 1002,
+    "legacyCategoryId": 33
+  },
+  "attachments": {
+    "AmmoClass": 26
+  },
+  "economy": {
+    "Cost": 1500
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        8.0,
+        10.0
+      ]
+    },
+    "Penetration": 10.0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/launcher/icon_ammo_m74_rocket.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/og7v.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "ModelPath": "characters2/weapons/launcher/rpg_7/og7v_lod1.model",
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 999.82
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.0,
+    "AddDetainingChance": 0.0,
+    "AddShotSpentCondition": 4.0,
+    "AddTracerFriction": 0.0,
+    "AddTracerGravity": 0.0,
+    "AddTracerLength": 0.0,
+    "AddTracerSpeed": 0,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [],
+    "DamageKinetic": {},
+    "DamageRadius": 9.0,
+    "DamageZone": {
+      "effects": [
+        {
+          "id": 803,
+          "stacks": 1
+        }
+      ],
+      "height": 3.5,
+      "life_time": 20.0,
+      "radius": 3.5,
+      "sfx": "sfx/weapons/grenades/molotov_burn.xml"
+    },
+    "DevComment": "",
+    "Drawable": 0,
+    "ExplodeEffectRadius": 6.0,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 1
+      },
+      {
+        "id": 803,
+        "stacks": 30
+      }
+    ],
+    "ExplodeEffectsShelter": [
+      {
+        "id": 5,
+        "stacks": 1
+      }
+    ],
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.0,
+    "NumPieces": 300,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.0,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TimeBeforeExplode": 0,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1729491846
+    },
+    "_script_name_": "AMMO_M74_HP",
+    "exp_Level": 1,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/explosion_m74.xml",
+    "explodeSFX_underwater": "sfx/weapons/grenades/explode_underwater.xml",
+    "explode_type": 1,
+    "invincible_time": 0.6,
+    "modelName": "characters2/weapons/launcher/rpg_7/og7v_launched_lod1.model",
+    "modelSFX": "sfx/weapons/rocket.xml",
+    "shellSFX": ""
+  }
+}

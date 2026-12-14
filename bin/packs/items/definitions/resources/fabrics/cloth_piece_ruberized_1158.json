@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1158,
+    "key": "cloth_piece_ruberized_1158",
+    "itemClass": "Loot",
+    "categoryId": 1071,
+    "legacyCategoryId": 57
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1680
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_rubberised_fabric.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/dirty_rag.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513834
+    },
+    "_script_name_": "CLOTH_PIECE_RUBERIZED",
+    "exp_Level": 1
+  }
+}

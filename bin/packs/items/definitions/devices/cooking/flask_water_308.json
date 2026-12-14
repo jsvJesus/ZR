@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 308,
+    "key": "flask_water_308",
+    "itemClass": "Gadget",
+    "categoryId": 1024,
+    "legacyCategoryId": 13
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 807,
+      "EffectPower": 100
+    }
+  },
+  "economy": {
+    "Cost": 2587
+  },
+  "equipment": {
+    "Equipable": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_flask.dds",
+    "InventorySound": "flask",
+    "ModelNames": {
+      "$i:0": "characters2/items/drink/pot_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 5000,
+    "RepairDifficulty": 5.0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.2
+  },
+  "source": {
+    "Action": 0,
+    "Action_anim_action": "use_water",
+    "Action_model_in_hands": {
+      "$i:1": "",
+      "$i:2": "characters2/items/drink/pot_lod1.model"
+    },
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.DRINKING",
+    "Action_use_name_local": "Items.GUIStrings.DRINKWATERSIPS",
+    "CookingSpendCondition": 250,
+    "CookingTime": 100.0,
+    "CookingTo": 308,
+    "DevComment": "",
+    "EffectCleanByChance": [
+      {
+        "Effect": 214,
+        "EffectPower": 1,
+        "chance": 0.15
+      },
+      {
+        "Effect": 61,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 505,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 66,
+        "EffectPower": -1,
+        "chance": 0.05
+      }
+    ],
+    "EffectDirty": [
+      {
+        "Effect": 409,
+        "EffectPower": 2,
+        "chance": 0.5
+      },
+      {
+        "Effect": 238,
+        "EffectPower": 100,
+        "chance": 1.0
+      },
+      {
+        "Effect": 400,
+        "EffectPower": 5,
+        "chance": 0.9
+      }
+    ],
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "PERFECT",
+    "SubType": null,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194755
+    },
+    "_script_name_": "FLASK_WATER",
+    "exp_Level": 1,
+    "waterNumberOfSips": 3
+  }
+}

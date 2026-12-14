@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 644,
+    "key": "ammo_energy_1v_a_644",
+    "itemClass": "Ammo",
+    "categoryId": 1025,
+    "legacyCategoryId": 15
+  },
+  "attachments": {
+    "AmmoClass": 21
+  },
+  "economy": {
+    "Cost": 480
+  },
+  "weapon": {
+    "DamageMain": {},
+    "Penetration": 0
+  },
+  "rules": {
+    "DropPercent": 0.05,
+    "isOldItem": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/consumables/icon_battery_1v.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.001
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.0,
+    "AddDetainingChance": 0.0,
+    "AddShotSpentCondition": 0.0,
+    "AddTracerFriction": 0.0,
+    "AddTracerGravity": 0.0,
+    "AddTracerLength": 0.0,
+    "AddTracerSpeed": 0,
+    "ChargeAmount": 250000,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [],
+    "DamageKinetic": {},
+    "DevComment": "",
+    "Drawable": 0,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 27
+    },
+    "LeadingGrowth": 0.0,
+    "NumShots": 0,
+    "ScorchinGrowth": 0.0,
+    "SpiralRicochet": "",
+    "SubType": 0,
+    "Supersonic": false,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772630924
+    },
+    "_script_name_": "AMMO_ENERGY_1V_A",
+    "exp_Level": 1,
+    "shellSFX": ""
+  }
+}

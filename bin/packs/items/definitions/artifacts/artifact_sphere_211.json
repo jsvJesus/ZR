@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 211,
+    "key": "artifact_sphere_211",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 1451442
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "PickupEffect": {
+      "Effect": 2078,
+      "EffectPower": 1
+    },
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_art_sphere.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/art_sphere.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 2.4
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {},
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {
+      "$i:8": 3,
+      "$i:9": 3
+    },
+    "ArtGroup": 0,
+    "ArtSubGroup": 0,
+    "BarterableTTL": 49,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 1296000.0,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/meteor_spheres.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 1296000.0,
+    "TradeNotExpose": true,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670503188
+    },
+    "_script_name_": "ARTIFACT_SPHERE",
+    "art_id": 7,
+    "exp_Level": 5,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": false
+  }
+}

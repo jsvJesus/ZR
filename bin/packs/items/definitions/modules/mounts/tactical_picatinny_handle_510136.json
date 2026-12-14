@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510136,
+    "key": "tactical_picatinny_handle_510136",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 11
+  },
+  "economy": {
+    "Cost": 639134
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/grip/foregrip_01.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/grip/foregrip_01/foregrip_01.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.08,
+        -0.25
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.02,
+        -0.02
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      24
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.9,
+    "SpreadMod": 1.03,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1655206790,
+      "modif_author": "yashk/YashkinZ",
+      "modif_time": 1709117707
+    },
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 510136,
+    "tracker_from": 2002
+  }
+}

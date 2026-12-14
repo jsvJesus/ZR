@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402289,
+    "key": "a_set_of_improved_instruments_402289",
+    "itemClass": "Buff",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "rules": {
+    "Action_use_time": 12.0,
+    "CanUse": false,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.005,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 69421,
+    "GoldCost": 625
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/grade_box3.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/grade_box3.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 2.1
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "RepairPower": 0.0
+  },
+  "source": {
+    "Action_anim_action": [
+      "use_craft_in",
+      "use_craft_loop",
+      "use_craft_out"
+    ],
+    "Action_movement_block": true,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.RECOVER",
+    "CopperingCleanPower": 0.0,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "GradeChance": 1.8,
+    "GradeItem": true,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "LeadingCleanPower": 0.0,
+    "NeedRepairSkill": false,
+    "ScorchingCleanPower": 0.0,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1623307282,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 4,
+    "isGoldRepair": true,
+    "isnotSellableToNPC": true,
+    "item_type": 402289,
+    "modelName": ""
+  }
+}

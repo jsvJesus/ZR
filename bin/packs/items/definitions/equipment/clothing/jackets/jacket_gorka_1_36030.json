@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 36030,
+    "key": "jacket_gorka_1_36030",
+    "itemClass": "Cloth",
+    "categoryId": 1036,
+    "legacyCategoryId": 19
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      [
+        0,
+        [
+          "characters2/clothing/body/body_gorka_1/body_gorka_1.model"
+        ]
+      ],
+      {
+        "$tuple": [
+          "no_hood",
+          [
+            "characters2/clothing/body/body_gorka_1/body_gorka_1_nh.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_gorka_1.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_gorka_1/body_gorka_1_woh.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 6479
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      }
+    ],
+    "SlotType": [
+      117
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 40,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 150,
+        "$i:2": 100,
+        "$i:10": 50,
+        "$i:12": 50,
+        "$i:18": 150
+      },
+      "$i:5": {
+        "$i:18": 150
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 1,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_gorka1": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504893
+    },
+    "_script_name_": "JACKET_GORKA_1",
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": true,
+    "onStepSoundAdditional": ""
+  }
+}

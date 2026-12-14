@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 36035,
+    "key": "pants_gorka_1_36035",
+    "itemClass": "Cloth",
+    "categoryId": 1037,
+    "legacyCategoryId": 20
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/legs/icon_legs_gorka1.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/legs/legs_gorka1/legs_gorka1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 5054
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          111,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      119
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 40,
+    "RepairSpentItems": "PANTS"
+  },
+  "inventory": {
+    "Weight": 0.7
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:7": {
+        "$i:0": 150,
+        "$i:2": 100,
+        "$i:10": 50,
+        "$i:12": 50,
+        "$i:18": 150
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 2,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "legs_gorka1": "stock"
+    },
+    "Tuckable": true,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1733839472
+    },
+    "_script_name_": "PANTS_GORKA_1",
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

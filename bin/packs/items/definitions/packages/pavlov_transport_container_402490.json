@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402490,
+    "key": "pavlov_transport_container_402490",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 1000000,
+    "GoldCost": 39
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/summer_event_bb.dds",
+    "IconShopItem": "",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.3
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "source": {
+    "BlackBoxPersonalResult": true,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "Summer_Event",
+    "TTL": 3456000,
+    "_meta_": {
+      "create_author": "arman_avagyan",
+      "create_time": 1751264728,
+      "modif_author": "arman_avagyan",
+      "modif_time": 1752566718
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 402490,
+    "modelName": ""
+  }
+}

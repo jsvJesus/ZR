@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410330,
+    "key": "adrenalin_level3_recipe_410330",
+    "itemClass": "Buff",
+    "categoryId": 1067,
+    "legacyCategoryId": 29
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:2": 410330
+    },
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 330877
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_scheme_chemistry.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "models/misc/stuffs/garbage_paper_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "CraftChance": 0.25,
+    "CraftExpirience": 480,
+    "CraftResult": {
+      "$i:410325": 1
+    },
+    "CraftTime": 1000.0,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "FireWood": 5,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "NeededPerk": 923,
+    "NeededResourcess": {
+      "$i:1139": 4,
+      "$i:802003": 3,
+      "$i:810004": 1,
+      "$i:810096": 4,
+      "$i:810099": 4,
+      "$i:810102": 2,
+      "$i:810105": 4,
+      "$i:810110": 8,
+      "$i:810119": 8,
+      "$i:810147": 8,
+      "$i:810200": 1
+    },
+    "NeededSkill": {
+      "Medicine": 40
+    },
+    "WorkbenchType": 3,
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "ADRENALIN_LEVEL3_RECIPE",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 4,
+    "modelName": ""
+  }
+}

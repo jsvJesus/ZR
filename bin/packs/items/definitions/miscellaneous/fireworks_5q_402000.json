@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402000,
+    "key": "fireworks_5q_402000",
+    "itemClass": "Buff",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "Action_use_time": 2,
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:5": 402000
+    },
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/holidays/new_year/icon_fireworks_05.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/props/ng/fireworks_01_lod1.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_pickup",
+    "Action_look_around": true,
+    "Action_movement_block": true,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "FIREWORKS_5Q",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "explheight": 25.0,
+    "fireWorksType": 0,
+    "fwspeed": 10.0,
+    "modelName": "",
+    "number": 5,
+    "radius": 4,
+    "radiusDamage": 7.0
+  }
+}

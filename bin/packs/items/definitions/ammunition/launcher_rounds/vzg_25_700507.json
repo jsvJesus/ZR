@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 700507,
+    "key": "vzg_25_700507",
+    "itemClass": "Ammo",
+    "categoryId": 1002,
+    "legacyCategoryId": 33
+  },
+  "attachments": {
+    "AmmoClass": 30
+  },
+  "economy": {
+    "Cost": 1500
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        0.0,
+        0.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/launcher/vzg_25.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/vfg_25.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {},
+    "ModelPath": "characters2/weapons/launcher/gp_25_30_34/vfg_25_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/cl_gp25.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.0,
+    "AddDetainingChance": 0.0,
+    "AddShotSpentCondition": 0.0,
+    "AddTracerFriction": 0.0,
+    "AddTracerGravity": 0.0,
+    "AddTracerLength": 0.0,
+    "AddTracerSpeed": 0,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [],
+    "DamageKinetic": {},
+    "DamageRadius": 0.0,
+    "DamageZone": {
+      "effects": [
+        {
+          "id": 803,
+          "stacks": 1
+        }
+      ],
+      "height": 3.5,
+      "life_time": 20.0,
+      "radius": 5.0,
+      "sfx": "sfx/weapons/grenades/molotov_burn.xml"
+    },
+    "DevComment": "",
+    "Drawable": false,
+    "ExplodeEffectRadius": 0.0,
+    "ExplodeEffects": [
+      {
+        "id": 803,
+        "stacks": 5
+      }
+    ],
+    "ExplodeEffectsShelter": [],
+    "GrenadeFireVelosity": 76,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "LeadingGrowth": 0.0,
+    "NumPieces": 0,
+    "NumShots": 0,
+    "ScorchinGrowth": 0.0,
+    "SpiralRicochet": "",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TimeBeforeExplode": 20.0,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1751022123
+    },
+    "_script_name_": "VZG_25",
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank"
+    ],
+    "exp_Level": 3,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/weapons/grenades/explosion_molotov.xml",
+    "explodeSFX_underwater": "sfx/weapons/grenades/explode_underwater.xml",
+    "explode_type": 2,
+    "invincible_time": 0.3,
+    "is_grenade_podstvolnik": true,
+    "maxBounces": 2,
+    "modelName": "characters2/weapons/launcher/gp_25_30_34/vfg_25_lod1.model",
+    "modelSFX": "sfx/weapons/grenades/grenade_tracer.xml",
+    "needRotate": true,
+    "playSoundContact": true,
+    "shellSFX": ""
+  }
+}

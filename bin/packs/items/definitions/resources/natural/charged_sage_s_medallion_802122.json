@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802122,
+    "key": "charged_sage_s_medallion_802122",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 116793
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/icon_vedun.dds",
+    "InventorySound": "mob_loot_hard",
+    "ModelNames": {
+      "$i:0": "characters/creatures/vedun/loot_vedun_medallion.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1651142934,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1688029832
+    },
+    "exp_Level": 4,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 802122
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 23015,
+    "key": "pants_thermo_23015",
+    "itemClass": "Cloth",
+    "categoryId": 1037,
+    "legacyCategoryId": 20
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/legs/icon_legs_termo.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/legs/legs_termo/legs_termo.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 148641
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      111
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 40,
+    "RepairSpentItems": "HAT_BASIC"
+  },
+  "inventory": {
+    "Weight": 0.4
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:7": {
+        "$i:18": 300
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "legs_termo": "stock"
+    },
+    "Tuckable": true,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504922
+    },
+    "_script_name_": "PANTS_THERMO",
+    "disassemblesTo": "-CLOTH_SMALLER-",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

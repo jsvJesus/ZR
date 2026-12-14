@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510207,
+    "key": "franchi_spas_12_end_cap_1_510207",
+    "itemClass": "Part",
+    "categoryId": 1054,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 41848
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/shotgun/franchi/spas_12_mag_end_cap_1rnd.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/shotgun/franchi/spas_12_mag_end_cap_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AmmoCapacityExternalEnd": 1,
+    "AttachModelSize": {
+      "$tuple": [
+        0,
+        0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0,
+        0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LOD_COLOR": {
+      "$tuple": [
+        0,
+        0,
+        0,
+        255
+      ]
+    },
+    "LOD_VISIBLE": false,
+    "ParentNodeIDs": [
+      152
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1688030018
+    },
+    "_script_name_": "FRANCHI_SPAS_12_END_CAP_1",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

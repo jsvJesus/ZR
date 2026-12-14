@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 484,
+    "key": "medkit_super_484",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 5.0,
+    "CanUse": true,
+    "CanUseOnTarget": 1,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:0": 400
+    },
+    "SubEffects": [
+      {
+        "Effect": 515,
+        "EffectPower": 1,
+        "chance": 1.0
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 20566,
+    "GoldCost": 15.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_aptecka.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/misc/containers/med_box_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 9,
+    "Weight": 0.83
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "Action_use_time_target": 20.0,
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "InconstantProperties": {
+      "$i:0": 9
+    },
+    "RessurectOrder": 0,
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "MEDKIT_SUPER",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 5,
+    "modelName": ""
+  }
+}

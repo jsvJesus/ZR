@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1066,
+    "key": "resources.ammunition_parts",
+    "parentId": 1065,
+    "name": {
+        "en": "Ammunition parts",
+        "ru": "Компоненты патронов"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

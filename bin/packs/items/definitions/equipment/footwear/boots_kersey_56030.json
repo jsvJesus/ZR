@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 56030,
+    "key": "boots_kersey_56030",
+    "itemClass": "Cloth",
+    "categoryId": 1039,
+    "legacyCategoryId": 23
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/boots/icon_boots_kirzachi.dds",
+    "InventorySound": "footwear",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/boots/boots_kirzachi/boots_kirzachi.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 9301
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          128,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          113,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      123
+    ]
+  },
+  "durability": {
+    "MaxCondition": 40000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "BOOTS"
+  },
+  "inventory": {
+    "Weight": 1.1
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:8": {
+        "$i:0": 400,
+        "$i:2": 100,
+        "$i:7": 200,
+        "$i:8": 300,
+        "$i:10": 400,
+        "$i:12": 400,
+        "$i:18": 350
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "boots_kirzachi_skinned": "stock"
+    },
+    "TuckAnimation": "tuck_sapog",
+    "TuckForce": true,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1774272913
+    },
+    "_script_name_": "BOOTS_KERSEY",
+    "disassemblesTo": "-BOOTS-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

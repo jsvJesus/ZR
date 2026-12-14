@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410816,
+    "key": "average_700_762x39_trace_green_410816",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 39235,
+    "GoldCost": 18.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/icon_ammo_700_green.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/ammo_700_green.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/entities/containers/supplybox01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 8.5575
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "762x39_greentrace_700_average",
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "AVERAGE_700_762x39_TRACE_GREEN",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "modelName": ""
+  }
+}

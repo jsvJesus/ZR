@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1049,
+    "key": "equipment.vests",
+    "parentId": 1030,
+    "name": {
+        "en": "Vests",
+        "ru": "Жилеты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 160,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

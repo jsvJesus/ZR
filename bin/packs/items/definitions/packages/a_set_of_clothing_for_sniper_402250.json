@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402250,
+    "key": "a_set_of_clothing_for_sniper_402250",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 4500.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/bag_specnaz.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_402250.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {}
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 4.0
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "nakidka_set",
+    "_meta_": {
+      "create_author": "alexandr_popov",
+      "create_time": 1611920059,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1737725833
+    },
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 3,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnotSellableToNPC": true,
+    "item_type": 402250,
+    "modelName": "characters2/items/loot/armor_box.model"
+  }
+}

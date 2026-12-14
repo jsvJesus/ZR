@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310013,
+    "key": "wristwatch_310013",
+    "itemClass": "Gadget",
+    "categoryId": 1081,
+    "legacyCategoryId": 66
+  },
+  "economy": {
+    "Cost": 9320
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "equipment": {
+    "Equipable": false
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/jewelry/icon_wristwatch.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    },
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 101
+  },
+  "inventory": {
+    "Weight": 0.062
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "MaterialType": 5,
+    "QualityDistribution": "WEAPON_REGULAR",
+    "SubType": null,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1653028628,
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1669711075
+    },
+    "exp_Level": 1,
+    "item_type": 310013
+  }
+}

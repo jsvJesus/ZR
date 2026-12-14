@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802077,
+    "key": "poisoned_jelly_gland_802077",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 2570
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_spider_gland-web.dds",
+    "InventorySound": "mob_loot_flesh",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.08
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Hight",
+    "CookingPotIngredientMaxStack": 5,
+    "CookingPotIngredientPoison": true,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 172,
+      "EffectPower": 4
+    },
+    "CookingPotIngredientSatiety": 60,
+    "CookingPotIngredientTime": 250,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1622116960,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506131
+    },
+    "exp_Level": 3,
+    "item_type": 802077
+  }
+}

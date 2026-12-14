@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 320,
+    "key": "knife_kitchen_1_320",
+    "itemClass": "Gadget",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "economy": {
+    "Cost": 1370
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/knifes/kitchen_1.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/knife/kitchen_1_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 2500,
+    "RepairDifficulty": 60
+  },
+  "inventory": {
+    "Weight": 0.16
+  },
+  "source": {
+    "Action": 0,
+    "Butching_speed": 1.0,
+    "DevComment": "",
+    "HitSfxCategory": "KnifeHit",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "WEAPON_OLD",
+    "SubType": 3,
+    "Tint": {
+      "knife_kitchen": "Default"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505165
+    },
+    "_script_name_": "KNIFE_KITCHEN_1",
+    "exp_Level": 2,
+    "melee_shoot_condition": 10,
+    "melee_skill_name": "simple_knife"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 705,
+    "key": "frag_grenade_f1_fake_705",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 8536
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        0.0,
+        0.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/f1_lod1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/f1uch.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "DamageRadius": 0.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          0
+        ]
+      }
+    ],
+    "DevComment": "",
+    "ExplodeEffectRadius": 0.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "HitSfxCategory": "Grenade",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TimeBeforeExplode": 4.2,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764565095
+    },
+    "_script_name_": "FRAG_GRENADE_F1_FAKE",
+    "allowed_targets": null,
+    "elasticity": 0.2,
+    "exp_Level": 3,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/explosion_fake.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 0,
+    "modelName": "characters2/items/grenades/f1_lod1.model"
+  }
+}

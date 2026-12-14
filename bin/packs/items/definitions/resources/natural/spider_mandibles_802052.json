@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802052,
+    "key": "spider_mandibles_802052",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1160
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_spider_mandibles.dds",
+    "InventorySound": "mob_loot_flesh",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Mid",
+    "CookingPotIngredientMaxStack": 10,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 172,
+      "EffectPower": 2
+    },
+    "CookingPotIngredientSatiety": 40,
+    "CookingPotIngredientTime": 150,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "?????",
+      "create_time": 1604485584,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506131
+    },
+    "exp_Level": 2,
+    "item_type": 802052
+  }
+}

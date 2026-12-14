@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1031,
+    "key": "equipment.armor",
+    "parentId": 1030,
+    "name": {
+        "en": "Armor",
+        "ru": "Бронежилеты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

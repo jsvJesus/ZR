@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1033,
+    "key": "equipment.belts",
+    "parentId": 1030,
+    "name": {
+        "en": "Belts",
+        "ru": "Пояса"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 20,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

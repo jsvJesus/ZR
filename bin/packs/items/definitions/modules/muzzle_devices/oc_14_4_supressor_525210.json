@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 525210,
+    "key": "oc_14_4_supressor_525210",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 6
+  },
+  "economy": {
+    "Cost": 486178
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/muzzle_device/oc_14_4_supressor.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle/ak_rpk_groza/oc_14_4_supressor_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.75
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      7
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.95,
+    "ShotSFX": "sfx/weapons/silenced/aks_5_silenced_shoot.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.03,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504579
+    },
+    "_script_name_": "OC_14_4_SUPRESSOR",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

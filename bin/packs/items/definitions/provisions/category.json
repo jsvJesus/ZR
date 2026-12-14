@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1064,
+    "key": "provisions",
+    "parentId": null,
+    "name": {
+        "en": "Provisions",
+        "ru": "Провизия"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 50,
+    "allowedClasses": [
+        "Buff",
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

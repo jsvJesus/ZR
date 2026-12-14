@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 19910,
+    "key": "headphones_gamma_19910",
+    "itemClass": "Cloth",
+    "categoryId": 1008,
+    "legacyCategoryId": 65
+  },
+  "economy": {
+    "Cost": 106509
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [],
+    "SlotType": [
+      108
+    ]
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/clothing/headphones/gamma.dds",
+    "InventorySound": "weapon_plastic_part",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/headphones/gamma/gamma_lod1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "durability": {
+    "MaxCondition": 5000,
+    "RepairDifficulty": 40
+  },
+  "inventory": {
+    "Weight": 0.001
+  },
+  "source": {
+    "BarterableCondition": 0,
+    "Defence": {},
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LOD_VISIBLE": false,
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670514147
+    },
+    "_script_name_": "HEADPHONES_GAMMA",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false
+  }
+}

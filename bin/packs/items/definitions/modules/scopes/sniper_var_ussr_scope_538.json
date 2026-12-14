@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 538,
+    "key": "sniper_var_ussr_scope_538",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 55
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 2048136,
+    "GoldCost": 450
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isOldItem": true,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/posp_8x42.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:7": "characters2/items/weapons/scope/posp_8x42_lod1.model"
+    },
+    "ModelPath": "",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "CanSwitchScopeSnipingMode": true,
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772694026
+    },
+    "_script_name_": "SNIPER_VAR_USSR_SCOPE",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true
+  }
+}

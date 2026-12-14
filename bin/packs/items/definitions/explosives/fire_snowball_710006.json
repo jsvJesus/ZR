@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 710006,
+    "key": "fire_snowball_710006",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 50
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        1000.0,
+        1100.0
+      ]
+    },
+    "Penetration": 1000.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/holidays/new_year/icon_snowball.dds",
+    "InventorySound": "snowball",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/snowball.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DamageOnlyContact": true,
+    "DamageRadius": 4.5,
+    "DevComment": "",
+    "ExplodeEffectRadius": 4.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "HitSfxCategory": "Snowball",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 500,
+    "TTL": 1800,
+    "TimeBeforeExplode": 0.0,
+    "_meta_": {
+      "create_author": "nikita_degtyarev",
+      "create_time": 1730461338,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764565336
+    },
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank",
+      "CreatureWithBubbles"
+    ],
+    "elasticity": 0.2,
+    "exp_Level": 5,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/weapons/grenades/explosion_fire_snowball.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 1,
+    "isnotSellableToNPC": true,
+    "item_type": 710006,
+    "maxBounces": 3,
+    "modelName": "characters2/items/grenades/snowball.model",
+    "modelSFX": "sfx/weapons/grenades/explosion_trail_fire_snowball.xml"
+  }
+}

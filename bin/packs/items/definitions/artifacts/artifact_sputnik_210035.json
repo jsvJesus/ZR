@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210035,
+    "key": "artifact_sputnik_210035",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 356,
+      "EffectPower": 1
+    },
+    "isnonStorable": false,
+    "isnotDropable": false,
+    "isnotTradeable": false
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_art_sputnik.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.001
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {},
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 0,
+    "ArtSubGroup": 0,
+    "BarterableTTL": 0,
+    "DevComment": "ивентовый",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 28800,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/meteor_spheres.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TTL": 28800,
+    "TimeToLive": 28800,
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1772622875,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1774608380
+    },
+    "art_id": 69,
+    "exp_Level": 2,
+    "isnonDonatBaseStorable": false,
+    "isnotGiftable": false,
+    "isnotPlaceableAtBB": false,
+    "isnotSellableToNPC": true,
+    "item_type": 210035
+  }
+}

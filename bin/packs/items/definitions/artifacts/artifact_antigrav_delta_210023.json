@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210023,
+    "key": "artifact_antigrav_delta_210023",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 505329
+  },
+  "rules": {
+    "DropPercent": 0.3,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 2024,
+      "EffectPower": 1
+    }
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_antigrav_4.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_antigrav.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.18
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {},
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {
+      "$i:11": 60
+    },
+    "ArtGroup": 1,
+    "ArtSubGroup": 4,
+    "BarterableTTL": 49,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 86400,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/antigrav.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 86400,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1687334775
+    },
+    "_script_name_": "ARTIFACT_ANTIGRAV_DELTA",
+    "art_id": 32,
+    "exp_Level": 4
+  }
+}

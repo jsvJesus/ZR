@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510066,
+    "key": "mossberg_500a_magazine_1_510066",
+    "itemClass": "Part",
+    "categoryId": 1054,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "AttachShopBB": "MOSSBERG_500A_CRUISER_MAGAZINE",
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:150": [
+        {
+          "$tuple": [
+            0.0,
+            -0.0
+          ]
+        },
+        0,
+        1
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 13040
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/shotgun/mossberg/500a_mag_5rnd.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/shotgun/mossberg/500a_mag_8rnd_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AmmoCapacityExternalStart": 5,
+    "AttachModelSize": {
+      "$tuple": [
+        0.55,
+        0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.55,
+        0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LOD_COLOR": {
+      "$tuple": [
+        0,
+        0,
+        0,
+        255
+      ]
+    },
+    "ParentNodeIDs": [
+      149
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1687959332
+    },
+    "_script_name_": "MOSSBERG_500A_MAGAZINE_1",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

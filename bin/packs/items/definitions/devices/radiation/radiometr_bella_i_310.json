@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310,
+    "key": "radiometr_bella_i_310",
+    "itemClass": "Gadget",
+    "categoryId": 1026,
+    "legacyCategoryId": 26
+  },
+  "economy": {
+    "Cost": 11063
+  },
+  "rules": {
+    "DropPercent": 0.01
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/radiometer/bella_i.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/radiometer/bella_i_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 5.0
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "Action": 2,
+    "DevComment": "",
+    "FuelConsumption": 95.0,
+    "FuelMax": 600000.0,
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "ManualFuel": 23,
+    "QualityDistribution": "WEAPON_OLD",
+    "SubType": 2,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505127
+    },
+    "_script_name_": "RADIOMETR_BELLA_I",
+    "exp_Level": 2
+  }
+}

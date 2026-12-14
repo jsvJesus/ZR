@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510067,
+    "key": "m203a1_underbarrel_grenade_launcher_510067",
+    "itemClass": "Part",
+    "categoryId": 1060,
+    "legacyCategoryId": 7
+  },
+  "attachments": {
+    "AmmoClass": 27,
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 3
+  },
+  "economy": {
+    "Cost": 2789420
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/launcher/m_203.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/launcher/m203/m203.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "soundPath": "guns/launch/gp_25"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 1.36
+  },
+  "source": {
+    "AmmoCapacity": 1,
+    "AttachModelSize": {
+      "$tuple": [
+        0.15,
+        -0.19
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.14
+      ]
+    },
+    "DevComment": "",
+    "IncompatibleItemsOnFireGrenade": [
+      531
+    ],
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      24
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.97,
+    "ShakeCameraOnFire": {
+      "$tuple": [
+        0.3,
+        {
+          "$tuple": [
+            0.02,
+            0.01,
+            0.01
+          ]
+        }
+      ]
+    },
+    "ShotSFX": "sfx/weapons/shot/gp25.xml",
+    "SoundSightAssemblyClick": "guns/launch/gp_25/Sight_assembly_click",
+    "SpreadMod": 1.05,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1601635282,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504482
+    },
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 510067,
+    "reload_weapon_animation": "script:ReloadLauncher:reload_M203",
+    "reload_weapon_animation_insert": "script:ReloadLauncher:reload_M203",
+    "reload_weapon_animation_pull_out": "script:ReloadLauncherPullOut:reload_M203_pull_out",
+    "sightPitchList": [
+      -0.0,
+      -0.06,
+      -0.12,
+      -0.18,
+      -0.24,
+      -0.3,
+      -0.36,
+      -0.42,
+      -0.48,
+      -0.54,
+      -0.6,
+      -0.6599999999999999
+    ],
+    "tracker_from": 2001
+  }
+}

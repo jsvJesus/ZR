@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 710011,
+    "key": "new_year_toy_morozko_710011",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 23417
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        0.0,
+        0.0
+      ]
+    },
+    "Penetration": 320.0
+  },
+  "rules": {
+    "DropPercent": 0.0,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/icon_grenade_ny_morozko.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/icon_grenade_ny_morozko.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/rgo_rgn_lod1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/rgn.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.31
+  },
+  "source": {
+    "DamageRadius": 10.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          15,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          1
+        ]
+      }
+    ],
+    "DamageZone": {
+      "effects": [
+        {
+          "id": 334,
+          "stacks": 1
+        }
+      ],
+      "height": 10.0,
+      "life_time": 10.0,
+      "radius": 7.0,
+      "sfx": "sfx/weapons/grenades/freeze_grenade.xml"
+    },
+    "DevComment": "",
+    "ExplodeEffectRadius": 10.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [
+      {
+        "id": 0,
+        "stacks": 0
+      }
+    ],
+    "HitSfxCategory": "Grenade",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 40,
+    "TTL": 604800,
+    "TimeBeforeExplode": 4.2,
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1761214288,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1768199190
+    },
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank"
+    ],
+    "damagezone_destruction_radius": 7.0,
+    "donat_tag": 4,
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/grenade_explosion_ny.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "sfx/weapons/grenades/grenade_explosion_ny.xml",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 2,
+    "hideModelSfxAfterExplode": true,
+    "invincible_time": 0.0,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 710011,
+    "maxBounces": 3,
+    "modelName": "characters2/items/grenades/rgo_rgn_lod1.model",
+    "modelSFX": "sfx/weapons/grenades/grenade_freezing_trail.xml"
+  }
+}

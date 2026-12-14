@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402491,
+    "key": "portable_container_with_kih_5_402491",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 99
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/kih5_box.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/kih5_box.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 1.5
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "KIH5_bb_2025",
+    "_meta_": {
+      "create_author": "arman_avagyan",
+      "create_time": 1751271185,
+      "modif_author": "arman_avagyan",
+      "modif_time": 1752566751
+    },
+    "donat_shop_blackbox_line": true,
+    "donat_tag": 3,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "item_type": 402491,
+    "modelName": ""
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510126,
+    "key": "sks_adaptor_510126",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:157": [
+        {
+          "$tuple": [
+            0.0,
+            -0.0
+          ]
+        },
+        0,
+        1
+      ]
+    },
+    "PartType": 10
+  },
+  "economy": {
+    "Cost": 25740
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle/sks/sks_adapter.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle/sks/sks_adapter.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      156
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.97,
+    "ShotSFX": "sfx/weapons/shot/no_muzzle_device_small.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.0,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1638423031,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504579
+    },
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 510126
+  }
+}

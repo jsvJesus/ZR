@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402252,
+    "key": "new_year_box_with_magazine_ak_for_7_6239_402252",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 89.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/402252.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/crate_ak_magazine_ny_limited.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 4.0
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "Magazin_762x39_bb_12_2021",
+    "_meta_": {
+      "create_author": "maria_peresypkina",
+      "create_time": 1639396513,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1769421627
+    },
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 2,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnotSellableToNPC": true,
+    "item_type": 402252,
+    "modelName": ""
+  }
+}

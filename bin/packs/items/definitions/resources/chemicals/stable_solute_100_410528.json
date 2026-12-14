@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410528,
+    "key": "stable_solute_100_410528",
+    "itemClass": "Buff",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.05,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 100
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/410528.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410528.dds",
+    "InventorySound": "glass",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/stable_solute.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 100,
+    "Weight": 1.2
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "ForArefContainerStable": true,
+    "InconstantProperties": {
+      "$i:0": 100
+    },
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1737632123
+    },
+    "_script_name_": "STABLE_SOLUTE_100",
+    "disassemblesTo": "-BOTTLE-",
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 6,
+    "exp_Level": 4,
+    "modelName": ""
+  }
+}

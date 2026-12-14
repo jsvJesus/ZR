@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810189,
+    "key": "faceted_glass_810189",
+    "itemClass": "Loot",
+    "categoryId": 1024,
+    "legacyCategoryId": 13
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 110
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_glass_empty.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/facetted_glass.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.08
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1727870418
+    },
+    "_script_name_": "FACETED_GLASS",
+    "exp_Level": 1
+  }
+}

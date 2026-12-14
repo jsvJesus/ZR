@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402041,
+    "key": "pack_of_7_62x39_armor_piercing_rounds_402041",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1500,
+    "GoldCost": 2
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/icon_ammo_20.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/box_ammo.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "models/misc/furniture/village/box02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.2934
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "762x39_bb_20_small",
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1583843094,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "item_type": 402041,
+    "modelName": ""
+  }
+}

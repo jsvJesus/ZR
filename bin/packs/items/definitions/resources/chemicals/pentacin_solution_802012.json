@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802012,
+    "key": "pentacin_solution_802012",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 5.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:0": 1,
+      "Effect": 807,
+      "EffectPower": 5
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 3,
+        "chance": 1.0
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 10,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 4148
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_tincture_7.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/greencap_bottle.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "Action_anim_action": "use_water",
+    "Action_model_in_hands": {
+      "$i:1": "",
+      "$i:2": "characters2/items/drink/bottle_05_lod1.model"
+    },
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.DRINKING",
+    "Action_use_name_local": "Items.GUIStrings.DRINK_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585828916,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1729163881
+    },
+    "exp_Level": 3,
+    "item_type": 802012
+  }
+}

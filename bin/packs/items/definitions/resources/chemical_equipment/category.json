@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1068,
+    "key": "resources.chemical_equipment",
+    "parentId": 1065,
+    "name": {
+        "en": "Chemical equipment",
+        "ru": "Химическое оборудование"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 20,
+    "allowedClasses": [
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

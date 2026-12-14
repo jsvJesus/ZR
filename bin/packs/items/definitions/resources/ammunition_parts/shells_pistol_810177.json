@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810177,
+    "key": "shells_pistol_810177",
+    "itemClass": "Loot",
+    "categoryId": 1066,
+    "legacyCategoryId": 28
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 2
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/parts/icon_pistol_shells.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/pistol_shells.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1773224403
+    },
+    "_script_name_": "SHELLS_PISTOL",
+    "exp_Level": 1
+  }
+}

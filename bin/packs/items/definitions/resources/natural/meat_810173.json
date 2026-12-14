@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810173,
+    "key": "meat_810173",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.3,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 110
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 2,
+        "chance": 0.9
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 592
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_meat_steak_uncooked.dds",
+    "InventorySound": "mob_loot_flesh",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/meat.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 2,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 176,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 220,
+    "CookingPotIngredientTime": 80,
+    "CookingTime": 80,
+    "CookingTo": 810174,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1734338784
+    },
+    "_script_name_": "MEAT",
+    "exp_Level": 1
+  }
+}

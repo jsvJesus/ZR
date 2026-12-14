@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1103,
+    "key": "pipe_long_1103",
+    "itemClass": "Loot",
+    "categoryId": 1073,
+    "legacyCategoryId": 40
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 420
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_pipe_long.dds",
+    "InventorySound": "metal",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/pipe_long.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194586
+    },
+    "_script_name_": "PIPE_LONG",
+    "exp_Level": 1
+  }
+}

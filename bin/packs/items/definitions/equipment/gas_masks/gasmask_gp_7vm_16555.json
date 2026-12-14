@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 16555,
+    "key": "gasmask_gp_7vm_16555",
+    "itemClass": "Cloth",
+    "categoryId": 1041,
+    "legacyCategoryId": 64
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/mask/icon_mask_gp7vm.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/mask/mask_gp7vm/mask_gp7vm.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 1255218
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 114,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          130,
+          "crop_GP7"
+        ]
+      },
+      {
+        "$tuple": [
+          131,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          132,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      106,
+      107
+    ]
+  },
+  "durability": {
+    "MaxCondition": 7500,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.7
+  },
+  "source": {
+    "Action_anim_action": "use_mask_filter",
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 200,
+        "$i:2": 200,
+        "$i:8": 200,
+        "$i:10": 200,
+        "$i:12": 550,
+        "$i:18": 50,
+        "$i:19": 550
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": true,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "GasMaskFilterClass": "40/3.5",
+    "GasMaskFilterVissible": true,
+    "GasMaskSoundBreathing": true,
+    "IgnoreBones": [
+      "Nose",
+      "Nose_Center",
+      "Nose_Left",
+      "Nose_Right",
+      "Jaw_Chin",
+      "Lip_Right",
+      "Lip_Left",
+      "Lip_Top_Right",
+      "Lip_Top_Left",
+      "Lip_Top_Center",
+      "Lip_Bottom_Right",
+      "Lip_Bottom_Left",
+      "Lip_Bottom_Center",
+      "CheekBones_Bottom_Left",
+      "CheekBones_Bottom_Right",
+      "Cheek_Left",
+      "Cheek_Right",
+      "CheekBones_Top_Right",
+      "CheekBones_Top_Left",
+      "Cheekbones_Front_Right",
+      "Cheekbones_Front_Left",
+      "Chin",
+      "Chin_Bottom",
+      "Cheek_Bottom_Right",
+      "Cheek_Bottom_Left"
+    ],
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LockVisor": true,
+    "OverridePutAnimation": [
+      107
+    ],
+    "ProhibitAction": {
+      "equiped": [
+        "use_food"
+      ]
+    },
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "mask_gp7b_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1719219534
+    },
+    "_script_name_": "GASMASK_GP_7VM",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

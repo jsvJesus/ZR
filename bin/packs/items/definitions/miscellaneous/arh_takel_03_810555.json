@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810555,
+    "key": "arh_takel_03_810555",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": false
+  },
+  "economy": {
+    "Cost": 14953,
+    "GoldCost": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_takelag_03.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/entities/quest/openers_gibs/takelag_03.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1756373701
+    },
+    "_script_name_": "ARH_TAKEL_03",
+    "exp_Level": 1,
+    "isnonDonatBaseStorable": true
+  }
+}

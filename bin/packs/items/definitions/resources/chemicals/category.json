@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1069,
+    "key": "resources.chemicals",
+    "parentId": 1065,
+    "name": {
+        "en": "Chemicals",
+        "ru": "Химические вещества"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 30,
+    "allowedClasses": [
+        "Buff",
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

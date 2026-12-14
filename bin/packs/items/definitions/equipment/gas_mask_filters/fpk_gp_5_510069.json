@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510069,
+    "key": "fpk_gp_5_510069",
+    "itemClass": "Part",
+    "categoryId": 1040,
+    "legacyCategoryId": 69
+  },
+  "attachments": {
+    "ChildrenNodes": {},
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 2805
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 165,
+        "EffectPower": 1
+      }
+    ]
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/clothing/mask/filters/filter_gp5.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/clothing/mask/filters/filter_gp5.model"
+  },
+  "durability": {
+    "MaxCondition": 2400,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "GasMaskFilterClass": "40/4",
+    "GasMaskFilterDefenceType": 19,
+    "GasMaskFilterDefenceTypes": [
+      0,
+      15,
+      19,
+      12,
+      10
+    ],
+    "ParentNodeIDs": [],
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1620889943,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1771313089
+    },
+    "exp_Level": 2,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 510069
+  }
+}

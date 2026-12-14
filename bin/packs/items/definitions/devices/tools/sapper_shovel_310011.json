@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310011,
+    "key": "sapper_shovel_310011",
+    "itemClass": "Gadget",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "economy": {
+    "Cost": 138315
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/sapper_shovel.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/sapper_shovel.dds",
+    "InventorySound": "metal",
+    "ModelNames": {
+      "$i:0": "characters2/items/knife/sapper_shovel.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 60
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "Action": 0,
+    "Butching_speed": 0.7,
+    "DevComment": "",
+    "HitSfxCategory": "KnifeHit",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "WEAPON_REGULAR",
+    "SubType": 3,
+    "Tint": {
+      "Shovel": "Default"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1632471847,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671196883
+    },
+    "exp_Level": 3,
+    "item_type": 310011,
+    "melee_shoot_condition": 10,
+    "melee_skill_name": "scapula"
+  }
+}

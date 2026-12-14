@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 30019,
+    "key": "coat_bekesha_30019",
+    "itemClass": "Cloth",
+    "categoryId": 1031,
+    "legacyCategoryId": 19
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_bekesha.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_bekesha/body_bekesha.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 1404812
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          118,
+          "no_hood"
+        ]
+      }
+    ],
+    "SlotType": [
+      117,
+      126,
+      125
+    ]
+  },
+  "durability": {
+    "MaxCondition": 40000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 3.1
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 450,
+        "$i:2": 200,
+        "$i:18": 600
+      },
+      "$i:5": {
+        "$i:18": 600
+      },
+      "$i:7": {
+        "$i:18": 300
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 1,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_bekesha_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504893
+    },
+    "_script_name_": "COAT_BEKESHA",
+    "disassemblesTo": "-CLOTH_BIG-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

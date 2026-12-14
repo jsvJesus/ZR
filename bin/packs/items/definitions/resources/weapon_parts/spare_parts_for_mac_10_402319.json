@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402319,
+    "key": "spare_parts_for_mac_10_402319",
+    "itemClass": "Buff",
+    "categoryId": 1077,
+    "legacyCategoryId": 14
+  },
+  "rules": {
+    "Action_use_time": 12.0,
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1642,
+    "GoldCost": 238
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/spare_parts/mac_10.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/rem.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 1.0
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "RepairPower": 9999999.9
+  },
+  "source": {
+    "Action_anim_action": [
+      "use_craft_in",
+      "use_craft_loop",
+      "use_craft_out"
+    ],
+    "Action_movement_block": true,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.RECOVER",
+    "CopperingCleanPower": 9999999.9,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "GradeChance": 5.0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "LeadingCleanPower": 9999999.9,
+    "RepairAddNumber": -100,
+    "RepairKitType": {
+      "ArmorType": [],
+      "GunType": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        4
+      ],
+      "SubType": []
+    },
+    "RepairOnlyItemsType": [
+      3680
+    ],
+    "ScorchingCleanPower": 9999999.9,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1625471723,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 2,
+    "item_type": 402319,
+    "modelName": ""
+  }
+}

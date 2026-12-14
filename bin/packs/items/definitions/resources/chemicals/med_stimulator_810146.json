@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810146,
+    "key": "med_stimulator_810146",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 5.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.8,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 1,
+        "chance": 1.0
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 9566,
+    "GoldCost": 3
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_flask_orange.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_water",
+    "Action_model_in_hands": {
+      "$i:1": "",
+      "$i:2": "characters2/items/drink/bottle_05_lod1.model"
+    },
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.DRINKING",
+    "Action_use_name_local": "Items.GUIStrings.DRINK_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684999849
+    },
+    "_script_name_": "MED_STIMULATOR",
+    "disassemblesTo": "-TEST_TUBE-",
+    "exp_Level": 3
+  }
+}

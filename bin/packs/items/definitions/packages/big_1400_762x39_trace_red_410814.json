@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410814,
+    "key": "big_1400_762x39_trace_red_410814",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 70210,
+    "GoldCost": 30.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/410814.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410814.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 11.41
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "762x39_redtrace_1400_big",
+    "_meta_": {
+      "modif_author": "evgeny_yashkin/Yashkin",
+      "modif_time": 1737983420
+    },
+    "_script_name_": "BIG_1400_762x39_TRACE_RED",
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 4,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "modelName": ""
+  }
+}

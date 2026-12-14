@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1024,
+    "key": "devices.cooking",
+    "parentId": 1021,
+    "name": {
+        "en": "Cooking equipment",
+        "ru": "Кухонные принадлежности"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 20,
+    "allowedClasses": [
+        "Gadget",
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1017,
+    "key": "customization.gloves",
+    "parentId": 1006,
+    "name": {
+        "en": "Gloves",
+        "ru": "Перчатки"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 50,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1061,
+    "key": "packages",
+    "parentId": null,
+    "name": {
+        "en": "Packages",
+        "ru": "Упаковки и наборы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 110,
+    "allowedClasses": [
+        "Buff"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

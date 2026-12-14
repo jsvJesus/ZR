@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 710007,
+    "key": "paukan_ice_grenade_710007",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 1500
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:12": [
+        10.0,
+        20.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "CustomSoundContact": "grenade/contact/flesh",
+    "DamageRadius": 5.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          1
+        ]
+      }
+    ],
+    "DamageZone": {
+      "effects": [
+        {
+          "id": 55,
+          "stacks": 2
+        }
+      ],
+      "height": 3.5,
+      "life_time": 30.0,
+      "radius": 3.0,
+      "sfx": "sfx/weapons/grenades/Paukan_pautina_ice.xml"
+    },
+    "DevComment": "",
+    "ExplodeEffectRadius": 9.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "GrenadeFireVelosity": 30,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TimeBeforeExplode": 20.0,
+    "_meta_": {
+      "create_author": "nikita_degtyarev",
+      "create_time": 1733981114,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764564917
+    },
+    "_script_name_": "PAUKAN_ICE_GRENADE",
+    "allowed_targets": [
+      "Avatar",
+      "NPC"
+    ],
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/weapons/grenades/ice_explosion.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 1,
+    "item_type": 710007,
+    "maxBounces": 3,
+    "modelName": "",
+    "modelSFX": "sfx/weapons/grenades/explosion_trail_ice.xml"
+  }
+}

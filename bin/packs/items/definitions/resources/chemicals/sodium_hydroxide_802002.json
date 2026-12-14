@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802002,
+    "key": "sodium_hydroxide_802002",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 89,
+        "EffectPower": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 1283
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_tincture_8.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/med_ampules.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585737154,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194358
+    },
+    "exp_Level": 4,
+    "item_type": 802002
+  }
+}

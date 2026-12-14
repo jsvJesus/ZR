@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210031,
+    "key": "artifact_fireball_210031",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 281,
+      "EffectPower": 1
+    },
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_unstable_fireworks.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_unstable_firework.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.001
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {},
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 0,
+    "ArtSubGroup": 0,
+    "BarterableTTL": 49,
+    "DevComment": "ивентовый",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 11059200,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/unstable_fireworks.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TTL": 7776000,
+    "TimeToLive": 11059200,
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1700477329,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1702977811
+    },
+    "art_id": 65,
+    "exp_Level": 2,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 210031
+  }
+}

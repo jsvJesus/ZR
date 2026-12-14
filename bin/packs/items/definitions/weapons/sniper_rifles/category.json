@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1092,
+    "key": "weapons.sniper_rifles",
+    "parentId": 1082,
+    "name": {
+        "en": "Sniper rifles",
+        "ru": "Снайперские винтовки"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 90,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

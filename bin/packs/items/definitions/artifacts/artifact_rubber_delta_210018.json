@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210018,
+    "key": "artifact_rubber_delta_210018",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 393994
+  },
+  "rules": {
+    "DropPercent": 0.3,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 2019,
+      "EffectPower": 1
+    }
+  },
+  "equipment": {
+    "EquipEffect": {
+      "Effect": 2019,
+      "EffectPower": 1
+    },
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_rezina_4.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_rezina.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.31
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {
+      "$i:12": 19
+    },
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 3,
+    "ArtSubGroup": 4,
+    "BarterableTTL": 49,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 86400,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/rubber.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 86400,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1687335059
+    },
+    "_script_name_": "ARTIFACT_RUBBER_DELTA",
+    "art_id": 27,
+    "exp_Level": 4
+  }
+}

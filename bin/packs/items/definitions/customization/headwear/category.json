@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1019,
+    "key": "customization.headwear",
+    "parentId": 1006,
+    "name": {
+        "en": "Headwear",
+        "ru": "Головные уборы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 70,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

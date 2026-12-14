@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 518,
+    "key": "reddot_nato_light_518",
+    "itemClass": "Part",
+    "categoryId": 1059,
+    "legacyCategoryId": 30
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 4
+  },
+  "economy": {
+    "Cost": 8487408
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isOldItem": true,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/flashlight/icon_nato_reddot.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:4": "characters2/items/weapons/flashlight/nato_reddot_lod1.model"
+    },
+    "ModelPath": "",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "CosConeAngle": 0.99997,
+    "DevComment": "",
+    "InconstantProperties": {},
+    "InnerRadius": 50,
+    "LightColour": {
+      "$tuple": [
+        255,
+        0,
+        0,
+        0
+      ]
+    },
+    "LightFactor": 0,
+    "OuterRadius": 50,
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "SpreadMod": 1.04,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772694172
+    },
+    "_script_name_": "REDDOT_NATO_LIGHT",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true
+  }
+}

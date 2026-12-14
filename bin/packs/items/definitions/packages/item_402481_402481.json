@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402481,
+    "key": "item_402481_402481",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 75
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/Podsnezh_1_64.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/Podsnezh_1_256.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.8
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "NY_1_12_2018",
+    "TTL": 10368000,
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1743081620,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1743161037
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": true,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 402481,
+    "modelName": ""
+  }
+}

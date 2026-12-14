@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1093,
+    "key": "weapons.sprayers",
+    "parentId": 1082,
+    "name": {
+        "en": "Sprayers",
+        "ru": "Распылители"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 100,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 523,
+    "key": "bramit_mosin_nagant_523",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 6
+  },
+  "economy": {
+    "Cost": 385368
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/muzzle_device/bramit_mosin.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/muzzle_device/bramit_mosin/bramit_mosin.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.8
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      155
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.95,
+    "ShotSFX": "sfx/weapons/silenced/pbs1_shoot.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "yashk/YashkinZ",
+      "modif_time": 1712663476
+    },
+    "_script_name_": "BRAMIT_MOSIN_NAGANT",
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

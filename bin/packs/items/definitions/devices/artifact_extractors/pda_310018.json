@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310018,
+    "key": "pda_310018",
+    "itemClass": "Gadget",
+    "categoryId": 1022,
+    "legacyCategoryId": 12
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "equipment": {
+    "Equipable": false
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/extractor_ivent.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 200000,
+    "RepairDifficulty": 40.0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.23
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "QualityDistribution": "PERFECT",
+    "SubType": null,
+    "TTL": 3456000,
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1684920392,
+      "modif_author": "arman_avagyan",
+      "modif_time": 1753079231
+    },
+    "_script_name_": "PDA",
+    "exp_Level": 2,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 310018
+  }
+}

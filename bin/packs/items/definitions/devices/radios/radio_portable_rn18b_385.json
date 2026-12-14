@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 385,
+    "key": "radio_portable_rn18b_385",
+    "itemClass": "Gadget",
+    "categoryId": 1027,
+    "legacyCategoryId": 31
+  },
+  "economy": {
+    "Cost": 190360
+  },
+  "rules": {
+    "DropPercent": 0.01
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/items/radio/rn_18b.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/radio/rn18b/rn18b_lod1.model"
+    },
+    "SoundsPath": "items/radio/rn_18b/"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 20.0
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "Action": 3,
+    "FuelConsumption": 15.0,
+    "FuelConsumptionActive": 80.0,
+    "FuelMax": 600000.0,
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "ManualFuel": 23,
+    "QualityDistribution": "BAD",
+    "SubType": 9,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505305
+    },
+    "_script_name_": "RADIO_PORTABLE_RN18B",
+    "exp_Level": 2
+  }
+}

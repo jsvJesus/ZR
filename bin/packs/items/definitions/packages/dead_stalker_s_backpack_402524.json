@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402524,
+    "key": "dead_stalker_s_backpack_402524",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": false,
+    "isnotDropable": false,
+    "isnotTradeable": false
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_questReward.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/armor_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": false
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "Summer_Event_Ulta",
+    "TTL": 3456000,
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1783052446,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1783056161
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnonDonatBaseStorable": false,
+    "isnotGiftable": false,
+    "isnotPlaceableAtBB": false,
+    "isnotSellableToNPC": true,
+    "item_type": 402524,
+    "modelName": ""
+  }
+}

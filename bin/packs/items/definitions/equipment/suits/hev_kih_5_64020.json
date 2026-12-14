@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 64020,
+    "key": "hev_kih_5_64020",
+    "itemClass": "Cloth",
+    "categoryId": 1048,
+    "legacyCategoryId": 46
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_kih5.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_kih5/body_kih5.model",
+      "feet": "characters2/clothing/legs/legs_kih5/legs_kih5.model",
+      "hat": "characters2/clothing/cap/cap_kih5/cap_kih5.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 5487500
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 143,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          "neck"
+        ]
+      },
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          111,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          125,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          126,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          119,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          127,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          101,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          115,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          130,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          131,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          132,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          106,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          108,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          104,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          121,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          128,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          113,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          123,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      118,
+      116,
+      122,
+      120,
+      124,
+      107,
+      105
+    ]
+  },
+  "durability": {
+    "MaxCondition": 60000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 5.0
+  },
+  "source": {
+    "Action_anim_action": "use_mask_filter",
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:8": 500,
+        "$i:9": 400,
+        "$i:10": 600,
+        "$i:12": 500,
+        "$i:18": 50,
+        "$i:19": 500
+      },
+      "$i:2": {
+        "$i:8": 500,
+        "$i:9": 400,
+        "$i:10": 600,
+        "$i:12": 500,
+        "$i:18": 50,
+        "$i:19": 500
+      },
+      "$i:5": {
+        "$i:8": 500,
+        "$i:9": 400,
+        "$i:10": 600,
+        "$i:12": 500,
+        "$i:18": 50,
+        "$i:19": 500
+      },
+      "$i:6": {
+        "$i:8": 500,
+        "$i:9": 400,
+        "$i:10": 600,
+        "$i:12": 500,
+        "$i:18": 50,
+        "$i:19": 500
+      },
+      "$i:7": {
+        "$i:8": 500,
+        "$i:9": 400,
+        "$i:10": 600,
+        "$i:12": 500,
+        "$i:18": 50,
+        "$i:19": 500
+      },
+      "$i:8": {
+        "$i:8": 500,
+        "$i:9": 400,
+        "$i:10": 600,
+        "$i:12": 500,
+        "$i:18": 50,
+        "$i:19": 500
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": true,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 0,
+    "GasMaskFilterClass": "12.5/25",
+    "GasMaskFilterVissible": false,
+    "GasMaskSoundBreathing": true,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      118,
+      116,
+      122,
+      120,
+      124,
+      106,
+      108
+    ],
+    "ProhibitAction": {
+      "equiped": [
+        36,
+        38,
+        "use_bunoculars"
+      ]
+    },
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "body_kih5_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "sergey_busygin/Busygin",
+      "modif_time": 1756911075
+    },
+    "_script_name_": "HEV_KIH_5",
+    "disassemblesTo": "-HEV_OZK-",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": "players/ozk_movement"
+  }
+}

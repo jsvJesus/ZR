@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 411191,
+    "key": "event_1_april_2019_411191",
+    "itemClass": "Buff",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "SubEffects": [],
+    "isOldItem": true,
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 29
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/icon_beerko.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/beerko.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "nonchilddrink_bb",
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772629721
+    },
+    "_script_name_": "EVENT_1_APRIL_2019",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "modelName": ""
+  }
+}

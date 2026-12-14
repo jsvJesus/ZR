@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 602004,
+    "key": "ammo_50_action_express_hunter_602004",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 32
+  },
+  "economy": {
+    "Cost": 376
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        250.0,
+        300.0
+      ]
+    },
+    "Penetration": 150
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/icon_ammo_50_AEH_expansive.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.019
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.4,
+    "AddDetainingChance": 0.4,
+    "AddShotSpentCondition": 12,
+    "AddTracerFriction": 0.06,
+    "AddTracerGravity": 4.0,
+    "AddTracerLength": 0.017,
+    "AddTracerSpeed": 180,
+    "CopperingGrowth": 0.015,
+    "DamageEffects": [
+      {
+        "chance": 1.0,
+        "id": 403,
+        "stacks": 12
+      }
+    ],
+    "DamageKinetic": {
+      "$i:1": [
+        62.0,
+        71.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          2
+        ]
+      },
+      {
+        "$tuple": [
+          5,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          10,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          35,
+          2
+        ]
+      },
+      {
+        "$tuple": [
+          40,
+          2
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 27
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.02,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.5,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_9x19",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerSpiralRicochet": "ricochet_9x19",
+    "TracerVisible": false,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1622207987,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1739191850
+    },
+    "exp_Level": 3,
+    "item_type": 602004,
+    "shellSFX": "sfx/weapons/shells/357magnum.xml"
+  }
+}

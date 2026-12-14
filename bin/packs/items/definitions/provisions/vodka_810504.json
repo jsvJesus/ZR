@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810504,
+    "key": "vodka_810504",
+    "itemClass": "Loot",
+    "categoryId": 1064,
+    "legacyCategoryId": 36
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 807,
+      "EffectPower": 100
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 40114,
+        "EffectPower": 1,
+        "chance": 1.0
+      }
+    ],
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_vodka.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "Action_anim_action": "use_water",
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.DRINKING",
+    "Action_use_name_local": "Items.GUIStrings.DRINK_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "TTL": 7776000,
+    "Tint": {},
+    "TradeNotExpose": true,
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1671780858
+    },
+    "_script_name_": "VODKA",
+    "exp_Level": 1,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true
+  }
+}

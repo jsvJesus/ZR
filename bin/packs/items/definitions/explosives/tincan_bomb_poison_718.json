@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 718,
+    "key": "tincan_bomb_poison_718",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 2553
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        1.0,
+        1.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/crafted/icon_bomb_samodel_3.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/tincan_bomb.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/bomb_samodel.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "DamageRadius": 5.0,
+    "DevComment": "",
+    "ExplodeEffectRadius": 9.0,
+    "ExplodeEffects": [
+      {
+        "id": 401,
+        "stacks": 1
+      }
+    ],
+    "ExplodeEffectsShelter": [],
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 100,
+    "TimeBeforeExplode": 3.5,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764565084
+    },
+    "_script_name_": "TINCAN_BOMB_POISON",
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank",
+      "CreatureWithBubbles"
+    ],
+    "elasticity": 0.2,
+    "exp_Level": 1,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/weapons/grenades/explosion_grenade_poison.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 0,
+    "modelName": "characters2/items/grenades/tincan_bomb.model"
+  }
+}

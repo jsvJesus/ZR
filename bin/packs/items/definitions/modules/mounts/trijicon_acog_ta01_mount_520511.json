@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 520511,
+    "key": "trijicon_acog_ta01_mount_520511",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:78": [
+        {
+          "$tuple": [
+            0.01,
+            -0.01
+          ]
+        },
+        0,
+        1
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 229207
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/trijicon_acog_ta01_mount.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/trijicon/acog_ta01_mount_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.25,
+        -0.01
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.09,
+        -0.025
+      ]
+    },
+    "CanSwitchScopeSnipingMode": true,
+    "DevComment": "",
+    "DisableStandardSight": true,
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.999,
+    "SpreadMod": 1.001,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670514018
+    },
+    "_script_name_": "TRIJICON_ACOG_TA01_MOUNT",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

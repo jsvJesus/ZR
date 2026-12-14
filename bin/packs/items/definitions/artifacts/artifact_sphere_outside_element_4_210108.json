@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210108,
+    "key": "artifact_sphere_outside_element_4_210108",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 31741
+  },
+  "rules": {
+    "DropPercent": 0.2,
+    "PickupEffect": {
+      "Effect": 2081,
+      "EffectPower": 1
+    }
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_art_sphere_outside04.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/art_sphere_outside04.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.2
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {},
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 0,
+    "ArtSubGroup": 0,
+    "BarterableTTL": 49,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 28800.0,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/meteor_spheres.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 28800.0,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670503188
+    },
+    "_script_name_": "ARTIFACT_SPHERE_OUTSIDE_ELEMENT_4",
+    "art_id": 47,
+    "exp_Level": 3
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 930,
+    "key": "cloth_piece_aramid_tsvm_dj_930",
+    "itemClass": "Loot",
+    "categoryId": 1071,
+    "legacyCategoryId": 57
+  },
+  "economy": {
+    "Cost": 15
+  },
+  "rules": {
+    "DropPercent": 0.3
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_cloth.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/dirty_rag.model"
+    }
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513834
+    },
+    "_script_name_": "CLOTH_PIECE_ARAMID_TSVM_DJ",
+    "exp_Level": 1
+  }
+}

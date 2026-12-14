@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1118,
+    "key": "compositemat3_1118",
+    "itemClass": "Loot",
+    "categoryId": 1073,
+    "legacyCategoryId": 40
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 9000
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_composite-mat_3.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/empty_vial.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "Меняется",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1762337844
+    },
+    "_script_name_": "COMPOSITEMAT3",
+    "exp_Level": 2,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true
+  }
+}

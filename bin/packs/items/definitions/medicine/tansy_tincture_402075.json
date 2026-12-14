@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402075,
+    "key": "tansy_tincture_402075",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 1,
+    "DropPercent": 0.02,
+    "Effect": {
+      "$i:0": 1,
+      "Effect": 807,
+      "EffectPower": 10
+    },
+    "SubEffects": [
+      {
+        "Effect": 197,
+        "EffectPower": 1,
+        "chance": 1.0
+      },
+      {
+        "Effect": 414,
+        "EffectPower": 2,
+        "chance": 1.0
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 44270,
+    "GoldCost": 7
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_decoction_yellow.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/ryabinovka.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 4,
+    "Weight": 0.13
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_water",
+    "Action_anim_action_on_target": [
+      "use_injector_other_in",
+      "use_injector_other_loop",
+      "use_injector_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 4
+    },
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585811603,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "disassemblesTo": "-TINCTURE-",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 2,
+    "item_type": 402075,
+    "modelName": ""
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 700500,
+    "key": "vog_25_700500",
+    "itemClass": "Ammo",
+    "categoryId": 1002,
+    "legacyCategoryId": 33
+  },
+  "attachments": {
+    "AmmoClass": 30
+  },
+  "economy": {
+    "Cost": 10286
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        200.0,
+        300.0
+      ]
+    },
+    "Penetration": 300
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/launcher/700500.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_700500.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {},
+    "ModelPath": "characters2/weapons/launcher/gp_25_30_34/vog_25_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/cl_gp25.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.0,
+    "AddDetainingChance": 0.0,
+    "AddShotSpentCondition": 0.0,
+    "AddTracerFriction": 0.0,
+    "AddTracerGravity": 0.0,
+    "AddTracerLength": 0.0,
+    "AddTracerSpeed": 0,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [],
+    "DamageKinetic": {
+      "$i:0": [
+        50.0,
+        100.0
+      ]
+    },
+    "DamageRadius": 5.0,
+    "DevComment": "",
+    "Drawable": false,
+    "ExplodeEffectRadius": 9.0,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 3
+      }
+    ],
+    "ExplodeEffectsShelter": [
+      {
+        "id": 5,
+        "stacks": 1
+      }
+    ],
+    "GrenadeFireVelosity": 75,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "LeadingGrowth": 0.0,
+    "NumPieces": 7,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.0,
+    "SpiralRicochet": "",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TimeBeforeExplode": 20.0,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1751022063
+    },
+    "_script_name_": "VOG_25",
+    "allowed_targets": {
+      "$tuple": [
+        "Avatar",
+        "NPC",
+        "Creature",
+        "CreatureBoss",
+        "CreatureWithBubbles",
+        "Tank"
+      ]
+    },
+    "donat_tag": 4,
+    "exp_Level": 3,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/explosion.xml",
+    "explodeSFX_underwater": "sfx/weapons/grenades/explode_underwater.xml",
+    "explode_type": 1,
+    "grenade_fly_gravity": -55.0,
+    "invincible_time": 0.0,
+    "is_grenade_podstvolnik": true,
+    "maxBounces": 3,
+    "modelName": "characters2/weapons/launcher/gp_25_30_34/vog_25_lod1.model",
+    "modelSFX": "sfx/weapons/grenades/grenade_tracer.xml",
+    "needRotate": true,
+    "playSoundContact": false,
+    "shellSFX": ""
+  }
+}

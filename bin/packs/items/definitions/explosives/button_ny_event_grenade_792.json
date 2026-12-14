@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 792,
+    "key": "button_ny_event_grenade_792",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 1500
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        1200.0,
+        1400.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "CustomSoundContact": "grenade/contact/cookie_bounce",
+    "DamageRadius": 15.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          0
+        ]
+      }
+    ],
+    "DevComment": "Граната моба",
+    "ExplodeEffectRadius": 9.0,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 2
+      }
+    ],
+    "ExplodeEffectsShelter": [],
+    "GrenadeFireVelosity": 30,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 20,
+    "TimeBeforeExplode": 3.0,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1771406195
+    },
+    "_script_name_": "BUTTON_NY_EVENT_GRENADE",
+    "allowed_targets": {
+      "$tuple": [
+        "Avatar",
+        "NPC",
+        "Creature",
+        "CreatureWithBubbles",
+        "CreatureBoss",
+        "Tank"
+      ]
+    },
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/weapons/grenades/explosion_purple.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 0,
+    "maxBounces": 3,
+    "modelName": "characters2/clothing/suite/gingerbread/piece_of_cook.model",
+    "modelSFX": "sfx/stones_fall_purple.xml",
+    "playSoundContact": true
+  }
+}

@@ -1,0 +1,102 @@
+{
+    "localization": [
+        "nameEN",
+        "nameRU",
+        "descriptionEN",
+        "descriptionRU"
+    ],
+    "inventory": [
+        "Weight",
+        "PackageSize",
+        "NoStack",
+        "AddInventorySlots",
+        "gabarite_width",
+        "gabarite_height",
+        "gabarite_depth"
+    ],
+    "resources": [
+        "IconName",
+        "IconName128",
+        "IconShopItem",
+        "IconAttachName",
+        "IconByStack",
+        "IconShopItemByStack",
+        "SilhouetteIconName",
+        "ModelPath",
+        "ModelNames",
+        "OnFlorModel",
+        "AlternativeModelsList",
+        "LOD_MODEL",
+        "InventorySound",
+        "SoundShot",
+        "SoundShotSS",
+        "SoundShotSilence",
+        "SoundShotSSSilence",
+        "SoundsPath",
+        "soundPath",
+        "soundsReload"
+    ],
+    "equipment": [
+        "SlotType",
+        "OverrideSlots",
+        "SetEquip",
+        "Equipable",
+        "EquipEffect",
+        "SetEquipCharge"
+    ],
+    "durability": [
+        "MaxCondition",
+        "MinCondition",
+        "RepairDifficulty",
+        "RepairCost",
+        "RepairPower",
+        "RepairSpentCondition",
+        "RepairSpentItems",
+        "isnotRepairable"
+    ],
+    "weapon": [
+        "GunType",
+        "weaponSlot",
+        "DamageMain",
+        "DamageAdditional",
+        "DamageMainWeapon",
+        "RateOfFire",
+        "rateOfFireSM",
+        "gun_bulletSpreadGrad",
+        "Penetration",
+        "Range",
+        "FireType",
+        "ShootingMode"
+    ],
+    "attachments": [
+        "AmmoClass",
+        "BuiltinMagazine",
+        "MagazineClass",
+        "MagazineClassList",
+        "AttachShopBB",
+        "PartType",
+        "CanDetach",
+        "ChildrenNodes",
+        "AttachSlots"
+    ],
+    "economy": [
+        "Cost",
+        "GoldCost",
+        "SoldForGold",
+        "DisableBuying"
+    ],
+    "rules": [
+        "DropPercent",
+        "CanUse",
+        "CanUseOnTarget",
+        "Action_use_time",
+        "Effect",
+        "SubEffects",
+        "PickupEffect",
+        "RandomEffect",
+        "isOldItem",
+        "isnotDropable",
+        "isnotTradeable",
+        "isnonStorable"
+    ]
+}

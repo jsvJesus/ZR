@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1002,
+    "key": "ammunition.launcher_rounds",
+    "parentId": 1000,
+    "name": {
+        "en": "Launcher rounds",
+        "ru": "Боеприпасы для гранатомётов"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Ammo"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

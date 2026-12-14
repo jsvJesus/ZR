@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1057,
+    "key": "modules.muzzle_devices",
+    "parentId": 1053,
+    "name": {
+        "en": "Muzzle devices",
+        "ru": "Дульные устройства"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 30,
+    "allowedClasses": [
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

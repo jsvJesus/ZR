@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810553,
+    "key": "arh_ring_05_810553",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": false
+  },
+  "economy": {
+    "Cost": 776091,
+    "GoldCost": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_ring_05.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "models/entities/quest/openers_gibs/ring_05.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.07
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685004662
+    },
+    "_script_name_": "ARH_RING_05",
+    "exp_Level": 1,
+    "isnonDonatBaseStorable": true
+  }
+}

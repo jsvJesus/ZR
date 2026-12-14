@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802027,
+    "key": "black_sleeve_802027",
+    "itemClass": "Loot",
+    "categoryId": 1029,
+    "legacyCategoryId": 41
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 0.0,
+    "SoldForGold": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/items/money/black_case.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "models/misc/containers/diplomat_01.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "DevComment": "Предмет добавлять только в наградах данжей! Обменивается у Специалиста на предметы.",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1590396836,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1761221330
+    },
+    "exp_Level": 2,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802027
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 550,
+    "key": "sig_sg550_picatinny_mount_550",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:20": [
+        {
+          "$tuple": [
+            0.073,
+            -0.0735
+          ]
+        },
+        0.01,
+        3
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 187654
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle/sig_sauer/sg550_picatinny_mount.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle/sig_sauer/sg550_picatinny_mount_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      142
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 1.0,
+    "SpreadMod": 1.0,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685010337
+    },
+    "_script_name_": "SIG_SG550_PICATINNY_MOUNT",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

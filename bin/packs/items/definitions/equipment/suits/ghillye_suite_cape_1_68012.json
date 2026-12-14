@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 68012,
+    "key": "ghillye_suite_cape_1_68012",
+    "itemClass": "Cloth",
+    "categoryId": 1048,
+    "legacyCategoryId": 45
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_ghillye_cape.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_ghillye/body_ghillye_cape.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 97136
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [],
+    "SlotType": [
+      118,
+      115
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 0.001
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LOD_COLOR": {
+      "$tuple": [
+        170,
+        151,
+        83,
+        255
+      ]
+    },
+    "LOD_VISIBLE": true,
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "ghillye_cape_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670507274
+    },
+    "_script_name_": "GHILLYE_SUITE_CAPE_1",
+    "disassemblesTo": "-CLOTH_SMALL-",
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "isGhillyeCap": true,
+    "onStepSoundAdditional": ""
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 716,
+    "key": "homemade_smoke_grenade_716",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 2553
+  },
+  "weapon": {
+    "DamageAdditional": {},
+    "DamageMain": {},
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/crafted/icon_bomb_samodel_1.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/tincan_bomb.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/bomb_samodel.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "DamageRadius": 9.0,
+    "DevComment": "",
+    "ExplodeEffectRadius": 0.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TimeBeforeExplode": 3.5,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1750767218
+    },
+    "_script_name_": "HOMEMADE_SMOKE_GRENADE",
+    "allowed_targets": null,
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/weapons/grenades/explosion_grenade_smoke.xml",
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 0,
+    "modelName": "characters2/items/grenades/tincan_bomb.model"
+  }
+}

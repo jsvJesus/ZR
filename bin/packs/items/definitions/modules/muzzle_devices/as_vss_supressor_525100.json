@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 525100,
+    "key": "as_vss_supressor_525100",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:73": [
+        {
+          "$tuple": [
+            0.1,
+            -0.025
+          ]
+        },
+        0.08,
+        2
+      ]
+    },
+    "PartType": 6
+  },
+  "economy": {
+    "Cost": 561424
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle/as_vss_sr3/as_vss_supressor.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle/as_vss_sr3/as_vss_supressor_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.9
+  },
+  "source": {
+    "Accuracy": -0.05,
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "ConditionReliabilityAffection": [
+      {
+        "$tuple": [
+          100,
+          -117.5
+        ]
+      },
+      {
+        "$tuple": [
+          80,
+          -117.0
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          -116.5
+        ]
+      },
+      {
+        "$tuple": [
+          40,
+          -116.0
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          -115.0
+        ]
+      },
+      {
+        "$tuple": [
+          0,
+          -91.0
+        ]
+      }
+    ],
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      18
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.94,
+    "ScorchingGrowth": 0.0,
+    "ScorchingReliabilityAffection": [
+      {
+        "$tuple": [
+          0,
+          0.0
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          0.01
+        ]
+      },
+      {
+        "$tuple": [
+          40,
+          0.07
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          0.25
+        ]
+      },
+      {
+        "$tuple": [
+          80,
+          0.9
+        ]
+      },
+      {
+        "$tuple": [
+          100,
+          3.0
+        ]
+      }
+    ],
+    "ShotSFX": "sfx/weapons/silenced/aks_5_silenced_shoot.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.03,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670504579
+    },
+    "_script_name_": "AS_VSS_SUPRESSOR",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

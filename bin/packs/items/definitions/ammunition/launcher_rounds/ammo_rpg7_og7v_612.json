@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 612,
+    "key": "ammo_rpg7_og7v_612",
+    "itemClass": "Ammo",
+    "categoryId": 1002,
+    "legacyCategoryId": 33
+  },
+  "attachments": {
+    "AmmoClass": 25
+  },
+  "economy": {
+    "Cost": 13124
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        1500.0,
+        2000.0
+      ]
+    },
+    "Penetration": 250
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/launcher/612.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_612.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {},
+    "ModelPath": "characters2/weapons/launcher/rpg_7/og7v_lod1.model",
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": "soGUI/frame/munitions/rpg7_rocket.dds"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 2.0
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.0,
+    "AddDetainingChance": 0.0,
+    "AddShotSpentCondition": 3.2,
+    "AddTracerFriction": 0.0,
+    "AddTracerGravity": 0.0,
+    "AddTracerLength": 0.0,
+    "AddTracerSpeed": 0,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [],
+    "DamageKinetic": {
+      "$i:0": [
+        300.0,
+        500.0
+      ]
+    },
+    "DamageRadius": 3.0,
+    "DevComment": "",
+    "Drawable": 1,
+    "ExplodeEffectRadius": 7.0,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 2
+      }
+    ],
+    "ExplodeEffectsShelter": [
+      {
+        "id": 5,
+        "stacks": 1
+      }
+    ],
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.0,
+    "NumPieces": 10,
+    "NumShots": 10,
+    "ScorchinGrowth": 0.0,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TimeBeforeExplode": 1.7,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1751021939
+    },
+    "_script_name_": "AMMO_RPG7_OG7V",
+    "allowed_targets": {
+      "$tuple": [
+        "Avatar",
+        "NPC",
+        "Creature",
+        "CreatureBoss",
+        "CreatureWithBubbles",
+        "Tank"
+      ]
+    },
+    "donat_tag": 4,
+    "exp_Level": 1,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/explosion.xml",
+    "explodeSFX_underwater": "sfx/weapons/grenades/explode_underwater.xml",
+    "explode_type": 1,
+    "invincible_time": 0.6,
+    "modelName": "characters2/weapons/launcher/rpg_7/og7v_launched_lod1.model",
+    "modelSFX": "sfx/weapons/rocket.xml",
+    "shellSFX": ""
+  }
+}

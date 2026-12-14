@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510205,
+    "key": "franchi_spas_12_magazine_internal_510205",
+    "itemClass": "Part",
+    "categoryId": 1055,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "AmmoClass": 9,
+    "CanDetach": 1,
+    "MagazineClass": "FRANCHI_SPAS_12_MAGAZINE_INTERNAL",
+    "PartType": 2
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/shotgun/franchi/spas_12_mag_5rnd.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "soundPath": "guns/shotgun/benelli_m4/magazine"
+  },
+  "durability": {
+    "MaxCondition": 10000
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "AmmoCapacity": 0,
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LOD_COLOR": {
+      "$tuple": [
+        0,
+        0,
+        0,
+        255
+      ]
+    },
+    "LOD_VISIBLE": false,
+    "LoadAmmoAnim": [
+      "fill_magazine_carbine_1_in",
+      "fill_magazine_carbine_1_loop",
+      "fill_magazine_carbine_1_out"
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670503642
+    },
+    "_script_name_": "FRANCHI_SPAS_12_MAGAZINE_INTERNAL",
+    "exp_Level": 1,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

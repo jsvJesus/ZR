@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310003,
+    "key": "airborne_flask_310003",
+    "itemClass": "Gadget",
+    "categoryId": 1024,
+    "legacyCategoryId": 13
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 807,
+      "EffectPower": 100
+    }
+  },
+  "economy": {
+    "Cost": 3150
+  },
+  "equipment": {
+    "Equipable": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_vdv_pot.dds",
+    "InventorySound": "flask",
+    "ModelNames": {
+      "$i:0": "characters2/items/drink/pot_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 5.0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "Action": 0,
+    "Action_anim_action": "use_water",
+    "Action_model_in_hands": {
+      "$i:1": "",
+      "$i:2": "characters2/items/drink/pot_lod1.model"
+    },
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.DRINKING",
+    "Action_use_name_local": "Items.GUIStrings.DRINKWATERSIPS",
+    "CookingSpendCondition": 250,
+    "CookingTime": 100.0,
+    "CookingTo": 307,
+    "DevComment": "",
+    "EffectCleanByChance": [
+      {
+        "Effect": 214,
+        "EffectPower": 1,
+        "chance": 0.15
+      },
+      {
+        "Effect": 61,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 505,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 66,
+        "EffectPower": -1,
+        "chance": 0.05
+      }
+    ],
+    "EffectDirty": [
+      {
+        "Effect": 409,
+        "EffectPower": 2,
+        "chance": 0.5
+      },
+      {
+        "Effect": 238,
+        "EffectPower": 50,
+        "chance": 1.0
+      },
+      {
+        "Effect": 400,
+        "EffectPower": 3,
+        "chance": 0.9
+      }
+    ],
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "PERFECT",
+    "SubType": null,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1580817490.22,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194755
+    },
+    "exp_Level": 2,
+    "item_type": 310003,
+    "waterNumberOfSips": 6
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zonereborn.local/schemas/items/typed-json.schema.json",
+  "title": "typed-json-v1 value",
+  "description": "Dictionary keys: plain string; $s:<literal> for strings beginning $; $i:<integer>; $f:<finite round-trip double>; $b:true/false; $t:<base64 UTF-8 compact typed JSON array> for tuple keys. A tuple value is the sole property $tuple with array value. Integer tokens retain integer type, decimal/exponent tokens retain float type.",
+  "anyOf": [
+    {
+      "type": [
+        "null",
+        "boolean",
+        "string",
+        "number"
+      ]
+    },
+    {
+      "type": "array",
+      "items": {
+        "$ref": "#"
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#"
+      }
+    }
+  ]
+}

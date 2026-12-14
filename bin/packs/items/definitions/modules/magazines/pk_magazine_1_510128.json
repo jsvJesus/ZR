@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510128,
+    "key": "pk_magazine_1_510128",
+    "itemClass": "Part",
+    "categoryId": 1055,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "AmmoClass": 16,
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "MagazineClass": "PK_BELT",
+    "PartType": 2
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/machinegun/pk_magazine_250.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/machinegun/pkp/pkp_magazine_250.model",
+    "OnFlorModel": "characters2/weapons/machinegun/pkp/pkp_magazine_250.model",
+    "soundPath": "guns/rifle/akm/magazine_plastic"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "AmmoCapacity": 100,
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "Используется для пулемета на вертолете",
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LoadAmmoAnim": [
+      "fill_magazine_carbine_1_in",
+      "fill_magazine_carbine_1_loop",
+      "fill_magazine_carbine_1_out"
+    ],
+    "ModelOrigin": "HP_magazine",
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1771407510
+    },
+    "_script_name_": "PK_MAGAZINE_1",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 431,
+    "key": "fireplace_431",
+    "itemClass": "Buff",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.1,
+    "Effect": {
+      "$i:4": 431
+    },
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_bonfire.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/misc/fireplace/bonfire/bonfire_item.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.3
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": [
+      "use_craft_in",
+      "use_craft_loop",
+      "use_craft_out"
+    ],
+    "Action_look_around": true,
+    "Action_movement_block": true,
+    "Action_use_cast_local": "Items.GUIStrings.CAMPFIRE",
+    "Action_use_name_local": "Items.GUIStrings.FIREUP",
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "FireWood": 320,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "FIREPLACE",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "life_time": 360.0,
+    "max_life_time": 360.0,
+    "max_slot": 6,
+    "modelName": ""
+  }
+}

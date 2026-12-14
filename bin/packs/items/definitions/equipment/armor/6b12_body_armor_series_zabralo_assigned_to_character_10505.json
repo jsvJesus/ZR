@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10505,
+    "key": "6b12_body_armor_series_zabralo_assigned_to_character_10505",
+    "itemClass": "Cloth",
+    "categoryId": 1031,
+    "legacyCategoryId": 62
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/armor/icon_armor_6b12_pvp.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/armor_6b12.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/armor/armor_6b12_pvp/armor_6b12_pvp.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "attachments": {
+    "AttachSlots": [
+      "radio"
+    ]
+  },
+  "economy": {
+    "Cost": 2926692
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          107,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          125,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          127,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          133,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          118,
+          "no_hood"
+        ]
+      }
+    ],
+    "SlotType": [
+      126,
+      125
+    ]
+  },
+  "durability": {
+    "MaxCondition": 170000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "BODYARMOR_6B12",
+    "isnotRepairable": false
+  },
+  "inventory": {
+    "Weight": 6.7
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Spine1": "characters2/skeleton_box/armor_bsp/armor_bottom.model",
+      "Spine2": "characters2/skeleton_box/armor_bsp/armor_center.model",
+      "Spine3": "characters2/skeleton_box/armor_bsp/armor_top.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 700,
+        "$i:2": 600,
+        "$i:8": 100,
+        "$i:9": 100,
+        "$i:10": 150,
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "armor_6b12_skinned": "stock"
+    },
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1599831056,
+      "modif_author": "evgeny_yashkin/Yashkin",
+      "modif_time": 1760707180
+    },
+    "bodyzone_sturdiness": {
+      "$i:2": 225
+    },
+    "disassemblesTo": "-CLOTH_BIGER-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "item_type": 10505,
+    "onStepSoundAdditional": ""
+  }
+}

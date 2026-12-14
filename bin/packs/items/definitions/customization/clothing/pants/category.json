@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1014,
+    "key": "customization.clothing.pants",
+    "parentId": 1012,
+    "name": {
+        "en": "Trousers",
+        "ru": "Брюки"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

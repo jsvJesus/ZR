@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 507,
+    "key": "aimpoint_comp_m1_507",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 54
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 3961363
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/aimpoint_comp_m1.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/aimpoint/comp_m1_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.3,
+        -0.15
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.029,
+        -0.031
+      ]
+    },
+    "CanSwitchScopeSnipingMode": false,
+    "DevComment": "",
+    "DisableStandardSight": true,
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      20,
+      21,
+      22,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      25
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "ScopeType": "SCOPE_AIMPOINT_COMP_M1_CONFIG",
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513721
+    },
+    "_script_name_": "AIMPOINT_COMP_M1",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "tint_off": {
+      "lens": "Default"
+    },
+    "tint_on": {
+      "lens": "transparent"
+    }
+  }
+}

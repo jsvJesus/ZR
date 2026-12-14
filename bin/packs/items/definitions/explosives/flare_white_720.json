@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 720,
+    "key": "flare_white_720",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 2553
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:9": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:9": [
+        0.0,
+        0.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/crafted/icon_pipebomb_2.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/pipebomb.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "DamageRadius": 0.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "ExplodeEffectRadius": 0.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TimeBeforeExplode": 60.0,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505431
+    },
+    "_script_name_": "FLARE_WHITE",
+    "allowed_targets": {
+      "$tuple": [
+        "Avatar",
+        "NPC",
+        "Creature",
+        "CreatureWithBubbles",
+        "CreatureBoss",
+        "CreatureWithBubbles",
+        "Tank"
+      ]
+    },
+    "exp_Level": 1,
+    "explodeInWater": false,
+    "explodeSFX": "",
+    "explodeSFX_underwater": "",
+    "explode_type": 0,
+    "modelName": "characters2/items/grenades/pipebomb.model",
+    "modelSFX": "sfx/weapons/grenades/flare_white.xml",
+    "playSoundContact": false
+  }
+}

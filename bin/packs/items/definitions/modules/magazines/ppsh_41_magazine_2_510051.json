@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510051,
+    "key": "ppsh_41_magazine_2_510051",
+    "itemClass": "Part",
+    "categoryId": 1055,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "AmmoClass": 3,
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "MagazineClass": "PPSH_41_MAGAZINE",
+    "PartType": 2
+  },
+  "economy": {
+    "Cost": 22048
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/submachinegun/ppsh/41_magazine_2.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/submachinegun/ppsh/41_mag_71_rnd_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model",
+    "soundPath": "guns/rifle/akm/magazine_plastic"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 1.05
+  },
+  "source": {
+    "AmmoCapacity": 71,
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LoadAmmoAnim": [
+      "fill_magazine_ppsh_in",
+      "fill_magazine_ppsh_loop",
+      "fill_magazine_ppsh_out"
+    ],
+    "ModelOrigin": "HP_magazine",
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670503642
+    },
+    "_script_name_": "PPSH_41_MAGAZINE_2",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

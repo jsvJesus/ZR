@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1067,
+    "key": "resources.blueprints",
+    "parentId": 1065,
+    "name": {
+        "en": "Blueprints",
+        "ru": "Чертежи"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Buff"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

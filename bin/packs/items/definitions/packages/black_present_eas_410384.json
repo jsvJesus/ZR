@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410384,
+    "key": "black_present_eas_410384",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 9999.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/icon_start_stuff.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/start_stuff.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 4.0
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "source": {
+    "DevComment": "Выдавалмся аккам купившие доступ на СРД сервер (счас это екб)",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "EAS_PRESENT_BB_11_2018",
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1771407672
+    },
+    "_script_name_": "BLACK_PRESENT_EAS",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": true,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "modelName": ""
+  }
+}

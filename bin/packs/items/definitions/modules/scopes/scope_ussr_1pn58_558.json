@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 558,
+    "key": "scope_ussr_1pn58_558",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 55
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 2969797
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/1pn58.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/1pn58/1pn58_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 2.0
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.344,
+        -0.133
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.01,
+        -0.01
+      ]
+    },
+    "CanSwitchScopeSnipingMode": true,
+    "DevComment": "",
+    "DisableStandardSight": false,
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      15
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.99,
+    "ScopeType": "SCOPE_USSR_1PN58_CONFIG",
+    "SpreadMod": 1.07,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513736
+    },
+    "_script_name_": "SCOPE_USSR_1PN58",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "isNightVision": 1
+  }
+}

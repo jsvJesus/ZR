@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1079,
+    "key": "system.weapon_templates",
+    "parentId": 1078,
+    "name": {
+        "en": "Weapon templates",
+        "ru": "Шаблоны оружия"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": false,
+    "visibleInShop": false
+}

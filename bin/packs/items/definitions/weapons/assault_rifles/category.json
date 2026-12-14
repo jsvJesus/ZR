@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1083,
+    "key": "weapons.assault_rifles",
+    "parentId": 1082,
+    "name": {
+        "en": "Assault rifles",
+        "ru": "Автоматы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

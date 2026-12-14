@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 49020,
+    "key": "backpack_bundeswehr_combat_49020",
+    "itemClass": "Cloth",
+    "categoryId": 1032,
+    "legacyCategoryId": 24
+  },
+  "inventory": {
+    "AddInventorySlots": 120,
+    "Weight": 2.9
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/backpack/icon_backpack_bw.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/backpack_bw.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/backpack/backpack_bw/backpack_bw.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 6936403
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {
+      "Effect": 206,
+      "EffectPower": 1
+    },
+    "OverrideSlots": [],
+    "SlotType": [
+      127
+    ]
+  },
+  "durability": {
+    "MaxCondition": 70000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "BACKPACK_BUNDESWEHR_COMBAT"
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "backpack_bw_skinned": "stock"
+    },
+    "WeightModifyer": 23.0,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505056
+    },
+    "_script_name_": "BACKPACK_BUNDESWEHR_COMBAT",
+    "disassemblesTo": "-CLOTH_BIGER-",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

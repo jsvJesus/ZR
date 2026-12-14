@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1010,
+    "key": "customization.accessories.mouth",
+    "parentId": 1007,
+    "name": {
+        "en": "Mouth accessories",
+        "ru": "Аксессуары для лица"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 20,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

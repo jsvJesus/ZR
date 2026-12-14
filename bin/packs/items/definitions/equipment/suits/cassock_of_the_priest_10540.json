@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10540,
+    "key": "cassock_of_the_priest_10540",
+    "itemClass": "Cloth",
+    "categoryId": 1048,
+    "legacyCategoryId": 45
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_cowl.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_cowl/body_cowl.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 21524
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          102,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          126,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          112,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          114,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          110,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          111,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          119,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          128,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      118,
+      120
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:11": 500,
+        "$i:18": 200
+      },
+      "$i:6": {
+        "$i:11": 500,
+        "$i:18": 200
+      },
+      "$i:7": {
+        "$i:11": 500,
+        "$i:18": 200
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LOD_COLOR": {
+      "$tuple": [
+        32,
+        32,
+        32,
+        255
+      ]
+    },
+    "LOD_VISIBLE": true,
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "cowl_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1637148951,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670507274
+    },
+    "disassemblesTo": "-CLOTH_SMALL-",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "isGhillyeCap": false,
+    "item_type": 10540,
+    "onStepSoundAdditional": ""
+  }
+}

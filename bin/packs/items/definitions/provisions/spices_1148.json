@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1148,
+    "key": "spices_1148",
+    "itemClass": "Loot",
+    "categoryId": 1064,
+    "legacyCategoryId": 36
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.25,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 3465
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_spices.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/empty_vial.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 5,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 178,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 2,
+    "CookingPotIngredientTime": 8,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1646046431
+    },
+    "_script_name_": "SPICES",
+    "exp_Level": 1
+  }
+}

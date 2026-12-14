@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402394,
+    "key": "blood_and_venom_of_mutated_creatures_recipe_402394",
+    "itemClass": "Buff",
+    "categoryId": 1067,
+    "legacyCategoryId": 29
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:2": 402394
+    },
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 290510
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_scheme_chemistry.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "models/misc/stuffs/garbage_paper_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.1
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "CraftChance": 0.3,
+    "CraftExpirience": 80,
+    "CraftResult": {
+      "$i:802116": 1
+    },
+    "CraftTime": 500.0,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "FireWood": 5,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "NeededPerk": 923,
+    "NeededResourcess": {
+      "$i:208": 3,
+      "$i:1140": 1,
+      "$i:802060": 1,
+      "$i:802061": 1,
+      "$i:802062": 1,
+      "$i:802065": 1,
+      "$i:802087": 1,
+      "$i:802112": 1,
+      "$i:810180": 1
+    },
+    "NeededSkill": {},
+    "WorkbenchType": 3,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1669375303,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1733747908
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 2,
+    "item_type": 402394,
+    "modelName": ""
+  }
+}

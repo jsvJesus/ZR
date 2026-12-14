@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 19923,
+    "key": "headphones_tds_3_19923",
+    "itemClass": "Cloth",
+    "categoryId": 1008,
+    "legacyCategoryId": 65
+  },
+  "economy": {
+    "Cost": 149530
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [],
+    "SlotType": [
+      108
+    ]
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/clothing/headphones/tds.dds",
+    "InventorySound": "weapon_plastic_part",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/headphones/tds/tds_lod1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.001
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "headphones_tds_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670514147
+    },
+    "_script_name_": "HEADPHONES_TDS_3",
+    "exp_Level": 2,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802166,
+    "key": "posters_of_purgatory_802166",
+    "itemClass": "Loot",
+    "categoryId": 1029,
+    "legacyCategoryId": 41
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_purgatory_posters.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "models/misc/posters/purgatory_poster/purgatory_poster.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1697108768,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1697202526
+    },
+    "exp_Level": 2,
+    "item_type": 802166
+  }
+}

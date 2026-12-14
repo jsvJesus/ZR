@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410055,
+    "key": "stim_pack_lesser_410055",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 3,
+    "CanUse": true,
+    "CanUseOnTarget": 1,
+    "DropPercent": 0.03,
+    "Effect": {
+      "$i:0": 230
+    },
+    "SubEffects": [
+      {
+        "Effect": 409,
+        "EffectPower": 8,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 45465
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_energetic_green.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/syringe_full.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.13
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_injector",
+    "Action_anim_action_on_target": [
+      "use_injector_other_in",
+      "use_injector_other_loop",
+      "use_injector_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "Action_use_time_target": 12.5,
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 50,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "RessurectOrder": 15,
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "STIM_PACK_LESSER",
+    "disassemblesTo": "-SYRINGE-",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 3,
+    "modelName": ""
+  }
+}

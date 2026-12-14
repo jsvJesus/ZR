@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1023,
+    "key": "devices.binoculars",
+    "parentId": 1021,
+    "name": {
+        "en": "Binoculars",
+        "ru": "Бинокли"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Gadget"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

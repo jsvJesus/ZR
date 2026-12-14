@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310017,
+    "key": "silver_spoons_310017",
+    "itemClass": "Gadget",
+    "categoryId": 1024,
+    "legacyCategoryId": 13
+  },
+  "economy": {
+    "Cost": 21410
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/jewelry/icon_silver_spoons.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    },
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 101
+  },
+  "inventory": {
+    "Weight": 0.126
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "MaterialType": 5,
+    "QualityDistribution": "WEAPON_REGULAR",
+    "SubType": null,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1653028631,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1727870427
+    },
+    "exp_Level": 1,
+    "item_type": 310017
+  }
+}

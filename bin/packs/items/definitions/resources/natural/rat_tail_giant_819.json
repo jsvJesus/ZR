@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 819,
+    "key": "rat_tail_giant_819",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 378
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_rat_tail.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters/creatures/rat-mutant/loot_rat-mutant_tail.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Mid",
+    "CookingPotIngredientMaxStack": 4,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 174,
+      "EffectPower": 2
+    },
+    "CookingPotIngredientSatiety": 40,
+    "CookingPotIngredientTime": 75,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1669700945
+    },
+    "_script_name_": "RAT_TAIL_GIANT",
+    "exp_Level": 2
+  }
+}

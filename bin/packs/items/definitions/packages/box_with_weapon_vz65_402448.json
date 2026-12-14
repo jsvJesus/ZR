@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402448,
+    "key": "box_with_weapon_vz65_402448",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 399.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/complectbox_bb/weapon_complect_bb.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/start_stuff.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 2.0
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "vz_65i_bb_ppbox2024",
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1732689646,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1732689737
+    },
+    "donat_shop_blackbox_line": true,
+    "donat_tag": 2,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnotSellableToNPC": true,
+    "item_type": 402448,
+    "modelName": ""
+  }
+}

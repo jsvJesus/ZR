@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 603600,
+    "key": "ammo_helicopter_rocket_603600",
+    "itemClass": "Ammo",
+    "categoryId": 1002,
+    "legacyCategoryId": 33
+  },
+  "attachments": {
+    "AmmoClass": 25
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        80.0,
+        1000.0
+      ]
+    },
+    "Penetration": 100.0
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/launcher/icon_ammo_rpg7_hp_tan.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/weapons/launcher/og7v_lod1.model"
+    },
+    "ModelPath": "characters2/weapons/launcher/rpg_7/og7v_lod1.model",
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 2.0
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.0,
+    "AddDetainingChance": 0.0,
+    "AddShotSpentCondition": 3.2,
+    "AddTracerFriction": 0.0,
+    "AddTracerGravity": 0.0,
+    "AddTracerLength": 0.0,
+    "AddTracerSpeed": 0,
+    "AmmoType": 25,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [],
+    "DamageKinetic": {},
+    "DamageRadius": 40.0,
+    "DevComment": "",
+    "Drawable": 1,
+    "ExplodeEffectRadius": 40.0,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 5
+      }
+    ],
+    "ExplodeEffectsShelter": [
+      {
+        "id": 5,
+        "stacks": 3
+      }
+    ],
+    "HideFromINFO": true,
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.0,
+    "NumPieces": 1000,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.0,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TimeBeforeExplode": 0,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1729491834
+    },
+    "_script_name_": "AMMO_HELICOPTER_ROCKET",
+    "exp_Level": 1,
+    "explodeInWater": true,
+    "explodeSFX": "sfx/weapons/grenades/explosion.xml",
+    "explodeSFX_underwater": "sfx/weapons/grenades/explode_underwater.xml",
+    "explode_type": 1,
+    "modelName": "characters2/weapons/launcher/rpg_7/og7v_launched_lod1.model",
+    "modelSFX": "sfx/weapons/rocket.xml",
+    "shellSFX": ""
+  }
+}

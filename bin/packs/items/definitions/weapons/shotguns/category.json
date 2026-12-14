@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1091,
+    "key": "weapons.shotguns",
+    "parentId": 1082,
+    "name": {
+        "en": "Shotguns",
+        "ru": "Дробовики"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 80,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

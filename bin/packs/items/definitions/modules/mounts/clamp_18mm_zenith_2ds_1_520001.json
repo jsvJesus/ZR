@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 520001,
+    "key": "clamp_18mm_zenith_2ds_1_520001",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:24": [
+        {
+          "$tuple": [
+            0.02,
+            -0.02
+          ]
+        },
+        0.01,
+        1
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 47086
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/mount/clamp_36mm_zenith_2ds_1.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/mounts/clamp_36mm_zenith_2ds_1_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0177,
+        -0.0177
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.04,
+        -0.0177
+      ]
+    },
+    "CanSwitchScopeSnipingMode": true,
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      73
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.999,
+    "SpreadMod": 1.001,
+    "_meta_": {
+      "modif_author": "yashk/YashkinZ",
+      "modif_time": 1709099769
+    },
+    "_script_name_": "CLAMP_18MM_ZENITH_2DS_1",
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

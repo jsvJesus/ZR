@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1050,
+    "key": "explosives",
+    "parentId": null,
+    "name": {
+        "en": "Explosives",
+        "ru": "Взрывчатые предметы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 80,
+    "allowedClasses": [
+        "Explosion"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

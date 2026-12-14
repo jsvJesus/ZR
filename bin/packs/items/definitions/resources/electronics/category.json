@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1070,
+    "key": "resources.electronics",
+    "parentId": 1065,
+    "name": {
+        "en": "Electronics",
+        "ru": "Электроника"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 40,
+    "allowedClasses": [
+        "Gadget",
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

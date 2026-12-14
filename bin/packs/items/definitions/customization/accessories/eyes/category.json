@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1009,
+    "key": "customization.accessories.eyes",
+    "parentId": 1007,
+    "name": {
+        "en": "Eye accessories",
+        "ru": "Аксессуары для глаз"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810549,
+    "key": "arh_dish_09_810549",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": false
+  },
+  "economy": {
+    "Cost": 3013,
+    "GoldCost": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_dishes_09.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/entities/quest/openers_gibs/dishes_09.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 2.2
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684931931
+    },
+    "_script_name_": "ARH_DISH_09",
+    "exp_Level": 1,
+    "isnonDonatBaseStorable": true
+  }
+}

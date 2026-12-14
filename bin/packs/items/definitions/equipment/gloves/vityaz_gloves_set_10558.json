@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10558,
+    "key": "vityaz_gloves_set_10558",
+    "itemClass": "Cloth",
+    "categoryId": 1042,
+    "legacyCategoryId": 22
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/gloves/icon_glove_adrenalin.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/gloves/gloves_adrenalin/gloves_adrenalin.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 96596
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 325,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          104,
+          null
+        ]
+      }
+    ],
+    "SetEquip": "SetAdrenalin",
+    "SlotType": [
+      121
+    ]
+  },
+  "durability": {
+    "MaxCondition": 60000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "GLOVES"
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:6": {
+        "$i:0": 75,
+        "$i:2": 50,
+        "$i:8": 125,
+        "$i:9": 125,
+        "$i:10": 100,
+        "$i:12": 50,
+        "$i:18": 100
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "gloves_adrenalin_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1755670602,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1765860496
+    },
+    "disassemblesTo": "-GLOVES-",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10558,
+    "onStepSoundAdditional": ""
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 665,
+    "key": "ammo_762x39_blank_665",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 13
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        0.0,
+        0.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/icon_ammo_762x39_standart.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0163
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.3,
+    "AddDetainingChance": 0.2,
+    "AddShotSpentCondition": 10,
+    "AddTracerFriction": 0.2,
+    "AddTracerGravity": 14.0,
+    "AddTracerLength": 0.017,
+    "AddTracerSpeed": 275,
+    "CopperingGrowth": 0.02,
+    "DamageEffects": [
+      {
+        "chance": 1.0,
+        "id": 403,
+        "stacks": 8
+      }
+    ],
+    "DamageKinetic": {
+      "$i:1": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          5,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          15,
+          4
+        ]
+      },
+      {
+        "$tuple": [
+          25,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          35,
+          5
+        ]
+      },
+      {
+        "$tuple": [
+          45,
+          9
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          70,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HideFromINFO": true,
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.025,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.5,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_rifle",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerSpiralRicochet": "ricochet_rifle",
+    "TracerVisible": false,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1739190641
+    },
+    "_script_name_": "AMMO_762x39_BLANK",
+    "exp_Level": 2,
+    "shellSFX": "sfx/weapons/shells/762x39.xml"
+  }
+}

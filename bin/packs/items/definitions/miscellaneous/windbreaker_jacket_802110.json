@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802110,
+    "key": "windbreaker_jacket_802110",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/bloody_jacket.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/body/body_shtormovka/body_shtormovka_woh.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.4
+  },
+  "source": {
+    "DevComment": "квестовый предмет",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "AnnaPC/AnnaBeyzler",
+      "create_time": 1645174755,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684996612
+    },
+    "exp_Level": 1,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802110
+  }
+}

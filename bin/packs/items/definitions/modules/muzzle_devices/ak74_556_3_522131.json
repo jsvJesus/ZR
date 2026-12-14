@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 522131,
+    "key": "ak74_556_3_522131",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 10
+  },
+  "economy": {
+    "Cost": 39820
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle/ak_rpk_groza/ak74_556.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle/ak_rpk_groza/ak74_545_3.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.15
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0,
+        0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0,
+        0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      5
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.96,
+    "ShotSFX": "sfx/weapons/shot/ak74_dtk.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.0,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1687959921
+    },
+    "_script_name_": "AK74_556_3",
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

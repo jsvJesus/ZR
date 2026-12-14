@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310012,
+    "key": "bayonet_m9_310012",
+    "itemClass": "Gadget",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "economy": {
+    "Cost": 478420
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/knifes/knife_m9.dds",
+    "IconShopItem": "soGUI/maps/Icons/gadjets/knifes/knife_m9.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/knife/knife_M9.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 15000,
+    "RepairDifficulty": 70
+  },
+  "inventory": {
+    "Weight": 0.38
+  },
+  "source": {
+    "Action": 0,
+    "Butching_speed": 0.8,
+    "DevComment": "",
+    "HitSfxCategory": "KnifeHit",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "WEAPON_REGULAR",
+    "SubType": 3,
+    "Tint": {
+      "knife": "Default"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1639400789,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505165
+    },
+    "exp_Level": 4,
+    "item_type": 310012,
+    "melee_shoot_condition": 10,
+    "melee_skill_name": "bayonet_knife"
+  }
+}

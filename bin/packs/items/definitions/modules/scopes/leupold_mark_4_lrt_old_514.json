@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 514,
+    "key": "leupold_mark_4_lrt_old_514",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 55
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:121": [
+        {
+          "$tuple": [
+            0,
+            0
+          ]
+        },
+        0,
+        1
+      ],
+      "$i:131": [
+        {
+          "$tuple": [
+            0,
+            0
+          ]
+        },
+        0,
+        1
+      ]
+    },
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 43698801
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "isOldItem": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/leupold_mark_4_lrt.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/leupold/mark_4_lrt_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.01,
+        -0.01
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        -0.05,
+        -0.06
+      ]
+    },
+    "DevComment": "Заменяется на 592",
+    "DisableStandardSight": true,
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      67
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "RequiredDoubleClamping": {
+      "$tuple": [
+        0.07,
+        0.1
+      ]
+    },
+    "ScopeType": "SCOPE_LEUPOLD_MARK_4_LRT",
+    "SpreadMod": 1.01,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772694259
+    },
+    "_script_name_": "LEUPOLD_MARK_4_LRT_OLD",
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

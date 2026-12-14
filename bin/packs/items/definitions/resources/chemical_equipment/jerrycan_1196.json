@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1196,
+    "key": "jerrycan_1196",
+    "itemClass": "Loot",
+    "categoryId": 1068,
+    "legacyCategoryId": 50
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 500
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/consumables/icon_jerrycan_2.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/jerrycan.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1653295151
+    },
+    "_script_name_": "JERRYCAN",
+    "exp_Level": 1
+  }
+}

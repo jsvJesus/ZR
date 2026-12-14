@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410611,
+    "key": "grenade_rgd5_pack_410611",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/410611.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410611.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 1.575
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "grenade_rgd5_pack",
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1732894747
+    },
+    "_script_name_": "GRENADE_RGD5_PACK",
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 4,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnotSellableToNPC": true,
+    "modelName": ""
+  }
+}

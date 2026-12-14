@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802057,
+    "key": "boar_heart_802057",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 34100
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/icon_black_draug_heart.dds",
+    "InventorySound": "mob_loot_flesh",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.4
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Hight",
+    "CookingPotIngredientMaxStack": 1,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40126,
+      "EffectPower": 4
+    },
+    "CookingPotIngredientSatiety": 250,
+    "CookingPotIngredientTime": 140,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "?????",
+      "create_time": 1604490199,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506131
+    },
+    "exp_Level": 2,
+    "item_type": 802057
+  }
+}

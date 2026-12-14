@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410324,
+    "key": "adrenalin_level2_410324",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 1,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:0": 40
+    },
+    "SubEffects": [
+      {
+        "Effect": 805,
+        "EffectPower": 2,
+        "chance": 1.0
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 4,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 3080,
+    "GoldCost": 35.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/410324.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410324.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/syringe_full.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 3,
+    "Weight": 0.091
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_injector",
+    "Action_anim_action_on_target": [
+      "use_injector_other_in",
+      "use_injector_other_loop",
+      "use_injector_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "Action_use_time_target": 4.0,
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "InconstantProperties": {
+      "$i:0": 3
+    },
+    "RessurectOrder": 1,
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "ADRENALIN_LEVEL2",
+    "disassemblesTo": "-SYRINGE-",
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 5,
+    "exp_Level": 3,
+    "modelName": ""
+  }
+}

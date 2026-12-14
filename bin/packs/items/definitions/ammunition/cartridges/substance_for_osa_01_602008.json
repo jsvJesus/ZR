@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 602008,
+    "key": "substance_for_osa_01_602008",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 33
+  },
+  "economy": {
+    "Cost": 45
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:19": [
+        50.0,
+        70.0
+      ]
+    },
+    "Penetration": 100
+  },
+  "rules": {
+    "DropPercent": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_flask_yellow.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/flask_orange.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0015
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.8,
+    "AddShotSpentCondition": 0.0,
+    "AddTracerFriction": 0.4,
+    "AddTracerGravity": 30.0,
+    "AddTracerLength": 0.017,
+    "AddTracerSpeed": 720.0,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [],
+    "DamageKinetic": {
+      "$i:1": [
+        50.0,
+        70.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          5,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          15,
+          4
+        ]
+      },
+      {
+        "$tuple": [
+          25,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          35,
+          5
+        ]
+      },
+      {
+        "$tuple": [
+          45,
+          9
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          70,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.0,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.0,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_rifle",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerSpiralRicochet": "ricochet_rifle",
+    "TracerVisible": false,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1681123042,
+      "modif_author": "evgeny_yashkin/Yashkin",
+      "modif_time": 1721390255
+    },
+    "cloud_live_time": 1.0,
+    "cloud_move_speed": 30.0,
+    "cloud_move_time": 0.5,
+    "cloud_particle": "particles/weapons/poison_thrower/poison_thrower_spray.xml",
+    "cloud_scale_init": 0.2,
+    "cloud_scale_speed": 0.3,
+    "cloud_sink_time": 0.1,
+    "exp_Level": 2,
+    "item_type": 602008,
+    "max_cloud_scale": 0.3,
+    "shellSFX": "sfx/weapons/shells/762x39.xml"
+  }
+}

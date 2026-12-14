@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 520906,
+    "key": "buttpad_gp_34_520906",
+    "itemClass": "Part",
+    "categoryId": 1063,
+    "legacyCategoryId": 63
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 117067
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/launcher/buttpad_gp_34.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/launcher/gp_25_30_34/buttpad_gp_34_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.2
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0,
+        0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0,
+        0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      8
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.94,
+    "SpreadMod": 1.02,
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1676271605
+    },
+    "_script_name_": "BUTTPAD_GP_34",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false
+  }
+}

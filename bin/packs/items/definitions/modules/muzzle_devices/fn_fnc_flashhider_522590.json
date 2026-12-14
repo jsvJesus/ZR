@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 522590,
+    "key": "fn_fnc_flashhider_522590",
+    "itemClass": "Part",
+    "categoryId": 1057,
+    "legacyCategoryId": 11
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 10
+  },
+  "economy": {
+    "Cost": 122895
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/rifle/fn/fnc_flashhider.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/rifle/fn/fnc_flashhider_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0,
+        0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0,
+        0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      148
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.95,
+    "ShotSFX": "sfx/weapons/shot/ar_15_birdcage.xml",
+    "ShotSmokeSFX": "sfx/weapons/assault_end.xml",
+    "SpreadMod": 1.0,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685004553
+    },
+    "_script_name_": "FN_FNC_FLASHHIDER",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

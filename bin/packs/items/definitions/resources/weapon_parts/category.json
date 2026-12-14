@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1077,
+    "key": "resources.weapon_parts",
+    "parentId": 1065,
+    "name": {
+        "en": "Weapon parts",
+        "ru": "Детали оружия"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 110,
+    "allowedClasses": [
+        "Buff",
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

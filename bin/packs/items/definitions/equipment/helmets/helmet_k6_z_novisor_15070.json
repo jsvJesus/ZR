@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 15070,
+    "key": "helmet_k6_z_novisor_15070",
+    "itemClass": "Cloth",
+    "categoryId": 1045,
+    "legacyCategoryId": 43
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_k6_novisor.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_k6_z/cap_k6_novisor.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 6817819
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          115,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          130,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          116,
+          "helmet_hat"
+        ]
+      }
+    ],
+    "SlotType": [
+      105,
+      108
+    ]
+  },
+  "durability": {
+    "MaxCondition": 85000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 3.5
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Head": "characters2/clothing/cap/cap_k6_z/cap_k6_z_phy.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 600,
+        "$i:2": 400,
+        "$i:10": 150,
+        "$i:18": 200
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      105
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "cap_kb_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1749643179
+    },
+    "_script_name_": "HELMET_K6_Z_NOVISOR",
+    "bodyzone_sturdiness": {
+      "$i:0": 195
+    },
+    "exp_Level": 4,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410365,
+    "key": "black_weapon_small_size_01_2017_410365",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isOldItem": true,
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 30
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/package.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 1.0
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "isnotRepairable": true
+  },
+  "source": {
+    "DevComment": "на удаление",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772693400
+    },
+    "_script_name_": "BLACK_WEAPON_SMALL_SIZE_01_2017",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": false,
+    "isBlackBoxInfoHidden": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "modelName": ""
+  }
+}

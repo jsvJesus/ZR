@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810126,
+    "key": "med_tincture2_ihtiolovaya_810126",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:0": 5
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 414,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 50,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 1,
+        "chance": 0.5
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 120
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_tincture_2.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/ihtiolovaya.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684999921
+    },
+    "_script_name_": "MED_TINCTURE2_IHTIOLOVAYA",
+    "exp_Level": 4
+  }
+}

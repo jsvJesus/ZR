@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1059,
+    "key": "modules.tactical",
+    "parentId": 1053,
+    "name": {
+        "en": "Tactical modules",
+        "ru": "Тактические модули"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 50,
+    "allowedClasses": [
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

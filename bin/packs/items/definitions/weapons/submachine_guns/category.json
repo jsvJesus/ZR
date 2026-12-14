@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1094,
+    "key": "weapons.submachine_guns",
+    "parentId": 1082,
+    "name": {
+        "en": "Submachine guns",
+        "ru": "Пистолеты-пулемёты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 110,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

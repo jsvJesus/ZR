@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 506,
+    "key": "ekp_8_cobra_506",
+    "itemClass": "Part",
+    "categoryId": 1058,
+    "legacyCategoryId": 54
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:88": [
+        {
+          "$tuple": [
+            0,
+            0
+          ]
+        },
+        0,
+        1
+      ]
+    },
+    "PartType": 7
+  },
+  "economy": {
+    "Cost": 825926
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/scope/cobra.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/scope/cobra/cobra_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.042,
+        -0.088
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.01,
+        -0.01
+      ]
+    },
+    "DevComment": "",
+    "DisableStandardSight": true,
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      15
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "ScopeType": "SCOPE_COBRA_CONFIG",
+    "SpreadMod": 1.0,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513721
+    },
+    "_script_name_": "EKP_8_COBRA",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "tint_off": {
+      "lens": "Default"
+    },
+    "tint_on": {
+      "lens": "transparent"
+    }
+  }
+}

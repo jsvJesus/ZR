@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 212,
+    "key": "artifact_tutorial_212",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 296,
+      "EffectPower": 1
+    },
+    "isnonStorable": true,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": false
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_source.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_anthill.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {},
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 4,
+    "ArtSubGroup": 0,
+    "BarterableTTL": 0,
+    "DevComment": "",
+    "EffectVariaty": 10,
+    "EquippedTimeToLive": 0,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/coil.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 5184000,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1734086276
+    },
+    "_script_name_": "ARTIFACT_TUTORIAL",
+    "art_id": 8,
+    "exp_Level": 1,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802218,
+    "key": "gas_cutter_802218",
+    "itemClass": "Loot",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 15345
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/gas_cutting_torch.dds",
+    "InventorySound": "flask",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/blowtorch.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1759233507,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1774614756
+    },
+    "exp_Level": 4,
+    "item_type": 802218
+  }
+}

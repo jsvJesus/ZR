@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 805,
+    "key": "boar_leg_805",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 682
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_young_boar_leg.dds",
+    "InventorySound": "mob_loot_hard",
+    "ModelNames": {
+      "$i:0": "characters/creatures/boar-mutant/loot_boar-mutant_leg.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 1,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40126,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 250,
+    "CookingPotIngredientTime": 120,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506280
+    },
+    "_script_name_": "BOAR_LEG",
+    "exp_Level": 1
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802001,
+    "key": "sterile_tissue_802001",
+    "itemClass": "Loot",
+    "categoryId": 1071,
+    "legacyCategoryId": 57
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": true,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 170,
+        "EffectPower": 1,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 216
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_sterile_tissue.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/bandage.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.015
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "DevComment": "",
+    "FireWood": 50,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "Home",
+      "create_time": 1585652704,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1772520363
+    },
+    "disassemblesTo": "-BANDAGES-",
+    "exp_Level": 1,
+    "item_type": 802001
+  }
+}

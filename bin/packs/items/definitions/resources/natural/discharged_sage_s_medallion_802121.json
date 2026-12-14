@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802121,
+    "key": "discharged_sage_s_medallion_802121",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 16793
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_vedun_medallion_4.dds",
+    "InventorySound": "mob_loot_hard",
+    "ModelNames": {
+      "$i:0": "characters/creatures/vedun/loot_vedun_medallion.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "DevComment": "лишнее, пока не трогать",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1651133950,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1688029850
+    },
+    "exp_Level": 3,
+    "item_type": 802121
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510157,
+    "key": "burner_can_510157",
+    "itemClass": "Part",
+    "categoryId": 1055,
+    "legacyCategoryId": 9
+  },
+  "attachments": {
+    "AmmoClass": 34,
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "MagazineClass": "SPRAYER_02_MAGAZINE",
+    "PartType": 2
+  },
+  "economy": {
+    "Cost": 244
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/flamethrower/flamethrower_magazine.dds",
+    "InventorySound": "flask",
+    "ModelPath": "characters2/items/gadjets/flamethrower/flamethrower_magazine.model",
+    "OnFlorModel": "characters2/items/gadjets/flamethrower/flamethrower_magazine.model",
+    "soundPath": "guns/rifle/flamethrower"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.17
+  },
+  "source": {
+    "AmmoCapacity": 250,
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:3": 0,
+      "$i:4": 0
+    },
+    "LoadAmmoAnim": [
+      "fill_magazine_carbine_1_in",
+      "fill_magazine_carbine_1_loop",
+      "fill_magazine_carbine_1_out"
+    ],
+    "ModelOrigin": "HP_magazine",
+    "ParentNodeIDs": [],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "create_author": "valeria_poly/polilova_valeriya",
+      "create_time": 1744118781,
+      "modif_author": "sergey_busygin/Busygin",
+      "modif_time": 1749049825
+    },
+    "exp_Level": 2,
+    "forbidden_extract_ammo": true,
+    "isColorizableByNPC": true,
+    "isDungeon": true,
+    "isEmblem": false,
+    "is_fuel_tank": true,
+    "item_type": 510157
+  }
+}

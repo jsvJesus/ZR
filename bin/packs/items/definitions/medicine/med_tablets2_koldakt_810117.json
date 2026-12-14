@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810117,
+    "key": "med_tablets2_koldakt_810117",
+    "itemClass": "Loot",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 212,
+        "EffectPower": 1,
+        "chance": 0.75
+      },
+      {
+        "Effect": 349,
+        "EffectPower": 1,
+        "chance": 0.75
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 1,
+        "chance": 0.5
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 235
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_tablets_11.dds",
+    "InventorySound": "med_buff",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/tablets_koldact.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.015
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "DevComment": "",
+    "FireWood": 5,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1769152634
+    },
+    "_script_name_": "MED_TABLETS2_KOLDAKT",
+    "exp_Level": 2
+  }
+}

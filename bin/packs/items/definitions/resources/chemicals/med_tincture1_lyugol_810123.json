@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810123,
+    "key": "med_tincture1_lyugol_810123",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 508,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 212,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 1,
+        "chance": 0.05
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 120
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_tincture_1.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/lygol.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.025
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671194152
+    },
+    "_script_name_": "MED_TINCTURE1_LYUGOL",
+    "exp_Level": 2
+  }
+}

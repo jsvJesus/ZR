@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 602002,
+    "key": "ammo_243_winchester_hunter_602002",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 31
+  },
+  "economy": {
+    "Cost": 1500
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        320.0,
+        340.0
+      ]
+    },
+    "Penetration": 300
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/icon_ammo_243_WH_expansive.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.018
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.4,
+    "AddDetainingChance": 0.5,
+    "AddShotSpentCondition": 12,
+    "AddTracerFriction": 0.001,
+    "AddTracerGravity": 0.001,
+    "AddTracerLength": 0.017,
+    "AddTracerSpeed": 1500,
+    "CopperingGrowth": 0.03,
+    "DamageEffects": [
+      {
+        "chance": 1.0,
+        "id": 403,
+        "stacks": 8
+      },
+      {
+        "chance": 0.7,
+        "id": 402,
+        "stacks": 5
+      }
+    ],
+    "DamageKinetic": {
+      "$i:1": [
+        100.0,
+        130.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          15,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          25,
+          12
+        ]
+      },
+      {
+        "$tuple": [
+          45,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 27
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.04,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.8,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_rifle",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerSpiralRicochet": "ricochet_rifle",
+    "TracerVisible": false,
+    "_meta_": {
+      "create_author": "anton_zyryanov",
+      "create_time": 1603702175,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1766403414
+    },
+    "exp_Level": 3,
+    "item_type": 602002,
+    "shellSFX": "sfx/weapons/shells/338lapua_magnum.xml"
+  }
+}

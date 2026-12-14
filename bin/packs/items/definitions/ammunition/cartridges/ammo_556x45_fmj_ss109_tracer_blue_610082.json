@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 610082,
+    "key": "ammo_556x45_fmj_ss109_tracer_blue_610082",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 12
+  },
+  "economy": {
+    "Cost": 65
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        90.0,
+        120.0
+      ]
+    },
+    "Penetration": 180
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/icon_ammo_556x45_blue.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0118
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddDetaining": 0.2,
+    "AddDetainingChance": 0.2,
+    "AddShotSpentCondition": 10,
+    "AddTracerFriction": 0.32,
+    "AddTracerGravity": 16.0,
+    "AddTracerLength": 0.017,
+    "AddTracerSpeed": 400,
+    "CopperingGrowth": 0.025,
+    "DamageEffects": [
+      {
+        "chance": 0.5,
+        "id": 403,
+        "stacks": 2
+      }
+    ],
+    "DamageKinetic": {
+      "$i:1": [
+        16.0,
+        26.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          2
+        ]
+      },
+      {
+        "$tuple": [
+          10,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          20,
+          2
+        ]
+      },
+      {
+        "$tuple": [
+          35,
+          7
+        ]
+      },
+      {
+        "$tuple": [
+          50,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HideFromINFO": true,
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 90
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.03,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.55,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_rifle",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerColour": {
+      "$tuple": [
+        0,
+        0.25,
+        1,
+        1
+      ]
+    },
+    "TracerSpiralRicochet": "ricochet_rifle",
+    "TracerVisible": true,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1749106540
+    },
+    "_script_name_": "AMMO_556x45_FMJ_SS109_TRACER_BLUE",
+    "exp_Level": 2,
+    "shellSFX": "sfx/weapons/shells/556x45_nato.xml"
+  }
+}

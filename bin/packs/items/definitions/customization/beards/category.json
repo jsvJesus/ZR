@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1011,
+    "key": "customization.beards",
+    "parentId": 1006,
+    "name": {
+        "en": "Beards",
+        "ru": "Бороды"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 10,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

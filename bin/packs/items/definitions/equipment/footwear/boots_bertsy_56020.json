@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 56020,
+    "key": "boots_bertsy_56020",
+    "itemClass": "Cloth",
+    "categoryId": 1039,
+    "legacyCategoryId": 23
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/boots/icon_boots_bertsy.dds",
+    "InventorySound": "footwear",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/boots/boots_bertsy/boots_bertsy.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 83253
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          128,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          113,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      123
+    ]
+  },
+  "durability": {
+    "MaxCondition": 45000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "BOOTS"
+  },
+  "inventory": {
+    "Weight": 0.9
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:8": {
+        "$i:0": 250,
+        "$i:2": 100,
+        "$i:7": 200,
+        "$i:8": 250,
+        "$i:12": 300,
+        "$i:18": 300
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "Material_197240_skinned": "stock"
+    },
+    "TuckAnimation": "tuck_boots",
+    "TuckForce": false,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1763990184
+    },
+    "_script_name_": "BOOTS_BERTSY",
+    "disassemblesTo": "-BOOTS-",
+    "exp_Level": 2,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

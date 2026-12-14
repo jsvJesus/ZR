@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802114,
+    "key": "mutated_boar_concentrated_blood_tube_802114",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 5.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.8,
+    "Effect": {
+      "$i:3": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 8,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 24156
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_flask_red.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/flask_red.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_water",
+    "Action_model_in_hands": {
+      "$i:1": "",
+      "$i:2": "characters2/items/drink/bottle_05_lod1.model"
+    },
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.DRINKING",
+    "Action_use_name_local": "Items.GUIStrings.DRINK_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1650978060,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671178533
+    },
+    "disassemblesTo": "-TEST_TUBE-",
+    "exp_Level": 4,
+    "item_type": 802114
+  }
+}

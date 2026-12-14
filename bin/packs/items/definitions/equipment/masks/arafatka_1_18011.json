@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 18011,
+    "key": "arafatka_1_18011",
+    "itemClass": "Cloth",
+    "categoryId": 1046,
+    "legacyCategoryId": 18
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          "no_hood",
+          [
+            "characters2/clothing/mask/mask_tactical_scarf/tactical_scarf_close_armor.model"
+          ]
+        ]
+      },
+      {
+        "$tuple": [
+          "neck",
+          [
+            "characters2/clothing/mask/mask_tactical_scarf/tactical_scarf_close_armor.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "soGUI/maps/Icons/clothing/mask/18011.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_18011.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/mask/mask_tactical_scarf/tactical_scarf_close.model"
+    },
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "economy": {
+    "Cost": 23575
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [],
+    "SlotType": [
+      107
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 40,
+    "RepairSpentItems": "HAT_BASIC"
+  },
+  "inventory": {
+    "Weight": 0.02
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 50,
+        "$i:18": 200
+      },
+      "$i:2": {
+        "$i:0": 50,
+        "$i:18": 50
+      },
+      "$i:5": {
+        "$i:0": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "tactical_scarf_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671197432
+    },
+    "_script_name_": "ARAFATKA_1",
+    "disassemblesTo": "-CLOTH_SMALLER-",
+    "donat_tag": 3,
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

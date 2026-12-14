@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10801,
+    "key": "moustache_2_10801",
+    "itemClass": "Cloth",
+    "categoryId": 1020,
+    "legacyCategoryId": 48
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": 0.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": [
+      131
+    ]
+  },
+  "resources": {
+    "IconName": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/ManNude/Mustache/Mustache_2/Mustache_2.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LengthLimits": {
+      "$tuple": [
+        0,
+        0.8
+      ]
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Substrate": "characters2/clothing/ManNude/Mustache/Mustache_2/Mustache_2.dds",
+    "Tint": {
+      "moustache_skinned": "MoustacheCustomizable"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1635500208
+    },
+    "_script_name_": "MOUSTACHE_2",
+    "exp_Level": 0,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

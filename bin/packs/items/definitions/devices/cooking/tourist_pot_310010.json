@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310010,
+    "key": "tourist_pot_310010",
+    "itemClass": "Gadget",
+    "categoryId": 1024,
+    "legacyCategoryId": 13
+  },
+  "economy": {
+    "Cost": 7820
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/crokery/tourist_pot.dds",
+    "IconName128": "soGUI/maps/Icons/crokery/tourist_pot_128.dds",
+    "InventorySound": "flask",
+    "ModelNames": {
+      "$i:0": "characters2/items/crockery/tourist_pot/tourist_pot_close.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 45000,
+    "RepairDifficulty": 5.0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "Action": 0,
+    "CookingPotResultItem": 402166,
+    "CookingPotResultItemPackageSize": 6,
+    "CookingSpendCondition": 250,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "PERFECT",
+    "SubType": null,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1599645459,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685000309
+    },
+    "exp_Level": 2,
+    "item_type": 310010
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10548,
+    "key": "item_10548",
+    "itemClass": "Cloth",
+    "categoryId": 1015,
+    "legacyCategoryId": 48
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "characters2/clothing/ManNude/ManHead.thumbnail.jpg",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/ManNude/ManHead_mushroom.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": [
+      101
+    ]
+  },
+  "durability": {
+    "MaxCondition": 1000,
+    "RepairDifficulty": 200.0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "PERFECT",
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1717661481,
+      "modif_author": "sergey_zaharov/Zimogor",
+      "modif_time": 1717666402
+    },
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10548,
+    "onStepSoundAdditional": ""
+  }
+}

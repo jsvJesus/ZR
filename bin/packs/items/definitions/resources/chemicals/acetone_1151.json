@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1151,
+    "key": "acetone_1151",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 3160
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/consumables/icon_jerrycan_2.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/empty_vial.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.2
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 320,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "AnnaPC/AnnaBeyzler",
+      "modif_time": 1642418036
+    },
+    "_script_name_": "ACETONE",
+    "disassemblesTo": "-JERRICAN-",
+    "exp_Level": 2
+  }
+}

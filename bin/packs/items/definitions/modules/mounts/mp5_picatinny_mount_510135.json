@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510135,
+    "key": "mp5_picatinny_mount_510135",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:20": [
+        {
+          "$tuple": [
+            0.073,
+            -0.075
+          ]
+        },
+        0.01,
+        3
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 117525
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/submachinegun/hk/mp5_pikatinny.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/submachinegun/hk/mp5_picatinny.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0,
+        -0.0
+      ]
+    },
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      133
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 1.0,
+    "SpreadMod": 1.0,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1649763689,
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1676270795
+    },
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 510135
+  }
+}

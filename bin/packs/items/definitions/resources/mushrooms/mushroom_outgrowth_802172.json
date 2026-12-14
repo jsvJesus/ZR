@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802172,
+    "key": "mushroom_outgrowth_802172",
+    "itemClass": "Loot",
+    "categoryId": 1074,
+    "legacyCategoryId": 59
+  },
+  "rules": {
+    "Action_use_time": 2.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.3,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 20
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 3,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 283
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_mushroom_outgrowth.dds",
+    "InventorySound": "food_buff",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.03
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 5,
+    "CookingPotIngredientPoison": true,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40123,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 30,
+    "CookingPotIngredientTime": 120,
+    "CookingTime": 120,
+    "CookingTo": 810172,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1702475094,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1703063451
+    },
+    "exp_Level": 2,
+    "item_type": 802172
+  }
+}

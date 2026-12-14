@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10547,
+    "key": "cover_for_helmet_k6_3_without_visor_10547",
+    "itemClass": "Cloth",
+    "categoryId": 1044,
+    "legacyCategoryId": 67
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconAttachName": "soGUI/maps/Icons/clothing/cap/icon_cap_k6_novisor_cover.dds",
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cover_k6.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_10547.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_k6_z/cap_k6_novisor_cover.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 42891
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": []
+  },
+  "durability": {
+    "MaxCondition": 1000,
+    "RepairDifficulty": 0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ParentItemTypes": [
+      15070
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Tint": {
+      "cap_k6_cover_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1708521900,
+      "modif_author": "valeria_poly/polilova_valeriya",
+      "modif_time": 1738243625
+    },
+    "donat_tag": 3,
+    "exp_Level": 4,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": true,
+    "item_type": 10547,
+    "onStepSoundAdditional": ""
+  }
+}

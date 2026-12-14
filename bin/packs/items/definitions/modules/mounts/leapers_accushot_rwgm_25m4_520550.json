@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 520550,
+    "key": "leapers_accushot_rwgm_25m4_520550",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:67": [
+        {
+          "$tuple": [
+            0.01,
+            -0.01
+          ]
+        },
+        0,
+        1
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 15894
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/mount/leapers_accushot_rgwm_25m4.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/mounts/leapers/accushot_rgwm_25m4_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.07,
+        -0.0117
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0117,
+        -0.0117
+      ]
+    },
+    "CanSwitchScopeSnipingMode": true,
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      20,
+      21,
+      22,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685007180
+    },
+    "_script_name_": "LEAPERS_ACCUSHOT_RWGM_25M4",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false
+  }
+}

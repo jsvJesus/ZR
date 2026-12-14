@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810151,
+    "key": "grenade_part_rgo_body_810151",
+    "itemClass": "Loot",
+    "categoryId": 1072,
+    "legacyCategoryId": 56
+  },
+  "economy": {
+    "Cost": 1637
+  },
+  "rules": {
+    "DropPercent": 0.4
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/parts/icon_parts_grenade_body_rgo.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513760
+    },
+    "_script_name_": "GRENADE_PART_RGO_BODY",
+    "exp_Level": 1
+  }
+}

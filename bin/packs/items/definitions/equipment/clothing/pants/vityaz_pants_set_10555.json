@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10555,
+    "key": "vityaz_pants_set_10555",
+    "itemClass": "Cloth",
+    "categoryId": 1037,
+    "legacyCategoryId": 20
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/legs/icon_legs_adrenalin.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/legs/legs_adrenalin/legs_adrenalin.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 555054
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 325,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          111,
+          null
+        ]
+      }
+    ],
+    "SetEquip": "SetAdrenalin",
+    "SlotType": [
+      119,
+      120
+    ]
+  },
+  "durability": {
+    "MaxCondition": 45000,
+    "RepairDifficulty": 40,
+    "RepairSpentItems": "PANTS"
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:7": {
+        "$i:0": 200,
+        "$i:2": 100,
+        "$i:8": 150,
+        "$i:10": 100,
+        "$i:12": 50,
+        "$i:18": 200
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 2,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      119
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "legs_adrenalin_skinned": "stock"
+    },
+    "Tuckable": true,
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1755670554,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1765860562
+    },
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 10555,
+    "onStepSoundAdditional": ""
+  }
+}

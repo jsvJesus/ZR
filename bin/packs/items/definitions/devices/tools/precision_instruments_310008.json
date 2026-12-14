@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310008,
+    "key": "precision_instruments_310008",
+    "itemClass": "Gadget",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "economy": {
+    "Cost": 32363
+  },
+  "rules": {
+    "DropPercent": 0.005
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_high_tool.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 25.0
+  },
+  "inventory": {
+    "Weight": 2.6
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "QualityDistribution": "PERFECT",
+    "SubType": null,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1594030027,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685000345
+    },
+    "exp_Level": 3,
+    "item_type": 310008
+  }
+}

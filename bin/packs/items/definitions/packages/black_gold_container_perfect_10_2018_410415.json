@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410415,
+    "key": "black_gold_container_perfect_10_2018_410415",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 640
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/410415.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410415.dds",
+    "InventorySound": "explosive",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 0.5
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "art_container_gold_perfect_all_10_2018",
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1737633179
+    },
+    "_script_name_": "BLACK_gold_container_perfect_10_2018",
+    "donat_shop_blackbox_line": true,
+    "donat_tag": 7,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "modelName": ""
+  }
+}

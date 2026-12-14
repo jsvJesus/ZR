@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802142,
+    "key": "horn_802142",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": [],
+    "isnonStorable": false
+  },
+  "economy": {
+    "Cost": 27484,
+    "GoldCost": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/ufo/alien_parts3.dds",
+    "InventorySound": "metal",
+    "ModelNames": {
+      "$i:0": "models/props/ufo/alien_parts3.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.13
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1655813167,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685362961
+    },
+    "exp_Level": 3,
+    "isnonDonatBaseStorable": true,
+    "item_type": 802142
+  }
+}

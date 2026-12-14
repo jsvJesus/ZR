@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802043,
+    "key": "flask_with_substrate_802043",
+    "itemClass": "Loot",
+    "categoryId": 1068,
+    "legacyCategoryId": 50
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.8,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 1470
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/Q_flask_himik.dds",
+    "InventorySound": "glass",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/flask_empty.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.2
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1594042305,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671195512
+    },
+    "exp_Level": 1,
+    "item_type": 802043
+  }
+}

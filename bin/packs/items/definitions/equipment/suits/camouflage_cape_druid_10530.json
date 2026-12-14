@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10530,
+    "key": "camouflage_cape_druid_10530",
+    "itemClass": "Cloth",
+    "categoryId": 1048,
+    "legacyCategoryId": 45
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/body/icon_body_ghillye_cape.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/suite/suite_ghillye/suite_ghillye_cape/suite_ghillye_cape_rope.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 21524
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          115,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          130,
+          "crop"
+        ]
+      }
+    ],
+    "SlotType": [
+      118,
+      116
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 40,
+    "RepairSpentItems": "JACKET"
+  },
+  "inventory": {
+    "Weight": 1.2
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 50,
+        "$i:18": 150
+      },
+      "$i:2": {
+        "$i:0": 50,
+        "$i:18": 75
+      },
+      "$i:5": {
+        "$i:0": 50,
+        "$i:18": 75
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": true,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LOD_COLOR": {
+      "$tuple": [
+        45,
+        77,
+        43,
+        255
+      ]
+    },
+    "LOD_VISIBLE": true,
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "ghillie_cloak_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1608111434,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670507274
+    },
+    "disassemblesTo": "-CLOTH_SMALL-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "isGhillyeCap": true,
+    "item_type": 10530,
+    "onStepSoundAdditional": ""
+  }
+}

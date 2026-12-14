@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802170,
+    "key": "weapon_box_of_ravenhood_pmc_802170",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_ammo_box_ravenhood.dds",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "models/misc/containers/ammo_box_ravenhood/ammo_box_ravenhood.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 14.0
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1697547315,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1697547565
+    },
+    "exp_Level": 2,
+    "isnotPlaceableAtBB": true,
+    "item_type": 802170
+  }
+}

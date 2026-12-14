@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810533,
+    "key": "latter_rubedo_810533",
+    "itemClass": "Loot",
+    "categoryId": 1029,
+    "legacyCategoryId": 41
+  },
+  "rules": {
+    "CanUse": 0,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 0.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_envelope.dds",
+    "InventorySound": "documents",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506904
+    },
+    "_script_name_": "LATTER_RUBEDO",
+    "exp_Level": 1,
+    "isnotPlaceableAtBB": true
+  }
+}

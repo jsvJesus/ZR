@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 591,
+    "key": "surefire_p6_591",
+    "itemClass": "Part",
+    "categoryId": 1059,
+    "legacyCategoryId": 30
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {},
+    "PartType": 4
+  },
+  "economy": {
+    "Cost": 750617
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/flashlight/surefire_p6.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/flashlight/surefire/p6_lod1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.1,
+        -0.15
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.009,
+        -0.009
+      ]
+    },
+    "CosConeAngle": 0.96,
+    "DevComment": "",
+    "InconstantProperties": {},
+    "InnerRadius": 10,
+    "LightColour": {
+      "$tuple": [
+        400,
+        400,
+        400,
+        255
+      ]
+    },
+    "LightFactor": 0,
+    "OuterRadius": 30,
+    "ParentNodeIDs": [
+      57
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "RecoilMod": 0.995,
+    "SpreadMod": 1.035,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505280
+    },
+    "_script_name_": "SUREFIRE_P6",
+    "exp_Level": 3,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "particles_light": "particles/weapons/flashlight.xml",
+    "sfx_switch": "sfx/items/flashlight.xml",
+    "tint_off": {
+      "glow": "Default"
+    },
+    "tint_on": {
+      "glow": "on"
+    }
+  }
+}

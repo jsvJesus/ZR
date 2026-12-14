@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810170,
+    "key": "fireplace_wood_810170",
+    "itemClass": "Loot",
+    "categoryId": 1076,
+    "legacyCategoryId": 58
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.3,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 10,
+    "DisableBuying": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/icon_fireplace_wood.dds",
+    "InventorySound": "firewood",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/fireplace_wood.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.34
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 320,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "MaterialType": 1,
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671178338
+    },
+    "_script_name_": "FIREPLACE_WOOD",
+    "exp_Level": 1
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402287,
+    "key": "ragout_ray_with_poison_402287",
+    "itemClass": "Buff",
+    "categoryId": 1064,
+    "legacyCategoryId": 36
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 20
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_radioactive_bad.dds",
+    "InventorySound": "food_buff",
+    "ModelNames": {
+      "$i:0": "characters2/items/crockery/military_pot/military_pot_close.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 3,
+    "Weight": 0.4
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_PIECE_CAN",
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 3
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1622452074,
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "item_type": 402287,
+    "modelName": ""
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802131,
+    "key": "creepy_doll_arm_right_802131",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 3950
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/event/icon_horror_doll_arm_right.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "models/entities/event/horror_doll_arm_right.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1652962271,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684996527
+    },
+    "exp_Level": 3,
+    "item_type": 802131
+  }
+}

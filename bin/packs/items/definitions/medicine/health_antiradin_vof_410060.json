@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410060,
+    "key": "health_antiradin_vof_410060",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": 1,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:0": 1
+    },
+    "SubEffects": [
+      {
+        "Effect": 509,
+        "EffectPower": 360,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 19574
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_tablets_antiradin_vof.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/tablets_antiradin_vof.dds",
+    "InventorySound": "med_buff",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 6,
+    "Weight": 0.06
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_anim_action_on_target": [
+      "use_injector_other_in",
+      "use_injector_other_loop",
+      "use_injector_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_ALL",
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 6
+    },
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1743503160
+    },
+    "_script_name_": "HEALTH_ANTIRADIN_VOF",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 3,
+    "modelName": ""
+  }
+}

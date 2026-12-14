@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10602,
+    "key": "hair_3_10602",
+    "itemClass": "Cloth",
+    "categoryId": 1018,
+    "legacyCategoryId": 48
+  },
+  "resources": {
+    "AlternativeModelsList": [
+      {
+        "$tuple": [
+          0,
+          [
+            "characters2/clothing/ManNude/Hair/HairCrop.model"
+          ]
+        ]
+      },
+      {
+        "$tuple": [
+          "crop",
+          [
+            "characters2/clothing/ManNude/Hair/HairCrop.model"
+          ]
+        ]
+      },
+      {
+        "$tuple": [
+          "crop_GP7",
+          [
+            "characters2/clothing/ManNude/Hair/HairCropGP7.model"
+          ]
+        ]
+      }
+    ],
+    "IconName": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/ManNude/Hair/Hair_3/Hair_3.model"
+    }
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": 0.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": [
+      130
+    ]
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LengthLimits": {
+      "$tuple": [
+        -0.08,
+        0.3
+      ]
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Substrate": "characters2/clothing/ManNude/Hair/Hair_3/Hair_3.dds",
+    "Tint": {
+      "hair_skinned": "HairCustomizable"
+    },
+    "_meta_": {
+      "modif_author": "sergey_busygin/Busygin",
+      "modif_time": 1638785252
+    },
+    "_script_name_": "HAIR_3",
+    "exp_Level": 0,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

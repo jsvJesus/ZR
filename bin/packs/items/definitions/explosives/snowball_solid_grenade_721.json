@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 721,
+    "key": "snowball_solid_grenade_721",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 50
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        1000.0,
+        1100.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/holidays/new_year/icon_snowball.dds",
+    "InventorySound": "snowball",
+    "ModelNames": {
+      "$i:0": "characters2/items/grenades/snowball.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DamageOnlyContact": true,
+    "DamageRadius": 1.0,
+    "DevComment": "",
+    "ExplodeEffectRadius": 2.0,
+    "ExplodeEffects": [],
+    "ExplodeEffectsShelter": [],
+    "HitSfxCategory": "Snowball",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 1,
+    "TTL": 1800,
+    "TimeBeforeExplode": 0.0,
+    "_meta_": {
+      "modif_author": "evgeny_yashkin/Yashkin",
+      "modif_time": 1702969441
+    },
+    "_script_name_": "SNOWBALL_SOLID_GRENADE",
+    "allowed_targets": [
+      "Avatar",
+      "NPC",
+      "Creature",
+      "CreatureWithBubbles",
+      "CreatureBoss",
+      "Tank",
+      "CreatureWithBubbles"
+    ],
+    "elasticity": 0.2,
+    "exp_Level": 5,
+    "explodeInWater": false,
+    "explodeSFX": "",
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 1,
+    "isnotSellableToNPC": true,
+    "maxBounces": 3,
+    "modelName": "characters2/items/grenades/snowball.model",
+    "modelSFX": "particles/fonar_glow.xml"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410438,
+    "key": "benellim4_nato_2_06_2019_410438",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 23
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/blackboxes/410438.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410438.dds",
+    "InventorySound": "weapon_plastic_part",
+    "ModelNames": {
+      "$i:0": "models/props/room_character/models_objects/backpack_02.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 4
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "BenelliM4_bb_06_2019_2",
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726477365
+    },
+    "_script_name_": "BENELLIM4_NATO_2_06_2019",
+    "donat_shop_blackbox_line": true,
+    "donat_tag": 2,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "modelName": ""
+  }
+}

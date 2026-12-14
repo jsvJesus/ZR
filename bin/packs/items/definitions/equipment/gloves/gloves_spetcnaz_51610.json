@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 51610,
+    "key": "gloves_spetcnaz_51610",
+    "itemClass": "Cloth",
+    "categoryId": 1042,
+    "legacyCategoryId": 22
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/gloves/icon_gloves_specnaz.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/gloves/gloves_specnaz/gloves_specnaz.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 48298
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          104,
+          "fingers"
+        ]
+      }
+    ],
+    "SlotType": [
+      121
+    ]
+  },
+  "durability": {
+    "MaxCondition": 40000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "GLOVES"
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:6": {
+        "$i:8": 100,
+        "$i:9": 100,
+        "$i:18": 100
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "glove_specnaz_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685010281
+    },
+    "_script_name_": "GLOVES_SPETCNAZ",
+    "disassemblesTo": "-GLOVES-",
+    "exp_Level": 2,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

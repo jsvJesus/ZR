@@ -1,0 +1,24 @@
+{
+    "schemaVersion": 2,
+    "id": 1028,
+    "key": "devices.tools",
+    "parentId": 1021,
+    "name": {
+        "en": "Tools",
+        "ru": "Инструменты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 60,
+    "allowedClasses": [
+        "Buff",
+        "Gadget",
+        "Loot"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

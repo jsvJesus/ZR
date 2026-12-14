@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10535,
+    "key": "cover_for_helmet_woodwose_10535",
+    "itemClass": "Cloth",
+    "categoryId": 1044,
+    "legacyCategoryId": 67
+  },
+  "economy": {
+    "Cost": 51288
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": []
+  },
+  "resources": {
+    "IconAttachName": "soGUI/maps/Icons/clothing/suite/suite_ghillye/ghillye_helmet_net.dds",
+    "IconName": "soGUI/maps/Icons/clothing/suite/suite_ghillye/ghillye_helmet_net.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/cap_pasgt_cover.dds",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/suite/suite_ghillye/suite_ghillye_helmet/ghillye_helmet_net.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "durability": {
+    "MaxCondition": 1000,
+    "RepairDifficulty": 0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.25
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Tint": {
+      "ghillie_cloak_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1612432587,
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1669711075
+    },
+    "exp_Level": 3,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": true,
+    "item_type": 10535,
+    "onStepSoundAdditional": ""
+  }
+}

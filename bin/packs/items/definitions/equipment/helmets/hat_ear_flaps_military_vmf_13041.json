@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 13041,
+    "key": "hat_ear_flaps_military_vmf_13041",
+    "itemClass": "Cloth",
+    "categoryId": 1045,
+    "legacyCategoryId": 17
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icons_cap_ushanka_vmf.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/cap_ushanka_vmf.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_ushanka_vmf/cap_ushanka_vmf.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 347040
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          130,
+          "crop"
+        ]
+      }
+    ],
+    "SlotType": [
+      115,
+      105,
+      108
+    ]
+  },
+  "durability": {
+    "MaxCondition": 40000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "HAT_USHANKA"
+  },
+  "inventory": {
+    "Weight": 0.4
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 200,
+        "$i:2": 50,
+        "$i:18": 600
+      }
+    },
+    "DevComment": "Только за НГ событие",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      115
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "cap_ushanka_vmf_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685006160
+    },
+    "_script_name_": "HAT_EAR_FLAPS_MILITARY_VMF",
+    "disassemblesTo": "-CLOTH_SMALL-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

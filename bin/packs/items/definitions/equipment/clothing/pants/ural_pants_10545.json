@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10545,
+    "key": "ural_pants_10545",
+    "itemClass": "Cloth",
+    "categoryId": 1037,
+    "legacyCategoryId": 20
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/legs/icon_legs_ural.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_10545.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/legs/legs_ural/legs_ural.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 374565
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          111,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      119
+    ]
+  },
+  "durability": {
+    "MaxCondition": 30000,
+    "RepairDifficulty": 50,
+    "RepairSpentItems": "PANTS"
+  },
+  "inventory": {
+    "Weight": 0.8
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:7": {
+        "$i:0": 150,
+        "$i:2": 100,
+        "$i:8": 100,
+        "$i:10": 50,
+        "$i:12": 50,
+        "$i:18": 200
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 2,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "pants_skinned": "stock"
+    },
+    "Tuckable": true,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1705062731,
+      "modif_author": "anna_beyzler",
+      "modif_time": 1721114047
+    },
+    "disassemblesTo": "-CLOTH_BIG-",
+    "donat_tag": 3,
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 10545,
+    "onStepSoundAdditional": ""
+  }
+}

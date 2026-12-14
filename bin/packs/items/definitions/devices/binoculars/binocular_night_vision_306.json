@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 306,
+    "key": "binocular_night_vision_306",
+    "itemClass": "Gadget",
+    "categoryId": 1023,
+    "legacyCategoryId": 53
+  },
+  "economy": {
+    "Cost": 97186
+  },
+  "rules": {
+    "DropPercent": 0.01
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/icon_binoculars.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/binoculars/binoculars_1_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 20.0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "Action": 0,
+    "BinocularSettings": "NV_BINOCULAR",
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "QualityDistribution": "NORMAL",
+    "SubType": 4,
+    "Zoom": [
+      6
+    ],
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670513704
+    },
+    "_script_name_": "BINOCULAR_NIGHT_VISION",
+    "exp_Level": 3,
+    "isNightVision": 1
+  }
+}

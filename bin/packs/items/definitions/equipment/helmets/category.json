@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1045,
+    "key": "equipment.helmets",
+    "parentId": 1030,
+    "name": {
+        "en": "Helmets",
+        "ru": "Шлемы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 120,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

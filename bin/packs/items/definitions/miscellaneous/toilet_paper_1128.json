@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1128,
+    "key": "toilet_paper_1128",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 10
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_toilet-paper.dds",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/toilet_paper.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 30,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1622182164
+    },
+    "_script_name_": "TOILET_PAPER",
+    "exp_Level": 1
+  }
+}

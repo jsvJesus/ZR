@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1043,
+    "key": "equipment.headwear",
+    "parentId": 1030,
+    "name": {
+        "en": "Headwear",
+        "ru": "Головные уборы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 100,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

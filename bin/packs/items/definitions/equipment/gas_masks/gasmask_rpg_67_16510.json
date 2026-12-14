@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 16510,
+    "key": "gasmask_rpg_67_16510",
+    "itemClass": "Cloth",
+    "categoryId": 1041,
+    "legacyCategoryId": 64
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/mask/icon_mask_rpg67_respirator.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/mask/mask_rpg67_respirator/mask_rpg67_respirator.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 74765
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 98,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          131,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      107
+    ]
+  },
+  "durability": {
+    "MaxCondition": 3000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.35
+  },
+  "source": {
+    "Action_anim_action": "use_mask_filter",
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:12": 250,
+        "$i:19": 250
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": true,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "GasMaskFilterClass": "30/3.5",
+    "GasMaskFilterVissible": true,
+    "GasMaskSoundBreathing": true,
+    "IgnoreBones": [
+      "Nose",
+      "Nose_Center",
+      "Nose_Left",
+      "Nose_Right",
+      "Jaw_Chin",
+      "Lip_Right",
+      "Lip_Left",
+      "Lip_Top_Right",
+      "Lip_Top_Left",
+      "Lip_Top_Center",
+      "Lip_Bottom_Right",
+      "Lip_Bottom_Left",
+      "Lip_Bottom_Center",
+      "CheekBones_Bottom_Left",
+      "CheekBones_Bottom_Right",
+      "Cheek_Left",
+      "Cheek_Right"
+    ],
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LockVisor": true,
+    "OverridePutAnimation": [],
+    "ProhibitAction": {
+      "equiped": [
+        "use_water",
+        "use_food"
+      ]
+    },
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1758279767
+    },
+    "_script_name_": "GASMASK_RPG_67",
+    "exp_Level": 2,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

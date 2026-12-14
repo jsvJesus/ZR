@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 310015,
+    "key": "golden_chain_310015",
+    "itemClass": "Gadget",
+    "categoryId": 1081,
+    "legacyCategoryId": 66
+  },
+  "economy": {
+    "Cost": 172311
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/jewelry/icon_golden_chain.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    },
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 101
+  },
+  "inventory": {
+    "Weight": 0.01
+  },
+  "source": {
+    "Action": 0,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "MaterialType": 5,
+    "QualityDistribution": "WEAPON_REGULAR",
+    "SubType": null,
+    "_meta_": {
+      "create_author": "anna_beyzler/AnnaBeyzler",
+      "create_time": 1653028629,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670514191
+    },
+    "exp_Level": 3,
+    "item_type": 310015
+  }
+}

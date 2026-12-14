@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1047,
+    "key": "equipment.modules",
+    "parentId": 1030,
+    "name": {
+        "en": "Modules",
+        "ru": "Модули"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 140,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

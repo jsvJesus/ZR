@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210,
+    "key": "artifact_warmer_210",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 36580
+  },
+  "rules": {
+    "DropPercent": 0.25,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 275,
+      "EffectPower": 1
+    }
+  },
+  "equipment": {
+    "EquipEffect": {
+      "Effect": 275,
+      "EffectPower": 1
+    },
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_grelka.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_ekran.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.2
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {
+      "$i:18": 20
+    },
+    "AmuletAbsorbingEff": {},
+    "AmuletStats": {},
+    "ArtGroup": 0,
+    "ArtSubGroup": 0,
+    "BarterableTTL": 49,
+    "DevComment": "",
+    "EffectVariaty": 10,
+    "EquippedTimeToLive": 36000.0,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 0,
+    "ParticleName": "particles/artifacts/screen.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 36000.0,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1687334891
+    },
+    "_script_name_": "ARTIFACT_WARMER",
+    "art_id": 6,
+    "exp_Level": 3
+  }
+}

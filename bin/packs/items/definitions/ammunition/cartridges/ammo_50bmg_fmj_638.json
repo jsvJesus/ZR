@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 638,
+    "key": "ammo_50bmg_fmj_638",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 18
+  },
+  "economy": {
+    "Cost": 840
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        3000.0,
+        4090.0
+      ]
+    },
+    "Penetration": 300.0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/icon_ammo_127x99_fmj.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1287
+  },
+  "source": {
+    "Accuracy": 0.0,
+    "AddShotSpentCondition": 10.0,
+    "AddTracerFriction": 0.4,
+    "AddTracerGravity": 30.0,
+    "AddTracerLength": 0.017,
+    "AddTracerSpeed": 908.0,
+    "CopperingGrowth": 0.06,
+    "DamageEffects": [
+      {
+        "chance": 1.0,
+        "id": 403,
+        "stacks": 50
+      }
+    ],
+    "DamageKinetic": {
+      "$i:1": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          15,
+          3
+        ]
+      },
+      {
+        "$tuple": [
+          25,
+          12
+        ]
+      },
+      {
+        "$tuple": [
+          45,
+          1
+        ]
+      },
+      {
+        "$tuple": [
+          60,
+          1
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 12
+    },
+    "Kickback": 0,
+    "LeadingGrowth": 0.08,
+    "NumShots": 1,
+    "ScorchinGrowth": 2.0,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_rifle",
+    "Supersonic": true,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerSpiralRicochet": "ricochet_rifle",
+    "TracerVisible": false,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670502951
+    },
+    "_script_name_": "AMMO_50BMG_FMJ",
+    "exp_Level": 5,
+    "shellSFX": "sfx/weapons/shells/127x99.xml"
+  }
+}

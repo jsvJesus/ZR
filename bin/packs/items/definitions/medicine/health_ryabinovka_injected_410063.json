@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410063,
+    "key": "health_ryabinovka_injected_410063",
+    "itemClass": "Buff",
+    "categoryId": 1051,
+    "legacyCategoryId": 35
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": true,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:0": 20
+    },
+    "SubEffects": [
+      {
+        "Effect": 563,
+        "EffectPower": 1,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 142246,
+    "GoldCost": 35
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/410063.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/b_410063.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/syringe_full.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 12,
+    "Weight": 0.82
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_injector",
+    "Action_anim_action_on_target": [
+      "use_injector_other_in",
+      "use_injector_other_loop",
+      "use_injector_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 12
+    },
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1748845864
+    },
+    "_script_name_": "HEALTH_RYABINOVKA_INJECTED",
+    "disassemblesTo": "-INJECTOR-",
+    "donat_shop_blackbox_line": false,
+    "donat_tag": 5,
+    "exp_Level": 3,
+    "modelName": ""
+  }
+}

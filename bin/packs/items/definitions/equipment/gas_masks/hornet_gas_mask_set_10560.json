@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10560,
+    "key": "hornet_gas_mask_set_10560",
+    "itemClass": "Cloth",
+    "categoryId": 1041,
+    "legacyCategoryId": 64
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_support.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_support/cap_support.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 8947818
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 363,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 362,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 364,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          115,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          130,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          116,
+          "helmet_hat"
+        ]
+      }
+    ],
+    "SetEquip": "SetTrenoga",
+    "SlotType": [
+      106,
+      107
+    ]
+  },
+  "durability": {
+    "MaxCondition": 140000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 1.5
+  },
+  "source": {
+    "Action_anim_action": "use_mask_filter",
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Head": "characters2/clothing/cap/cap_k6_z/cap_k6_z_phy.model",
+      "zabralo": "characters2/clothing/cap/cap_k6_z/cap_k6_z_visor_phy.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 300,
+        "$i:2": 250,
+        "$i:8": 300,
+        "$i:9": 300,
+        "$i:10": 250,
+        "$i:12": 600,
+        "$i:18": 50,
+        "$i:19": 600
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": true,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "GasMaskFilterClass": "40/3.5",
+    "GasMaskFilterVissible": true,
+    "GasMaskSoundBreathing": true,
+    "GasMaskSoundBreathingVolume": 0.3,
+    "HasVisor": false,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LockVisor": true,
+    "OverridePutAnimation": [
+      107
+    ],
+    "ProhibitAction": {
+      "equiped": [
+        "use_food",
+        "use_water"
+      ]
+    },
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "support_helmet_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1756271456,
+      "modif_author": "evgeny_yashkin/Takado",
+      "modif_time": 1774882868
+    },
+    "exp_Level": 4,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10560,
+    "onStepSoundAdditional": ""
+  }
+}

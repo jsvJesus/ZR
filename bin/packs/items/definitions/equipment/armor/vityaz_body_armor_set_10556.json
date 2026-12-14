@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10556,
+    "key": "vityaz_body_armor_set_10556",
+    "itemClass": "Cloth",
+    "categoryId": 1031,
+    "legacyCategoryId": 62
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/armor/icon_armor_adrenalin_2.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/armor/armor_adrenalin/armor_adrenalin_2.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "attachments": {
+    "AttachSlots": [
+      "radio"
+    ]
+  },
+  "economy": {
+    "Cost": 3582622
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 325,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 345,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          107,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          117,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          125,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          127,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          133,
+          "no_hood"
+        ]
+      },
+      {
+        "$tuple": [
+          118,
+          "no_hood"
+        ]
+      }
+    ],
+    "SetEquip": "SetAdrenalin",
+    "SlotType": [
+      126,
+      125
+    ]
+  },
+  "durability": {
+    "MaxCondition": 250000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "BODYARMOR_6B13"
+  },
+  "inventory": {
+    "Weight": 12.0
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Spine1": "characters2/skeleton_box/armor_bsp/armor_bottom.model",
+      "Spine2": "characters2/skeleton_box/armor_bsp/armor_center.model",
+      "Spine3": "characters2/skeleton_box/armor_bsp/armor_top.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:2": {
+        "$i:0": 600,
+        "$i:2": 600,
+        "$i:8": 150,
+        "$i:9": 100,
+        "$i:10": 100,
+        "$i:12": 150,
+        "$i:18": 50
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": true,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "armor_adrenalin_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1755670573,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1773813065
+    },
+    "bodyzone_sturdiness": {
+      "$i:2": 215
+    },
+    "disassemblesTo": "-CLOTH_BIG-",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": true,
+    "item_type": 10556,
+    "onStepSoundAdditional": ""
+  }
+}

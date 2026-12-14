@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1088,
+    "key": "weapons.revolvers",
+    "parentId": 1082,
+    "name": {
+        "en": "Revolvers",
+        "ru": "Револьверы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 50,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

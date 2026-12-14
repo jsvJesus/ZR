@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 610071,
+    "key": "ammo_12x76_fmj_tracer_green_610071",
+    "itemClass": "Ammo",
+    "categoryId": 1001,
+    "legacyCategoryId": 8
+  },
+  "attachments": {
+    "AmmoClass": 10
+  },
+  "economy": {
+    "Cost": 61
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.0,
+        0.0
+      ]
+    },
+    "DamageMain": {
+      "$i:1": [
+        340.0,
+        400.0
+      ]
+    },
+    "Penetration": 150
+  },
+  "rules": {
+    "DropPercent": 0.1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/ammo/icon_ammo_12x76_green.dds",
+    "InventorySound": "ammo",
+    "ModelNames": {
+      "$i:0": ""
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model"
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0469
+  },
+  "source": {
+    "Accuracy": 0.2,
+    "AddDetaining": 0.45,
+    "AddDetainingChance": 0.25,
+    "AddShotSpentCondition": 10,
+    "AddTracerFriction": 0.27,
+    "AddTracerGravity": 1.0,
+    "AddTracerLength": 0.05,
+    "AddTracerSpeed": 130,
+    "CopperingGrowth": 0.0,
+    "DamageEffects": [
+      {
+        "chance": 0.3,
+        "id": 403,
+        "stacks": 1
+      }
+    ],
+    "DamageKinetic": {
+      "$i:1": [
+        14.0,
+        18.0
+      ]
+    },
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          2
+        ]
+      },
+      {
+        "$tuple": [
+          5,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          10,
+          8
+        ]
+      },
+      {
+        "$tuple": [
+          35,
+          2
+        ]
+      },
+      {
+        "$tuple": [
+          40,
+          2
+        ]
+      }
+    ],
+    "DevComment": "",
+    "Drawable": 0,
+    "HitSfxCategory": "Bullet",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "Kickback": 4000,
+    "LeadingGrowth": 0.08,
+    "NumShots": 1,
+    "ScorchinGrowth": 0.9,
+    "SnipingKickbackPitch": [
+      0.0,
+      0.0
+    ],
+    "SnipingKickbackYaw": [
+      -0.0,
+      0.0
+    ],
+    "SpiralRicochet": "",
+    "SpiralTravel": "travel_12_gauge",
+    "Supersonic": false,
+    "TEMPVisceraDMGMult": 0.0,
+    "TEMPVisceraReductionGrowth": 0.0,
+    "TracerColour": {
+      "$tuple": [
+        0.25,
+        0.95,
+        0.3,
+        0.95
+      ]
+    },
+    "TracerSpiralRicochet": "ricochet_12_gauge",
+    "TracerVisible": true,
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1739192119
+    },
+    "_script_name_": "AMMO_12x76_FMJ_TRACER_GREEN",
+    "exp_Level": 1,
+    "shellSFX": "sfx/weapons/shells/12gauge.xml"
+  }
+}

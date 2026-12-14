@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "completedAtUtc": "2026-12-13T03:20:30.488514Z",
+  "sourceCatalogVersion": "123cc255a39843fa979aa529249db617",
+  "targetCatalogVersion": "cc3d01bede57bb12a3ba2dd17f77df68cc0e5c13311798b4fc985697cd7a9dee",
+  "totalItems": 2229,
+  "totalCategories": 95,
+  "migratedFields": 75885,
+  "uniqueItemIds": 2229,
+  "requiresReview": 1483,
+  "roundTripMismatch": 0,
+  "backupDirectory": "Z:\\ZoneReborn\\artifacts\\catalog-v2\\backups\\20261213-031959-2e84902f490148a4adfd814075f30d71",
+  "backupFiles": 2275,
+  "outputDirectory": "Z:\\ZoneReborn\\artifacts\\catalog-v2\\migrated",
+  "outputFiles": 2342,
+  "sourceFilesModified": 0,
+  "migrationApproved": false,
+  "migrationActivated": false,
+  "classCounts": {
+    "Ammo": 105,
+    "Artifact": 70,
+    "Buff": 820,
+    "Cloth": 210,
+    "Explosion": 35,
+    "Gadget": 37,
+    "Loot": 671,
+    "Part": 201,
+    "Weapon": 80
+  },
+  "success": true
+}

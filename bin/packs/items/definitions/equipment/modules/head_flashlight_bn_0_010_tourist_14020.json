@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 14020,
+    "key": "head_flashlight_bn_0_010_tourist_14020",
+    "itemClass": "Cloth",
+    "categoryId": 1047,
+    "legacyCategoryId": 30
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/flashlight/bn_0_010_tourist.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/flashlights/bn_0_010_tourist/bn_0_010_tourist_lod1.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 13952
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [],
+    "SlotType": [
+      105
+    ]
+  },
+  "durability": {
+    "MaxCondition": 45000,
+    "RepairDifficulty": 40,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.2
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "FuelConsumption": 95.0,
+    "FuelMax": 600000.0,
+    "GadjetSlots": 0,
+    "HasLight": true,
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "LOD_VISIBLE": false,
+    "ManualFuel": 23,
+    "OverridePutAnimation": [
+      105
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "ELECTONICS_USED",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "light_tourist2_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505280
+    },
+    "_script_name_": "HEAD_FLASHLIGHT_BN_0_010_TOURIST",
+    "exp_Level": 2,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

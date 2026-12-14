@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802024,
+    "key": "dirty_water_item_802024",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 807,
+      "EffectPower": 500
+    },
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/water_dirty.dds",
+    "InventorySound": "",
+    "ModelNames": {}
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Low",
+    "CookingPotIngredientMaxStack": 1,
+    "CookingPotIngredientPoison": true,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 401,
+      "EffectPower": 1
+    },
+    "CookingPotIngredientSatiety": 1,
+    "CookingPotIngredientTime": 70,
+    "DevComment": "",
+    "Tint": {},
+    "_meta_": {
+      "create_author": "sp3",
+      "create_time": 1587379658,
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1658142643
+    },
+    "_script_name_": "DIRTY_WATER_ITEM",
+    "exp_Level": 0,
+    "item_type": 802024,
+    "water_type": 0
+  }
+}

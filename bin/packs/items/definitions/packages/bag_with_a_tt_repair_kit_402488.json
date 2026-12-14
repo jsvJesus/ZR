@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402488,
+    "key": "bag_with_a_tt_repair_kit_402488",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": [],
+    "isnonStorable": false,
+    "isnotDropable": true,
+    "isnotTradeable": true
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 39
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_questReward.dds",
+    "IconShopItem": "",
+    "InventorySound": "large_box",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 1.0
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "BlackBoxPersonalResult": true,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "missing_stalker_belongings_repair_kit",
+    "TradeNotExpose": true,
+    "_meta_": {
+      "create_author": "arman_avagyan",
+      "create_time": 1750662432,
+      "modif_author": "arman_avagyan",
+      "modif_time": 1752566907
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnonDonatBaseStorable": true,
+    "isnotGiftable": true,
+    "isnotPlaceableAtBB": true,
+    "isnotSellableToNPC": true,
+    "item_type": 402488,
+    "modelName": ""
+  }
+}

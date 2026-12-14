@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 802054,
+    "key": "verliok_wing_802054",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 2840
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_verlioka_wing.dds",
+    "InventorySound": "mob_loot_hard",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.8
+  },
+  "source": {
+    "CookingPotIngredientDifficult": "Mid",
+    "CookingPotIngredientMaxStack": 1,
+    "CookingPotIngredientPoison": false,
+    "CookingPotIngredientResultEffect": {
+      "Effect": 40124,
+      "EffectPower": 2
+    },
+    "CookingPotIngredientSatiety": 450,
+    "CookingPotIngredientTime": 120,
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "create_author": "?????",
+      "create_time": 1604485742,
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670506280
+    },
+    "exp_Level": 2,
+    "item_type": 802054
+  }
+}

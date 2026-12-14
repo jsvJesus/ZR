@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 210073,
+    "key": "artifact_stabilizer_delta_210073",
+    "itemClass": "Artifact",
+    "categoryId": 1003,
+    "legacyCategoryId": 37
+  },
+  "economy": {
+    "Cost": 313043
+  },
+  "rules": {
+    "DropPercent": 0.3,
+    "Effect": {},
+    "PickupEffect": {
+      "Effect": 2074,
+      "EffectPower": 1
+    }
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "Equipable": true
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_stabilizator_4.dds",
+    "InventorySound": "artefact",
+    "ModelNames": {
+      "$i:0": "models/misc/artefakts/artefact_stabilizator.model"
+    },
+    "ModelPath": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.15
+  },
+  "source": {
+    "AmuletAbsorbingDamage": {
+      "$i:0": 65,
+      "$i:6": 5
+    },
+    "AmuletAbsorbingEff": {
+      "$i:401": 5,
+      "$i:402": 2
+    },
+    "AmuletStats": {
+      "$i:1": 122,
+      "$i:5": 300
+    },
+    "ArtGroup": 6,
+    "ArtSubGroup": 4,
+    "BarterableTTL": 49,
+    "DevComment": "",
+    "EffectVariaty": 1,
+    "EquippedTimeToLive": 86400,
+    "InconstantProperties": {
+      "$i:23": 0,
+      "$i:24": 0
+    },
+    "Might": 100,
+    "ParticleName": "particles/artifacts/stabilizer.xml",
+    "QualityDistribution": "ARTIFACT_NEW",
+    "TimeToLive": 86400,
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1687334935
+    },
+    "_script_name_": "ARTIFACT_STABILIZER_DELTA",
+    "art_id": 37,
+    "exp_Level": 4
+  }
+}

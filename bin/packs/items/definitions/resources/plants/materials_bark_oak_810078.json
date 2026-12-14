@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810078,
+    "key": "materials_bark_oak_810078",
+    "itemClass": "Loot",
+    "categoryId": 1076,
+    "legacyCategoryId": 58
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 100
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/craft/materials/icon_bark_oak.dds",
+    "InventorySound": "firewood",
+    "ModelNames": {
+      "$i:0": "models/entities/flora/bark.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "DevComment": "",
+    "FireWood": 100,
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1671178355
+    },
+    "_script_name_": "MATERIALS_BARK_OAK",
+    "exp_Level": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1013,
+    "key": "customization.clothing.jackets",
+    "parentId": 1012,
+    "name": {
+        "en": "Jackets",
+        "ru": "Куртки"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

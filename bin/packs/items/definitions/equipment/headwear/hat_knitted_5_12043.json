@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 12043,
+    "key": "hat_knitted_5_12043",
+    "itemClass": "Cloth",
+    "categoryId": 1043,
+    "legacyCategoryId": 17
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_knitted_5.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/cap_knitted_5.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_knitted/cap_knitted_5.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 25652
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          130,
+          "crop"
+        ]
+      }
+    ],
+    "SlotType": [
+      115
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 30,
+    "RepairSpentItems": "HAT_KNITTED"
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 100,
+        "$i:18": 300
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      115
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "Material_80_skinned": "stock"
+    },
+    "_meta_": {
+      "modif_author": "danil_lepeshkov/daniel",
+      "modif_time": 1736754149
+    },
+    "_script_name_": "HAT_KNITTED_5",
+    "disassemblesTo": "-CLOTH_SMALLER-",
+    "exp_Level": 2,
+    "isColorizableByNPC": false,
+    "isEmblem": true,
+    "onStepSoundAdditional": ""
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 330,
+    "key": "knife_skinning_1_330",
+    "itemClass": "Gadget",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "economy": {
+    "Cost": 138315
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "Equipable": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/knifes/skinning_1.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/knife/skinning_1_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 70
+  },
+  "inventory": {
+    "Weight": 0.18
+  },
+  "source": {
+    "Action": 0,
+    "Butching_speed": 0.7,
+    "DevComment": "",
+    "HitSfxCategory": "KnifeHit",
+    "InconstantProperties": {
+      "$i:0": 1,
+      "$i:33": 0
+    },
+    "QualityDistribution": "WEAPON_REGULAR",
+    "SubType": 3,
+    "Tint": {
+      "knife_skinning": "Default"
+    },
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505165
+    },
+    "_script_name_": "KNIFE_SKINNING_1",
+    "exp_Level": 3,
+    "melee_shoot_condition": 10,
+    "melee_skill_name": "hunt_knife"
+  }
+}

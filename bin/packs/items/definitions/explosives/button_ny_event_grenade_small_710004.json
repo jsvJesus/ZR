@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 710004,
+    "key": "button_ny_event_grenade_small_710004",
+    "itemClass": "Explosion",
+    "categoryId": 1050,
+    "legacyCategoryId": 33
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "weapon": {
+    "DamageAdditional": {
+      "$i:4": [
+        0.1,
+        0.1
+      ]
+    },
+    "DamageMain": {
+      "$i:2": [
+        30.0,
+        60.0
+      ]
+    },
+    "Penetration": 0.0
+  },
+  "rules": {
+    "DropPercent": 0.05
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/icon_grenade_f1.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/shells_box.model"
+    },
+    "OnFlorModel": "characters2/items/loot/shells_box.model",
+    "SilhouetteIconName": ""
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.6
+  },
+  "source": {
+    "CustomSoundContact": "grenade/contact/cookie_bounce",
+    "DamageRadius": 15.0,
+    "DamageValues": [
+      {
+        "$tuple": [
+          0,
+          0
+        ]
+      }
+    ],
+    "DevComment": "",
+    "ExplodeEffectRadius": 9.0,
+    "ExplodeEffects": [
+      {
+        "id": 5,
+        "stacks": 2
+      }
+    ],
+    "ExplodeEffectsShelter": [],
+    "GrenadeFireVelosity": 30,
+    "HitSfxCategory": "Default",
+    "InconstantProperties": {
+      "$i:1": 1
+    },
+    "NumPieces": 20,
+    "TimeBeforeExplode": 3.0,
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1701239541,
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1764564963
+    },
+    "_script_name_": "BUTTON_NY_EVENT_GRENADE_SMALL",
+    "allowed_targets": [
+      "Avatar"
+    ],
+    "elasticity": 0.2,
+    "exp_Level": 2,
+    "explodeInWater": false,
+    "explodeSFX": "sfx/weapons/grenades/explosion_purple.xml",
+    "explodeSFXNoRotate": true,
+    "explodeSFX_underwater": "",
+    "explode_contacts_entities": true,
+    "explode_contacts_environment": 1,
+    "explode_type": 0,
+    "item_type": 710004,
+    "maxBounces": 3,
+    "modelName": "characters2/clothing/suite/gingerbread/piece_of_cook.model",
+    "modelSFX": "sfx/stones_fall_purple.xml",
+    "playSoundContact": true
+  }
+}

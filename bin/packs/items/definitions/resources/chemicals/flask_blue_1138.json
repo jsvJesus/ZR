@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 1138,
+    "key": "flask_blue_1138",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 5.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.8,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 400,
+        "EffectPower": 20,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 10456
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_flask_blue.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/flask_blue.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_water",
+    "Action_model_in_hands": {
+      "$i:1": "",
+      "$i:2": "characters2/items/drink/bottle_05_lod1.model"
+    },
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.DRINKING",
+    "Action_use_name_local": "Items.GUIStrings.DRINK_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1685090548
+    },
+    "_script_name_": "FLASK_BLUE",
+    "disassemblesTo": "-TEST_TUBE-",
+    "exp_Level": 2
+  }
+}

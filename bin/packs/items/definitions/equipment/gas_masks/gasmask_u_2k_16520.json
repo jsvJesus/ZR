@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 16520,
+    "key": "gasmask_u_2k_16520",
+    "itemClass": "Cloth",
+    "categoryId": 1041,
+    "legacyCategoryId": 64
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/mask/icon_mask_u2k_respirator.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/mask/mask_u2k_respirator/mask_u2k_respirator.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 4255
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 97,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          131,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          132,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      107
+    ]
+  },
+  "durability": {
+    "MaxCondition": 1500,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "",
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 0.06
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 50,
+        "$i:12": 150
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": true,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "LockVisor": true,
+    "OverridePutAnimation": [],
+    "ProhibitAction": {
+      "equiped": [
+        "use_water",
+        "use_food"
+      ]
+    },
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1758016275
+    },
+    "_script_name_": "GASMASK_U_2K",
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

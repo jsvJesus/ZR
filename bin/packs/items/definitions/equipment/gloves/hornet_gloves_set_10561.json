@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10561,
+    "key": "hornet_gloves_set_10561",
+    "itemClass": "Cloth",
+    "categoryId": 1042,
+    "legacyCategoryId": 22
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/gloves/icon_glove_support.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/gloves/gloves_support/gloves_support.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 88298
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 363,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 326,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          104,
+          null
+        ]
+      }
+    ],
+    "SetEquip": "SetTrenoga",
+    "SlotType": [
+      121,
+      122
+    ]
+  },
+  "durability": {
+    "MaxCondition": 55000,
+    "RepairDifficulty": 60,
+    "RepairSpentItems": "GLOVES"
+  },
+  "inventory": {
+    "Weight": 0.3
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:6": {
+        "$i:0": 50,
+        "$i:2": 50,
+        "$i:8": 550,
+        "$i:9": 450,
+        "$i:10": 600,
+        "$i:12": 500,
+        "$i:18": 50,
+        "$i:19": 450
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      121
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "gloves_support3_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1756271471,
+      "modif_author": "evgeny_yashkin/Takado",
+      "modif_time": 1774882951
+    },
+    "disassemblesTo": "-GLOVES-",
+    "exp_Level": 4,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10561,
+    "onStepSoundAdditional": ""
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 54010,
+    "key": "boots_bogs_54010",
+    "itemClass": "Cloth",
+    "categoryId": 1039,
+    "legacyCategoryId": 23
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/boots/icon_boots_bolotniki.dds",
+    "InventorySound": "footwear",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/boots/boots_bolotniki/boots_bolotniki.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 89718
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": {},
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          128,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          113,
+          null
+        ]
+      }
+    ],
+    "SlotType": [
+      123
+    ]
+  },
+  "durability": {
+    "MaxCondition": 40000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": "BOOTS"
+  },
+  "inventory": {
+    "Weight": 1.2
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:8": {
+        "$i:0": 400,
+        "$i:2": 100,
+        "$i:7": 100,
+        "$i:8": 400,
+        "$i:9": 300,
+        "$i:10": 400,
+        "$i:12": 500,
+        "$i:18": 300
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "boots_bolotniki_skinned": "stock"
+    },
+    "TuckAnimation": "tuck_sapog",
+    "TuckForce": true,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505014
+    },
+    "_script_name_": "BOOTS_BOGS",
+    "disassemblesTo": "-BOOTS-",
+    "exp_Level": 3,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "onStepSoundAdditional": ""
+  }
+}

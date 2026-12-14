@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410540,
+    "key": "repair_kit_weapon_cleaning_410540",
+    "itemClass": "Buff",
+    "categoryId": 1028,
+    "legacyCategoryId": 27
+  },
+  "rules": {
+    "Action_use_time": 12.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.05,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 7683
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/repair/repair_gun.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 8,
+    "Weight": 0.09
+  },
+  "durability": {
+    "RepairDifficulty": 0,
+    "RepairPower": 0.0
+  },
+  "source": {
+    "Action_anim_action": [
+      "use_craft_in",
+      "use_craft_loop",
+      "use_craft_out"
+    ],
+    "Action_movement_block": true,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.RECOVER",
+    "BarterableUses": 50,
+    "CopperingCleanPower": 15.0,
+    "DevComment": "",
+    "EffectVariaty": 0.0,
+    "InconstantProperties": {
+      "$i:0": 8
+    },
+    "LeadingCleanPower": 20.0,
+    "RepairKitType": {
+      "ArmorType": [],
+      "GunType": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        4
+      ],
+      "SubType": []
+    },
+    "ScorchingCleanPower": 30.0,
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1773992434
+    },
+    "_script_name_": "REPAIR_KIT_WEAPON_CLEANING",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 2,
+    "modelName": ""
+  }
+}

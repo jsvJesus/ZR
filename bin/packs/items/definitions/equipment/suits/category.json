@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1048,
+    "key": "equipment.suits",
+    "parentId": 1030,
+    "name": {
+        "en": "Suits",
+        "ru": "Костюмы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 150,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

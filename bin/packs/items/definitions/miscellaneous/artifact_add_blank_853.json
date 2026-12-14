@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 853,
+    "key": "artifact_add_blank_853",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/artefacts/icon_artefact_marevo.dds",
+    "InventorySound": "",
+    "ModelNames": {}
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "DevComment": "Это иконки для окна экипировки",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1771495634
+    },
+    "_script_name_": "ARTIFACT_ADD_BLANK",
+    "exp_Level": 1
+  }
+}

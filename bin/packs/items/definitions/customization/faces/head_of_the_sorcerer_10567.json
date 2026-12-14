@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10567,
+    "key": "head_of_the_sorcerer_10567",
+    "itemClass": "Cloth",
+    "categoryId": 1015,
+    "legacyCategoryId": 48
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "characters2/clothing/ManNude/ManHead.thumbnail.jpg",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/ManNude/ManHead_vedun.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [],
+    "OverrideSlots": [],
+    "SlotType": [
+      101
+    ]
+  },
+  "durability": {
+    "MaxCondition": 1000,
+    "RepairDifficulty": 200.0,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {},
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [],
+    "ProhibitAction": {},
+    "QualityDistribution": "PERFECT",
+    "SlotEquipCast": "",
+    "SlotEquipName": "",
+    "SlotUnequipCast": "",
+    "SlotUnequipName": "",
+    "Tint": {},
+    "_meta_": {
+      "create_author": "arman_avagyan/Arman_Avagian",
+      "create_time": 1764753091,
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1764753148
+    },
+    "exp_Level": 1,
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10567,
+    "onStepSoundAdditional": ""
+  }
+}

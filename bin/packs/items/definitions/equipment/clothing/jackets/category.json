@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1036,
+    "key": "equipment.clothing.jackets",
+    "parentId": 1035,
+    "name": {
+        "en": "Jackets",
+        "ru": "Куртки"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 0,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

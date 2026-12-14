@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810124,
+    "key": "med_tincture1_levomecitin_810124",
+    "itemClass": "Loot",
+    "categoryId": 1069,
+    "legacyCategoryId": 49
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": true,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.4,
+    "Effect": {
+      "$i:0": 1
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 159,
+        "EffectPower": 1,
+        "chance": 0.15
+      },
+      {
+        "Effect": 50,
+        "EffectPower": 1,
+        "chance": 0.25
+      },
+      {
+        "Effect": 409,
+        "EffectPower": 1,
+        "chance": 0.5
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 320
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/medicine/icon_tincture_9.dds",
+    "InventorySound": "vial",
+    "ModelNames": {
+      "$i:0": "characters2/items/loot/equipment_misc/levomicitin.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.05
+  },
+  "source": {
+    "Action_anim_action": "use_bandage",
+    "Action_anim_action_on_target": [
+      "use_bandage_other_in",
+      "use_bandage_other_loop",
+      "use_bandage_other_out"
+    ],
+    "Action_model_in_hands": null,
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.USING",
+    "Action_use_name_local": "Items.GUIStrings.USE",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler",
+      "modif_time": 1684999942
+    },
+    "_script_name_": "MED_TINCTURE1_LEVOMECITIN",
+    "exp_Level": 1
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 410075,
+    "key": "stew_410075",
+    "itemClass": "Buff",
+    "categoryId": 1064,
+    "legacyCategoryId": 36
+  },
+  "rules": {
+    "Action_use_time": 4.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1.0,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 801,
+      "EffectPower": 200
+    },
+    "SubEffects": [
+      {
+        "Effect": 417,
+        "EffectPower": 1,
+        "chance": 1.0
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 1135,
+    "DisableBuying": 1
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_stew.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/crockery/stew_lod1.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 4,
+    "Weight": 0.3
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "Action_anim_action": "use_food",
+    "Action_model_in_hands": {
+      "$i:1": "characters2/items/crockery/stew_open_lod1.model",
+      "$i:2": "characters2/items/crockery/spoon_big_1_lod1.model"
+    },
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.EATING",
+    "Action_use_name_local": "Items.GUIStrings.EAT_PIECE_CAN",
+    "BarterableUses": 100,
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 4
+    },
+    "_meta_": {
+      "modif_author": "maria_peresypkina/MarVar",
+      "modif_time": 1726476327
+    },
+    "_script_name_": "STEW",
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "modelName": ""
+  }
+}

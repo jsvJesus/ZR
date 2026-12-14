@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810154,
+    "key": "rat_corpse_810154",
+    "itemClass": "Loot",
+    "categoryId": 1075,
+    "legacyCategoryId": 39
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": 0.33,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 23
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/loot/icon_loot_rat-mutant_tail.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters/creatures/rat-mutant/loot_rat-mutant_tail.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.1
+  },
+  "source": {
+    "CookingPotIngredientMaxStack": 0,
+    "DevComment": "очень странный хвост нигде не добывается",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1669701087
+    },
+    "_script_name_": "RAT_CORPSE",
+    "exp_Level": 3
+  }
+}

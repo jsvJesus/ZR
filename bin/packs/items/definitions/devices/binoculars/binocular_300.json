@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 300,
+    "key": "binocular_300",
+    "itemClass": "Gadget",
+    "categoryId": 1023,
+    "legacyCategoryId": 53
+  },
+  "economy": {
+    "Cost": 20081
+  },
+  "rules": {
+    "DropPercent": 0.01
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/gadjets/icon_binoculars.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelNames": {
+      "$i:0": "characters2/items/binoculars/binoculars_1_lod1.model"
+    }
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 5.0,
+    "isnotRepairable": true
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "Action": 0,
+    "BinocularSettings": "STANDART_BINOC_1_2_3",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "QualityDistribution": "NORMAL",
+    "SubType": 4,
+    "Zoom": [
+      6
+    ],
+    "_meta_": {
+      "modif_author": "anna_beyzler/AnnaBeyzler",
+      "modif_time": 1670920923
+    },
+    "_script_name_": "BINOCULAR",
+    "exp_Level": 2
+  }
+}

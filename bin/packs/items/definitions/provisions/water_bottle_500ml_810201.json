@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 810201,
+    "key": "water_bottle_500ml_810201",
+    "itemClass": "Loot",
+    "categoryId": 1064,
+    "legacyCategoryId": 36
+  },
+  "rules": {
+    "Action_use_time": 5.0,
+    "CanUse": 1,
+    "CanUseOnTarget": 0,
+    "DropPercent": 0.1,
+    "Effect": {
+      "$i:3": 1,
+      "Effect": 807,
+      "EffectPower": 500
+    },
+    "RandomEffect": [],
+    "SubEffects": [
+      {
+        "Effect": 214,
+        "EffectPower": 2,
+        "chance": 0.15
+      },
+      {
+        "Effect": 61,
+        "EffectPower": 2,
+        "chance": 0.25
+      },
+      {
+        "Effect": 505,
+        "EffectPower": 2,
+        "chance": 0.25
+      },
+      {
+        "Effect": 297,
+        "EffectPower": 1,
+        "chance": 0.05
+      }
+    ]
+  },
+  "economy": {
+    "Cost": 310
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/food/icon_bottle_water500ml.dds",
+    "IconShopItem": "soGUI/maps/Icons/store/bottle_water500ml.dds",
+    "InventorySound": "",
+    "ModelNames": {
+      "$i:0": "characters2/items/drink/bottle_05_lod1.model"
+    }
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.5
+  },
+  "source": {
+    "Action_anim_action": "use_water",
+    "Action_model_in_hands": {
+      "$i:1": "",
+      "$i:2": "characters2/items/drink/bottle_05_lod1.model"
+    },
+    "Action_movement_block": false,
+    "Action_use_cast_local": "Items.GUIStrings.DRINKING",
+    "Action_use_name_local": "Items.GUIStrings.DRINK_ALL",
+    "DevComment": "",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "modif_time": 1743503411
+    },
+    "_script_name_": "WATER_BOTTLE_500ML",
+    "exp_Level": 1,
+    "water_type": 1
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10559,
+    "key": "vityaz_helmet_set_10559",
+    "itemClass": "Cloth",
+    "categoryId": 1048,
+    "legacyCategoryId": 43
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_adrenalin.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/cap/cap_adrenalin/cap_adrenalin.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 9347818
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 325,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 344,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 346,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          115,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          130,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          116,
+          "helmet_hat"
+        ]
+      }
+    ],
+    "SetEquip": "SetAdrenalin",
+    "SlotType": [
+      105,
+      108,
+      107,
+      106
+    ]
+  },
+  "durability": {
+    "MaxCondition": 150000,
+    "RepairDifficulty": 70,
+    "RepairSpentItems": ""
+  },
+  "inventory": {
+    "Weight": 5.0
+  },
+  "source": {
+    "Action_anim_action": "use_mask_filter",
+    "AlternativeModels": {},
+    "ArmorCollider": {
+      "Head": "characters2/clothing/cap/cap_k6_z/cap_k6_z_phy.model",
+      "zabralo": "characters2/clothing/cap/cap_k6_z/cap_k6_z_visor_phy.model"
+    },
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:0": {
+        "$i:0": 600,
+        "$i:2": 500,
+        "$i:8": 500,
+        "$i:10": 200,
+        "$i:12": 550,
+        "$i:18": 250,
+        "$i:19": 550
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": true,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 0,
+    "GasMaskFilterClass": "40/3.5",
+    "GasMaskFilterVissible": true,
+    "GasMaskSoundBreathing": true,
+    "GasMaskSoundBreathingVolume": 0.3,
+    "HasVisor": true,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      105
+    ],
+    "ProhibitAction": {
+      "equiped": [
+        "use_bunoculars"
+      ]
+    },
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "cap_adrenalin_skinned": "stock"
+    },
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1755670617,
+      "modif_author": "evgeny_yashkin/Takado",
+      "modif_time": 1774882234
+    },
+    "bodyzone_sturdiness": {
+      "$i:0": 185
+    },
+    "exp_Level": 4,
+    "hit_sfx": "sfx/hits/armor_helmet.xml",
+    "isColorizableByNPC": false,
+    "isEmblem": false,
+    "item_type": 10559,
+    "onStepSoundAdditional": ""
+  }
+}

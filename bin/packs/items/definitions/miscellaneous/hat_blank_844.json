@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 844,
+    "key": "hat_blank_844",
+    "itemClass": "Loot",
+    "categoryId": 1052,
+    "legacyCategoryId": 48
+  },
+  "rules": {
+    "CanUse": false,
+    "CanUseOnTarget": false,
+    "DropPercent": -1.0,
+    "Effect": {},
+    "RandomEffect": [],
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/equipment/icon_equip_head.dds",
+    "InventorySound": "",
+    "ModelNames": {}
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.0
+  },
+  "source": {
+    "DevComment": "Это иконки для окна экипировки",
+    "InconstantProperties": {
+      "$i:5": 1
+    },
+    "Tint": {},
+    "_meta_": {
+      "modif_author": "arman_avagyan/Arman_Avagian",
+      "modif_time": 1771495608
+    },
+    "_script_name_": "HAT_BLANK",
+    "exp_Level": 1
+  }
+}

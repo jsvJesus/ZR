@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1016,
+    "key": "customization.footwear",
+    "parentId": 1006,
+    "name": {
+        "en": "Footwear",
+        "ru": "Обувь"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 40,
+    "allowedClasses": [
+        "Cloth"
+    ],
+    "visibleInInventory": false,
+    "visibleInEditor": true,
+    "visibleInShop": false
+}

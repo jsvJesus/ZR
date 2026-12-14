@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 402492,
+    "key": "kih_5_kit_402492",
+    "itemClass": "Buff",
+    "categoryId": 1061,
+    "legacyCategoryId": 52
+  },
+  "rules": {
+    "CanUse": true,
+    "CanUseOnTarget": 0,
+    "DropPercent": -1,
+    "Effect": {},
+    "SubEffects": []
+  },
+  "economy": {
+    "Cost": 0,
+    "GoldCost": 99
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/misc/icon_suitcase.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "models/misc/containers/diplomat_01.model"
+    }
+  },
+  "inventory": {
+    "PackageSize": 1,
+    "Weight": 1.5
+  },
+  "durability": {
+    "RepairDifficulty": 0
+  },
+  "source": {
+    "DevComment": "",
+    "EffectVariaty": 0,
+    "InconstantProperties": {
+      "$i:0": 1
+    },
+    "Name": "KIH5_set_bb",
+    "_meta_": {
+      "create_author": "arman_avagyan",
+      "create_time": 1751528779,
+      "modif_author": "arman_avagyan",
+      "modif_time": 1752495558
+    },
+    "donat_shop_blackbox_line": false,
+    "exp_Level": 1,
+    "isBlackBox": true,
+    "isBlackBoxInfoHidden": false,
+    "isnotPlaceableAtBB": true,
+    "item_type": 402492,
+    "modelName": ""
+  }
+}

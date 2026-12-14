@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 510143,
+    "key": "kr_1_mount_510143",
+    "itemClass": "Part",
+    "categoryId": 1056,
+    "legacyCategoryId": 61
+  },
+  "attachments": {
+    "CanDetach": 1,
+    "ChildrenNodes": {
+      "$i:163": [
+        {
+          "$tuple": [
+            0.0,
+            -0.01
+          ]
+        },
+        0.001,
+        1
+      ]
+    },
+    "PartType": -1
+  },
+  "economy": {
+    "Cost": 104142
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/weapons/flashlight/icon_zenith_kp_1.dds",
+    "InventorySound": "weapon_attachment",
+    "ModelPath": "characters2/weapons/flashlight/zenith/zenith_kp_1.model",
+    "OnFlorModel": "characters2/items/loot/equipment_misc/loot_misc_all.model"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 0
+  },
+  "inventory": {
+    "Weight": 0.045
+  },
+  "source": {
+    "AttachModelSize": {
+      "$tuple": [
+        0.2,
+        -0.02
+      ]
+    },
+    "AttachMountSize": {
+      "$tuple": [
+        0.0117,
+        -0.0117
+      ]
+    },
+    "CanSwitchScopeSnipingMode": true,
+    "DevComment": "",
+    "InconstantProperties": {},
+    "ParentNodeIDs": [
+      20,
+      21,
+      22,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      23,
+      24,
+      25
+    ],
+    "QualityDistribution": "WEAPON_REGULAR",
+    "_meta_": {
+      "create_author": "anna_beyzler",
+      "create_time": 1708413577,
+      "modif_author": "evgeny_yashkin/Yashkin",
+      "modif_time": 1712232795
+    },
+    "exp_Level": 2,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 510143
+  }
+}

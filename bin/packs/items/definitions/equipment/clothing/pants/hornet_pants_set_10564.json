@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 10564,
+    "key": "hornet_pants_set_10564",
+    "itemClass": "Cloth",
+    "categoryId": 1037,
+    "legacyCategoryId": 20
+  },
+  "resources": {
+    "AlternativeModelsList": [],
+    "IconName": "soGUI/maps/Icons/clothing/legs/icon_legs_support.dds",
+    "InventorySound": "clothes",
+    "ModelNames": {
+      "$i:0": "characters2/clothing/legs/legs_support/legs_support.model"
+    },
+    "OnFlorModel": "characters2/items/loot/armor_box.model"
+  },
+  "economy": {
+    "Cost": 5054
+  },
+  "rules": {
+    "DropPercent": -1.0
+  },
+  "equipment": {
+    "EquipEffect": [
+      {
+        "Effect": 363,
+        "EffectPower": 1
+      },
+      {
+        "Effect": 326,
+        "EffectPower": 1
+      }
+    ],
+    "OverrideSlots": [
+      {
+        "$tuple": [
+          103,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          109,
+          null
+        ]
+      },
+      {
+        "$tuple": [
+          111,
+          null
+        ]
+      }
+    ],
+    "SetEquip": "SetTrenoga",
+    "SlotType": [
+      119,
+      120
+    ]
+  },
+  "durability": {
+    "MaxCondition": 20000,
+    "RepairDifficulty": 40,
+    "RepairSpentItems": "PANTS"
+  },
+  "inventory": {
+    "Weight": 0.75
+  },
+  "source": {
+    "AlternativeModels": {},
+    "ArmorType": [],
+    "BarterableCondition": 0,
+    "Defence": {
+      "$i:7": {
+        "$i:0": 200,
+        "$i:2": 100,
+        "$i:8": 550,
+        "$i:9": 350,
+        "$i:10": 600,
+        "$i:12": 500,
+        "$i:18": 100,
+        "$i:19": 450
+      }
+    },
+    "DevComment": "",
+    "EquipEffectDisableIfBroken": false,
+    "FixRollLeftHand": false,
+    "GadjetSlots": 2,
+    "InconstantProperties": {
+      "$i:33": 0
+    },
+    "OverridePutAnimation": [
+      119
+    ],
+    "ProhibitAction": {},
+    "QualityDistribution": "CLOTH_STANDART",
+    "SetEquipMain": false,
+    "SlotEquipCast": "Items.GUIStrings.EQUIP",
+    "SlotEquipName": "Inventory.client.EQUIP",
+    "SlotUnequipCast": "Items.GUIStrings.EQUIP",
+    "SlotUnequipName": "Inventory.TO_BACKPACK",
+    "Tint": {
+      "leg_support_skinned": "stock"
+    },
+    "Tuckable": true,
+    "_meta_": {
+      "create_author": "nikita_degtyarev/Nikita_Degtyarev",
+      "create_time": 1756271518,
+      "modif_author": "evgeny_yashkin/Takado",
+      "modif_time": 1774882944
+    },
+    "disassemblesTo": "-CLOTH_MEDIUM-",
+    "exp_Level": 4,
+    "isColorizableByNPC": true,
+    "isEmblem": false,
+    "item_type": 10564,
+    "onStepSoundAdditional": ""
+  }
+}

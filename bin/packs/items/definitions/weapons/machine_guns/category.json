@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1086,
+    "key": "weapons.machine_guns",
+    "parentId": 1082,
+    "name": {
+        "en": "Machine guns",
+        "ru": "Пулемёты"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 30,
+    "allowedClasses": [
+        "Weapon"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

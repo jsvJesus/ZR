@@ -1,0 +1,22 @@
+{
+    "schemaVersion": 2,
+    "id": 1058,
+    "key": "modules.scopes",
+    "parentId": 1053,
+    "name": {
+        "en": "Optics",
+        "ru": "Прицелы"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 40,
+    "allowedClasses": [
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

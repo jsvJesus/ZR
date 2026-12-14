@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 2,
+    "id": 1030,
+    "key": "equipment",
+    "parentId": null,
+    "name": {
+        "en": "Equipment",
+        "ru": "Экипировка"
+    },
+    "description": {
+        "en": "",
+        "ru": ""
+    },
+    "icon": null,
+    "sortOrder": 30,
+    "allowedClasses": [
+        "Cloth",
+        "Part"
+    ],
+    "visibleInInventory": true,
+    "visibleInEditor": true,
+    "visibleInShop": true
+}

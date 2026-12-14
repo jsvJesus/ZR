@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "identity": {
+    "typeId": 380,
+    "key": "radio_portable_r44_380",
+    "itemClass": "Gadget",
+    "categoryId": 1027,
+    "legacyCategoryId": 31
+  },
+  "economy": {
+    "Cost": 353304
+  },
+  "rules": {
+    "DropPercent": 0.01
+  },
+  "resources": {
+    "IconName": "soGUI/maps/Icons/items/radio/r_44.dds",
+    "InventorySound": "gadget",
+    "ModelNames": {
+      "$i:0": "characters2/items/radio/r44/r44_lod1.model"
+    },
+    "SoundsPath": "items/radio/r_44/"
+  },
+  "durability": {
+    "MaxCondition": 10000,
+    "RepairDifficulty": 50.0
+  },
+  "inventory": {
+    "Weight": 1.0
+  },
+  "source": {
+    "Action": 3,
+    "DevComment": "",
+    "FuelConsumption": 20.0,
+    "FuelConsumptionActive": 80.0,
+    "FuelMax": 600000.0,
+    "InconstantProperties": {
+      "$i:31": 0,
+      "$i:33": 0
+    },
+    "ManualFuel": 23,
+    "QualityDistribution": "NORMAL",
+    "SubType": 8,
+    "_meta_": {
+      "modif_author": "igor_hudoley/igor_khudoley",
+      "modif_time": 1670505305
+    },
+    "_script_name_": "RADIO_PORTABLE_R44",
+    "exp_Level": 3
+  }
+}
