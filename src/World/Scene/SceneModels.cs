@@ -30,7 +30,11 @@ public readonly record struct SceneBounds(Vector3 Minimum, Vector3 Maximum)
 public readonly record struct SceneVertex(Vector3 Position, Vector3 Normal, Vector2 Uv, Vector4 Tangent);
 
 public sealed record SceneMaterial(string Name, string Diffuse, string Normal, Vector4 Color,
-    bool DoubleSided, bool AlphaTest, bool Transparent, float Specular);
+    bool DoubleSided, bool AlphaTest, bool Transparent, float Specular)
+{
+    public ZoneReborn.World.Textures.XRayMaterial? XRay { get; init; }
+    public float AlphaCutoff { get; init; } = 0.4f;
+}
 
 public sealed record SceneMesh(SceneVertex[] Vertices, int[] Indices, SceneMaterial Material);
 public sealed record SceneModel(string File, SceneBounds Bounds, SceneMesh[] Meshes);

@@ -36,7 +36,7 @@ internal sealed partial class SceneRenderer
         _velocityInstances.Clear();
     }
 
-    private void RecordVelocityDraw(MeshResources mesh, TerrainTexture diffuse, TerrainTexture normal,
+    private void RecordVelocityDraw(MeshResources mesh, TerrainTexture diffuse, TerrainTexture normal, TerrainTexture correction,
         int start, int count, bool mirrored, Constants constants)
     {
         _velocityDraws.Add(new(mesh, diffuse, start, count, mirrored,
@@ -46,6 +46,7 @@ internal sealed partial class SceneRenderer
         int signature = HashCode.Combine(mesh, diffuse, normal, constants.Color,
             constants.Parameters.X, constants.Parameters.Y, constants.CameraPosition.W,
             mesh.Material.DoubleSided || ForceCutout);
+        signature = HashCode.Combine(signature, correction, constants.XRayParameters);
         Span<VelocityInstance> instances = CollectionsMarshal.AsSpan(_velocityInstances);
         for (int index = start; index < start + count; index++)
         {

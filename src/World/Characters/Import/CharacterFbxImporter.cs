@@ -1,5 +1,4 @@
 using Assimp;
-using Assimp.Configs;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters.Formats;
 using ZoneReborn.World.Items;
@@ -37,10 +36,7 @@ public static partial class CharacterFbxImporter
         cancellationToken.ThrowIfCancellationRequested();
         progress?.Report("Чтение FBX и скелета…");
         using var context = new AssimpContext();
-        context.SetConfig(new FBXPreservePivotsConfig(false));
-        context.SetConfig(new FBXImportAnimationsConfig(false));
-        context.SetConfig(new FBXImportCamerasConfig(false));
-        context.SetConfig(new FBXImportLightsConfig(false));
+        ConfigureContext(context);
         // PreTransformVertices would remove the hierarchy and skin that equipment needs.
         var flags = PostProcessSteps.Triangulate | PostProcessSteps.JoinIdenticalVertices
             | PostProcessSteps.GenerateSmoothNormals | PostProcessSteps.TransformUVCoords
@@ -70,7 +66,7 @@ public static partial class CharacterFbxImporter
             string baseVisual = AssetPathResolver.Resolve(stagingRoot, AvatarVisual);
             Directory.CreateDirectory(Path.GetDirectoryName(baseVisual)!);
             File.Copy(AssetPathResolver.Resolve(assets.Root, AvatarVisual), baseVisual);
-            var roots = new List<string> { Path.GetDirectoryName(source)! };
+            var roots = new List<string> { Path.GetDirectoryName(source)!, assets.ImportModels };
             if (!string.IsNullOrWhiteSpace(options.TextureFolder)) roots.Add(options.TextureFolder);
             var textures = new ModelTextureImporter(stagingAssets, roots, cancellationToken, Path.Combine(stagingDirectory, "Tex"));
             var meshes = ConvertMeshes(scene, source, stagingAssets, skeleton, textures, progress, cancellationToken);

@@ -1,4 +1,5 @@
 #include "Environment/Lighting.hlsli"
+#include "Scene/MaterialSurface.hlsli"
 
 cbuffer CharacterConstants : register(b0)
 {
@@ -13,12 +14,16 @@ cbuffer CharacterConstants : register(b0)
     float4 PatternOptions;
     float4 OpacityScaleShift;
     float4 SurfaceOptions;
+    float4 NormalOptions;
+    float4 XRayParameters;
 };
 
 Texture2D Diffuse : register(t0);
 Texture2D DiffuseMask : register(t1);
 Texture2D ColourMask : register(t2);
 Texture2D OpacityMask : register(t3);
+Texture2D NormalMap : register(t4);
+Texture2D CorrectionMap : register(t5);
 
 SamplerState SurfaceSampler : register(s0);
 
@@ -66,12 +71,13 @@ PixelInput VSMain(VertexInput input)
     return output;
 }
 
-SurfaceOutput PSMain(PixelInput input)
+SurfaceOutput PSMain(PixelInput input, bool frontFace : SV_IsFrontFace)
 {
-    float4 color = Diffuse.Sample(
-        SurfaceSampler,
-        input.Uv
-    );
+    MaterialSurface surface = SampleMaterialSurface(Diffuse, NormalMap, CorrectionMap, SurfaceSampler,
+        input.Uv, DerivativeMaterialFrame(normalize(input.Normal), input.RelativeWorld, input.Uv),
+        -input.RelativeWorld, NormalOptions.x > 0.5f, NormalOptions.y, XRayParameters);
+    float4 color = surface.Color;
+    if (!frontFace && NormalOptions.x > 0.5f) surface.Normal = -surface.Normal;
 
     color.rgb *= DiffuseColor.rgb;
 
@@ -170,7 +176,7 @@ SurfaceOutput PSMain(PixelInput input)
 
     if (SurfaceOptions.w > 0.5f)
     {
-        float3 normal = normalize(input.Normal);
+        float3 normal = surface.Normal;
 
         float3 keyDirection = normalize(
             float3(-0.45f, 0.75f, 0.65f));
@@ -198,6 +204,9 @@ SurfaceOutput PSMain(PixelInput input)
 
         color.rgb = saturate(
             color.rgb * lighting);
+        float3 view = -input.RelativeWorld * rsqrt(max(dot(input.RelativeWorld, input.RelativeWorld), 0.000001f));
+        float3 halfway = normalize(keyDirection + view);
+        color.rgb += surface.Gloss * pow(saturate(dot(normal, halfway)), surface.SpecularPower) * keyLight;
 
         if (SurfaceOptions.w < 1.5f)
         {
@@ -215,10 +224,18 @@ SurfaceOutput PSMain(PixelInput input)
     float3 ambient;
     color.rgb = ShadeEnvironment(
         color.rgb,
-        normalize(input.Normal),
+        surface.Normal,
         worldPosition,
         ambient
     );
+    if (surface.Gloss > 0)
+    {
+        float3 view = -input.RelativeWorld * rsqrt(max(dot(input.RelativeWorld, input.RelativeWorld), 0.000001f));
+        float3 light = normalize(EnvironmentSun.xyz);
+        float3 halfway = normalize(light + view);
+        color.rgb += surface.Gloss * pow(saturate(dot(surface.Normal, halfway)), surface.SpecularPower)
+            * saturate(dot(surface.Normal, light)) * ShadowVisibility(worldPosition) * EnvironmentSun.w;
+    }
 
     return MakeSurfaceOutput(color, ambient);
 }

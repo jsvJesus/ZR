@@ -39,6 +39,8 @@ internal sealed partial class CharacterRenderer : IDisposable
         TerrainTexture DiffuseMask,
         TerrainTexture ColourMask,
         TerrainTexture OpacityMask,
+        TerrainTexture Normal,
+        TerrainTexture Correction,
         Vector3 Centre)> _meshes = [];
 
     private readonly Dictionary<string, TerrainTexture> _textures =
@@ -253,6 +255,8 @@ internal sealed partial class CharacterRenderer : IDisposable
                         Texture(source.Surface.DiffuseMaskPath),
                         Texture(source.Surface.ColourMaskPath),
                         Texture(source.Surface.OpacityMaskPath),
+                        Texture(source.Surface.XRay is { BumpPath.Length: > 0 } xray ? xray.BumpPath : source.Surface.NormalPath),
+                        Texture(source.Surface.XRay?.CorrectionPath is { Length: > 0 } correction ? correction : null),
                         centre
                     ));
                 }
@@ -431,6 +435,10 @@ internal sealed partial class CharacterRenderer : IDisposable
                 visibility,
                 preview ? (source.Alpha ? 2f : 1f) : 0f
             );
+            var xray = surface.XRay;
+            bool xrayNormal = xray is { BumpPath.Length: > 0 };
+            constants.NormalOptions = new Vector4(xrayNormal || surface.NormalPath != null ? 1 : 0, 0, 0, 0);
+            constants.XRayParameters = xray?.ShaderParameters(xrayNormal, xray.CorrectionPath.Length > 0) ?? Vector4.Zero;
 
             _context.UpdateSubresource(ref constants, _constants);
             _context.UpdateSubresource(_pose.Vertices[i], mesh.Vertices);
@@ -469,6 +477,8 @@ internal sealed partial class CharacterRenderer : IDisposable
                 3,
                 mesh.OpacityMask.View
             );
+            _context.PixelShader.SetShaderResource(4, mesh.Normal.View);
+            _context.PixelShader.SetShaderResource(5, mesh.Correction.View);
 
             _context.Rasterizer.State = shadowRasterizer ?? (surface.DoubleSided
                 ? _doubleSided
@@ -496,7 +506,7 @@ internal sealed partial class CharacterRenderer : IDisposable
             );
         }
 
-        for (int slot = 0; slot < 4; slot++)
+        for (int slot = 0; slot < 6; slot++)
         {
             _context.PixelShader.SetShaderResource(slot, null);
         }
@@ -581,5 +591,7 @@ internal sealed partial class CharacterRenderer : IDisposable
         public Vector4 PatternOptions;
         public Vector4 OpacityScaleShift;
         public Vector4 SurfaceOptions;
+        public Vector4 NormalOptions;
+        public Vector4 XRayParameters;
     }
 }

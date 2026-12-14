@@ -97,7 +97,9 @@ public static partial class CharacterFbxImporter
             || (normal is { } n && n.Mapping != TextureMapping.FromUV)
             || (diffuse.HasValue && normal.HasValue && diffuse.Value.UVIndex != normal.Value.UVIndex))
             throw new InvalidDataException($"Материал '{source.Name}' должен использовать один UV-канал для цвета и нормалей.");
-        string diffusePath = diffuse.HasValue ? textures.Import(scene, model, diffuse.Value.FilePath) : textures.ImportWhite();
+        var imported = diffuse.HasValue ? textures.ImportMaterial(scene, model, diffuse.Value.FilePath, normal?.FilePath)
+            : (Diffuse: textures.ImportWhite(), XRay: (ZoneReborn.World.Textures.XRayMaterial?)null);
+        string diffusePath = imported.Diffuse;
         var color = source.HasColorDiffuse ? source.ColorDiffuse : Vector4.One;
         color.W = source.Opacity;
         if (!Finite(color)) throw new InvalidDataException($"Некорректный цвет материала '{source.Name}'.");
@@ -114,11 +116,22 @@ public static partial class CharacterFbxImporter
             Property("alphaReference", "Int", 1),
             Property("alphaBlendEnable", "Bool", transparent)
         };
-        if (normal.HasValue) properties.Add(Property("normalMap", "Texture", Relative(textures.Import(scene, model, normal.Value.FilePath))));
+        if (imported.XRay is { } xray)
+        {
+            AddTexture("xrayBumpMap", xray.BumpPath);
+            AddTexture("xrayCorrectionMap", xray.CorrectionPath);
+            AddTexture("xrayThm", xray.ThmPath);
+            AddTexture("xrayBumpThm", xray.BumpThmPath);
+            properties.Add(Property("xrayMaterial", "Vector4", new[] { xray.Material, xray.VirtualHeight, xray.Parallax ? 1f : 0f, 0f }));
+        }
+        if (normal.HasValue && imported.XRay is not { BumpPath.Length: > 0 }
+            && !ModelTextureImporter.IsXRayBumpReference(normal.Value.FilePath))
+            properties.Add(Property("normalMap", "Texture", Relative(textures.Import(scene, model, normal.Value.FilePath))));
         return (Section("material", "", properties.ToArray()), uv, diffuse.HasValue || normal.HasValue);
 
         TextureSlot? Slot(TextureType type) => source.GetMaterialTexture(type, 0, out var slot) ? slot : null;
         string Relative(string path) => Path.GetRelativePath(stagingAssets.Root, path).Replace('\\', '/');
         static PackedSection Property(string name, string type, object value) => Section("property", name, Section(type, value));
+        void AddTexture(string name, string path) { if (path.Length > 0) properties.Add(Property(name, "Texture", Relative(path))); }
     }
 }

@@ -7,7 +7,7 @@ using ZoneReborn.World.Textures.Dds;
 
 namespace ZoneReborn.World.Scene.Import;
 
-internal sealed class ModelTextureImporter
+internal sealed partial class ModelTextureImporter
 {
     private readonly string _destination;
     private readonly string[] _searchRoots;
@@ -87,31 +87,39 @@ internal sealed class ModelTextureImporter
 
     private string Resolve(string model, string reference)
     {
+        _token.ThrowIfCancellationRequested();
         string path = reference.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
         if (reference.StartsWith("file:", StringComparison.OrdinalIgnoreCase)
             && Uri.TryCreate(reference, UriKind.Absolute, out var uri) && uri.IsFile) path = uri.LocalPath;
         string directory = Path.GetDirectoryName(model)!;
         string name = Path.GetFileName(path);
-        var candidates = new List<string>();
-        if (Path.IsPathRooted(path)) candidates.Add(path);
-        else candidates.Add(Path.GetFullPath(Path.Combine(directory, path)));
-        candidates.Add(Path.Combine(directory, name));
-        candidates.Add(Path.Combine(directory, "Tex", name));
-        candidates.Add(Path.Combine(directory, "textures", name));
-        candidates.Add(Path.Combine(directory, Path.GetFileNameWithoutExtension(model) + ".fbm", name));
+        // An existing explicit path is authoritative. Stale authoring paths fall
+        // through to suffix matching; never select the first basename match.
+        string exact = Path.IsPathRooted(path) ? path : Path.GetFullPath(Path.Combine(directory, path));
+        if (File.Exists(exact)) return Path.GetFullPath(exact);
+        var candidates = new List<string> { Path.Combine(directory, name), Path.Combine(directory, "Tex", name),
+            Path.Combine(directory, "textures", name), Path.Combine(directory, Path.GetFileNameWithoutExtension(model) + ".fbm", name) };
         foreach (string root in _searchRoots)
         {
             if (!Path.IsPathRooted(path)) candidates.Add(Path.GetFullPath(Path.Combine(root, path)));
             candidates.Add(Path.Combine(root, name));
         }
-        foreach (string candidate in candidates)
+        var matches = candidates.Where(File.Exists).Select(Path.GetFullPath).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (matches.Count == 0 || !name.Equals(path, StringComparison.OrdinalIgnoreCase))
         {
-            _token.ThrowIfCancellationRequested();
-            if (File.Exists(candidate)) return Path.GetFullPath(candidate);
+            BuildIndex(directory);
+            matches = matches.Concat(_fileIndex!.GetValueOrDefault(name) ?? [])
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         }
-        BuildIndex();
-        if (_fileIndex!.TryGetValue(name, out var matches))
+        // FBX exporters often retain a TGA reference for a shipped DDS.
+        string extension = Path.GetExtension(name);
+        if (matches.Count == 0 && (extension.Length == 0 || new[] { ".tga", ".bmp", ".png", ".jpg", ".jpeg", ".tif", ".tiff" }
+            .Contains(extension, StringComparer.OrdinalIgnoreCase)))
+            return Resolve(model, Path.ChangeExtension(path, ".dds"));
+        if (matches.Count > 0)
         {
+            int best = matches.Max(candidate => MatchingSuffix(candidate, path));
+            matches = matches.Where(candidate => MatchingSuffix(candidate, path) == best).ToList();
             if (matches.Count == 1) return matches[0];
             throw new InvalidDataException($"Неоднозначная текстура {reference}: {string.Join("; ", matches.Take(5))}. " +
                 "Выберите более точную папку текстур.");
@@ -119,28 +127,36 @@ internal sealed class ModelTextureImporter
         throw new FileNotFoundException($"Не найдена текстура {reference}. Выберите папку текстур и повторите импорт.", reference);
     }
 
-    private void BuildIndex()
+    private static int MatchingSuffix(string candidate, string reference)
     {
-        if (_fileIndex != null) return;
-        _fileIndex = new(StringComparer.OrdinalIgnoreCase);
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (string root in _searchRoots.Where(Directory.Exists))
+        string[] a = candidate.Replace('\\', '/').Split('/'), b = reference.Replace('\\', '/').Split('/');
+        int count = 0;
+        while (count < Math.Min(a.Length, b.Length) && a[^(count + 1)].Equals(b[^(count + 1)], StringComparison.OrdinalIgnoreCase)) count++;
+        return count;
+    }
+
+    private readonly HashSet<string> _indexedRoots = new(StringComparer.OrdinalIgnoreCase);
+
+    private void BuildIndex(string modelDirectory)
+    {
+        _fileIndex ??= new(StringComparer.OrdinalIgnoreCase);
+        foreach (string root in _searchRoots.Append(modelDirectory).Where(Directory.Exists))
         {
+            if (!_indexedRoots.Add(root)) continue;
             foreach (string file in Directory.EnumerateFiles(root, "*", new EnumerationOptions
             {
                 RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint
             }))
             {
                 _token.ThrowIfCancellationRequested();
-                if (!seen.Add(file)) continue;
                 string name = Path.GetFileName(file);
                 if (!_fileIndex.TryGetValue(name, out var matches)) _fileIndex.Add(name, matches = []);
-                matches.Add(file);
+                if (!matches.Contains(file, StringComparer.OrdinalIgnoreCase)) matches.Add(file);
             }
         }
     }
 
-    private void Publish(string destination, byte[] bytes)
+    private void Publish(string destination, byte[] bytes, bool validateDds = true)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
         if (File.Exists(destination))
@@ -154,7 +170,7 @@ internal sealed class ModelTextureImporter
         try
         {
             File.WriteAllBytes(temporary, bytes);
-            _ = DdsReader.Read(temporary); // Reject images the renderer cannot load before publishing the model.
+            if (validateDds) _ = DdsReader.Read(temporary); // Reject images the renderer cannot load before publishing the model.
             _token.ThrowIfCancellationRequested();
             File.Move(temporary, destination);
         }

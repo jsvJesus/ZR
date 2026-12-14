@@ -1,4 +1,5 @@
 #include "Environment/Lighting.hlsli"
+#include "Scene/MaterialSurface.hlsli"
 
 cbuffer SceneConstants : register(b0)
 {
@@ -6,10 +7,12 @@ cbuffer SceneConstants : register(b0)
     float4 MaterialColor;
     float4 CameraPosition;
     float4 Parameters;
+    float4 XRayParameters;
 };
 
 Texture2D Diffuse : register(t0);
 Texture2D NormalMap : register(t1);
+Texture2D CorrectionMap : register(t2);
 SamplerState SceneSampler : register(s0);
 
 struct VertexInput
@@ -93,9 +96,10 @@ SurfaceOutput PSMain(
         clip(distanceFade - max(dither, 0.00001f));
     }
 
-    float4 color = Diffuse.Sample(
-        SceneSampler,
-        input.Uv) * MaterialColor;
+    MaterialSurface surface = SampleMaterialSurface(Diffuse, NormalMap, CorrectionMap, SceneSampler,
+        input.Uv, MakeMaterialFrame(input.Normal, input.Tangent), CameraPosition.xyz - input.WorldPosition,
+        Parameters.z > 0.5f, Parameters.w, XRayParameters);
+    float4 color = surface.Color * MaterialColor;
 
     if (Parameters.x > 0)
         clip(color.a - Parameters.x);
@@ -104,29 +108,7 @@ SurfaceOutput PSMain(
     else
         color.a = 1;
 
-    float3 n = normalize(input.Normal);
-
-    float3 tangent = input.Tangent.xyz
-        - n * dot(n, input.Tangent.xyz);
-
-    if (Parameters.z > 0.5 &&
-        dot(tangent, tangent) > 0.000001)
-    {
-        tangent = normalize(tangent);
-
-        float3 bitangent = cross(
-            n,
-            tangent) * (input.Tangent.w < 0 ? -1 : 1);
-
-        float3 mapNormal = NormalMap.Sample(
-            SceneSampler,
-            input.Uv).xyz * 2 - 1;
-
-        n = normalize(
-            tangent * mapNormal.x +
-            bitangent * mapNormal.y +
-            n * mapNormal.z);
-    }
+    float3 n = surface.Normal;
 
     if (!frontFace)
         n = -n;
@@ -158,8 +140,8 @@ SurfaceOutput PSMain(
     halfway *= rsqrt(
         max(dot(halfway, halfway), 0.000001));
 
-    float specular = saturate(Parameters.w)
-        * pow(saturate(dot(n, halfway)), 32)
+    float specular = surface.Gloss
+        * pow(saturate(dot(n, halfway)), surface.SpecularPower)
         * facingLight
         * visibility
         * EnvironmentSun.w;

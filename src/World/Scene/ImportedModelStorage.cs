@@ -12,8 +12,14 @@ public static class ImportedModelStorage
     internal const int MaximumIndices = 24_000_000;
 
     private const uint Signature = 0x314D525A;
-    private const int Version = 2;
+    private const int Version = 3;
     private const int MaximumMeshes = 4096;
+
+    internal static bool IsCurrent(string path)
+    {
+        using var reader = new BinaryReader(File.OpenRead(path));
+        return ReadVersion(reader) == Version;
+    }
 
     internal static bool HasLegacyScale(string path)
     {
@@ -57,7 +63,7 @@ public static class ImportedModelStorage
         );
 
         var bounds = ScaleBounds(
-            Header(reader),
+            Header(reader, out int version),
             scale
         );
 
@@ -103,6 +109,18 @@ public static class ImportedModelStorage
                 reader.ReadBoolean(),
                 Scalar(reader)
             );
+            if (version >= 3) material = material with { AlphaCutoff = Math.Clamp(Scalar(reader), 0, 1) };
+            if (version >= 3 && reader.ReadBoolean())
+            {
+                material = material with { XRay = new ZoneReborn.World.Textures.XRayMaterial
+                {
+                    BumpPath = TexturePath(assets, Text(reader)),
+                    CorrectionPath = TexturePath(assets, Text(reader)),
+                    ThmPath = TexturePath(assets, Text(reader), metadata: true),
+                    BumpThmPath = TexturePath(assets, Text(reader), metadata: true),
+                    Material = Scalar(reader), VirtualHeight = Scalar(reader), Parallax = reader.ReadBoolean()
+                } };
+            }
 
             if (!material.DoubleSided &&
                 !material.Transparent &&
@@ -294,6 +312,18 @@ public static class ImportedModelStorage
                     writer.Write(material.Transparent);
 
                     WriteScalar(writer, material.Specular);
+                    WriteScalar(writer, material.AlphaCutoff);
+                    writer.Write(material.XRay != null);
+                    if (material.XRay is { } xray)
+                    {
+                        WriteText(writer, RelativeTexture(assets, xray.BumpPath));
+                        WriteText(writer, RelativeTexture(assets, xray.CorrectionPath));
+                        WriteText(writer, RelativeTexture(assets, xray.ThmPath, metadata: true));
+                        WriteText(writer, RelativeTexture(assets, xray.BumpThmPath, metadata: true));
+                        WriteScalar(writer, xray.Material);
+                        WriteScalar(writer, xray.VirtualHeight);
+                        writer.Write(xray.Parallax);
+                    }
 
                     writer.Write(Count(
                         mesh.Vertices.Length,
@@ -393,8 +423,11 @@ public static class ImportedModelStorage
     }
 
     private static SceneBounds Header(BinaryReader reader)
+        => Header(reader, out _);
+
+    private static SceneBounds Header(BinaryReader reader, out int version)
     {
-        _ = ReadVersion(reader);
+        version = ReadVersion(reader);
 
         var bounds = new SceneBounds(
             Vector(reader),
@@ -424,7 +457,7 @@ public static class ImportedModelStorage
 
         int version = reader.ReadInt32();
 
-        return version is 1 or Version
+        return version is 1 or 2 or Version
             ? version
             : throw new InvalidDataException(
                 "Unsupported imported model version."
@@ -433,7 +466,7 @@ public static class ImportedModelStorage
 
     private static string RelativeTexture(
         AssetPaths assets,
-        string path)
+        string path, bool metadata = false)
     {
         if (path.Length == 0)
         {
@@ -445,14 +478,14 @@ public static class ImportedModelStorage
             path
         ).Replace('\\', '/');
 
-        _ = TexturePath(assets, relative);
+        _ = TexturePath(assets, relative, metadata);
 
         return relative;
     }
 
     private static string TexturePath(
         AssetPaths assets,
-        string relative)
+        string relative, bool metadata = false)
     {
         if (relative.Length == 0)
         {
@@ -463,7 +496,7 @@ public static class ImportedModelStorage
                 "models2/Tex/",
                 StringComparison.OrdinalIgnoreCase) ||
             !Path.GetExtension(relative).Equals(
-                ".dds",
+                metadata ? ".thm" : ".dds",
                 StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidDataException(

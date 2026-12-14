@@ -52,6 +52,8 @@ internal sealed partial class SceneRenderer
             LoadItemIconTexture(
                 mesh.Material.Normal,
                 cancellationToken);
+            LoadItemIconTexture(mesh.Material.XRay?.BumpPath ?? "", cancellationToken);
+            LoadItemIconTexture(mesh.Material.XRay?.CorrectionPath ?? "", cancellationToken);
         }
 
         _context.MapSubresource(

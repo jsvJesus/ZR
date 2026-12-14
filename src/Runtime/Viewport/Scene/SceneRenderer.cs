@@ -353,7 +353,10 @@ internal sealed partial class SceneRenderer : IDisposable
         var material = mesh.Material;
         var diffuse = Texture(material.Diffuse, _white, out bool diffuseReady);
         if (ForceCutout && !diffuseReady && !string.IsNullOrWhiteSpace(material.Diffuse)) return;
-        var normal = Texture(material.Normal, _flatNormal, out bool normalReady);
+        var xray = material.XRay;
+        string normalPath = xray is { BumpPath.Length: > 0 } ? xray.BumpPath : material.Normal;
+        var normal = Texture(normalPath, _flatNormal, out bool normalReady);
+        var correction = Texture(xray?.CorrectionPath ?? "", _white, out bool correctionReady);
         var constants = new Constants
         {
             ViewProjection = viewProjection, Color = material.Color,
@@ -362,8 +365,9 @@ internal sealed partial class SceneRenderer : IDisposable
                 _itemIconMode
                     ? itemIconExposure
                     : DistanceFadeEnd),
-            Parameters = new Vector4(material.AlphaTest || ForceCutout ? 0.4f : 0,
-                material.Transparent && !ForceCutout ? 1 : 0, normalReady ? 1 : 0, material.Specular)
+            Parameters = new Vector4(ForceCutout ? 0.4f : material.AlphaTest ? material.AlphaCutoff : 0,
+                material.Transparent && !ForceCutout ? 1 : 0, normalReady ? 1 : 0, material.Specular),
+            XRayParameters = xray?.ShaderParameters(normalReady && xray.BumpPath.Length > 0, correctionReady) ?? Vector4.Zero
         };
         _context.UpdateSubresource(ref constants, _constants);
         _context.Rasterizer.State = material.DoubleSided || ForceCutout ? (mirrored ? _mirroredTwoSided : _twoSided)
@@ -373,6 +377,7 @@ internal sealed partial class SceneRenderer : IDisposable
         _context.InputAssembler.SetIndexBuffer(mesh.Indices, Format.R32_UInt, 0);
         _context.PixelShader.SetShaderResource(0, diffuse.View);
         _context.PixelShader.SetShaderResource(1, normal.View);
+        _context.PixelShader.SetShaderResource(2, correction.View);
         _context.DrawIndexedInstanced(mesh.IndexCount, count, 0, 0, start);
         if (!_itemIconMode)
         {
@@ -380,6 +385,7 @@ internal sealed partial class SceneRenderer : IDisposable
                 mesh,
                 diffuse,
                 normal,
+                correction,
                 start,
                 count,
                 mirrored,
@@ -406,6 +412,8 @@ internal sealed partial class SceneRenderer : IDisposable
             {
                 Demand(mesh.Material.Diffuse, group.DistanceSquared, false);
                 Demand(mesh.Material.Normal, group.DistanceSquared, true);
+                Demand(mesh.Material.XRay?.BumpPath ?? "", group.DistanceSquared, true);
+                Demand(mesh.Material.XRay?.CorrectionPath ?? "", group.DistanceSquared, true);
             }
         }
         foreach (var pair in _pendingTextures)
@@ -662,6 +670,7 @@ internal sealed partial class SceneRenderer : IDisposable
     private void ResetBindings()
     {
         _context.PixelShader.SetShaderResource(0, null); _context.PixelShader.SetShaderResource(1, null);
+        _context.PixelShader.SetShaderResource(2, null);
         _context.PixelShader.SetSampler(0, null);
         _context.VertexShader.SetConstantBuffer(0, null); _context.PixelShader.SetConstantBuffer(0, null);
         _context.InputAssembler.SetVertexBuffers(0, new VertexBufferBinding(null, 0, 0), new VertexBufferBinding(null, 0, 0));
@@ -695,7 +704,7 @@ internal sealed partial class SceneRenderer : IDisposable
     private struct Constants
     {
         public Matrix4x4 ViewProjection;
-        public Vector4 Color, CameraPosition, Parameters;
+        public Vector4 Color, CameraPosition, Parameters, XRayParameters;
     }
 
     private sealed class DrawGroup(string model, bool mirrored)

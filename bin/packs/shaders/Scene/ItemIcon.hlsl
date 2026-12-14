@@ -4,9 +4,10 @@ float4 PSItemIcon(
     PixelInput input,
     bool frontFace : SV_IsFrontFace) : SV_TARGET
 {
-    float4 color =
-        Diffuse.Sample(SceneSampler, input.Uv) *
-        MaterialColor;
+    MaterialSurface surface = SampleMaterialSurface(Diffuse, NormalMap, CorrectionMap, SceneSampler,
+        input.Uv, MakeMaterialFrame(input.Normal, input.Tangent), CameraPosition.xyz - input.WorldPosition,
+        Parameters.z > 0.5f, Parameters.w, XRayParameters);
+    float4 color = surface.Color * MaterialColor;
 
     if (Parameters.x > 0.0f)
     {
@@ -22,31 +23,7 @@ float4 PSItemIcon(
         color.a = 1.0f;
     }
 
-    float3 normal = normalize(input.Normal);
-
-    float3 tangent =
-        input.Tangent.xyz -
-        normal * dot(normal, input.Tangent.xyz);
-
-    if (Parameters.z > 0.5f &&
-        dot(tangent, tangent) > 0.000001f)
-    {
-        tangent = normalize(tangent);
-
-        float3 bitangent =
-            cross(normal, tangent) *
-            (input.Tangent.w < 0.0f ? -1.0f : 1.0f);
-
-        float3 mapNormal =
-            NormalMap.Sample(
-                SceneSampler,
-                input.Uv).xyz * 2.0f - 1.0f;
-
-        normal = normalize(
-            tangent * mapNormal.x +
-            bitangent * mapNormal.y +
-            normal * mapNormal.z);
-    }
+    float3 normal = surface.Normal;
 
     if (!frontFace)
     {
@@ -87,8 +64,8 @@ float4 PSItemIcon(
         keyDirection + viewDirection);
 
     float specular =
-        pow(saturate(dot(normal, halfway)), 32.0f) *
-        saturate(Parameters.w) *
+        pow(saturate(dot(normal, halfway)), surface.SpecularPower) *
+        surface.Gloss *
         key * 0.18f;
 
     float exposure = clamp(

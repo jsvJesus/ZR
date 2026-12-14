@@ -60,7 +60,7 @@ public sealed partial class ItemEditorWindow
             cancellation.Token.ThrowIfCancellationRequested();
             if (files.Count == 0) return;
             string path = files[0].TryGetLocalPath() ?? throw new IOException("Выберите локальный FBX.");
-            var settings = await PickModelImportSettingsAsync(item, cancellation.Token);
+            var settings = await PickModelImportSettingsAsync(item, path, cancellation.Token);
             cancellation.Token.ThrowIfCancellationRequested();
             if (settings == null) return;
             _cancelItemModel.IsVisible = true;
@@ -113,7 +113,7 @@ public sealed partial class ItemEditorWindow
         }
     }
 
-    private async Task<ModelImportSettings?> PickModelImportSettingsAsync(ItemDefinition item, CancellationToken token)
+    private async Task<ModelImportSettings?> PickModelImportSettingsAsync(ItemDefinition item, string source, CancellationToken token)
     {
         var choices = new List<CatalogChoice<string?>> { new(null, "Использовать Skin из FBX") };
         string referenceMessage = "";
@@ -131,7 +131,7 @@ public sealed partial class ItemEditorWindow
         var textureFolder = new TextBox { PlaceholderText = "Дополнительная папка текстур (необязательно)" };
         var chooseTextures = new Button { Content = "Выбрать папку текстур…" };
         var onFloor = new CheckBox { Content = "Использовать эту модель и на земле", IsChecked = true };
-        var accept = new Button { Content = "Импортировать", HorizontalAlignment = HorizontalAlignment.Right };
+        var accept = new Button { Content = "Проверить текстуры", HorizontalAlignment = HorizontalAlignment.Right };
         var cancel = new Button { Content = "Отмена" };
         var content = new StackPanel { Spacing = 10, Margin = new Thickness(16) };
         content.Children.Add(new TextBlock
@@ -146,6 +146,9 @@ public sealed partial class ItemEditorWindow
         if (referenceMessage.Length > 0) content.Children.Add(Text(referenceMessage));
         content.Children.Add(textureFolder);
         content.Children.Add(chooseTextures);
+        var textureReport = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
+            MinHeight = 100, MaxHeight = 280, Text = "Список текстур появится после проверки FBX." };
+        content.Children.Add(textureReport);
         content.Children.Add(onFloor);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
         buttons.Children.Add(cancel);
@@ -153,12 +156,50 @@ public sealed partial class ItemEditorWindow
         content.Children.Add(buttons);
         var dialog = new Window
         {
-            Title = "Импорт модели предмета", Width = 600, SizeToContent = SizeToContent.Height,
+            Title = "Импорт модели предмета", Width = 760, SizeToContent = SizeToContent.Height,
             CanResize = false, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = content
         };
-        accept.Click += (_, _) => dialog.Close(new ModelImportSettings(new CharacterFbxImportOptions(
-                (binding.SelectedItem as CatalogChoice<string?>)?.Value,
-                string.IsNullOrWhiteSpace(textureFolder.Text) ? null : textureFolder.Text.Trim()), onFloor.IsChecked == true));
+        using var inspectionCancellation = CancellationTokenSource.CreateLinkedTokenSource(token);
+        CharacterFbxTextureReport[]? report = null;
+        int revision = 0;
+        bool inspecting = false;
+        CharacterFbxImportOptions Options() => new((binding.SelectedItem as CatalogChoice<string?>)?.Value,
+            string.IsNullOrWhiteSpace(textureFolder.Text) ? null : textureFolder.Text.Trim());
+        async Task InspectAsync()
+        {
+            if (inspecting) return;
+            int current = revision;
+            var options = Options();
+            inspecting = true;
+            accept.IsEnabled = false;
+            textureReport.Text = "Поиск текстур во вложенных папках…";
+            try
+            {
+                var found = await Task.Run(() => CharacterFbxImporter.InspectTextures(_assets, source, options,
+                    inspectionCancellation.Token), inspectionCancellation.Token);
+                if (current != revision || inspectionCancellation.IsCancellationRequested) return;
+                report = found;
+                textureReport.Text = string.Join("\n\n", found.Select(entry => $"Материал: {entry.Material}\n{entry.Details}"));
+                accept.Content = found.All(entry => entry.CanImport) ? "Импортировать" : "Повторить проверку";
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception error) { if (!inspectionCancellation.IsCancellationRequested) textureReport.Text = error.Message; }
+            finally { inspecting = false; accept.IsEnabled = true; }
+        }
+        textureFolder.TextChanged += (_, _) =>
+        {
+            revision++;
+            report = null;
+            accept.Content = "Проверить текстуры";
+            textureReport.Text = "Папка изменена. Проверьте текстуры перед импортом.";
+        };
+        dialog.Opened += async (_, _) => await InspectAsync();
+        dialog.Closed += (_, _) => inspectionCancellation.Cancel();
+        accept.Click += async (_, _) =>
+        {
+            if (report == null || report.Any(entry => !entry.CanImport)) { await InspectAsync(); return; }
+            dialog.Close(new ModelImportSettings(Options(), onFloor.IsChecked == true));
+        };
         cancel.Click += (_, _) => dialog.Close();
         chooseTextures.Click += async (_, _) =>
         {

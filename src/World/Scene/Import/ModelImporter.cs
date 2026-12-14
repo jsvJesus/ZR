@@ -151,7 +151,7 @@ public sealed class ModelImporter(AssetPaths assets)
 
                 bool existed = File.Exists(path);
 
-                if (existed &&
+                if (existed && ImportedModelStorage.IsCurrent(path) &&
                     File.GetLastWriteTimeUtc(path) >=
                     File.GetLastWriteTimeUtc(source))
                 {
@@ -487,15 +487,12 @@ public sealed class ModelImporter(AssetPaths assets)
             );
         }
 
-        string diffusePath = diffuse.HasValue
-            ? textures.Import(
-                scene,
-                model,
-                diffuse.Value.FilePath
-            )
-            : "";
+        var imported = diffuse.HasValue ? textures.ImportMaterial(scene, model, diffuse.Value.FilePath, normal?.FilePath)
+            : (Diffuse: "", XRay: (ZoneReborn.World.Textures.XRayMaterial?)null);
+        string diffusePath = imported.Diffuse;
 
-        string normalPath = normal.HasValue
+        string normalPath = normal.HasValue && imported.XRay is not { BumpPath.Length: > 0 }
+            && !ModelTextureImporter.IsXRayBumpReference(normal.Value.FilePath)
             ? textures.Import(
                 scene,
                 model,
@@ -525,7 +522,7 @@ public sealed class ModelImporter(AssetPaths assets)
                 !transparent && diffusePath.Length > 0,
                 transparent,
                 0
-            ),
+            ) { XRay = imported.XRay },
             uv
         );
 

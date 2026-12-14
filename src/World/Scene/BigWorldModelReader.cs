@@ -304,7 +304,26 @@ public static class BigWorldModelReader
                 };
                 specular = Math.Clamp(strength, 0, 1);
             }
-            return new(name, diffuse, normal, color, Bool("doubleSided"), alphaTest, transparent, specular);
+            return new(name, diffuse, normal, color, Bool("doubleSided"), alphaTest, transparent, specular)
+            {
+                XRay = fields.TryGetValue("xrayMaterial", out var xray) ? ReadXRay(xray.Floats()) : null,
+                AlphaCutoff = shader.StartsWith("imported/", StringComparison.OrdinalIgnoreCase)
+                    && fields.TryGetValue("alphaReference", out var alphaReference)
+                    ? Math.Clamp(alphaReference.Floats().Single() / 255f, 0, 1) : 0.4f
+            };
+            ZoneReborn.World.Textures.XRayMaterial ReadXRay(float[] values)
+            {
+                if (values.Length != 4 || values.Any(value => !float.IsFinite(value)))
+                    throw new InvalidDataException("Invalid X-Ray material parameters.");
+                return new()
+                {
+                    BumpPath = Texture("xrayBumpMap"), CorrectionPath = Texture("xrayCorrectionMap"),
+                    ThmPath = Resource("xrayThm"), BumpThmPath = Resource("xrayBumpThm"),
+                    Material = values[0], VirtualHeight = values[1], Parallax = values[2] > 0.5f
+                };
+            }
+            string Resource(string key) => fields.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value.Text)
+                ? Resolve(value.Text.Trim()) : "";
             bool Bool(string key) => fields.TryGetValue(key, out var value) && value.Flag;
             string Texture(string key)
             {

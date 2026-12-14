@@ -4,6 +4,8 @@ namespace ZoneReborn.World.Characters;
 
 public sealed record CharacterSurfaceMaterial
 {
+    public string? NormalPath { get; init; }
+    public ZoneReborn.World.Textures.XRayMaterial? XRay { get; init; }
     public string? ColourMaskPath { get; init; }
     public string? DiffuseMaskPath { get; init; }
     public string? OpacityMaskPath { get; init; }

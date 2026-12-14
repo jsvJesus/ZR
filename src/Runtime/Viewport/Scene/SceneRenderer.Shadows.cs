@@ -296,7 +296,7 @@ internal sealed partial class SceneRenderer
             Color = material.Color,
             CameraPosition = Vector4.Zero,
             Parameters = new Vector4(
-                material.AlphaTest ? 0.4f : 0f,
+                material.AlphaTest ? material.AlphaCutoff : 0f,
                 0f,
                 0f,
                 0f)

@@ -411,7 +411,8 @@ public static class CharacterLoader
                             };
                         }
 
-                        foreach (string texture in new[] { surface.ColourMaskPath, surface.DiffuseMaskPath, surface.OpacityMaskPath }.OfType<string>())
+                        foreach (string texture in new[] { surface.ColourMaskPath, surface.DiffuseMaskPath, surface.OpacityMaskPath,
+                            surface.NormalPath, surface.XRay?.BumpPath, surface.XRay?.CorrectionPath }.OfType<string>().Where(path => path.Length > 0))
                             if (validatedTextures.Add(texture)) DdsReader.Read(texture);
 
                         bool alpha =
@@ -483,6 +484,19 @@ public static class CharacterLoader
             }
             return new()
             {
+                // Preserve SO's existing material behavior; standard normals are enabled
+                // for imported character materials, X-Ray uses its own explicit encoding.
+                NormalPath = fx.StartsWith("imported/", StringComparison.OrdinalIgnoreCase) ? Texture("normalMap") : null,
+                XRay = Property(material, "xrayMaterial") == null ? null : new ZoneReborn.World.Textures.XRayMaterial
+                {
+                    BumpPath = Texture("xrayBumpMap") ?? "",
+                    CorrectionPath = Texture("xrayCorrectionMap") ?? "",
+                    ThmPath = Texture("xrayThm") ?? "",
+                    BumpThmPath = Texture("xrayBumpThm") ?? "",
+                    Material = Colour(material, "xrayMaterial").X,
+                    VirtualHeight = Colour(material, "xrayMaterial").Y,
+                    Parallax = Colour(material, "xrayMaterial").Z > 0.5f
+                },
                 ColourMaskPath = colourise ? Texture("MaskForColourise") : null,
                 DiffuseMaskPath = colourise ? Texture("MaskForDiffuse") : null,
                 OpacityMaskPath = hair ? Texture("hairMask") : null,

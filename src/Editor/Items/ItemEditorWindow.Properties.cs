@@ -353,7 +353,6 @@ namespace Editor.Items
 
             _importItemModel.IsEnabled =
                 !_busy &&
-                !IsV2Mode &&
                 selected is { IsProtected: false } &&
                 selected.Class is ItemClass.Weapon or ItemClass.Cloth;
         }
