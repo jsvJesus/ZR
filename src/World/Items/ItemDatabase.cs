@@ -31,7 +31,7 @@ public sealed partial class ItemDatabase
         _assets = assets;
         SourceDirectory = storage.Directory;
 
-        IsV2Preview = storage.IsV2;
+        IsV2Catalog = storage.IsV2;
         CatalogV2Categories = storage.V2Categories;
         CatalogV2Items = storage.V2Items;
 
@@ -78,9 +78,16 @@ public sealed partial class ItemDatabase
             var metadata = ItemCatalogStorage.Metadata(entry.Data);
             if (metadata.CustomClass is ItemClass customClass && customClass != entry.Class)
                 throw new InvalidDataException($"{SourceDirectory}, TypeID {id}: _editor class conflicts with catalog class.");
+            storage.V2Items.TryGetValue(id, out var catalogInfo);
+            var catalogCategory = storage.V2Categories.FirstOrDefault(category => category.Id == catalogInfo?.CategoryId);
+            string legacyCategoryName = Categories.GetCategoryName((int)(long)entry.Data["Category"]!);
             var item = new ItemDefinition(id, entry.Class, entry.Data, metadata, _localization, _bonuses)
             {
-                CategoryName = Categories.GetCategoryName( (int)(long)entry.Data["Category"]!)
+                CategoryName = legacyCategoryName,
+                CatalogCategoryId = catalogInfo?.CategoryId ?? (int)(long)entry.Data["Category"]!,
+                CatalogCategoryName = catalogCategory == null ? legacyCategoryName
+                    : _localization.Language == "ru" ? catalogCategory.NameRu : catalogCategory.NameEn,
+                Grid = catalogInfo?.Grid
             };
             item.ReferenceIssues = Array.AsReadOnly(ReferenceIssues(storage, item).ToArray());
             var integration = storage.PublishedIntegration?.GetValueOrDefault(id) ?? ItemIntegrationAudit.Inspect(item, _assets);
@@ -156,7 +163,12 @@ public sealed partial class ItemDatabase
     public static ItemDatabase ReadForEditor(AssetPaths assets, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(assets);
-        lock (SyncRoot) return Load(assets, cancellationToken);
+        lock (SyncRoot)
+        {
+            var storage = ItemCatalogStorage.Read(Path.Combine(assets.Root, "items"), cancellationToken);
+            storage.RequireWritableV2();
+            return new(assets, storage, cancellationToken);
+        }
     }
 
     public static ItemDatabase ReloadForSession(AssetPaths assets, CancellationToken cancellationToken = default)
@@ -233,6 +245,7 @@ public sealed partial class ItemDatabase
     {
         if (!Enum.IsDefined(itemClass)) throw new ArgumentOutOfRangeException(nameof(itemClass));
         if (copy && template == null) throw new InvalidOperationException("Select an item to copy.");
+        if (IsV2Catalog) throw new InvalidOperationException("Use CreateV2Item with an explicit catalog category.");
         if (template != null && (template.Class != itemClass || template.IsProtected)) throw new InvalidOperationException("Incompatible template.");
         lock (SyncRoot)
         {
@@ -255,6 +268,11 @@ public sealed partial class ItemDatabase
 
     public void SaveChanges(AssetPaths assets, int typeId, ItemOverride itemOverride)
     {
+        if (IsV2Catalog)
+        {
+            _ = SaveV2Item(assets, typeId, itemOverride);
+            return;
+        }
         ArgumentNullException.ThrowIfNull(itemOverride);
         VerifyAssets(assets);
         lock (SyncRoot)

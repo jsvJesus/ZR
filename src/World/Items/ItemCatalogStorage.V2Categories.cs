@@ -19,6 +19,7 @@ internal sealed partial class ItemCatalogStorage
     internal int SaveV2CategoryDefinition(
         CatalogV2Category definition)
     {
+        RequireWritableV2();
         if (!IsV2)
         {
             throw new InvalidOperationException(

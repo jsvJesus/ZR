@@ -177,7 +177,8 @@ namespace Client.Views
             PublicCatalogIdentity catalog =
                 await Task.Run(
                     () => PublicCatalogIdentity.Read(
-                        networkSettings.ResolvePublicDataRoot()),
+                        ZoneReborn.World.Data.CatalogPublication.ResolvePackageRoot(
+                            ZoneReborn.World.Assets.AssetPaths.FromApplication(), networkSettings.ResolvePublicDataRoot(), serverAudience: false)),
                     cancellationToken);
 
             cancellationToken.ThrowIfCancellationRequested();

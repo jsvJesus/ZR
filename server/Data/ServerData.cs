@@ -5,6 +5,7 @@ using Server.Configuration;
 using Network.Data;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items;
+using ZoneReborn.World.Data;
 
 namespace Server.Data;
 
@@ -38,7 +39,7 @@ internal sealed class ServerData
         ServerSettings settings,
         CancellationToken cancellationToken)
     {
-        string root = settings.GetDataRoot();
+        string root = CatalogPublication.ResolvePackageRoot(AssetPaths.FromApplication(), settings.GetDataRoot(), serverAudience: true);
 
         Log.Information(
             "Loading server data from {Root}",
@@ -67,7 +68,7 @@ internal sealed class ServerData
         }
 
         if (ReadString(document, "audience") != "server" ||
-            ReadString(document, "format") != "typed-json-v1")
+            ReadString(document, "format") != "typed-json-v2")
         {
             throw new InvalidDataException(
                 "The supplied data package is not a server package.");
@@ -300,7 +301,10 @@ internal sealed class ServerData
 
         JsonElement document = manifest.RootElement;
 
-        if (ReadString(document, "packageKind") != "server")
+        if (ReadString(document, "packageKind") != "server" ||
+            document.GetProperty("schemaVersion").GetInt32() != 2 ||
+            ReadString(document, "catalogFormat") != "typed-json-v2" ||
+            ReadString(document, "status") != "active")
         {
             throw new InvalidDataException(
                 "An authoritative server item catalog is required.");

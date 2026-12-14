@@ -65,7 +65,7 @@ public sealed partial class ItemEditorWindow
     {
         _v2PropertyGroups.Clear();
 
-        if (!IsV2Mode)
+        if (!UsesV2Catalog)
         {
             return;
         }
@@ -156,7 +156,7 @@ public sealed partial class ItemEditorWindow
         IEnumerable<ItemPropertyField> fields =
             item.GetEditableFields();
 
-        if (!IsV2Mode)
+        if (!UsesV2Catalog)
         {
             return fields;
         }

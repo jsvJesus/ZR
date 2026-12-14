@@ -52,11 +52,11 @@ public sealed partial class ActorsPanel
     {
         if (_catalog == null) return;
         var values = new[] { new LootSubcategory(null, "Все подкатегории") }
-            .Concat(_catalog.Database.Categories.Categories
-                .Where(category => category.Classes.Any(value =>
+            .Concat(_catalog.Database.CatalogV2Categories
+                .Where(category => category.VisibleInEditor && category.AllowedClasses.Any(value =>
                     value.ToString().Equals(itemClass, StringComparison.OrdinalIgnoreCase)))
                 .Select(category => new LootSubcategory(category.Id,
-                    $"[{category.Id}] {_catalog.Database.GetCategoryName(category.Id)}")))
+                    $"[{category.Id}] {category.NameRu}")))
             .ToArray();
         LootSubcategory selected = values.FirstOrDefault(value => value.Id == _lootSubcategoryId) ?? values[0];
         _lootSubcategoryId = selected.Id;

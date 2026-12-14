@@ -43,6 +43,7 @@ internal sealed partial class ItemCatalogStorage
     internal void SaveV2GridSizes(
         IReadOnlyDictionary<int, CatalogV2Grid> sizes)
     {
+        RequireWritableV2();
         if (!IsV2)
         {
             throw new InvalidOperationException(

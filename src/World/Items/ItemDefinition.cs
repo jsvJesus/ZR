@@ -33,6 +33,9 @@ namespace ZoneReborn.World.Items
         public ItemClass Class { get; }
 
         public int CategoryId { get; }
+        public int CatalogCategoryId { get; internal set; }
+        public string CatalogCategoryName { get; internal set; } = "";
+        public CatalogV2Grid? Grid { get; internal set; }
 
         public int GameplayCategoryId => ReadInt("GameplayCategory") ?? CategoryId;
 

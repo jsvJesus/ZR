@@ -67,7 +67,7 @@ namespace ZoneReborn.World.Actors
 
                 items.Add(new ActorItemDefinition(
                     item.TypeId,
-                    item.CategoryId,
+                    item.CatalogCategoryId,
                     item.Category,
                     item.Name)
                 {

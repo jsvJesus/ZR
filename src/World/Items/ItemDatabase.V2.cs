@@ -18,7 +18,7 @@ public sealed record CatalogV2CompatibilityResult(
 
 public sealed partial class ItemDatabase
 {
-    public bool IsV2Preview { get; }
+    public bool IsV2Catalog { get; }
 
     public IReadOnlyList<CatalogV2Category> CatalogV2Categories { get; } =
         Array.Empty<CatalogV2Category>();
@@ -27,7 +27,7 @@ public sealed partial class ItemDatabase
         new ReadOnlyDictionary<int, CatalogV2ItemInfo>(
             new Dictionary<int, CatalogV2ItemInfo>());
 
-    public static ItemDatabase ReadV2Preview(
+    public static ItemDatabase ReadV2Catalog(
         AssetPaths assets,
         string directory,
         string language = "en",
@@ -109,7 +109,7 @@ public sealed partial class ItemDatabase
                     "Recover the interrupted V1 save before testing.");
             }
 
-            ItemCatalogStorage legacyStorage = ItemCatalogStorage.Read(
+            ItemCatalogStorage legacyStorage = ItemCatalogStorage.ReadLegacy(
                 legacyDirectory,
                 cancellationToken);
 
@@ -284,7 +284,7 @@ public sealed partial class ItemDatabase
     {
         if (legacy.AllItems.Count != migrated.AllItems.Count ||
             legacy.Items.Count != migrated.Items.Count ||
-            !migrated.IsV2Preview)
+            !migrated.IsV2Catalog)
         {
             throw new InvalidDataException(
                 $"Database count mismatch: {language}");

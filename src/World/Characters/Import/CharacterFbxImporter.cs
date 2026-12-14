@@ -17,6 +17,7 @@ public static partial class CharacterFbxImporter
 
     public static string[] GetRigidBones(AssetPaths assets, ItemDefinition item)
     {
+        if (item.Class is not (ItemClass.Weapon or ItemClass.Cloth)) return [];
         var rig = ReferenceRig(assets, item, CancellationToken.None);
         return rig.Nodes.Where(node => !node.Name.Contains("BlendBone", StringComparison.Ordinal))
             .Select(node => node.Name).Distinct(StringComparer.Ordinal).ToArray();
@@ -28,8 +29,8 @@ public static partial class CharacterFbxImporter
         ArgumentNullException.ThrowIfNull(assets);
         ArgumentNullException.ThrowIfNull(item);
         ArgumentNullException.ThrowIfNull(options);
-        if (item.Class is not (ItemClass.Weapon or ItemClass.Cloth) || item.IsProtected)
-            throw new InvalidOperationException("Выберите оружие или одежду, кроме системных частей тела.");
+        if (item.IsProtected)
+            throw new InvalidOperationException("Системные части тела нельзя заменять импортом FBX.");
         source = Path.GetFullPath(source);
         if (!Path.GetExtension(source).Equals(".fbx", StringComparison.OrdinalIgnoreCase) || !File.Exists(source))
             throw new FileNotFoundException("Выберите существующий FBX вещи.", source);
@@ -53,7 +54,13 @@ public static partial class CharacterFbxImporter
         // Resolve all references against an isolated temporary packs root. The relative
         // paths remain valid when just the completed resource directory is published.
         string revision = Guid.NewGuid().ToString("N");
-        string relativeDirectory = $"characters2/imported/item_{item.TypeId}/{revision}";
+        string folder = item.Class switch
+        {
+            ItemClass.Weapon => "new_weapons",
+            ItemClass.Cloth => "new_clothing",
+            _ => "new_items"
+        };
+        string relativeDirectory = $"characters2/{folder}/item_{item.TypeId}/{revision}";
         string resource = relativeDirectory + "/mesh";
         string modelPath = resource + ".model";
         string stagingRoot = AssetPathResolver.Resolve(assets.Root, ".item-import-" + revision);
@@ -63,9 +70,12 @@ public static partial class CharacterFbxImporter
         try
         {
             Directory.CreateDirectory(stagingDirectory);
-            string baseVisual = AssetPathResolver.Resolve(stagingRoot, AvatarVisual);
-            Directory.CreateDirectory(Path.GetDirectoryName(baseVisual)!);
-            File.Copy(AssetPathResolver.Resolve(assets.Root, AvatarVisual), baseVisual);
+            if (item.Class is ItemClass.Weapon or ItemClass.Cloth)
+            {
+                string baseVisual = AssetPathResolver.Resolve(stagingRoot, AvatarVisual);
+                Directory.CreateDirectory(Path.GetDirectoryName(baseVisual)!);
+                File.Copy(AssetPathResolver.Resolve(assets.Root, AvatarVisual), baseVisual);
+            }
             var roots = new List<string> { Path.GetDirectoryName(source)!, assets.ImportModels };
             if (!string.IsNullOrWhiteSpace(options.TextureFolder)) roots.Add(options.TextureFolder);
             var textures = new ModelTextureImporter(stagingAssets, roots, cancellationToken, Path.Combine(stagingDirectory, "Tex"));
@@ -85,7 +95,8 @@ public static partial class CharacterFbxImporter
             }
             // These are production import checks, using exactly the consumers that will
             // display the saved item in game and as dropped loot.
-            _ = CharacterLoader.LoadForExport(stagingAssets, [selection], item.Class != ItemClass.Weapon, cancellationToken);
+            if (item.Class is ItemClass.Weapon or ItemClass.Cloth)
+                _ = CharacterLoader.LoadForExport(stagingAssets, [selection], item.Class != ItemClass.Weapon, cancellationToken);
             _ = SourceModelReader.Read(stagingAssets, modelPath, cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             Directory.CreateDirectory(Path.GetDirectoryName(destination)!);

@@ -8,7 +8,7 @@ public sealed partial class ItemEditorWindow
 {
     private async Task CreateV2ItemAsync(bool copy)
     {
-        if (_busy || _database == null || !IsV2Mode)
+        if (_busy || _database == null || !UsesV2Catalog)
         {
             return;
         }
@@ -255,7 +255,7 @@ public sealed partial class ItemEditorWindow
     {
         if (_busy ||
             _database == null ||
-            !IsV2Mode ||
+            !UsesV2Catalog ||
             _items.SelectedItem is not ItemDefinition item)
         {
             return;

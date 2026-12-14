@@ -36,8 +36,7 @@ public sealed partial class ItemEditorWindow
 
     private async Task ImportItemModelAsync()
     {
-        if (_busy || _items.SelectedItem is not ItemDefinition item || item.IsProtected
-            || item.Class is not (ItemClass.Weapon or ItemClass.Cloth)) return;
+        if (_busy || _items.SelectedItem is not ItemDefinition item || item.IsProtected) return;
         using var cancellation = new CancellationTokenSource();
         _modelImportCancellation = cancellation;
         SetBusy(true);
@@ -82,6 +81,7 @@ public sealed partial class ItemEditorWindow
                 Assign("UseBaseModelOnly", "True");
             }
             if (settings.OnFloor) Assign("OnFlorModel", result.ModelPath);
+            _setV2IconModel?.Invoke(result.ModelPath);
             _modelImportInfo.Text = $"Новая модель: {result.ModelPath}\n" +
                 $"Мешей: {result.Meshes}, вершин: {result.Vertices}, треугольников: {result.Triangles}.\n" +
                 "Нажмите Save Changes, чтобы сохранить назначение предмету.";
@@ -127,7 +127,8 @@ public sealed partial class ItemEditorWindow
             referenceMessage = "Кости жёсткой привязки недоступны: " + error.Message;
         }
         token.ThrowIfCancellationRequested();
-        var binding = new ComboBox { ItemsSource = choices, SelectedIndex = 0, HorizontalAlignment = HorizontalAlignment.Stretch };
+        var binding = new ComboBox { ItemsSource = choices, SelectedIndex = 0, HorizontalAlignment = HorizontalAlignment.Stretch,
+            IsVisible = item.Class is ItemClass.Weapon or ItemClass.Cloth };
         var textureFolder = new TextBox { PlaceholderText = "Дополнительная папка текстур (необязательно)" };
         var chooseTextures = new Button { Content = "Выбрать папку текстур…" };
         var onFloor = new CheckBox { Content = "Использовать эту модель и на земле", IsChecked = true };
@@ -138,7 +139,9 @@ public sealed partial class ItemEditorWindow
         {
             Text = item.Class == ItemClass.Weapon
                 ? "Сохраните HP-узлы оружия. Для FBX без Skin можно выбрать кость текущей оружейной модели. Геометрия должна совпадать с её координатами привязки."
-                : "Сохраните имена костей и позу привязки персонажа. Для жёсткого шлема без Skin выберите кость головы; для одежды используйте Skin.",
+                : item.Class == ItemClass.Cloth
+                    ? "Сохраните имена костей и позу привязки персонажа. Для жёсткого шлема без Skin выберите кость головы; для одежды используйте Skin."
+                    : "Модель предмета и текстуры будут сохранены в characters2/new_items. Отдельный скелет персонажа не требуется.",
             TextWrapping = TextWrapping.Wrap
         });
         content.Children.Add(binding);

@@ -18,6 +18,7 @@ public sealed partial class ItemEditorWindow
     private Action? _disposeV2Icon;
     private static readonly SemaphoreSlim IconRenderGate = new(1, 1);
     private Func<CatalogV2IconSettings?>? _readV2IconSettings;
+    private Action<string>? _setV2IconModel;
 
     private sealed record V2IconControls(
         Control Panel,
@@ -27,7 +28,7 @@ public sealed partial class ItemEditorWindow
 
     private Task RenderSelectedItemIconAsync()
     {
-        if (_busy || !IsV2Mode)
+        if (_busy || !UsesV2Catalog)
         {
             return Task.CompletedTask;
         }
@@ -239,6 +240,14 @@ public sealed partial class ItemEditorWindow
 
         modelPathInput.TextChanged += (_, _) =>
             SettingsChanged();
+        _setV2IconModel = path =>
+        {
+            if (disposed) return;
+            modelSelector.ItemsSource = new[] { "Автоматически" }.Concat(availableModels.Append(path)
+                .Distinct(StringComparer.OrdinalIgnoreCase)).ToArray();
+            modelSelector.SelectedItem = path;
+            modelPathInput.Text = path;
+        };
 
         foreach (NumericUpDown input in new[]
                  {

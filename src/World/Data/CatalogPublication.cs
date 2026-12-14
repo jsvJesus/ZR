@@ -13,17 +13,32 @@ public sealed record CatalogPublicationResult(string Version, string PublicDirec
 public static class CatalogPublication
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-    private static readonly HashSet<string> ItemFiles = new(StringComparer.Ordinal)
+    private static readonly HashSet<string> ItemMetadata = new(StringComparer.Ordinal)
     {
-        "definitions/ammo.json", "definitions/artifacts.json", "definitions/consumables.json",
-        "definitions/clothing.json", "definitions/explosives.json", "definitions/gadgets.json",
-        "definitions/loot.json", "definitions/parts.json", "definitions/weapons.json", "effects.json"
+        "effects.json", "shopAttaches.json", "field-groups.json", "layout-plan.json",
+        "legacy/categories.json", "legacy/draft-manifest.json", "legacy/overrides.json", "legacy/source-manifest.json",
+        "schemas/category-v2.schema.json", "schemas/item-v2.schema.json",
+        "legacy/schemas/typed-json.schema.json", "legacy/schemas/item.schema.json", "legacy/schemas/manifest.schema.json",
+        "legacy/schemas/categories.schema.json", "legacy/schemas/effects.schema.json", "legacy/schemas/integration.schema.json"
     };
-    private static readonly HashSet<string> ItemSchemas = new(StringComparer.Ordinal)
+
+    /// <summary>Local development uses the working source; deployed packages remain explicit immutable inputs.</summary>
+    public static string ResolvePackageRoot(AssetPaths assets, string configuredRoot, bool serverAudience)
     {
-        "schemas/typed-json.schema.json", "schemas/item.schema.json", "schemas/manifest.schema.json",
-        "schemas/categories.schema.json", "schemas/effects.schema.json", "schemas/integration.schema.json"
-    };
+        string applicationRoot = Path.GetFullPath(Path.Combine(assets.Root, ".."));
+        string conventionalRoot = Path.Combine(applicationRoot, serverAudience ? "server-data" : "public-data");
+        string configured = Path.TrimEndingDirectorySeparator(Path.GetFullPath(configuredRoot));
+        var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        string manifestPath = Path.Combine(assets.Root, "items", "manifest.json");
+        if (!configured.Equals(conventionalRoot, comparison) || !File.Exists(manifestPath)) return configured;
+        using var manifest = JsonDocument.Parse(File.ReadAllBytes(manifestPath));
+        var source = manifest.RootElement;
+        if (!source.TryGetProperty("catalogFormat", out var format) || format.GetString() != "typed-json-v2"
+            || !source.TryGetProperty("packageKind", out var kind) || kind.GetString() != "source"
+            || !source.TryGetProperty("status", out var status) || status.GetString() != "active") return configured;
+        var publication = Publish(assets, Path.Combine(applicationRoot, "catalog-publications"));
+        return serverAudience ? publication.ServerDirectory : publication.PublicDirectory;
+    }
 
     public static CatalogPublicationResult Publish(AssetPaths assets, string outputDirectory)
     {
@@ -44,29 +59,20 @@ public static class CatalogPublication
             ?? throw new InvalidDataException("Item catalog has no version.");
         var server = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
         var display = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
+        if (!database.IsV2Catalog || itemManifest["packageKind"]?.GetValue<string>() != "source"
+            || itemManifest["status"]?.GetValue<string>() != "active")
+            throw new InvalidDataException("Publication requires the active working V2 source catalog.");
         foreach (JsonNode? row in itemManifest["files"]?.AsArray() ?? throw new InvalidDataException("Missing item manifest files."))
         {
             string relative = row?["path"]?.GetValue<string>() ?? throw new InvalidDataException("Missing item file path.");
-            if (!ItemFiles.Contains(relative)) throw new InvalidDataException($"Item file outside publication allowlist: {relative}");
+            string kind = row?["kind"]?.GetValue<string>() ?? throw new InvalidDataException("Missing item file kind.");
+            bool definition = kind is "item" or "category" && relative.StartsWith("definitions/", StringComparison.Ordinal)
+                && relative.EndsWith(".json", StringComparison.Ordinal);
+            if (!definition && !ItemMetadata.Contains(relative))
+                throw new InvalidDataException($"Item file outside publication allowlist: {relative}");
             byte[] bytes = ReadHash(itemRoot, relative, row!["sha256"]!.GetValue<string>());
             server.Add("packs/items/" + relative, bytes);
         }
-        if (server.Count != ItemFiles.Count) throw new InvalidDataException("Item publication requires all nine classes and effects exactly once.");
-        string categoryPath = itemManifest["categoriesPath"]?.GetValue<string>() ?? "categories.json";
-        if (categoryPath != "categories.json") throw new InvalidDataException("Unexpected category publication path.");
-        server.Add("packs/items/categories.json", ReadHash(itemRoot, categoryPath, itemManifest["categoriesSha256"]!.GetValue<string>()));
-        if (itemManifest["attachmentsPath"]?.GetValue<string>() != "shopAttaches.json")
-            throw new InvalidDataException("Unexpected attachment profile publication path.");
-        server.Add("packs/items/shopAttaches.json", ReadHash(itemRoot, "shopAttaches.json", itemManifest["attachmentsSha256"]!.GetValue<string>()));
-        var schemaPaths = new HashSet<string>(StringComparer.Ordinal);
-        foreach (JsonNode? schema in itemManifest["schemaFiles"]?.AsArray() ?? throw new InvalidDataException("Missing item schema index."))
-        {
-            string relative = schema?["path"]?.GetValue<string>() ?? "";
-            if (!ItemSchemas.Contains(relative) || !schemaPaths.Add(relative))
-                throw new InvalidDataException($"Unexpected or duplicate item schema: {relative}");
-            server.Add("packs/items/" + relative, ReadHash(itemRoot, relative, schema!["sha256"]!.GetValue<string>()));
-        }
-        if (!schemaPaths.SetEquals(ItemSchemas)) throw new InvalidDataException("Item schema index is incomplete.");
 
         byte[] integration = JsonSerializer.SerializeToUtf8Bytes(new
         {
@@ -88,16 +94,20 @@ public static class CatalogPublication
         // group probabilities stay in the authoritative package.
         display.Add("packs/display/items.json", JsonSerializer.SerializeToUtf8Bytes(database.AllItems.OrderBy(item => item.TypeId).Select(item => new
         {
-            typeId = item.TypeId, itemClass = item.Class.ToString(), categoryId = item.CategoryId,
+            typeId = item.TypeId, itemClass = item.Class.ToString(), categoryId = database.GetCatalogCategoryId(item.TypeId),
             name = item.Name, shortName = item.ShortName, description = item.Description,
             iconPath = item.IconPath, shopIconPath = item.ShopIconPath,
-            modelPath = item.ModelPath, floorModelPath = item.FloorModelPath, modelNames = item.ModelNames
+            modelPath = item.ModelPath, floorModelPath = item.FloorModelPath, modelNames = item.ModelNames,
+            grid = database.GetV2Grid(item.TypeId)
         }), JsonOptions));
-        display.Add("packs/display/categories.json", JsonSerializer.SerializeToUtf8Bytes(database.Categories.Categories.Select(category => new
+        display.Add("packs/display/categories.json", JsonSerializer.SerializeToUtf8Bytes(database.CatalogV2Categories.Select(category => new
         {
-            id = category.Id, parentId = category.ParentId, name = category.Name,
-            localizationKey = category.LocalizationKey, classes = category.Classes.Select(itemClass => itemClass.ToString())
+            id = category.Id, parentId = category.ParentId, name = category.NameRu,
+            nameEn = category.NameEn, nameRu = category.NameRu, icon = category.Icon, sortOrder = category.SortOrder,
+            classes = category.AllowedClasses.Select(itemClass => itemClass.ToString()),
+            visibleInInventory = category.VisibleInInventory, visibleInShop = category.VisibleInShop
         }), JsonOptions));
+        CopyImportedModelResources(assets, database, display);
         string npcPath = Path.Combine(assets.Root, "config", "npc-catalog.json");
         if (File.Exists(npcPath))
         {
@@ -141,7 +151,17 @@ public static class CatalogPublication
         // version directory becomes visible to consumers.
         WriteFiles(Path.Combine(staging, "public"), display);
         WriteFiles(Path.Combine(staging, "server"), server);
-        Directory.Move(staging, destination);
+        try { Directory.Move(staging, destination); }
+        catch (IOException) when (Directory.Exists(destination))
+        {
+            // Client and server can prepare the same content version concurrently.
+            VerifyExisting(destination, display, server);
+            string checkedStaging = Path.GetFullPath(staging);
+            string checkedOutput = Path.TrimEndingDirectorySeparator(Path.GetFullPath(output)) + Path.DirectorySeparatorChar;
+            if (checkedStaging.StartsWith(checkedOutput, StringComparison.OrdinalIgnoreCase)
+                && Path.GetFileName(checkedStaging).StartsWith(".publication-", StringComparison.Ordinal))
+                Directory.Delete(checkedStaging, recursive: true);
+        }
         return new(version, Path.Combine(destination, "public"), Path.Combine(destination, "server"), display.Count, server.Count);
     }
 
@@ -153,7 +173,7 @@ public static class CatalogPublication
             ["dataVersion"] = version,
             ["catalogVersion"] = catalogVersion,
             ["audience"] = audience,
-            ["format"] = audience == "public-display" ? "display-json-v1" : "typed-json-v1",
+            ["format"] = audience == "public-display" ? "display-json-v1" : "typed-json-v2",
             ["files"] = JsonSerializer.SerializeToNode(files.Select(file => new { path = file.Key, sha256 = Hash(file.Value) }), JsonOptions)
         };
         if (audience == "server")
@@ -167,6 +187,30 @@ public static class CatalogPublication
         byte[] bytes = File.ReadAllBytes(TypedJson.ResolveChildPath(root, relative));
         if (Hash(bytes) != expected) throw new InvalidDataException($"{root}/{relative}: checksum mismatch.");
         return bytes;
+    }
+
+    private static void CopyImportedModelResources(AssetPaths assets, ItemDatabase database, SortedDictionary<string, byte[]> display)
+    {
+        string[] prefixes = ["characters2/new_weapons/", "characters2/new_items/", "characters2/new_clothing/", "characters2/imported/"];
+        string[] extensions = [".model", ".visual", ".primitives", ".dds", ".thm"];
+        var directories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (string reference in database.AllItems.SelectMany(item => new[] { item.ModelPath, item.FloorModelPath }.Concat(item.ModelNames)))
+        {
+            string relative = reference.Replace('\\', '/');
+            if (!prefixes.Any(prefix => relative.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))) continue;
+            string model = AssetPathResolver.Resolve(assets.Root, relative);
+            string directory = Path.GetDirectoryName(model)!;
+            if (!File.Exists(model) || !directories.Add(directory)) continue;
+            foreach (string file in Directory.EnumerateFiles(directory, "*", new EnumerationOptions
+            {
+                RecurseSubdirectories = true, IgnoreInaccessible = false, AttributesToSkip = FileAttributes.ReparsePoint
+            }))
+            {
+                if (!extensions.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase)) continue;
+                string key = "packs/" + Path.GetRelativePath(assets.Root, file).Replace('\\', '/');
+                display.TryAdd(key, File.ReadAllBytes(file));
+            }
+        }
     }
 
     private static void CopySubsystem(string packsRoot, string relative, string audience, SortedDictionary<string, byte[]> files) =>

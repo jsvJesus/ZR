@@ -351,7 +351,7 @@ public sealed partial class ItemEditorWindow
 
     private CatalogV2GridEdit? ReadV2GridEdit()
     {
-        return IsV2Mode
+        return UsesV2Catalog
             ? _readV2GridEdit?.Invoke()
             : null;
     }

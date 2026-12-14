@@ -15,7 +15,7 @@ public sealed partial class ItemDatabase
         ArgumentNullException.ThrowIfNull(assets);
         ArgumentNullException.ThrowIfNull(itemOverride);
 
-        if (!IsV2Preview)
+        if (!IsV2Catalog)
         {
             throw new InvalidOperationException(
                 "Expected a V2 catalog snapshot.");
@@ -46,6 +46,7 @@ public sealed partial class ItemDatabase
                 ItemCatalogStorage.ReadV2(
                     SourceDirectory,
                     cancellationToken);
+            storage.RequireWritableV2();
 
             if (storage.Fingerprint() != _fingerprint)
             {

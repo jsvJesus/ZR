@@ -865,8 +865,8 @@ namespace Runtime.UI.Inventory
                 definition.Name,
                 definition.Description,
                 definition.Class.ToString(),
-                definition.CategoryId,
-                definition.CategoryName,
+                definition.CatalogCategoryId,
+                definition.CatalogCategoryName,
                 item.Quantity,
                 item.GetConditionPercentForView(definition),
                 item.UsesRemaining,
@@ -887,7 +887,7 @@ namespace Runtime.UI.Inventory
                 inventory.GetMagazineView(item),
                 inventory.GetItemWeight(item),
                 ReadWeaponModuleInfo(definition),
-                installedModules);
+                installedModules) { Grid = definition.Grid };
         }
 
         public void MouseMove(
@@ -1046,7 +1046,10 @@ namespace Runtime.UI.Inventory
             WeaponMagazineView? Magazine,
             double? TotalWeight,
             WeaponModuleInfoView? ModuleInfo,
-            InstalledWeaponModuleView[] InstalledModules);
+            InstalledWeaponModuleView[] InstalledModules)
+        {
+            public CatalogV2Grid? Grid { get; init; }
+        }
     }
 
     internal static class InventoryItemViewExtensions

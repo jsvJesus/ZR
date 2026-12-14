@@ -112,6 +112,8 @@ appsettings.*.local.json
 
 # Runtime item catalogs
 !/bin/packs/items/
+!/bin/packs/items/**/
+!/bin/packs/items/**/*.json
 !/bin/packs/items/definitions/
 !/bin/packs/items/definitions/**/*.json
 !/bin/packs/items/schemas/
@@ -121,6 +123,7 @@ appsettings.*.local.json
 !/bin/packs/items/categories.json
 !/bin/packs/items/shopAttaches.json
 !/bin/packs/items/overrides.json
+/bin/packs/items/.catalog-*
 !/bin/packs/data/
 !/bin/packs/data/**
 !/artifacts/audit/

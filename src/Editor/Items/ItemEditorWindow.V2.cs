@@ -6,9 +6,7 @@ namespace Editor.Items;
 
 public sealed partial class ItemEditorWindow
 {
-    private readonly string? _v2Directory;
-
-    private bool IsV2Mode => _v2Directory != null;
+    private bool UsesV2Catalog => _database?.IsV2Catalog ?? true;
 
     private readonly TreeView _v2CategoryTree = new()
     {
@@ -27,11 +25,11 @@ public sealed partial class ItemEditorWindow
 
     private Control BuildV2CategoryTree()
     {
-        _v2CategoryTree.IsVisible = IsV2Mode;
+        _v2CategoryTree.IsVisible = UsesV2Catalog;
 
         _v2CategoryTree.SelectionChanged += (_, _) =>
         {
-            if (!_refreshingV2Tree && IsV2Mode)
+            if (!_refreshingV2Tree && UsesV2Catalog)
             {
                 Filter();
             }
@@ -42,7 +40,7 @@ public sealed partial class ItemEditorWindow
 
     private void RefreshV2CategoryTree()
     {
-        if (!IsV2Mode || _database == null)
+        if (!UsesV2Catalog || _database == null)
         {
             return;
         }
@@ -208,7 +206,7 @@ public sealed partial class ItemEditorWindow
         ItemDefinition item,
         string query)
     {
-        if (!IsV2Mode ||
+        if (!UsesV2Catalog ||
             _database == null ||
             !_database.CatalogV2Items.TryGetValue(
                 item.TypeId,
@@ -239,7 +237,7 @@ public sealed partial class ItemEditorWindow
 
     private string BuildV2ItemIdentity(ItemDefinition item)
     {
-        if (!IsV2Mode ||
+        if (!UsesV2Catalog ||
             _database == null ||
             !_database.CatalogV2Items.TryGetValue(
                 item.TypeId,

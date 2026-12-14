@@ -35,13 +35,13 @@ public sealed partial class ItemEditorWindow
             Margin = new Thickness(0, 0, 0, 8)
         };
 
-        if (IsV2Mode)
+        if (UsesV2Catalog)
         {
             panel.Children.Add(
                 BuildV2CategoryTree());
         }
 
-        _subcategory.IsVisible = !IsV2Mode;
+        _subcategory.IsVisible = !UsesV2Catalog;
 
         foreach (ComboBox filter in new[]
                  {
@@ -66,11 +66,8 @@ public sealed partial class ItemEditorWindow
         Add("Новая подкатегория", () => EditCategoryAsync(false));
         Add("Изменить подкатегорию", () => EditCategoryAsync(true));
         Add("Перенести предмет", ChangeCategoryAsync);
-        Add("Импорт JSON", ImportDefinitionsAsync);
-        Add("Сопоставить ресурсы", MapResourcesAsync);
         Add("Диагностика", ShowDiagnosticsAsync);
         Add("Рендер иконки", RenderSelectedItemIconAsync);
-        Add("Перенести overrides", MigrateOverridesAsync);
         Add("Подготовить пакеты", PublishCatalogAsync);
         return panel;
 
@@ -105,12 +102,13 @@ public sealed partial class ItemEditorWindow
 
         foreach (Button button in _catalogActions)
         {
-            bool supported = IsV2Mode
+            bool supported = UsesV2Catalog
                 ? Equals(button.Content, "Диагностика") ||
                   Equals(button.Content, "Перенести предмет") ||
                   Equals(button.Content, "Новая подкатегория") ||
                   Equals(button.Content, "Изменить подкатегорию") ||
-                  Equals(button.Content, "Рендер иконки")
+                  Equals(button.Content, "Рендер иконки") ||
+                  Equals(button.Content, "Подготовить пакеты")
                 : !Equals(button.Content, "Рендер иконки");
 
             button.IsEnabled =
@@ -124,7 +122,7 @@ public sealed partial class ItemEditorWindow
     {
         if (_database == null) return;
 
-        if (IsV2Mode)
+        if (UsesV2Catalog)
         {
             RefreshV2CategoryTree();
         }
@@ -167,7 +165,7 @@ public sealed partial class ItemEditorWindow
             (_appearanceFilter.SelectedItem as CatalogChoice<string?>)
             ?.Value;
 
-        bool categoryMatches = IsV2Mode
+        bool categoryMatches = UsesV2Catalog
             ? MatchesV2Category(item)
             : category == null ||
               item.CategoryId == category;
@@ -200,7 +198,7 @@ public sealed partial class ItemEditorWindow
             return;
         }
 
-        if (IsV2Mode)
+        if (UsesV2Catalog)
         {
             await EditV2CategoryAsync(edit);
 
@@ -254,7 +252,7 @@ public sealed partial class ItemEditorWindow
 
     private async Task ChangeCategoryAsync()
     {
-        if (IsV2Mode)
+        if (UsesV2Catalog)
         {
             await MoveV2ItemAsync();
 

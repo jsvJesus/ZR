@@ -12,3 +12,6 @@
 *.dds binary
 *.xnb binary
 *.pack binary
+
+# Item manifests hash exact JSON bytes. Git must preserve their line endings.
+bin/packs/items/** -text

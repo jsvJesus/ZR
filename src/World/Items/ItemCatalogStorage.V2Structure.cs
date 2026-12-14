@@ -9,6 +9,7 @@ internal sealed partial class ItemCatalogStorage
     internal void SaveV2Structure(
         CatalogV2ItemInfo target)
     {
+        RequireWritableV2();
         if (!IsV2 ||
             !Records.TryGetValue(target.TypeId, out var record) ||
             record.Class != target.Class)
@@ -133,6 +134,8 @@ internal sealed partial class ItemCatalogStorage
                 inventory["gridHeight"] = grid.Height;
                 inventory["canRotate"] = grid.CanRotate;
             }
+            if (target.IconSettings is { } iconSettings)
+                document[CatalogV2IconSettings.SectionName] = iconSettings.ToJson();
         }
         else
         {

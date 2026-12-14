@@ -147,7 +147,10 @@ public sealed partial class ItemDatabase
                 BuildV2ItemPath(
                     category,
                     itemKey),
-                grid);
+                grid)
+            {
+                IconSettings = templateTypeId is int copiedTypeId ? storage.V2Items[copiedTypeId].IconSettings : null
+            };
 
             storage.SaveV2Structure(info);
 
@@ -211,7 +214,7 @@ public sealed partial class ItemDatabase
 
     private ItemCatalogStorage OpenV2StructureStorage()
     {
-        if (!IsV2Preview)
+        if (!IsV2Catalog)
         {
             throw new InvalidOperationException(
                 "Expected a V2 catalog snapshot.");
@@ -219,6 +222,7 @@ public sealed partial class ItemDatabase
 
         ItemCatalogStorage storage =
             ItemCatalogStorage.ReadV2(SourceDirectory);
+        storage.RequireWritableV2();
 
         if (storage.Fingerprint() != _fingerprint)
         {

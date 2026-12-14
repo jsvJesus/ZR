@@ -19,6 +19,7 @@ public static partial class CharacterFbxImporter
         private readonly Dictionary<int, int> _mapping = [];
         private readonly List<Matrix4x4> _globals = [];
         private readonly bool _weapon;
+        private readonly bool _looseItem;
         private readonly string? _rigidBone;
         private readonly CancellationToken _token;
         private readonly Matrix4x4 _toGameUnits;
@@ -27,6 +28,7 @@ public static partial class CharacterFbxImporter
         public ImportSkeleton(AssetPaths assets, ItemDefinition item, Assimp.Scene scene, string? rigidBone, CancellationToken token)
         {
             _weapon = item.Class == ItemClass.Weapon;
+            _looseItem = item.Class is not (ItemClass.Weapon or ItemClass.Cloth);
             _rigidBone = string.IsNullOrWhiteSpace(rigidBone) ? null : rigidBone;
             _token = token;
             // FBX's synthetic scene root carries axis/unit conversion. GlobalScale
@@ -54,7 +56,7 @@ public static partial class CharacterFbxImporter
             string origin = item.WeaponSlot == 2 ? "HP_Pistol" : "HP_weaponback";
             bool ownWeaponRig = _sourceNames.ContainsKey(origin)
                 && (_sourceNames.ContainsKey("HP_Rhand") || _sourceNames.ContainsKey("HP_effectorright"));
-            if (_weapon && (hasSkin || ownWeaponRig))
+            if (_looseItem || (_weapon && (hasSkin || ownWeaponRig)))
             {
                 for (int i = 0; i < _source.Count; i++)
                 {
@@ -113,6 +115,7 @@ public static partial class CharacterFbxImporter
 
         public string[] RigidPalette(int sourceNode)
         {
+            if (_looseItem) return [AddBind(_mapping[sourceNode], Matrix4x4.Identity)];
             if (_rigidBone == null)
                 throw new InvalidDataException($"У меша '{_source[sourceNode].Source.Name}' нет Skin. Выберите кость жёсткой привязки в настройках импорта.");
             int target = _targetNames[_rigidBone];

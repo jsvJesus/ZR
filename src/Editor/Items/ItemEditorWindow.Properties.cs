@@ -82,7 +82,7 @@ namespace Editor.Items
             _readV2GridEdit = null;
             _readV2BackpackCapacity = null;
 
-            if (IsV2Mode)
+            if (UsesV2Catalog)
             {
                 _propertyPanel.Children.Add(
                     BuildV2GridEditor(item));
@@ -101,7 +101,7 @@ namespace Editor.Items
             foreach (ItemPropertyField field in
                      GetOrderedV2PropertyFields(item))
             {
-                if (IsV2Mode)
+                if (UsesV2Catalog)
                 {
                     string group = GetV2PropertyGroup(field);
 
@@ -168,7 +168,7 @@ namespace Editor.Items
                         HorizontalAlignment.Stretch
                 };
 
-                if (IsV2Mode &&
+                if (UsesV2Catalog &&
                     field.Path is
                         ("TypeID" or
                          "Category" or
@@ -240,7 +240,7 @@ namespace Editor.Items
                 return;
             }
 
-            if (IsV2Mode)
+            if (UsesV2Catalog)
             {
                 await CreateV2ItemAsync(copy);
 
@@ -353,8 +353,7 @@ namespace Editor.Items
 
             _importItemModel.IsEnabled =
                 !_busy &&
-                selected is { IsProtected: false } &&
-                selected.Class is ItemClass.Weapon or ItemClass.Cloth;
+                selected is { IsProtected: false };
         }
     }
 }

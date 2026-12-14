@@ -18,6 +18,7 @@ internal sealed partial class ItemCatalogStorage
         CatalogV2GridEdit? gridEdit = null,
         CatalogV2IconSettings? iconSettings = null)
     {
+        RequireWritableV2();
         if (!IsV2)
         {
             throw new InvalidOperationException(

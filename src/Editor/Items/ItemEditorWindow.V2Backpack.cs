@@ -229,7 +229,7 @@ public sealed partial class ItemEditorWindow
     private BackpackCapacity? ReadV2BackpackCapacity(
         ItemOverride previous)
     {
-        if (!IsV2Mode ||
+        if (!UsesV2Catalog ||
             _readV2BackpackCapacity == null)
         {
             return previous.BackpackCapacity;

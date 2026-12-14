@@ -6,7 +6,7 @@ public sealed partial class ItemDatabase
 {
     public bool CanEditV2Grid(int typeId)
     {
-        if (!IsV2Preview ||
+        if (!IsV2Catalog ||
             !CatalogV2Items.TryGetValue(
                 typeId,
                 out var info) ||

@@ -45,12 +45,12 @@ internal static class CatalogV2Reader
                 CatalogV2Format.SchemaVersion ||
             ReadString(manifest, "catalogFormat") !=
                 "typed-json-v2" ||
-            ReadString(manifest, "packageKind") != "source" ||
-            ReadString(manifest, "status") != "staged" ||
-            ReadBool(manifest, "migrationActivated"))
+            ReadString(manifest, "packageKind") is not ("source" or "server") ||
+            ReadString(manifest, "status") is not ("active" or "staged") ||
+            (ReadString(manifest, "packageKind") == "server" && ReadString(manifest, "status") != "active"))
         {
             throw new InvalidDataException(
-                "Expected a staged V2 source catalog.");
+                "Expected a V2 source or authoritative server catalog.");
         }
 
         Dictionary<string, IndexedFile> files = ReadIndex(

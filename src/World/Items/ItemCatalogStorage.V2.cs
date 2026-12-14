@@ -135,6 +135,8 @@ internal sealed partial class ItemCatalogStorage
             source.Attachments,
             "shopAttaches.json");
 
+        PublishedIntegration = ReadPublishedIntegration();
+
         _loadedFingerprint = source.Fingerprint;
     }
 
@@ -145,6 +147,11 @@ internal sealed partial class ItemCatalogStorage
         try
         {
             directory = Path.GetFullPath(directory);
+
+            // Published server packages are immutable and may be read-only.
+            if (!File.Exists(Path.Combine(directory, ".catalog-pending.json"))
+                && ReadObject(Path.Combine(directory, "manifest.json"))["packageKind"]?.GetValue<string>() == "server")
+                return new ItemCatalogStorage(CatalogV2Reader.Read(directory, cancellationToken), cancellationToken);
 
             using FileStream writeLock =
                 AcquireWriteLock(directory);
@@ -172,6 +179,12 @@ internal sealed partial class ItemCatalogStorage
                 exception.Message,
                 exception);
         }
+    }
+
+    internal void RequireWritableV2()
+    {
+        if (!IsV2 || Manifest["packageKind"]?.GetValue<string>() != "source")
+            throw new InvalidOperationException("Only the source V2 catalog can be edited.");
     }
 
     private void LoadAttachmentProfiles(

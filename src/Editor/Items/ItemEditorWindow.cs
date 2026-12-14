@@ -88,19 +88,11 @@ namespace Editor.Items
             IsEnabled = false
         };
 
-        public ItemEditorWindow(
-            AssetPaths assets,
-            string? v2Directory = null)
+        public ItemEditorWindow(AssetPaths assets)
         {
             _assets = assets;
 
-            _v2Directory = v2Directory == null
-                ? null
-                : Path.GetFullPath(v2Directory);
-
-            Title = IsV2Mode
-                ? $"Item Editor — V2 — {_v2Directory}"
-                : "Item Editor — V1";
+            Title = $"Item Editor — V2 — {Path.Combine(assets.Root, "items")}";
 
             Width = 1150;
             Height = 780;
@@ -143,6 +135,7 @@ namespace Editor.Items
                 _disposeV2Icon?.Invoke();
                 _disposeV2Icon = null;
                 _renderV2Icon = null;
+                _setV2IconModel = null;
                 _readV2IconSettings = null;
                 _modelImportCancellation?.Cancel();
 
@@ -348,12 +341,7 @@ namespace Editor.Items
             try
             {
                 ItemDatabase database = await Task.Run(
-                    () => IsV2Mode
-                        ? ItemDatabase.ReadV2Preview(
-                            _assets,
-                            _v2Directory!,
-                            "ru")
-                        : ItemDatabase.ReadForEditor(_assets));
+                    () => ItemDatabase.ReadForEditor(_assets));
 
                 if (_closed)
                 {
@@ -452,6 +440,7 @@ namespace Editor.Items
 
             _disposeV2Icon = null;
             _renderV2Icon = null;
+            _setV2IconModel = null;
             _readV2IconSettings = null;
 
             ClearIcon();
@@ -655,40 +644,24 @@ namespace Editor.Items
                 CatalogV2GridEdit? gridEdit =
                     ReadV2GridEdit();
 
-                CatalogV2IconSettings? iconSettings =
-                    IsV2Mode
-                        ? _readV2IconSettings?.Invoke()
-                        : null;
+                CatalogV2IconSettings? iconSettings = _readV2IconSettings?.Invoke();
 
                 await Task.Run(() =>
                 {
-                    if (IsV2Mode)
-                    {
-                        _ = database.SaveV2Item(
-                            _assets,
-                            item.TypeId,
-                            itemOverride,
-                            gridEdit: gridEdit,
-                            iconSettings: iconSettings);
-                    }
-                    else
-                    {
-                        database.SaveChanges(
-                            _assets,
-                            item.TypeId,
-                            itemOverride);
-                    }
+                    _ = database.SaveV2Item(
+                        _assets,
+                        item.TypeId,
+                        itemOverride,
+                        gridEdit: gridEdit,
+                        iconSettings: iconSettings);
                 });
 
                 bool loaded = await ReloadAsync(item.TypeId);
 
                 if (!_closed && loaded)
                 {
-                    _status.Text = IsV2Mode
-                        ? $"Предмет {item.TypeId} сохранён в каталоге V2. " +
-                          "Рабочий игровой каталог пока не изменён."
-                        : $"Предмет {item.TypeId} сохранён. " +
-                          "Изменения применятся при следующем запуске Play Mode.";
+                    _status.Text = $"Предмет {item.TypeId} сохранён в рабочем каталоге V2. " +
+                        "Изменения применятся при следующем запуске Play Mode.";
                 }
             }
             catch (Exception exception)

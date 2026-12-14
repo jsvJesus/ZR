@@ -112,28 +112,41 @@ internal sealed partial class ItemCatalogStorage
 
         LoadAttachmentProfiles(profiles, attachmentPath);
 
-        if (Manifest["packageKind"]?.GetValue<string>() == "server")
-        {
-            string integrationPath = VerifiedPath(Manifest, "integrationPath", "integrationSha256");
-            JsonObject snapshot = ReadObject(integrationPath);
-            if (snapshot["schemaVersion"]?.GetValue<int>() != 1 || snapshot["catalogVersion"]?.GetValue<string>() != Manifest["catalogVersion"]?.GetValue<string>())
-                throw new InvalidDataException($"{integrationPath}: integration/catalog version mismatch.");
-            var statuses = new Dictionary<int, ItemIntegrationStatus>();
-            foreach (JsonNode? node in snapshot["items"]?.AsArray() ?? throw new InvalidDataException($"{integrationPath}: missing items."))
-            {
-                int id = node?["typeId"]?.GetValue<int>() ?? -1;
-                var status = node?.Deserialize<ItemIntegrationStatus>(JsonOptions);
-                if (status == null || status.Issues == null || status.Slots == null || string.IsNullOrWhiteSpace(status.Status) || status.IsReady && status.Issues.Count != 0 ||
-                    !Records.ContainsKey(id) || !statuses.TryAdd(id, status))
-                    throw new InvalidDataException($"{integrationPath}: invalid/duplicate integration TypeID {id}.");
-            }
-            if (statuses.Count != Records.Count) throw new InvalidDataException($"{integrationPath}: incomplete integration snapshot.");
-            PublishedIntegration = statuses;
-        }
+        PublishedIntegration = ReadPublishedIntegration();
         _loadedFingerprint = Fingerprint();
     }
 
+    private IReadOnlyDictionary<int, ItemIntegrationStatus>? ReadPublishedIntegration()
+    {
+        if (Manifest["packageKind"]?.GetValue<string>() != "server") return null;
+        string integrationPath = VerifiedPath(Manifest, "integrationPath", "integrationSha256");
+        JsonObject snapshot = ReadObject(integrationPath);
+        if (snapshot["schemaVersion"]?.GetValue<int>() != 1 || snapshot["catalogVersion"]?.GetValue<string>() != Manifest["catalogVersion"]?.GetValue<string>())
+            throw new InvalidDataException($"{integrationPath}: integration/catalog version mismatch.");
+        var statuses = new Dictionary<int, ItemIntegrationStatus>();
+        foreach (JsonNode? node in snapshot["items"]?.AsArray() ?? throw new InvalidDataException($"{integrationPath}: missing items."))
+        {
+            int id = node?["typeId"]?.GetValue<int>() ?? -1;
+            var status = node?.Deserialize<ItemIntegrationStatus>(JsonOptions);
+            if (status == null || status.Issues == null || status.Slots == null || string.IsNullOrWhiteSpace(status.Status) || status.IsReady && status.Issues.Count != 0 ||
+                !Records.ContainsKey(id) || !statuses.TryAdd(id, status))
+                throw new InvalidDataException($"{integrationPath}: invalid/duplicate integration TypeID {id}.");
+        }
+        if (statuses.Count != Records.Count) throw new InvalidDataException($"{integrationPath}: incomplete integration snapshot.");
+        return statuses;
+    }
+
+
     internal static ItemCatalogStorage Read(string directory, CancellationToken cancellationToken = default)
+    {
+        var storage = ReadV2(directory, cancellationToken);
+        if (storage.Manifest["status"]?.GetValue<string>() != "active")
+            throw new InvalidDataException("The working item catalog must be active V2.");
+        return storage;
+    }
+
+    // Kept solely for explicit offline migration/recovery operations.
+    internal static ItemCatalogStorage ReadLegacy(string directory, CancellationToken cancellationToken = default)
     {
         try { return new ItemCatalogStorage(directory, cancellationToken); }
         catch (Exception exception) when (exception is JsonException or InvalidOperationException or FormatException or OverflowException)
@@ -212,6 +225,7 @@ internal sealed partial class ItemCatalogStorage
 
     internal void Save()
     {
+        if (IsV2) throw new InvalidOperationException("Use the V2 transactional save operations for the working catalog.");
         if (IsV2)
         {
             throw new InvalidOperationException(
@@ -425,10 +439,8 @@ internal sealed partial class ItemCatalogStorage
 
     internal static string ReadFingerprint(string directory)
     {
-        RecoverInterruptedSave(directory);
-        try { return Fingerprint(directory, ReadObject(Path.Combine(directory, "manifest.json"))); }
-        catch (Exception exception) when (exception is JsonException or InvalidOperationException or NullReferenceException)
-        { throw new InvalidDataException($"Invalid item catalog '{directory}': {exception.Message}", exception); }
+        // V2 validates every indexed file, including nested definitions and grids.
+        return Read(directory).Fingerprint();
     }
 
     private static string Fingerprint(string directory, JsonObject manifest)

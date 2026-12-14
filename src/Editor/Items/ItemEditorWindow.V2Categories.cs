@@ -9,7 +9,7 @@ public sealed partial class ItemEditorWindow
 {
     private async Task EditV2CategoryAsync(bool edit)
     {
-        if (_busy || _database == null || !IsV2Mode)
+        if (_busy || _database == null || !UsesV2Catalog)
         {
             return;
         }
