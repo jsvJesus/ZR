@@ -45,7 +45,7 @@ namespace Editor.Actors
         private ActorResourceCatalog? _resourceCatalog;
 
         private bool _refreshing;
-        private bool _catalogLoading;
+        private Task? _catalogLoad;
 
         public Control BrowserContent => _browser;
 
@@ -150,19 +150,30 @@ namespace Editor.Actors
 
         public async Task LoadCatalogAsync(bool reload = false)
         {
+            // A requested refresh must not be dropped while an earlier load completes.
+            if (_catalogLoad is { IsCompleted: false } pending)
+            {
+                await pending;
+                if (!reload) return;
+            }
             if (_assets == null ||
-                _catalogLoading ||
                 (!reload && _catalog != null))
             {
                 return;
             }
 
-            _catalogLoading = true;
+            var loading = ReadCatalogAsync();
+            _catalogLoad = loading;
+            await loading;
+        }
+
+        private async Task ReadCatalogAsync()
+        {
             _catalogStatus.Text = "Загрузка каталога...";
 
             try
             {
-                AssetPaths assets = _assets;
+                AssetPaths assets = _assets!;
 
                 var catalogs = await Task.Run(() =>
                     (Items: ActorItemCatalog.Read(assets), Resources: ActorResourceCatalog.Read(assets)));
@@ -191,11 +202,11 @@ namespace Editor.Actors
             }
             catch (Exception exception)
             {
+                _catalog = null;
+                _resourceCatalog = null;
+                if (_viewport != null) _viewport.LootItemCatalog = null;
                 _catalogStatus.Text = exception.Message;
-            }
-            finally
-            {
-                _catalogLoading = false;
+                ToolTip.SetTip(_catalogStatus, exception.Message);
             }
         }
 

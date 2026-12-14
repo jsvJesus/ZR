@@ -177,6 +177,16 @@ public sealed partial class ItemDatabase
         lock (SyncRoot) return Cache[assets.Root] = Load(assets, cancellationToken);
     }
 
+    public static void Invalidate(AssetPaths assets)
+    {
+        ArgumentNullException.ThrowIfNull(assets);
+        lock (SyncRoot)
+        {
+            Cache.Remove(assets.Root);
+            ItemResourceAudit.Invalidate(assets);
+        }
+    }
+
     public ItemDefinition Get(int typeId) => _byId.TryGetValue(typeId, out var item) ? item : throw new KeyNotFoundException($"Unknown item TypeID: {typeId}");
     public bool TryGet(int typeId, out ItemDefinition? item) => _byId.TryGetValue(typeId, out item);
     public IReadOnlyList<ItemDefinition> FindClass(ItemClass itemClass) => Array.AsReadOnly(Items.Where(item => item.Class == itemClass).ToArray());

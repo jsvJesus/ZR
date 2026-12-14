@@ -56,9 +56,10 @@ internal static class CharacterResourceWriter
         }
         visual.Add(Section("boundingBox", "", Section("min", new[] { minimum.X, minimum.Y, minimum.Z }),
             Section("max", new[] { maximum.X, maximum.Y, maximum.Z })));
-        File.WriteAllBytes(Path.Combine(directory, "mesh.primitives"), Primitives(streams));
-        File.WriteAllBytes(Path.Combine(directory, "mesh.visual"), Pack(Section("", "", visual.ToArray())));
-        File.WriteAllBytes(Path.Combine(directory, "mesh.model"), Pack(Section("", "", Section("nodefullVisual", resource))));
+        string basename = Path.GetFileName(resource);
+        File.WriteAllBytes(Path.Combine(directory, basename + ".primitives"), Primitives(streams));
+        File.WriteAllBytes(Path.Combine(directory, basename + ".visual"), Pack(Section("", "", visual.ToArray())));
+        File.WriteAllBytes(Path.Combine(directory, basename + ".model"), Pack(Section("", "", Section("nodefullVisual", resource))));
 
         PackedSection Node(int index)
         {

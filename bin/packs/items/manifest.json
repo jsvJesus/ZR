@@ -3,7 +3,7 @@
   "catalogFormat": "typed-json-v2",
   "packageKind": "source",
   "status": "active",
-  "catalogVersion": "4da9260feb6ac8fcc3ddbdd880d73ab606d817ba0015e156c4e519151a9743a3",
+  "catalogVersion": "94c95465bb79252ed9dd766151271779dd746ffb10fb01dee5455ee764b8b848",
   "sourceCatalogVersion": "123cc255a39843fa979aa529249db617",
   "totalItems": 2230,
   "categoryCount": 95,
@@ -11731,7 +11731,7 @@
     },
     {
       "path": "definitions/weapons/assault_rifles/ak12_bas_1000002.json",
-      "sha256": "97099da760371eeeae320fc9492d5bcae444dcb0105646e6c57e21fc1e54a2db",
+      "sha256": "d702f6dda045aa8d3df364358c64398ff8433738d3222755d67f23134cde98a0",
       "kind": "item"
     }
   ]

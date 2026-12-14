@@ -49,8 +49,6 @@ public static partial class CharacterFbxImporter
         if (scene.MeshCount > 1024 || scene.Meshes.Sum(mesh => (long)mesh.VertexCount) > 1_000_000
             || scene.Meshes.Sum(mesh => (long)mesh.FaceCount) > 2_000_000)
             throw new InvalidDataException("FBX слишком велик: максимум 1024 меша, миллион вершин и два миллиона треугольников.");
-        var skeleton = new ImportSkeleton(assets, item, scene, options.RigidBone, cancellationToken);
-
         // Resolve all references against an isolated temporary packs root. The relative
         // paths remain valid when just the completed resource directory is published.
         string revision = Guid.NewGuid().ToString("N");
@@ -60,16 +58,23 @@ public static partial class CharacterFbxImporter
             ItemClass.Cloth => "new_clothing",
             _ => "new_items"
         };
-        string relativeDirectory = $"characters2/{folder}/item_{item.TypeId}/{revision}";
-        string resource = relativeDirectory + "/mesh";
+        string relativeDirectory = $"characters2/{folder}/item_{item.TypeId}";
+        string resource = relativeDirectory + "/" + Path.GetFileNameWithoutExtension(source);
         string modelPath = resource + ".model";
         string stagingRoot = AssetPathResolver.Resolve(assets.Root, ".item-import-" + revision);
         var stagingAssets = new AssetPaths(stagingRoot);
         string stagingDirectory = AssetPathResolver.Resolve(stagingRoot, relativeDirectory);
         string destination = AssetPathResolver.Resolve(assets.Root, relativeDirectory);
+        string previous = AssetPathResolver.Resolve(assets.Root, relativeDirectory + ".previous-import");
+        using var importLock = new FileStream(AssetPathResolver.Resolve(assets.Root,
+            $".item-import-{folder}-{item.TypeId}.lock"), FileMode.OpenOrCreate,
+            FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose);
         try
         {
+            RecoverResources(destination, previous);
+            var skeleton = new ImportSkeleton(assets, item, scene, options.RigidBone, cancellationToken);
             Directory.CreateDirectory(stagingDirectory);
+            CopyExistingResources(destination, stagingDirectory, cancellationToken);
             if (item.Class is ItemClass.Weapon or ItemClass.Cloth)
             {
                 string baseVisual = AssetPathResolver.Resolve(stagingRoot, AvatarVisual);
@@ -100,7 +105,8 @@ public static partial class CharacterFbxImporter
             _ = SourceModelReader.Read(stagingAssets, modelPath, cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-            Directory.Move(stagingDirectory, destination);
+            PublishResources(stagingDirectory, destination, previous);
+            ItemDatabase.Invalidate(assets);
             return new(modelPath, meshes.Length, meshes.Sum(mesh => mesh.Vertices.Length), meshes.Sum(mesh => mesh.Indices.Length / 3));
         }
         finally

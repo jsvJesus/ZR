@@ -247,6 +247,8 @@ public sealed partial class ItemEditorWindow
                 .Distinct(StringComparer.OrdinalIgnoreCase)).ToArray();
             modelSelector.SelectedItem = path;
             modelPathInput.Text = path;
+            // Reimport can change resource bytes without changing their path.
+            SettingsChanged();
         };
 
         foreach (NumericUpDown input in new[]

@@ -18,6 +18,8 @@ public sealed partial class CharacterEquipmentCatalog
 
     public IReadOnlyList<CharacterEquipmentItem> Items { get; }
     public IReadOnlyList<CharacterEquipmentItem> AllItems { get; }
+    public ItemDatabase Database => _database;
+    public IReadOnlyList<CharacterEquipmentDiagnostic> Diagnostics { get; }
     public CharacterOutfit DefaultOutfit => new((int[])_defaultTypes.Clone());
 
     private CharacterEquipmentCatalog(
@@ -25,7 +27,7 @@ public sealed partial class CharacterEquipmentCatalog
         CharacterEquipmentItem[] items,
         CharacterEquipmentItem[] nudeParts,
         int[] defaultTypes,
-        ItemDatabase database)
+        ItemDatabase database, IReadOnlyDictionary<int, string> loadIssues)
     {
         _assets = assets;
         _database = database;
@@ -35,7 +37,8 @@ public sealed partial class CharacterEquipmentCatalog
         Items = Array.AsReadOnly(
             items.Where(item =>
                     database.Get(item.TypeId).IsEnabled &&
-                    database.Get(item.TypeId).Integration?.IsReady != false)
+                    database.Get(item.TypeId).Integration?.IsReady == true &&
+                    database.Get(item.TypeId).ReferenceIssues.Count == 0)
                 .ToArray());
 
         _byType = items.ToDictionary(
@@ -44,6 +47,7 @@ public sealed partial class CharacterEquipmentCatalog
         _nudeParts = nudeParts;
 
         _defaultTypes = defaultTypes;
+        Diagnostics = BuildDiagnostics(loadIssues);
     }
 
     public static CharacterEquipmentCatalog Read(AssetPaths assets, CancellationToken cancellationToken = default, ItemDatabase? database = null)
@@ -54,6 +58,7 @@ public sealed partial class CharacterEquipmentCatalog
             cancellationToken);
 
         var all = new Dictionary<int, CharacterEquipmentItem>();
+        var loadIssues = new Dictionary<int, string>();
 
         foreach (ItemClass itemClass in new[]
                  {
@@ -70,49 +75,57 @@ public sealed partial class CharacterEquipmentCatalog
                 cancellationToken.ThrowIfCancellationRequested();
                 if ((!definition.IsEnabled || (definition.IsCustom && definition.Integration?.IsReady == false)) && !definition.IsProtected)
                     continue;
-                var data = definition.Source;
-                int type = Integer(Required(data, "TypeID", path), path);
-                string context = $"{path}, TypeID {type}";
-                int[] slots = isWeapon
-                    ? (data.TryGetValue("weaponSlot", out var weaponSlot) ? [Integer(weaponSlot, context)] : [])
-                    : List(Get(data, "SlotType", new List<object?>()), context).Select(value => Integer(value, context)).Distinct().ToArray();
-                if (!isWeapon && slots.Any(slot => slot < 101 || slot > 133))
-                    throw new InvalidDataException($"{context}: неизвестный SlotType.");
-                string[] models = isWeapon
-                    ? Strings(new[] { Get(data, "ModelPath", "") }, context)
-                    : Strings(Map(Get(data, "ModelNames", new Dictionary<object, object?>()), context).Values, context);
-                var alternatives = new List<(object? Tag, string[] Models)>();
-                foreach (object? value in List(Get(data, "UseBaseModelOnly", false) is true
-                             ? new List<object?>() : Get(data, "AlternativeModelsList", new List<object?>()), context))
+                try
                 {
-                    var pair = Pair(value, context);
-                    alternatives.Add((Tag(pair[0], context), Strings(List(pair[1], context), context)));
+                    var data = definition.Source;
+                    int type = Integer(Required(data, "TypeID", path), path);
+                    string context = $"{path}, TypeID {type}";
+                    int[] slots = isWeapon
+                        ? (data.TryGetValue("weaponSlot", out var weaponSlot) ? [Integer(weaponSlot, context)] : [])
+                        : List(Get(data, "SlotType", new List<object?>()), context).Select(value => Integer(value, context)).Distinct().ToArray();
+                    if (!isWeapon && slots.Any(slot => slot < 101 || slot > 133))
+                        throw new InvalidDataException($"{context}: неизвестный SlotType.");
+                    string[] models = isWeapon
+                        ? Strings(new[] { Get(data, "ModelPath", "") }, context)
+                        : Strings(Map(Get(data, "ModelNames", new Dictionary<object, object?>()), context).Values, context);
+                    var alternatives = new List<(object? Tag, string[] Models)>();
+                    foreach (object? value in List(Get(data, "UseBaseModelOnly", false) is true
+                                 ? new List<object?>() : Get(data, "AlternativeModelsList", new List<object?>()), context))
+                    {
+                        var pair = Pair(value, context);
+                        alternatives.Add((Tag(pair[0], context), Strings(List(pair[1], context), context)));
+                    }
+                    var overrides = new List<(int Slot, object? Tag)>();
+                    foreach (object? value in List(Get(data, "OverrideSlots", new List<object?>()), context))
+                    {
+                        var pair = Pair(value, context);
+                        int slot = Integer(pair[0], context);
+                        if (slot < 101 || slot > 133) throw new InvalidDataException($"{context}: неизвестный OverrideSlots {slot}.");
+                        overrides.Add((slot, Tag(pair[1], context)));
+                    }
+                    var tints = new Dictionary<string, string>(StringComparer.Ordinal);
+                    foreach (var tint in Map(Get(data, "Tint", new Dictionary<object, object?>()), context))
+                    {
+                        string tintMatter = Text(tint.Key, context);
+                        if (!tints.TryAdd(tintMatter, Text(tint.Value, context)))
+                            throw new InvalidDataException($"{context}: повторный Tint {tintMatter}.");
+                    }
+                    string script = Text(Get(data, "_script_name_", ""), context);
+                    var weaponDefinition = isWeapon ? CharacterWeaponDefinition.Read(data, type, context) : null;
+                    int categoryId = weaponDefinition?.CategoryId ?? Integer(Get(data, "Category", 42L), context);
+                    string category = weaponDefinition != null
+                        ? $"{WeaponCategory(categoryId)} / {weaponDefinition.TypeName}" : Category(slots);
+                    string name = database.Get(type).Name;
+                    var item = new CharacterEquipmentItem(type, name, category, slots, models, tints, isWeapon,
+                        overrides.ToArray(), alternatives.ToArray(), OptionalText(data, "SetEquip", context),
+                        Get(data, "SetEquipMain", false) is true, categoryId, weaponDefinition);
+                    if (!all.TryAdd(type, item)) throw new InvalidDataException($"{context}: повторный TypeID.");
                 }
-                var overrides = new List<(int Slot, object? Tag)>();
-                foreach (object? value in List(Get(data, "OverrideSlots", new List<object?>()), context))
+                catch (Exception error) when (error is InvalidDataException or ArgumentException or OverflowException)
                 {
-                    var pair = Pair(value, context);
-                    int slot = Integer(pair[0], context);
-                    if (slot < 101 || slot > 133) throw new InvalidDataException($"{context}: неизвестный OverrideSlots {slot}.");
-                    overrides.Add((slot, Tag(pair[1], context)));
+                    if (definition.IsProtected) throw;
+                    loadIssues[definition.TypeId] = error.Message;
                 }
-                var tints = new Dictionary<string, string>(StringComparer.Ordinal);
-                foreach (var tint in Map(Get(data, "Tint", new Dictionary<object, object?>()), context))
-                {
-                    string tintMatter = Text(tint.Key, context);
-                    if (!tints.TryAdd(tintMatter, Text(tint.Value, context)))
-                        throw new InvalidDataException($"{context}: повторный Tint {tintMatter}.");
-                }
-                string script = Text(Get(data, "_script_name_", ""), context);
-                var weaponDefinition = isWeapon ? CharacterWeaponDefinition.Read(data, type, context) : null;
-                int categoryId = weaponDefinition?.CategoryId ?? Integer(Get(data, "Category", 42L), context);
-                string category = weaponDefinition != null
-                    ? $"{WeaponCategory(categoryId)} / {weaponDefinition.TypeName}" : Category(slots);
-                string name = database.Get(type).Name;
-                var item = new CharacterEquipmentItem(type, name, category, slots, models, tints, isWeapon,
-                    overrides.ToArray(), alternatives.ToArray(), OptionalText(data, "SetEquip", context),
-                    Get(data, "SetEquipMain", false) is true, categoryId, weaponDefinition);
-                if (!all.TryAdd(type, item)) throw new InvalidDataException($"{context}: повторный TypeID.");
             }
         }
 
@@ -146,7 +159,7 @@ public sealed partial class CharacterEquipmentCatalog
             visible,
             nude,
             defaultTypes,
-            database);
+            database, loadIssues);
 
         catalog.Compose(catalog.DefaultOutfit);
         cancellationToken.ThrowIfCancellationRequested();
@@ -162,7 +175,7 @@ public sealed partial class CharacterEquipmentCatalog
         if (!Items.Any(available => available.TypeId == item.TypeId))
         {
             throw new InvalidOperationException(
-                $"Предмет {item.TypeId} отключён.");
+                UnavailableReason(item.TypeId));
         }
 
         if (item.IsWeapon) return new((int[])outfit.ItemTypes.Clone(), item.TypeId);
@@ -251,19 +264,24 @@ public sealed partial class CharacterEquipmentCatalog
         foreach (int type in outfit.ItemTypes)
         {
             var item = Find(type);
+            RequireAvailable(item);
             if (item.IsWeapon) throw new InvalidDataException($"Оружие {type} должно находиться в отдельном слоте оружия.");
             if (!types.Add(type)) throw new InvalidDataException($"Предмет {type} повторяется в комплекте.");
             foreach (int slot in item.SlotTypes)
                 if (!occupied.Add(slot)) throw new InvalidDataException($"Предмет {type} конфликтует с другим предметом в слоте {slot}.");
             items.Add(item);
         }
-        if (outfit.WeaponType is int weaponType && !Find(weaponType).IsWeapon)
-            throw new InvalidDataException($"Предмет {weaponType} не является оружием.");
+        if (outfit.WeaponType is int weaponType)
+        {
+            var weapon = Find(weaponType);
+            RequireAvailable(weapon);
+            if (!weapon.IsWeapon) throw new InvalidDataException($"Предмет {weaponType} не является оружием.");
+        }
         return items.ToArray();
     }
 
     private CharacterEquipmentItem Find(int type) => _byType.TryGetValue(type, out var item) ? item
-        : throw new InvalidDataException($"Предмет {type} отсутствует в доступном каталоге SDK. Сбросьте сохранённый комплект.");
+        : throw new InvalidDataException(UnavailableReason(type));
 
     private static void ValidateModel(AssetPaths assets, string model, string context)
     {

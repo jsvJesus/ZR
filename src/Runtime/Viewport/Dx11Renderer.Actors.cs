@@ -32,6 +32,15 @@ namespace Runtime.Viewport
             _actorDocument = document;
             _actorSelection = selectedActor;
             _lootLocationSelection = selectedLocation;
+            if (!ReferenceEquals(_lootItemCatalog, itemCatalog))
+            {
+                // A changed OnFlorModel/material must replace both CPU and GPU previews,
+                // even if the author retained the same model resource path.
+                _lootPreviewRenderer?.Dispose();
+                _lootPreviewRenderer = null;
+                _lootPreviewScene = null;
+                _lootPreviewVisible = false;
+            }
             _lootItemCatalog = itemCatalog;
             _lootPreviewEnabled = lootPreviewEnabled;
         }

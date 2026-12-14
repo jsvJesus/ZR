@@ -123,6 +123,14 @@ internal static class ItemResourceAudit
     private static readonly ConcurrentDictionary<string, (long Stamp, long Length, BigWorldSection Section)> Metadata =
         new(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
 
+    internal static void Invalidate(AssetPaths assets)
+    {
+        string prefix = Path.TrimEndingDirectorySeparator(Path.GetFullPath(assets.Root)) + Path.DirectorySeparatorChar;
+        var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        foreach (string path in Metadata.Keys)
+            if (path.StartsWith(prefix, comparison)) Metadata.TryRemove(path, out _);
+    }
+
     private static BigWorldSection ReadMetadata(string path)
     {
         var file = new FileInfo(path);

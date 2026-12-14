@@ -20,6 +20,7 @@ public sealed partial class DxViewportHost
     private int _characterEditorVersion;
     private bool _characterEditorOwnsPlay;
     private CharacterWeaponState? _lastCharacterWeaponState;
+    private int _characterCatalogGeneration;
 
     public bool IsCharacterEditing { get; private set; }
     public bool HasLoadedLevel => _level != null;
@@ -56,41 +57,65 @@ public sealed partial class DxViewportHost
 
     public async Task<CharacterEquipmentCatalog> LoadCharacterCatalogAsync(AssetPaths assets, CancellationToken token)
     {
-        // A running session keeps its catalog snapshot. A later session observes editor saves.
-        if (_characterCatalog != null && IsPlaying) return _characterCatalog;
-        ItemDatabase database = await Task.Run(() => ItemDatabase.Read(assets, token), token);
-        if (!ReferenceEquals(_characterCatalogDatabase, database))
+        while (true)
         {
-            _characterCatalog = null;
-            _characterCatalogLoad = null;
-            _characterCatalogDatabase = database;
+            int generation = _characterCatalogGeneration;
+            // A running session keeps its catalog snapshot. A later session observes editor saves.
+            if (_characterCatalog != null && IsPlaying) return _characterCatalog;
+            ItemDatabase database = await Task.Run(() => ItemDatabase.Read(assets, token), token);
+            token.ThrowIfCancellationRequested();
+            if (generation != _characterCatalogGeneration) continue;
+            if (!ReferenceEquals(_characterCatalogDatabase, database))
+            {
+                _characterCatalog = null;
+                _characterCatalogLoad = null;
+                _characterCatalogDatabase = database;
+            }
+            if (_characterCatalog != null) return _characterCatalog;
+            var loading = _characterCatalogLoad ??= Task.Run(() => CharacterEquipmentCatalog.Read(assets, CancellationToken.None, database));
+            CharacterEquipmentCatalog catalog;
+            try { catalog = await loading.WaitAsync(token); }
+            catch
+            {
+                token.ThrowIfCancellationRequested();
+                if (generation != _characterCatalogGeneration || !ReferenceEquals(_characterCatalogLoad, loading)) continue;
+                if (loading.IsFaulted && ReferenceEquals(_characterCatalogLoad, loading)) _characterCatalogLoad = null;
+                throw;
+            }
+            token.ThrowIfCancellationRequested();
+            // Invalidated or superseded loads must never publish an older model/catalog.
+            if (generation != _characterCatalogGeneration || !ReferenceEquals(_characterCatalogLoad, loading)
+                || !ReferenceEquals(_characterCatalogDatabase, database)) continue;
+            if (_characterCatalog != null) return _characterCatalog;
+            CharacterEquipmentWarning = null;
+            var outfit = catalog.DefaultOutfit;
+            try
+            {
+                outfit = OutfitStore?.Read(assets) ?? _characterOutfit ?? outfit;
+                catalog.Compose(outfit);
+            }
+            catch (Exception exception) when (exception is IOException or InvalidDataException
+                or System.Text.Json.JsonException or ArgumentException or UnauthorizedAccessException)
+            {
+                outfit = catalog.DefaultOutfit;
+                CharacterEquipmentWarning = $"Сохранённый комплект не загружен: {exception.Message} Использован стандартный.";
+            }
+            _characterOutfit = outfit;
+            _characterCatalog = catalog;
+            return catalog;
         }
-        if (_characterCatalog != null) return _characterCatalog;
-        var loading = _characterCatalogLoad ??= Task.Run(() => CharacterEquipmentCatalog.Read(assets, CancellationToken.None));
-        CharacterEquipmentCatalog catalog;
-        try { catalog = await loading.WaitAsync(token); }
-        catch
-        {
-            if (loading.IsFaulted && ReferenceEquals(_characterCatalogLoad, loading)) _characterCatalogLoad = null;
-            throw;
-        }
-        token.ThrowIfCancellationRequested();
-        if (_characterCatalog != null) return _characterCatalog;
-        var outfit = catalog.DefaultOutfit;
-        try
-        {
-            outfit = OutfitStore?.Read(assets) ?? outfit;
-            catalog.Compose(outfit);
-        }
-        catch (Exception exception) when (exception is IOException or InvalidDataException
-            or System.Text.Json.JsonException or ArgumentException or UnauthorizedAccessException)
-        {
-            outfit = catalog.DefaultOutfit;
-            CharacterEquipmentWarning = $"Сохранённый комплект не загружен: {exception.Message} Использован стандартный.";
-        }
-        _characterOutfit = outfit;
-        _characterCatalog = catalog;
-        return catalog;
+    }
+
+    public void InvalidateItemCatalog(AssetPaths assets)
+    {
+        if (IsPlaying || IsStarting)
+            throw new InvalidOperationException("Завершите просмотр персонажа или Play перед обновлением каталога.");
+        ItemDatabase.Invalidate(assets);
+        ++_characterCatalogGeneration;
+        _characterCatalog = null;
+        _characterCatalogLoad = null;
+        _characterCatalogDatabase = null;
+        CharacterEquipmentWarning = null;
     }
 
     internal async Task EnterCharacterEditorAsync(AssetPaths assets, CancellationToken token)

@@ -14,4 +14,4 @@
 *.pack binary
 
 # Item manifests hash exact JSON bytes. Git must preserve their line endings.
-bin/packs/items/** -text
+bin/packs/items/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
