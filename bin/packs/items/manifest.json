@@ -3,7 +3,7 @@
   "catalogFormat": "typed-json-v2",
   "packageKind": "source",
   "status": "active",
-  "catalogVersion": "94c95465bb79252ed9dd766151271779dd746ffb10fb01dee5455ee764b8b848",
+  "catalogVersion": "633587894572286eaf74c37b57d8f7f6447b7803f4c22848c64f5fd8a1393f61",
   "sourceCatalogVersion": "123cc255a39843fa979aa529249db617",
   "totalItems": 2230,
   "categoryCount": 95,
@@ -11426,12 +11426,12 @@
     },
     {
       "path": "definitions/weapons/machine_guns/pkp_pecheneg_7210.json",
-      "sha256": "1151272e9e4aca2ab477b47e017d28974d92839c2111aff4abaa745752cf94f9",
+      "sha256": "31e0b178b223f6e0719df1498520f564e0541939a60cf279e3333632be26f034",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/machine_guns/pkp_pecheneg_7220.json",
-      "sha256": "c6b090539c1906af44a2de7b42c338e93e708c40263e0f75d32700add7ea0de1",
+      "sha256": "d84e61e78ae7d5cf7115eb5eb52a9461aa0096ab844aeea3f016b9175ba2acfd",
       "kind": "item"
     },
     {
@@ -11601,12 +11601,12 @@
     },
     {
       "path": "definitions/weapons/sprayers/personal_sprayer_01_6800.json",
-      "sha256": "d22d683935eae218d38084060975cc1fe66e694af65aed0ce700c7d32ab07316",
+      "sha256": "98f032dd3e88ea0a2aa7e4c76deca6efc09a49fc7ff5d4f0fc86d34539f1dac9",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/sprayers/portable_flamethrower_shorty_6900.json",
-      "sha256": "2ba02081bba61e6078e7145283af09e08d6b1656915092a2b364dbb44bd4be21",
+      "sha256": "d96a450188688840c058e54d7ab9a91dc806335b58e221329e5da892626f9dbb",
       "kind": "item"
     },
     {
@@ -11726,7 +11726,7 @@
     },
     {
       "path": "shopAttaches.json",
-      "sha256": "c1f53122ab0ca6a8f90433606dd78055516aad0eea552a75e178bd2d47ca4d8d",
+      "sha256": "d4fb741d820b284f0af3de1a22d43003cce6374f1dfbe9c9a5193b5f437400a4",
       "kind": "attachments"
     },
     {

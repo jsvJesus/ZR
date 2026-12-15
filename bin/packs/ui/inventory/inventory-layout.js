@@ -135,6 +135,7 @@ const weaponModuleLayout = [
     },
     {
         kind: 3,
+        hideWhenUnavailable: true,
         name: "Магазин",
         short: "МГ"
     },
@@ -427,6 +428,13 @@ function createWeaponEquipmentBlock(
         inventory.weaponModules?.[definition.id];
 
     weaponModuleLayout.forEach(module => {
+        if (state && module.hideWhenUnavailable) {
+            const magazine = state.slots.find(slot => slot.kind === module.kind);
+            if (!magazine?.item && !magazine?.compatibleTypeIds?.length) {
+                return;
+            }
+        }
+
         modules.appendChild(
             createWeaponModuleSlot(
                 definition.id,

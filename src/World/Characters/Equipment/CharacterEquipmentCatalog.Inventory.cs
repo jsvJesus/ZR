@@ -1,6 +1,7 @@
 using System.Text.Json;
-using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items;
+using ZoneReborn.World.Items.Inventory;
 
 namespace ZoneReborn.World.Characters
 {
@@ -53,170 +54,176 @@ namespace ZoneReborn.World.Characters
                 }
             }
 
-            Dictionary<int, string>? attachmentNodes = null;
-
-            var defaultTints = new Dictionary<string, string>();
-
             foreach (var pair in weapons.OrderBy(pair => (int)pair.Key))
             {
-                CharacterEquipmentItem item = Find(pair.Value);
-
-                if (!item.IsWeapon ||
-                    item.Weapon == null ||
-                    item.ModelNames.Length == 0)
+                ItemInstance? instance = weaponInstances?.GetValueOrDefault(pair.Key);
+                if (instance != null && instance.TypeId != pair.Value)
                 {
-                    throw new InvalidDataException(
-                        $"Предмет {pair.Value} не является оружейной моделью.");
+                    throw new InvalidDataException($"Ожидалось оружие {pair.Value}, получено {instance.TypeId}.");
                 }
 
-                string attachment = pair.Key switch
-                {
-                    EquipmentSlot.PrimaryWeapon => "HP_weaponback",
-
-                    EquipmentSlot.SecondaryPrimaryWeapon => "HP_weaponback2",
-
-                    EquipmentSlot.SecondaryWeapon => "HP_Pistol",
-
-                    _ => throw new InvalidDataException(
-                        $"Некорректный оружейный слот {pair.Key}.")
-                };
-
-                string origin =
-                    pair.Key == EquipmentSlot.SecondaryWeapon
-                        ? "HP_Pistol"
-                        : "HP_weaponback";
-
-                bool active = pair.Key == activeWeapon;
-
-                string rootId = $"weapon:{(int)pair.Key}";
-
-                bool firstModel = true;
-
-                foreach (string model in item.ModelNames)
-                {
-                    ValidateModel(
-                        _assets,
-                        model,
-                        $"Оружие {item.TypeId}");
-
-                    result.Add(
-                        new CharacterPartSelection(
-                            model,
-                            item.Tints,
-                            attachment,
-                            origin)
-                        {
-                            VisualId = firstModel ? rootId : null,
-
-                            Weapon = active
-                                ? item.Weapon
-                                : null,
-
-                            FirstPersonVisible = active
-                        });
-
-                    firstModel = false;
-                }
-
-                if (weaponInstances == null ||
-                    !weaponInstances.TryGetValue(
-                        pair.Key,
-                        out ItemInstance? weapon) ||
-                    weapon.WeaponModules.Count == 0)
-                {
-                    continue;
-                }
-
-                var definitions = weapon.WeaponModules.ToDictionary(
-                    module => module.Key,
-                    module => database.Get(module.Value.TypeId));
-
-                WeaponModulePlacement[] placements =
-                    WeaponModuleRules.ResolvePlacements(
-                        database.Get(weapon.TypeId),
-                        definitions)
-                    ?? throw new InvalidDataException(
-                        $"Некорректная конфигурация оружия {weapon.TypeId}.");
-
-                if (attachmentNodes == null)
-                {
-                    string nodesPath = Path.Combine(
-                        _assets.Root,
-                        "config",
-                        "weapon-attachment-nodes.json");
-
-                    attachmentNodes =
-                        JsonSerializer.Deserialize<Dictionary<int, string>>(
-                            File.ReadAllText(nodesPath))
-                        ?? throw new InvalidDataException(
-                            "Не удалось прочитать точки крепления оружия.");
-                }
-
-                foreach (WeaponModulePlacement placement in placements)
-                {
-                    ItemDefinition module = placement.Definition;
-
-                    if (!attachmentNodes.TryGetValue(
-                            placement.NodeId,
-                            out string? parentNode))
-                    {
-                        throw new InvalidDataException(
-                            $"Неизвестный оружейный узел {placement.NodeId}.");
-                    }
-
-                    string parentId = placement.ParentKind.HasValue
-                        ? $"{rootId}:{(int)placement.ParentKind.Value}"
-                        : rootId;
-
-                    string visualId =
-                        $"{rootId}:{(int)placement.Kind}";
-
-                    if (string.IsNullOrWhiteSpace(module.ModelPath))
-                    {
-                        throw new InvalidDataException(
-                            $"У модуля {module.TypeId} отсутствует модель.");
-                    }
-
-                    ValidateModel(
-                        _assets,
-                        module.ModelPath,
-                        $"Оружейный модуль {module.TypeId}");
-
-                    string moduleOrigin =
-                        module.ReadText("ModelOrigin");
-
-                    bool activeSight =
-                        active &&
-                        placement.Kind == WeaponModuleKind.Sight &&
-                        !string.IsNullOrWhiteSpace(
-                            module.ReadText("ScopeType"));
-
-                    float scopeSightOffset = activeSight
-                        ? (float)(database.Get(weapon.TypeId)
-                            .ReadNumber("sight_offset_scope_add") ?? 0d)
-                        : 0f;
-
-                    result.Add(
-                        new CharacterPartSelection(
-                            module.ModelPath,
-                            defaultTints,
-                            attachment,
-                            string.IsNullOrWhiteSpace(moduleOrigin)
-                                ? null
-                                : moduleOrigin)
-                        {
-                            VisualId = visualId,
-                            ParentVisualId = parentId,
-                            ParentVisualNode = parentNode,
-                            FirstPersonVisible = active,
-
-                            UseAsActiveSight = activeSight,
-                            ScopeSightOffset = scopeSightOffset
-                        });
-                }
+                AddWeapon(result, Find(pair.Value), pair.Key, pair.Key == activeWeapon,
+                    instance?.WeaponModules.ToDictionary(
+                        module => module.Key,
+                        module => database.Get(module.Value.TypeId)));
             }
 
             return result.ToArray();
+        }
+
+        private void AddWeapon(
+            List<CharacterPartSelection> result,
+            CharacterEquipmentItem item,
+            EquipmentSlot slot,
+            bool active,
+            IReadOnlyDictionary<WeaponModuleKind, ItemDefinition>? definitions)
+        {
+            if (!item.IsWeapon ||
+                item.Weapon == null ||
+                item.ModelNames.Length == 0)
+            {
+                throw new InvalidDataException(
+                    $"Предмет {item.TypeId} не является оружейной моделью.");
+            }
+
+            string attachment = slot switch
+            {
+                EquipmentSlot.PrimaryWeapon => "HP_weaponback",
+
+                EquipmentSlot.SecondaryPrimaryWeapon => "HP_weaponback2",
+
+                EquipmentSlot.SecondaryWeapon => "HP_Pistol",
+
+                _ => throw new InvalidDataException(
+                    $"Некорректный оружейный слот {slot}.")
+            };
+
+            string origin =
+                slot == EquipmentSlot.SecondaryWeapon
+                    ? "HP_Pistol"
+                    : "HP_weaponback";
+
+            string rootId = $"weapon:{(int)slot}";
+
+            ItemDefinition definition = _database.Get(item.TypeId);
+            bool firstModel = true;
+
+            foreach (string model in item.ModelNames)
+            {
+                ValidateModel(
+                    _assets,
+                    model,
+                    $"Оружие {item.TypeId}");
+
+                result.Add(
+                    new CharacterPartSelection(
+                        model,
+                        item.Tints,
+                        attachment,
+                        origin)
+                    {
+                        VisualId = firstModel ? rootId : null,
+                        WeaponSource = firstModel ? (_database, definition) : null,
+
+                        Weapon = active
+                            ? item.Weapon
+                            : null,
+
+                        FirstPersonVisible = active
+                    });
+
+                firstModel = false;
+            }
+
+            if (definitions is { Count: > 0 })
+            {
+                result.AddRange(ComposeModules(_assets, definition,
+                    definitions, rootId, attachment, active));
+            }
+        }
+
+        internal static IEnumerable<CharacterPartSelection> ComposeModules(
+            AssetPaths assets,
+            ItemDefinition weapon,
+            IReadOnlyDictionary<WeaponModuleKind, ItemDefinition> definitions,
+            string rootId,
+            string? attachment,
+            bool active)
+        {
+            WeaponModulePlacement[] placements =
+                WeaponModuleRules.ResolvePlacements(
+                    weapon,
+                    definitions)
+                ?? throw new InvalidDataException(
+                    $"Некорректная конфигурация оружия {weapon.TypeId}.");
+
+            string nodesPath = Path.Combine(assets.Root, "config", "weapon-attachment-nodes.json");
+            var attachmentNodes = JsonSerializer.Deserialize<Dictionary<int, string>>(
+                File.ReadAllText(nodesPath))
+                ?? throw new InvalidDataException($"Не удалось прочитать точки крепления из {nodesPath}.");
+
+            foreach (WeaponModulePlacement placement in placements)
+            {
+                ItemDefinition module = placement.Definition;
+
+                if (!attachmentNodes.TryGetValue(
+                        placement.NodeId,
+                        out string? parentNode))
+                {
+                    throw new InvalidDataException(
+                        $"Оружие {weapon.TypeId} ({weapon.ModelPath}), модуль {module.TypeId} ({module.ModelPath}): неизвестный узел {placement.NodeId} в {nodesPath}.");
+                }
+
+                string parentId = placement.ParentKind.HasValue
+                    ? $"{rootId}:{(int)placement.ParentKind.Value}"
+                    : rootId;
+
+                string visualId =
+                    $"{rootId}:{(int)placement.Kind}";
+
+                if (string.IsNullOrWhiteSpace(module.ModelPath))
+                {
+                    throw new InvalidDataException(
+                        $"Оружие {weapon.TypeId} ({weapon.ModelPath}): у модуля {module.TypeId} пустой ModelPath.");
+                }
+
+                ValidateModel(
+                    assets,
+                    module.ModelPath,
+                    $"Оружие {weapon.TypeId} ({weapon.ModelPath}), модуль {module.TypeId}");
+
+                string moduleOrigin =
+                    module.ReadText("ModelOrigin");
+
+                bool activeSight =
+                    active &&
+                    placement.Kind == WeaponModuleKind.Sight &&
+                    !string.IsNullOrWhiteSpace(
+                        module.ReadText("ScopeType"));
+
+                float scopeSightOffset = activeSight
+                    ? (float)(weapon.ReadNumber("sight_offset_scope_add") ?? 0d)
+                    : 0f;
+
+                yield return new CharacterPartSelection(
+                    module.ModelPath,
+                    NoTints,
+                    attachment,
+                    string.IsNullOrWhiteSpace(moduleOrigin)
+                        ? null
+                        : moduleOrigin)
+                {
+                    VisualId = visualId,
+                    ModuleTypeId = module.TypeId,
+                    WeaponTypeId = weapon.TypeId,
+                    ParentVisualId = parentId,
+                    ParentVisualNode = parentNode,
+                    FirstPersonVisible = active,
+
+                    UseAsActiveSight = activeSight,
+                    ScopeSightOffset = scopeSightOffset
+                };
+            }
         }
     }
 }

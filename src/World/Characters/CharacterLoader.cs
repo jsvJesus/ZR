@@ -2,6 +2,10 @@ using System.Numerics;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Characters.Formats;
 using ZoneReborn.World.Characters.Locomotion;
+using ZoneReborn.World.Items;
+using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Items.Weapons;
+using ZoneReborn.World.Scene;
 using ZoneReborn.World.Textures.Dds;
 
 namespace ZoneReborn.World.Characters;
@@ -114,7 +118,7 @@ public static class CharacterLoader
         var visualParts =
             new Dictionary<string, (
                 CharacterRig Rig,
-                CharacterAttachment Attachment)>(
+                CharacterAttachment Attachment, string Model)>(
                 StringComparer.Ordinal);
 
         var validatedTextures = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -164,38 +168,8 @@ public static class CharacterLoader
                         $"Не найдена родительская модель {parentId}.");
                 }
 
-                string parentNode = selection.ParentVisualNode ??
-                                    throw new InvalidDataException(
-                                        $"Не указан узел крепления {modelPath}.");
-
-                var parentNodes = NodeIndices(parent.Rig);
-
-                if (!parentNodes.TryGetValue(parentNode, out int socket))
-                {
-                    throw new InvalidDataException(
-                        $"Узел {parentNode} отсутствует в модели {parentId}.");
-                }
-
-                Matrix4x4 inverseModuleOrigin = Matrix4x4.Identity;
-
-                if (!string.IsNullOrWhiteSpace(selection.OriginNode))
-                {
-                    if (!nodeIndices.TryGetValue(
-                            selection.OriginNode,
-                            out int moduleOrigin) ||
-                        !Matrix4x4.Invert(
-                            BindGlobals(rig)[moduleOrigin],
-                            out inverseModuleOrigin))
-                    {
-                        throw new InvalidDataException(
-                            $"Некорректный узел модели {modelPath}.");
-                    }
-                }
-
-                Matrix4x4 localTransform =
-                    inverseModuleOrigin *
-                    BindGlobals(parent.Rig)[socket] *
-                    parent.Attachment.LocalTransform;
+                Matrix4x4 localTransform = ModuleTransform(selection, rig, nodeIndices,
+                    parent.Rig, parent.Model, parent.Attachment.LocalTransform);
 
                 attachment = parent.Attachment with
                 {
@@ -312,14 +286,21 @@ public static class CharacterLoader
             {
                 visualParts.Add(
                     visualId,
-                    (rig, attachment));
+                    (rig, attachment, modelPath));
             }
 
             // Parent normally names the next LOD; never append its geometry.
             string primitivesPath = Path.ChangeExtension(WithExtension(visualPath, ".visual"), ".primitives");
             var primitives = PrimitiveReader.Read(Resolve(primitivesPath));
+            var hidden = selection.WeaponSource is { } source
+                ? EmbeddedMagazineNodes(assets, rig, source.Database, source.Definition)
+                : null;
             foreach (var renderSet in visual.All("renderSet"))
             {
+                if (hidden != null && renderSet.Find("treatAsWorldSpaceObject")?.Value is false &&
+                    renderSet.All("node").ToArray() is [var node] && hidden.Contains(node.Text))
+                    continue;
+
                 int[]? palette = null;
                 foreach (var geometry in renderSet.All("geometry"))
                 {
@@ -512,6 +493,110 @@ public static class CharacterLoader
                 UsesSkinTint = fx.Contains("/head_", StringComparison.OrdinalIgnoreCase) && Property( material, "skinColour") is not null,
             };
         }
+    }
+
+    private static Matrix4x4 ModuleTransform(CharacterPartSelection selection, CharacterRig rig,
+        Dictionary<string, int> nodeIndices, CharacterRig parent, string parentModel, Matrix4x4 parentTransform)
+    {
+        string Context() => $"Оружие {selection.WeaponTypeId}, родитель {parentModel}, " +
+                            $"модуль {selection.ModuleTypeId} ({selection.Model})";
+        if (string.IsNullOrWhiteSpace(selection.ParentVisualNode) ||
+            !NodeIndices(parent).TryGetValue(selection.ParentVisualNode, out int socket))
+            throw new InvalidDataException($"{Context()}: отсутствует узел крепления '{selection.ParentVisualNode}'.");
+
+        Matrix4x4 inverseOrigin = Matrix4x4.Identity;
+        if (!string.IsNullOrWhiteSpace(selection.OriginNode) &&
+            (!nodeIndices.TryGetValue(selection.OriginNode, out int origin) ||
+             !Matrix4x4.Invert(BindGlobals(rig)[origin], out inverseOrigin)))
+            throw new InvalidDataException($"{Context()}: некорректный ModelOrigin '{selection.OriginNode}'.");
+
+        return inverseOrigin * BindGlobals(parent)[socket] * parentTransform;
+    }
+
+    private static CharacterRig ReadMarkers(AssetPaths assets, string path)
+    {
+        var model = PackedSection.Read(AssetPathResolver.Resolve(assets.Root, WithExtension(path, ".model")));
+        string visual = model.String("nodefullVisual");
+        if (string.IsNullOrWhiteSpace(visual)) visual = model.String("nodelessVisual");
+        return ReadRig(PackedSection.Read(AssetPathResolver.Resolve(assets.Root, WithExtension(visual, ".visual"))),
+            false, CancellationToken.None);
+    }
+
+    // Some legacy exports retain the detachable magazine as rigid render sets
+    // alongside the skinned body. Only suppress a complete, identical set of
+    // root children from the authored magazine, never the socket or skin.
+    private static HashSet<string>? EmbeddedMagazineNodes(AssetPaths assets, CharacterRig rig,
+        ItemDatabase database, ItemDefinition weapon)
+    {
+        if (weapon.ReadInt("BuiltinMagazine") is > 0 ||
+            !rig.Nodes.Any(IsPart) || !rig.Nodes.Any(n => n.Name == "HP_magazine"))
+            return null;
+
+        if (!WeaponDefaultComponents.Resolve(database, weapon).TryGetValue(WeaponModuleKind.Magazine, out var part) ||
+            string.IsNullOrWhiteSpace(part.ModelPath))
+            return null;
+
+        CharacterRig magazine;
+        try
+        {
+            magazine = ReadMarkers(assets, part.ModelPath);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            System.Diagnostics.Trace.TraceWarning(
+                $"Оружие {weapon.TypeId} ({weapon.ModelPath}), магазин {part.TypeId} ({part.ModelPath}): {ex.Message}");
+            return null;
+        }
+
+        var pieces = magazine.Nodes.Where(IsPart).ToArray();
+        if (pieces.Length == 0 || !pieces.All(n => rig.Nodes.Contains(n)) ||
+            !magazine.Nodes.Any(n => n.Name == "HP_magazine" && rig.Nodes.Contains(n)))
+            return null;
+
+        return pieces.Select(n => n.Name).ToHashSet(StringComparer.Ordinal);
+
+        static bool IsPart(SkeletonNode node) => node.Parent == 0 &&
+            !node.Name.StartsWith("HP_", StringComparison.Ordinal) &&
+            !node.Name.Contains("BlendBone", StringComparison.Ordinal);
+    }
+
+    public static SceneModel? ReadWorldWeaponBody(AssetPaths assets, ItemDatabase database,
+        ItemDefinition weapon, string model)
+    {
+        if (weapon.Class != ItemClass.Weapon || weapon.ReadInt("BuiltinMagazine") is > 0 ||
+            !string.Equals(weapon.ModelPath, model, StringComparison.OrdinalIgnoreCase))
+            return null;
+
+        var hidden = EmbeddedMagazineNodes(assets, ReadMarkers(assets, model), database, weapon);
+        if (hidden == null) return null;
+
+        var body = BigWorldModelReader.Read(assets, model, excludedRigidNodes: hidden);
+        return body with { File = $"{body.File}#body-{weapon.TypeId}" };
+    }
+
+    // Static world meshes are already in bind space. Read only their marker hierarchy.
+    public static (string Model, Matrix4x4 Transform)[] ReadWorldModules(
+        AssetPaths assets, ItemDatabase database, ItemInstance weapon, string worldModel)
+    {
+        if (weapon.WeaponModules.Count == 0) return [];
+
+        const string root = "world";
+        var parents = new Dictionary<string, (CharacterRig Rig, string Model, Matrix4x4 Transform)>
+        {
+            [root] = (ReadMarkers(assets, worldModel), worldModel, Matrix4x4.Identity)
+        };
+        var modules = weapon.WeaponModules.ToDictionary(p => p.Key, p => database.Get(p.Value.TypeId));
+        var result = new List<(string, Matrix4x4)>();
+        foreach (var part in CharacterEquipmentCatalog.ComposeModules(assets, database.Get(weapon.TypeId),
+                     modules, root, null, false))
+        {
+            var parent = parents[part.ParentVisualId!];
+            var rig = ReadMarkers(assets, part.Model);
+            var transform = ModuleTransform(part, rig, NodeIndices(rig), parent.Rig, parent.Model, parent.Transform);
+            parents.Add(part.VisualId!, (rig, part.Model, transform));
+            result.Add((part.Model, transform));
+        }
+        return result.ToArray();
     }
 
     private static string WithExtension(string path, string extension)

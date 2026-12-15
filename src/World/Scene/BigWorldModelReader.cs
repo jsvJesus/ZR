@@ -7,7 +7,7 @@ namespace ZoneReborn.World.Scene;
 public static class BigWorldModelReader
 {
     public static SceneModel Read(AssetPaths assets, string file, CancellationToken cancellationToken = default,
-        Action<string>? warning = null)
+        Action<string>? warning = null, IReadOnlySet<string>? excludedRigidNodes = null)
     {
         var context = new Context(assets, cancellationToken, warning);
         var source = context.Open(file);
@@ -20,6 +20,10 @@ public static class BigWorldModelReader
         foreach (var renderSet in source.Visual.All("renderSet"))
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (excludedRigidNodes != null && renderSet.Child("treatAsWorldSpaceObject")?.Flag == false &&
+                renderSet.All("node").ToArray() is [var node] && excludedRigidNodes.Contains(node.Text))
+                continue;
+
             Matrix4x4[] palette = renderSet.All("node").Select(node => nodes.TryGetValue(node.Text, out var transform)
                 ? transform : throw new InvalidDataException($"Unknown BigWorld render-set node '{node.Text}'.")).ToArray();
             if (palette.Length == 0) palette = [nodes.Values.FirstOrDefault(Matrix4x4.Identity)];

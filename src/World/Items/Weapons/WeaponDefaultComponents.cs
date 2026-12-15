@@ -20,12 +20,37 @@ namespace ZoneReborn.World.Items.Weapons
                 return weapon;
             }
 
+            var installed = Resolve(database, definition);
+            if (installed.Count == 0)
+            {
+                return weapon;
+            }
+
+            var modules =
+                new Dictionary<WeaponModuleKind, ItemInstance>();
+
+            foreach (var component in installed)
+            {
+                modules.Add(
+                    component.Key,
+                    ItemInstance.Create(
+                        database,
+                        component.Value.TypeId));
+            }
+
+            return weapon.WithWeaponModules(modules);
+        }
+
+        internal static IReadOnlyDictionary<WeaponModuleKind, ItemDefinition> Resolve(
+            ItemDatabase database,
+            ItemDefinition definition)
+        {
             string profileName =
                 definition.ReadText("AttachShopBB");
 
             if (string.IsNullOrWhiteSpace(profileName))
             {
-                return weapon;
+                return new Dictionary<WeaponModuleKind, ItemDefinition>();
             }
 
             string path = Path.Combine(
@@ -37,7 +62,7 @@ namespace ZoneReborn.World.Items.Weapons
                 Trace.TraceWarning(
                     $"Weapon configuration not found: {path}");
 
-                return weapon;
+                return new Dictionary<WeaponModuleKind, ItemDefinition>();
             }
 
             using JsonDocument document =
@@ -107,22 +132,10 @@ namespace ZoneReborn.World.Items.Weapons
             {
                 Trace.TraceWarning(
                     $"Default component {component.Value.TypeId} " +
-                    $"cannot be attached to weapon {weapon.TypeId}.");
+                    $"cannot be attached to weapon {definition.TypeId}.");
             }
 
-            var modules =
-                new Dictionary<WeaponModuleKind, ItemInstance>();
-
-            foreach (var component in installed)
-            {
-                modules.Add(
-                    component.Key,
-                    ItemInstance.Create(
-                        database,
-                        component.Value.TypeId));
-            }
-
-            return weapon.WithWeaponModules(modules);
+            return installed;
         }
 
         private static void ReadComponents(
@@ -179,6 +192,12 @@ namespace ZoneReborn.World.Items.Weapons
                     Trace.TraceWarning(
                         $"Unsupported default component {typeId}.");
 
+                    continue;
+                }
+
+                // Shop profiles also describe optional muzzle accessories.
+                if (kind == WeaponModuleKind.Muzzle)
+                {
                     continue;
                 }
 

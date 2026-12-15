@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items;
+using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Items.Weapons;
 
 namespace ZoneReborn.World.Characters;
 
@@ -241,15 +243,16 @@ public sealed partial class CharacterEquipmentCatalog
         if (outfit.WeaponType is int weaponType)
         {
             var weapon = Find(weaponType);
-            foreach (string model in weapon.ModelNames)
-            {
-                ValidateModel(_assets, model, $"Оружие {weaponType}");
-                string attachment = "HP_" + (weapon.Weapon?.HolsterNode ?? "weaponback");
-                result.Add(new(model, weapon.Tints.Count == 0 ? NoTints : weapon.Tints, attachment, attachment)
-                {
-                    Weapon = weapon.Weapon
-                });
-            }
+            var definition = _database.Get(weaponType);
+            var slot = weapon.Weapon?.WeaponSlot == 2
+                ? EquipmentSlot.SecondaryWeapon
+                : EquipmentSlot.PrimaryWeapon;
+
+            // A type-only outfit previews a newly issued weapon. Inventory composition
+            // always uses the exact instance, including an intentionally empty slot.
+            AddWeapon(result, weapon, slot, true, definition.IsSpawnable
+                ? WeaponDefaultComponents.Resolve(_database, definition)
+                : null);
         }
         return result.ToArray();
     }

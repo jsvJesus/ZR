@@ -319,8 +319,7 @@ namespace Runtime.Viewport
                 5190,
                 502,
                 506,
-                531,
-                510099
+                531
             ];
 
             foreach (int typeId in testItems)

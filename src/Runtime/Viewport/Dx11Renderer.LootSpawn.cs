@@ -165,7 +165,8 @@ namespace Runtime.Viewport
 
             foreach (LootVisual candidate in candidates)
             {
-                string modelPath = candidate.ModelPath;
+                // Keep the filtered body distinct from the raw model used by editor previews.
+                string modelPath = candidate.WeaponBody?.File ?? candidate.ModelPath;
 
                 if (string.IsNullOrWhiteSpace(modelPath))
                 {
@@ -176,51 +177,64 @@ namespace Runtime.Viewport
                         modelPath,
                         out SceneModel geometry))
                 {
-                    _lootPreviewScene.Models.Request(
-                        modelPath);
+                    if (candidate.WeaponBody == null)
+                    {
+                        _lootPreviewScene.Models.Request(modelPath);
+                        continue;
+                    }
 
-                    continue;
+                    geometry = candidate.WeaponBody;
+                    _lootPreviewScene.Models.Store(geometry);
                 }
 
                 Matrix4x4 rotation =
                     Matrix4x4.CreateRotationY(
                         candidate.Yaw);
 
-                SceneBounds rotatedBounds =
-                    geometry.Bounds.Transform(rotation);
-
-                Vector3 position = candidate.Position;
-
-                position.Y -= rotatedBounds.Minimum.Y;
-
-                Matrix4x4 world =
-                    rotation *
-                    Matrix4x4.CreateTranslation(position);
-
-                if (!Matrix4x4.Invert(
-                        world,
-                        out Matrix4x4 inverse))
+                float minimumY = geometry.Bounds.Transform(rotation).Minimum.Y;
+                foreach (var module in candidate.Modules)
                 {
-                    continue;
+                    if (_lootPreviewScene.Models.TryGet(module.Model, out SceneModel part))
+                    {
+                        minimumY = Math.Min(minimumY,
+                            part.Bounds.Transform(module.Transform * rotation).Minimum.Y);
+                    }
+                    else
+                    {
+                        _lootPreviewScene.Models.Request(module.Model);
+                    }
                 }
 
-                var instance = new SceneInstance(
-                    modelPath,
-                    world,
-                    inverse,
-                    geometry.Bounds.Transform(world),
-                    false)
+                Vector3 position = candidate.Position;
+                position.Y -= minimumY;
+                Matrix4x4 world = rotation * Matrix4x4.CreateTranslation(position);
+                string id = $"world-loot/{candidate.Id:N}";
+                AddInstance(modelPath, geometry, world, id);
+
+                for (int i = 0; i < candidate.Modules.Length; i++)
                 {
-                    Id = $"world-loot/{candidate.Id:N}",
+                    var module = candidate.Modules[i];
+                    if (_lootPreviewScene.Models.TryGet(module.Model, out SceneModel part))
+                    {
+                        AddInstance(module.Model, part, module.Transform * world, $"{id}/module/{i}");
+                    }
+                }
+            }
 
-                    LocalBounds = geometry.Bounds,
+            void AddInstance(string path, SceneModel model, Matrix4x4 transform, string id)
+            {
+                if (!Matrix4x4.Invert(transform, out Matrix4x4 inverse))
+                {
+                    return;
+                }
 
-                    VisualLocalBounds = geometry.Bounds,
-
+                instances.Add(new SceneInstance(path, transform, inverse, model.Bounds.Transform(transform), false)
+                {
+                    Id = id,
+                    LocalBounds = model.Bounds,
+                    VisualLocalBounds = model.Bounds,
                     FollowTerrain = false
-                };
-
-                instances.Add(instance);
+                });
             }
 
             if (instances.Count == 0)

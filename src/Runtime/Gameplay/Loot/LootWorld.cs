@@ -1,9 +1,13 @@
 using System.Diagnostics;
 using System.Numerics;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
 using ZoneReborn.World.Actors;
 using ZoneReborn.World.Assets;
+using ZoneReborn.World.Characters;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
+using ZoneReborn.World.Scene;
 
 namespace Runtime.Gameplay.Loot
 {
@@ -20,6 +24,8 @@ namespace Runtime.Gameplay.Loot
         private readonly List<LootNode> _nodes = [];
 
         private readonly Dictionary<int, string> _models = new();
+
+        private readonly Dictionary<int, SceneModel> _weaponBodies = new();
 
         private double _time;
 
@@ -421,13 +427,45 @@ namespace Runtime.Gameplay.Loot
                 return cached;
             }
 
-            string path = _database
-                .Get(typeId)
-                .ResolveWorldModel(_assets);
+            var definition = _database.Get(typeId);
+            string path = definition.ResolveWorldModel(_assets);
+
+            if (definition.Class == ItemClass.Weapon && !string.IsNullOrWhiteSpace(path))
+            {
+                try
+                {
+                    if (CharacterLoader.ReadWorldWeaponBody(_assets, _database, definition, path) is { } body)
+                    {
+                        _weaponBodies[typeId] = body;
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or JsonException)
+                {
+                    Trace.TraceWarning($"Оружие {typeId} ({path}): {ex.Message}");
+                }
+            }
 
             _models[typeId] = path;
 
             return path;
+        }
+
+        // ItemInstance is immutable. A swap creates a new key, and a picked-up item
+        // does not keep its cached placement alive after leaving the inventory.
+        private readonly ConditionalWeakTable<ItemInstance, (string Model, Matrix4x4 Transform)[]> _modules = new();
+
+        private (string Model, Matrix4x4 Transform)[] LoadModules(ItemInstance item)
+        {
+            string path = GetModelPath(item.TypeId);
+            try
+            {
+                return CharacterLoader.ReadWorldModules(_assets, _database, item, path);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or JsonException)
+            {
+                Trace.TraceWarning($"Оружие {item.TypeId} ({path}): {ex.Message}");
+                return [];
+            }
         }
 
         public IReadOnlyList<LootVisual> GetVisuals()
@@ -462,7 +500,15 @@ namespace Runtime.Gameplay.Loot
                     node.Id,
                     path,
                     node.Position,
-                    node.Yaw));
+                    node.Yaw)
+                {
+                    WeaponBody = node.IsGroundItem
+                        ? _weaponBodies.GetValueOrDefault(node.Items[0].TypeId)
+                        : null,
+                    Modules = node.IsGroundItem && node.Items[0].WeaponModules.Count > 0
+                        ? _modules.GetValue(node.Items[0], LoadModules)
+                        : []
+                });
             }
 
             return result;

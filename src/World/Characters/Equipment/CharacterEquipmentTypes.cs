@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using ZoneReborn.World.Items;
 
 namespace ZoneReborn.World.Characters;
 
@@ -15,6 +16,10 @@ public sealed record CharacterPartSelection(
     public string? VisualId { get; init; }
 
     public string? ParentVisualId { get; init; }
+
+    internal (ItemDatabase Database, ItemDefinition Definition)? WeaponSource { get; init; }
+    internal int? WeaponTypeId { get; init; }
+    internal int? ModuleTypeId { get; init; }
 
     public string? ParentVisualNode { get; init; }
 

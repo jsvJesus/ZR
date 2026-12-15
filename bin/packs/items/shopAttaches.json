@@ -1572,5 +1572,62 @@
                 "type": "CarryHandle"
             }
         ]
+    },
+    {
+        "Name": "SPRAYER_01",
+        "groups": [
+            {
+                "chance": 100.0,
+                "items": [
+                    {
+                        "dropChance": 100.0,
+                        "itemID": 510142,
+                        "rangeFrom": 1,
+                        "rangeTo": 1
+                    }
+                ],
+                "rangeFrom": 1,
+                "rangeTo": 1,
+                "type": "Magazine"
+            }
+        ]
+    },
+    {
+        "Name": "SPRAYER_02",
+        "groups": [
+            {
+                "chance": 100.0,
+                "items": [
+                    {
+                        "dropChance": 100.0,
+                        "itemID": 510157,
+                        "rangeFrom": 1,
+                        "rangeTo": 1
+                    }
+                ],
+                "rangeFrom": 1,
+                "rangeTo": 1,
+                "type": "Magazine"
+            }
+        ]
+    },
+    {
+        "Name": "PKP_BOX",
+        "groups": [
+            {
+                "chance": 100.0,
+                "items": [
+                    {
+                        "dropChance": 100.0,
+                        "itemID": 510128,
+                        "rangeFrom": 1,
+                        "rangeTo": 1
+                    }
+                ],
+                "rangeFrom": 1,
+                "rangeTo": 1,
+                "type": "Magazine"
+            }
+        ]
     }
 ]

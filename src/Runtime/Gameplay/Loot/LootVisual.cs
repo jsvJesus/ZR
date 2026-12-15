@@ -1,4 +1,5 @@
 using System.Numerics;
+using ZoneReborn.World.Scene;
 
 namespace Runtime.Gameplay.Loot
 {
@@ -6,5 +7,9 @@ namespace Runtime.Gameplay.Loot
         Guid Id,
         string ModelPath,
         Vector3 Position,
-        float Yaw);
+        float Yaw)
+    {
+        public SceneModel? WeaponBody { get; init; }
+        public (string Model, Matrix4x4 Transform)[] Modules { get; init; } = [];
+    }
 }

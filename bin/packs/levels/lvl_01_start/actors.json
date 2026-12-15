@@ -32,7 +32,7 @@
           "loot": [
             {
               "category": "AMMO",
-              "typeId": 635,
+              "typeId": 610083,
               "chance": 100.0,
               "rarity": "Common",
               "minCount": 1,
