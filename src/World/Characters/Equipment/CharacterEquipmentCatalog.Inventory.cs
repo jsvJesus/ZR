@@ -11,7 +11,8 @@ namespace ZoneReborn.World.Characters
             IReadOnlyList<int> clothing,
             IReadOnlyDictionary<EquipmentSlot, int> weapons,
             EquipmentSlot? activeWeapon,
-            IReadOnlyDictionary<EquipmentSlot, ItemInstance>? weaponInstances = null)
+            IReadOnlyDictionary<EquipmentSlot, ItemInstance>? weaponInstances = null,
+            int? raisedHoodType = null)
         {
             ArgumentNullException.ThrowIfNull(clothing);
             ArgumentNullException.ThrowIfNull(weapons);
@@ -31,7 +32,7 @@ namespace ZoneReborn.World.Characters
             var outfit = new CharacterOutfit(
                 clothing.Except(moduleTypes).ToArray());
 
-            var result = Compose(outfit).ToList();
+            var result = Compose(outfit, raisedHoodType).ToList();
 
             foreach (int typeId in moduleTypes)
             {

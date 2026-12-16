@@ -108,7 +108,7 @@ namespace ZoneReborn.World.Items
                 TypeId = typeId,
                 Quantity = quantity,
                 Condition = definition.MaxCondition,
-                UsesRemaining = definition.InitialUses
+                UsesRemaining = definition.FlaskCapacity.HasValue ? 0 : definition.InitialUses
             };
 
             if (definition.Class == ItemClass.Weapon)
@@ -267,6 +267,8 @@ namespace ZoneReborn.World.Items
             };
         }
 
+        internal ItemInstance FillFlask(int capacity) => this with { UsesRemaining = capacity };
+
         public ItemInstance ConsumeUse()
         {
             if (UsesRemaining is not > 0)
@@ -327,7 +329,7 @@ namespace ZoneReborn.World.Items
                    other.WeaponModules.Count == 0 &&
                    Condition == other.Condition &&
                    UsesRemaining == other.UsesRemaining &&
-                   definition.IsStackable;
+                   definition.FlaskCapacity == null && definition.IsStackable;
         }
 
         public (

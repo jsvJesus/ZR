@@ -654,6 +654,12 @@ function renderWardrobe() {
         );
 
         card.appendChild(selector);
+        if (selected?.canToggleHood) {
+            const hood = createElement("button", "hood-button",
+                selected.hoodRaised ? "Снять капюшон" : "Надеть капюшон");
+            hood.addEventListener("click", () => window.toggleHood(selected.modelTypeId));
+            card.appendChild(hood);
+        }
         wardrobe.appendChild(card);
     });
 

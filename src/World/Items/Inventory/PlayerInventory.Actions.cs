@@ -199,6 +199,7 @@ namespace ZoneReborn.World.Items.Inventory
 
             preview._grid = _grid.Copy();
             preview.AutoSort = AutoSort;
+            preview._raisedHoodType = _raisedHoodType;
 
             foreach (var pair in _equipment)
             {
@@ -318,6 +319,7 @@ namespace ZoneReborn.World.Items.Inventory
 
             _grid = preview._grid.Copy();
             AutoSort = preview.AutoSort;
+            _raisedHoodType = preview._raisedHoodType;
 
             _equipment.Clear();
 

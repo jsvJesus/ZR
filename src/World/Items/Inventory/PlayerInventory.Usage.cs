@@ -4,6 +4,19 @@ namespace ZoneReborn.World.Items.Inventory
 {
     public sealed partial class PlayerInventory
     {
+        public bool TryFillFlask(Guid id)
+        {
+            if (!_grid.Contains(id) || Find(id) is not { Quantity: 1 } item ||
+                item.Condition is <= 0 || _database.Get(item.TypeId) is not
+                    { IsEnabled: true, FlaskCapacity: int capacity } ||
+                item.UsesRemaining is not int remaining || remaining >= capacity)
+                return false;
+
+            _items[id] = item.FillFlask(capacity);
+            NotifyChanged();
+            return true;
+        }
+
         public bool CanConsume(
             ItemInstance item)
         {
@@ -38,7 +51,9 @@ namespace ZoneReborn.World.Items.Inventory
             }
 
             ItemInstance? remaining =
-                expected.ConsumeOne();
+                _database.Get(expected.TypeId).FlaskCapacity.HasValue
+                    ? expected.ConsumeUse()
+                    : expected.ConsumeOne();
 
             if (remaining != null)
             {

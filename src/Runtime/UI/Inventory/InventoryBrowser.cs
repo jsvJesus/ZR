@@ -728,6 +728,9 @@ namespace Runtime.UI.Inventory
                 .Select(skin => new
                 {
                     SkinId = skin.Id,
+                    skin.ModelTypeId,
+                    CanToggleHood = inventory.CanToggleHood(skin.ModelTypeId),
+                    HoodRaised = inventory.RaisedHoodType == skin.ModelTypeId,
                     Name = skin.Name,
                     Group = skin.Group,
                     Icon = _textures.Get(inventory.GetDefinition(skin.ModelTypeId).IconPath),
@@ -918,7 +921,10 @@ namespace Runtime.UI.Inventory
                 CanDrop = definition.DropOnDeath && !PlayerInventory.IsAppearanceOnly(definition),
                 HasModel = !string.IsNullOrWhiteSpace(definition.FloorModelPath) ||
                     !string.IsNullOrWhiteSpace(definition.ModelPath) || definition.ModelNames.Count > 0,
-                InitialUses = definition.InitialUses
+                CanToggleHood = inventory.CanToggleHood(item.TypeId),
+                HoodRaised = inventory.RaisedHoodType == item.TypeId,
+                FlaskCapacity = definition.FlaskCapacity,
+                InitialUses = definition.FlaskCapacity ?? definition.InitialUses
             };
         }
 
@@ -1086,6 +1092,9 @@ namespace Runtime.UI.Inventory
             public bool CanDrop { get; init; }
             public bool HasModel { get; init; }
             public int? InitialUses { get; init; }
+            public int? FlaskCapacity { get; init; }
+            public bool CanToggleHood { get; init; }
+            public bool HoodRaised { get; init; }
         }
     }
 

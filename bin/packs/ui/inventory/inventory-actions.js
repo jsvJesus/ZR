@@ -119,6 +119,8 @@
         );
     };
 
+    window.toggleHood = typeId => sendCommand("toggleHood", inventory.storageId, {slot: typeId});
+
     window.requestAppearance = function (typeId) {
         sendCommand(
             "customizeAppearance",
@@ -179,7 +181,16 @@
     window.updateInventory = function (snapshot) {
         cancelInteraction();
 
+        const previous = inventory?.combatEquipment;
         originalUpdateInventory(snapshot);
+
+        if (previous) {
+            for (const [slot, item] of Object.entries(snapshot.combatEquipment)) {
+                if (!item || previous[slot]?.instanceId === item.instanceId) continue;
+                document.querySelector(`#equipment-slots [data-slot-id="${slot}"]`)
+                    ?.classList.add("just-equipped");
+            }
+        }
 
         completePending();
     };
@@ -1038,6 +1049,11 @@
 
         addMenuTitle(item.name);
 
+        if (item.canToggleHood) {
+            addMenuButton(item.hoodRaised ? "Снять капюшон" : "Надеть капюшон",
+                () => window.toggleHood(item.typeId));
+        }
+
         if (item.magazine != null &&
             item.magazine.count > 0 &&
             (
@@ -1100,6 +1116,10 @@
         }
 
         if (source.container === "backpack") {
+            if (item.flaskCapacity && item.usesRemaining < item.flaskCapacity && item.condition !== 0) {
+                addMenuButton("Наполнить флягу", () => sendCommand("fillFlask", source.id));
+            }
+
             if (item.canDrop) {
                 addMenuButton(
                     "Выбросить",

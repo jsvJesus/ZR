@@ -671,13 +671,18 @@ function itemProperties(item) {
         );
     }
 
+    if (item.flaskCapacity) {
+        properties.push(`Вода: ${item.usesRemaining} / ${item.flaskCapacity} глотков`);
+        properties.push("Воду из водоёма можно набрать у берега. Она не очищена.");
+    }
+
     if (item.canUse && item.useTime != null) {
         properties.push(
             `Время применения: ${Number(item.useTime).toFixed(1)} сек.`
         );
     }
 
-    if (item.usesRemaining != null) {
+    if (item.usesRemaining != null && !item.flaskCapacity) {
         properties.push(
             `Использований: ${item.usesRemaining}`
         );

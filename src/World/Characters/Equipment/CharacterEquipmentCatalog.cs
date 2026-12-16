@@ -192,7 +192,9 @@ public sealed partial class CharacterEquipmentCatalog
         return new(outfit.ItemTypes.Where(type => type != typeId).ToArray(), outfit.WeaponType == typeId ? null : outfit.WeaponType);
     }
 
-    public CharacterPartSelection[] Compose(CharacterOutfit outfit)
+    public CharacterPartSelection[] Compose(CharacterOutfit outfit) => Compose(outfit, null);
+
+    private CharacterPartSelection[] Compose(CharacterOutfit outfit, int? raisedHoodType)
     {
         var equipped = Validate(outfit);
         var tags = new Dictionary<int, HashSet<object?>>();
@@ -212,6 +214,8 @@ public sealed partial class CharacterEquipmentCatalog
             foreach (int slot in item.SlotTypes)
                 if (tags.TryGetValue(slot, out var values)) itemTags.UnionWith(values);
             if (itemTags.Contains(null)) continue;
+            if (item.TypeId == raisedHoodType && !itemTags.Contains("no_hood"))
+                itemTags.Add(0L);
             string[] models = item.ModelNames;
             foreach (var alternative in item.AlternativeModels)
                 if (itemTags.Contains(alternative.Tag))

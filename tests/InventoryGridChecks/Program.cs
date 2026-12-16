@@ -1,3 +1,9 @@
+using ZoneReborn.World.Items.Weapons;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json.Nodes;
+using ZoneReborn.World.Characters;
+using ZoneReborn.World.Characters.Customization;
 using ZoneReborn.World.Assets;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
@@ -92,8 +98,8 @@ internal static class InventoryGridCheck
     {
         string? root = args.FirstOrDefault();
         CheckGeometry();
-        var database = ItemDatabase.Read(new AssetPaths(Path.GetFullPath(
-            Path.Combine(root ?? Environment.CurrentDirectory, "bin", "packs"))));
+        var assets = new AssetPaths(Path.Combine(root ?? Environment.CurrentDirectory, "bin", "packs"));
+        var database = ItemDatabase.Read(assets);
         var inventory = new PlayerInventory(database, 40);
         var pack = database.Items.First(d => d.IsBackpack && d.Grid != null);
         var large = database.Items.First(d => d.Grid is { Width: 4, Height: 2, CanRotate: true });
@@ -158,7 +164,118 @@ internal static class InventoryGridCheck
             "atomic take all");
         Check(!loot.TryTransferAllTo(room, 1, 1) && notifications == 2, "empty loot");
         Console.WriteLine("Atomic loot transfer and revision checks passed.");
+        var flasks = database.Items.Where(d => d.FlaskCapacity.HasValue).ToArray();
+        Check(flasks.Length > 0, "flask catalog entries");
+        foreach (var definition in flasks)
+        {
+            var bottle = ItemInstance.Create(database, definition.TypeId);
+            var holder = new PlayerInventory(database, 1);
+            Guid id = bottle.InstanceId;
+            Check(holder.TryAdd(bottle) && holder.TryAssignQuickSlot(0, id) && !holder.CanConsume(bottle) &&
+                holder.TryFillFlask(id) && !holder.TryFillFlask(id), "fill flask");
+            for (int sip = 0; sip < definition.FlaskCapacity; sip++)
+                Check(holder.TryConsume(holder.Find(id)!), "drink from flask");
+            Check(holder.GetQuickSlot(0)?.UsesRemaining == 0 && holder.UsedSlots == 1 &&
+                !holder.TryConsume(holder.Find(id)!) && holder.TryFillFlask(id), "keep empty flask");
+        }
+        Console.WriteLine($"Flask refill and use passed for {flasks.Length} types.");
+        CheckNestedItems(database);
+        CheckHood(assets, database.SourceDirectory);
         Console.WriteLine($"V2 inventory passed. Types {pack.TypeId}, {large.TypeId}, {stack.TypeId}.");
         return 0;
+    }
+
+    private static void CheckNestedItems(ItemDatabase database)
+    {
+        var holder = new PlayerInventory(database, 8, 4);
+        var parent = ItemInstance.Create(database, 5280);
+        var nested = parent.GetWeaponModule(WeaponModuleKind.Magazine)!;
+        Check(holder.TryAdd(parent) && !holder.TryAdd(nested) && holder.TryAutoEquip(parent.InstanceId) &&
+            holder.UsedSlots == 0, "nested ownership");
+        var replacement = ItemInstance.Create(database, nested.TypeId);
+        var type = database.Get(nested.TypeId);
+        var stack = database.Items.First(d => d.Class == ItemClass.Ammo &&
+            WeaponMagazineRules.CanLoadAmmo(type, d) && WeaponMagazineRules.GetCapacity(type, d) > 0);
+        var unit = ItemInstance.Create(database, stack.TypeId);
+        Check(holder.TryAdd(replacement) && holder.TryAdd(unit), "replacement and stack");
+        double weight = holder.TotalWeight;
+        Check(holder.TryLoadMagazine(unit.InstanceId, replacement.InstanceId, 1) && holder.UsedSlots == 1 &&
+            holder.GetPlacement(unit.InstanceId) == null, "consumed stack releases cells");
+        var plan = holder.CreateEquipmentPreview();
+        Check(plan.TryReloadWeapon(parent.InstanceId) &&
+            holder.TryCommitEquipmentPreview(plan, holder.Revision) &&
+            holder.GetPlacement(replacement.InstanceId) == null && holder.GetPlacement(nested.InstanceId) != null &&
+            holder.Find(parent.InstanceId)?.GetWeaponModule(WeaponModuleKind.Magazine)?.LoadedAmmoCount == 1 &&
+            Math.Abs(weight - holder.TotalWeight) < 0.00001, "swap preserves nested state and weight");
+        var blocker = ItemInstance.Create(database, 46020);
+        Check(holder.TryAdd(blocker), "blocker");
+        while (holder.FreeSlots > 0)
+            Check(holder.TryCreate(308), "fill remaining cells");
+        var revision = holder.Revision;
+        Check(!holder.TryUnloadMagazine(parent.InstanceId) && holder.Revision == revision &&
+            !holder.TryDetachWeaponModule(parent.InstanceId, replacement.InstanceId, WeaponModuleKind.Magazine) &&
+            holder.Revision == revision, "no room rollback");
+        Check(holder.TryRemove(blocker.InstanceId, out _) && holder.TryUnloadMagazine(parent.InstanceId) &&
+            holder.TryDetachWeaponModule(parent.InstanceId, replacement.InstanceId, WeaponModuleKind.Magazine) &&
+            holder.Find(replacement.InstanceId)?.LoadedAmmoCount == 0 &&
+            holder.Backpack.Count(x => x.TypeId == stack.TypeId) == 1, "return nested items to grid");
+        Console.WriteLine("Nested state, occupied cells and failed operations passed.");
+    }
+
+    private static void CheckHood(AssetPaths assets, string source)
+    {
+        // The production jackets have protection and are intentionally not cosmetic skins.
+        // Give a private test catalog one cosmetic jacket without changing the game catalog.
+        var temp = Directory.CreateTempSubdirectory("ZoneReborn-inventory-");
+        ItemDatabase database;
+        try
+        {
+            foreach (string path in Directory.EnumerateFiles(source, "*.json", SearchOption.AllDirectories))
+            {
+                string destination = Path.Combine(temp.FullName, Path.GetRelativePath(source, path));
+                Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+                if (Path.GetFileName(path) == "jacket_outdoor_31010.json")
+                {
+                    var jacketData = JsonNode.Parse(File.ReadAllText(path))!;
+                    jacketData["source"]!.AsObject().Remove("Defence");
+                    File.WriteAllText(destination, jacketData.ToJsonString());
+                }
+                else File.Copy(path, destination);
+            }
+            string manifestPath = Path.Combine(temp.FullName, "manifest.json");
+            var manifest = JsonNode.Parse(File.ReadAllText(manifestPath))!;
+            var files = manifest["files"]!.AsArray().OfType<JsonObject>().ToArray();
+            var changed = files.Single(f => f["path"]!.ToString().EndsWith("/jacket_outdoor_31010.json"));
+            var bytes = File.ReadAllBytes(Path.Combine(temp.FullName, changed["path"]!.ToString()));
+            changed["sha256"] = Convert.ToHexStringLower(SHA256.HashData(bytes));
+            string index = string.Join("\n", files.OrderBy(f => f["path"]!.ToString(), StringComparer.Ordinal)
+                .Select(f => $"{f["path"]}:{f["sha256"]}"));
+            manifest["catalogVersion"] = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(index)));
+            File.WriteAllText(manifestPath, manifest.ToJsonString());
+            database = ItemDatabase.ReadV2Catalog(assets, temp.FullName, "ru");
+        }
+        finally
+        {
+            temp.Delete(recursive: true);
+        }
+
+        var outfits = CharacterEquipmentCatalog.Read(assets, database: database);
+        var skins = SkinCatalog.Read(database, outfits, assets.Root);
+        var wardrobe = new PlayerInventory(database, 40);
+        var jacket = skins.Skins.Single(skin => skin.ModelTypeId == 31010);
+        Check(!wardrobe.TryToggleHood(jacket.ModelTypeId), "unowned hood");
+        wardrobe.ConfigureSkins(new AccountSkinCollection(skins, [jacket.Id], [jacket.Id]));
+        var before = outfits.ComposeInventory(wardrobe.AppearanceTypes,
+            new Dictionary<EquipmentSlot, int>(), null);
+        var outfitPreview = wardrobe.CreateEquipmentPreview();
+        Check(outfitPreview.TryToggleHood(jacket.ModelTypeId) &&
+            wardrobe.RaisedHoodType == null &&
+            wardrobe.TryCommitEquipmentPreview(outfitPreview, wardrobe.Revision), "hood preview");
+        var after = outfits.ComposeInventory(wardrobe.AppearanceTypes,
+            new Dictionary<EquipmentSlot, int>(), null, raisedHoodType: wardrobe.RaisedHoodType);
+        Check(!before.Select(x => x.Model).SequenceEqual(after.Select(x => x.Model)) &&
+            wardrobe.TryToggleHood(jacket.ModelTypeId) && wardrobe.RaisedHoodType == null,
+            "hood mesh change");
+        Console.WriteLine("Hood selection and mesh change passed in a temporary cosmetic catalog.");
     }
 }

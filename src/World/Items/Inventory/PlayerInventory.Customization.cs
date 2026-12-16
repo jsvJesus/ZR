@@ -33,6 +33,52 @@ namespace ZoneReborn.World.Items.Inventory
                         pair => pair.Key,
                         pair => _items[pair.Value]);
 
+        private int? _raisedHoodType;
+
+        public int? RaisedHoodType =>
+            _raisedHoodType is int typeId && CanToggleHood(typeId) ? typeId : null;
+
+        // The catalog also uses "no_hood" on belts and packs for armor fit.
+        // A jacket needs both the raised (0) and suppressed variants.
+        public bool CanToggleHood(int typeId)
+        {
+            if (!_database.TryGet(typeId, out var definition) || definition == null ||
+                definition.Class != ItemClass.Cloth || definition.ReadBool("UseBaseModelOnly") ||
+                definition.Source.GetValueOrDefault("AlternativeModelsList") is not List<object?> alternatives)
+                return false;
+
+            var slots = EquipmentRules.GetOriginalClothingSlots(definition);
+            if (!slots.Any(slot => slot is EquipmentSlot.Jacket or EquipmentSlot.CosmeticBody) ||
+                !alternatives.OfType<List<object?>>().Any(value => value is [0L, List<object?> { Count: > 0 }]) ||
+                !alternatives.OfType<List<object?>>().Any(value => value is ["no_hood", List<object?> { Count: > 0 }]))
+                return false;
+
+            int[] equipped = CombatEquipment.Values.Select(item => item.TypeId).Distinct().ToArray();
+            if (!equipped.Contains(typeId) && !AppearanceTypes.Contains(typeId))
+                return false;
+            foreach (int otherId in equipped.Concat(AppearanceTypes).Distinct())
+            {
+                if (otherId == typeId) continue;
+                var other = _database.Get(otherId);
+                if (equipped.Contains(otherId) && EquipmentRules.GetOriginalClothingSlots(other).Intersect(slots).Any())
+                    return false;
+                if (other.Source.GetValueOrDefault("OverrideSlots") is not List<object?> overrides)
+                    continue;
+                foreach (var entry in overrides.OfType<List<object?>>())
+                    if (entry is [long slot, null or "no_hood" or 0L] && slots.Contains((EquipmentSlot)slot))
+                        return false;
+            }
+            return true;
+        }
+
+        public bool TryToggleHood(int typeId)
+        {
+            if (!CanToggleHood(typeId)) return false;
+            _raisedHoodType = _raisedHoodType == typeId ? null : typeId;
+            NotifyChanged(sort: false);
+            return true;
+        }
+
         public void ConfigureSkins(
             AccountSkinCollection collection)
         {

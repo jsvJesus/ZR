@@ -420,6 +420,35 @@ namespace Runtime.Viewport
             }
         }
 
+        private bool CanReachWater()
+        {
+            if (_player is not { Grounded: true } player ||
+                _level?.TerrainDocument is not { } terrain)
+                return false;
+
+            // Check the actual wet surface, including the shoreline, within arm's reach.
+            const float reach = 1.5f;
+            Vector3 position = player.Position;
+            foreach (var water in terrain.WaterBodies)
+            {
+                if (MathF.Abs(position.Y - water.SurfaceHeight) > reach ||
+                    MathF.Abs(position.X - water.CenterX) > water.RadiusX + reach ||
+                    MathF.Abs(position.Z - water.CenterZ) > water.RadiusZ + reach)
+                    continue;
+
+                for (int x = -6; x <= 6; x++)
+                for (int z = -6; z <= 6; z++)
+                {
+                    var point = new Vector3(position.X + x * 0.25f, water.SurfaceHeight, position.Z + z * 0.25f);
+                    if (Vector3.DistanceSquared(point, position) <= reach * reach &&
+                        water.Contains(point.X, point.Z) && terrain.Descriptor.Contains(point.X, point.Z) &&
+                        terrain.SampleWaterTerrainHeight(point.X, point.Z) < water.SurfaceHeight)
+                        return true;
+                }
+            }
+            return false;
+        }
+
         private void CollectResource(LootNode node)
         {
             if (_lootWorld == null ||

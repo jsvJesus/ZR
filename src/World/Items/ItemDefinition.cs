@@ -134,6 +134,9 @@ namespace ZoneReborn.World.Items
 
         public int? InitialUses { get; }
 
+        public int? FlaskCapacity => Class == ItemClass.Gadget &&
+            ReadInt("waterNumberOfSips") is > 0 and var capacity ? capacity : null;
+
         public JsonElement? Defence => GetProperty("Defence");
         public WearableCategory WearableCategory => EquipmentRules.GetWearableCategory(this);
         public bool IsCombatEquipment => WearableCategory == WearableCategory.Equipment;

@@ -19,9 +19,9 @@ namespace ZoneReborn.World.Items.Usage
         public static ItemUseDefinition? Read(
             ItemDefinition item)
         {
+            bool flask = item.FlaskCapacity.HasValue;
             if (!item.IsEnabled ||
-                !item.CanUse ||
-                item.Class is not (ItemClass.Buff or ItemClass.Loot) ||
+                (!flask && (!item.CanUse || item.Class is not (ItemClass.Buff or ItemClass.Loot))) ||
                 item.ReadBool("NY_teleport") ||
                 item.ReadBool("art_save_teleport"))
             {
@@ -82,6 +82,14 @@ namespace ZoneReborn.World.Items.Usage
                 {
                     AddEffect(effect);
                 }
+            }
+
+            // Terrain water is untreated. Use only the effects authored for the flask.
+            if (flask && item.GetProperty("EffectDirty") is { ValueKind: JsonValueKind.Array } dirty)
+            {
+                foreach (var entry in dirty.EnumerateArray())
+                    if (ReadEffect(entry) is { } effect)
+                        effects.Add(effect);
             }
 
             if (item.SubEffects is JsonElement secondary &&

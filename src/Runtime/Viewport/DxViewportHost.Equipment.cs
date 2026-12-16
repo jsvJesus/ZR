@@ -37,6 +37,7 @@ namespace Runtime.Viewport
 
         private sealed record InventoryAppearance(
             int[] Clothing,
+            int? RaisedHoodType,
             EquippedWeapon[] Weapons,
             EquippedWeapon? ActiveWeapon);
 
@@ -207,6 +208,7 @@ namespace Runtime.Viewport
 
             return new InventoryAppearance(
                 clothing,
+                inventory.RaisedHoodType,
                 weapons,
                 active);
         }
@@ -215,7 +217,8 @@ namespace Runtime.Viewport
             InventoryAppearance previous,
             InventoryAppearance next)
         {
-            return previous.Clothing.SequenceEqual(
+            return previous.RaisedHoodType == next.RaisedHoodType &&
+                   previous.Clothing.SequenceEqual(
                        next.Clothing) &&
 
                    previous.Weapons.SequenceEqual(
@@ -309,6 +312,15 @@ namespace Runtime.Viewport
                         command));
             }
 
+            if (command.Action == "fillFlask")
+            {
+                bool nearWater = CanReachWater();
+                bool filled = nearWater && command.Revision == inventory.Revision &&
+                    command.SourceStorageId == inventory.StorageId && inventory.TryFillFlask(command.SourceId);
+                return Task.FromResult(EquipmentResult(inventory, command, filled,
+                    filled ? "" : !nearWater ? "Подойдите к воде." : "Не удалось наполнить флягу."));
+            }
+
             if (command.Action == "use")
             {
                 bool success = false;
@@ -337,6 +349,7 @@ namespace Runtime.Viewport
                 "unequip" or
                 "selectWeapon" or
                 "customizeAppearance" or
+                "toggleHood" or
                 "attachWeaponModule" or
                 "detachWeaponModule" or
                 "reloadWeapon" or
@@ -374,6 +387,13 @@ namespace Runtime.Viewport
             {
                 if (command.Revision != inventory.Revision)
                     return Task.FromResult(EquipmentResult(inventory, command, false, "Инвентарь изменился."));
+            }
+            else if (command.Action == "toggleHood")
+            {
+                if (command.Revision != inventory.Revision || command.SourceStorageId != inventory.StorageId ||
+                    !preview.TryToggleHood(command.Slot))
+                    return Task.FromResult(EquipmentResult(inventory, command, false,
+                        "Эта одежда или текущая экипировка не позволяет изменить капюшон."));
             }
             else if (command.Action == "customizeAppearance")
             {
@@ -513,7 +533,8 @@ namespace Runtime.Viewport
                         next.Clothing,
                         weapons,
                         next.ActiveWeapon?.Slot,
-                        weaponInstances);
+                        weaponInstances,
+                        next.RaisedHoodType);
 
                 token.ThrowIfCancellationRequested();
 
