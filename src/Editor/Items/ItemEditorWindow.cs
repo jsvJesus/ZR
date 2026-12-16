@@ -51,6 +51,12 @@ namespace Editor.Items
 
         private readonly TextBlock _iconStatus = Text("");
 
+        private readonly Button _pickIcon = new()
+        {
+            Content = "Выбрать иконку (PNG / DDS)…",
+            IsEnabled = false
+        };
+
         private readonly TextBlock _description = Text("");
 
         private readonly TextBlock _details = Text("");
@@ -229,6 +235,12 @@ namespace Editor.Items
             identity.Children.Add(_title);
             identity.Children.Add(_identity);
             identity.Children.Add(_iconStatus);
+            identity.Children.Add(_pickIcon);
+            _pickIcon.Click += async (_, _) =>
+            {
+                if (_items.SelectedItem is ItemDefinition item)
+                    await AssignIconAsync(item);
+            };
 
             Grid.SetColumn(identity, 1);
 
@@ -499,7 +511,7 @@ namespace Editor.Items
             BuildPropertyEditor(item);
 
             _resources.Text =
-                $"Icon: {item.IconPath}\n\n" +
+                $"Сохранённая иконка: {item.IconPath}\n\n" +
                 $"Model: {item.ModelPath}\n\n" +
                 $"Floor Model: {item.FloorModelPath}\n\n" +
                 $"Models:\n{string.Join("\n", item.ModelNames)}\n\n" +
@@ -524,27 +536,27 @@ namespace Editor.Items
 
             _dropOnDeath.IsChecked = item.DropOnDeath;
 
+            RefreshItemIcon(item.IconPath, item.IconPath);
+            _save.IsEnabled = !_busy;
+            UpdateCatalogControls();
+        }
+
+        private void RefreshItemIcon(string path, string savedPath)
+        {
+            ClearIcon();
             try
             {
-                _bitmap = ItemIconLoader.Load(
-                    _assets,
-                    item);
-
+                _bitmap = ItemIconLoader.Load(_assets, path);
                 _icon.Source = _bitmap;
-
-                if (_bitmap == null)
-                {
-                    _iconStatus.Text = "DDS-иконка отсутствует.";
-                }
+                _iconStatus.Text = _bitmap == null
+                    ? "DDS-иконка отсутствует."
+                    : path == savedPath ? "" : "Новая иконка. Нажмите Save Changes.";
             }
             catch (Exception exception)
             {
                 _iconStatus.Text =
                     $"DDS: {exception.Message}";
             }
-
-            _save.IsEnabled = !_busy;
-            UpdateCatalogControls();
         }
 
         private static string BuildDetails(

@@ -191,6 +191,15 @@ namespace Editor.Items
                     field.Path,
                     (field, input));
 
+                if (field.Path == "IconName")
+                {
+                    input.TextChanged += (_, _) =>
+                    {
+                        if (ReferenceEquals(_items.SelectedItem, item) && !_closed)
+                            RefreshItemIcon(input.Text?.Trim() ?? "", item.IconPath);
+                    };
+                }
+
                 target.Children.Add(row);
             }
         }
@@ -350,6 +359,8 @@ namespace Editor.Items
             _propertyPanel.IsEnabled =
                 !_busy &&
                 selected != null;
+
+            _pickIcon.IsEnabled = _propertyPanel.IsEnabled;
 
             _importItemModel.IsEnabled =
                 !_busy &&

@@ -193,6 +193,16 @@ public static class CatalogPublication
     {
         string[] prefixes = ["characters2/new_weapons/", "characters2/new_items/", "characters2/new_clothing/", "characters2/imported/"];
         string[] extensions = [".model", ".visual", ".primitives", ".dds", ".thm"];
+        // Icons can live outside the model directory. Include only referenced files.
+        foreach (string icon in database.AllItems.SelectMany(item => new[] { item.IconPath, item.ShopIconPath }).Distinct())
+        {
+            if (!icon.EndsWith(".dds", StringComparison.OrdinalIgnoreCase) ||
+                !prefixes.Any(prefix => icon.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))) continue;
+            string path = AssetPathResolver.Resolve(assets.Root, icon);
+            string relative = Path.GetRelativePath(assets.Root, path).Replace('\\', '/');
+            if (prefixes.Any(prefix => relative.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) && File.Exists(path))
+                display.TryAdd("packs/" + relative, File.ReadAllBytes(path));
+        }
         var directories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (string reference in database.AllItems.SelectMany(item => new[] { item.ModelPath, item.FloorModelPath }.Concat(item.ModelNames)))
         {

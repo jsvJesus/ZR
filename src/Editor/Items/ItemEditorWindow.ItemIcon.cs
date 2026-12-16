@@ -20,6 +20,51 @@ public sealed partial class ItemEditorWindow
     private Func<CatalogV2IconSettings?>? _readV2IconSettings;
     private Action<string>? _setV2IconModel;
 
+    private async Task AssignIconAsync(ItemDefinition item, ItemIconFrame? rendered = null)
+    {
+        if (_busy || _closed || !ReferenceEquals(_items.SelectedItem, item) ||
+            !_propertyInputs.TryGetValue("IconName", out var binding))
+            return;
+
+        SetBusy(true);
+        try
+        {
+            string relative;
+            if (rendered != null)
+            {
+                relative = await Task.Run(() => ItemIconImporter.FromRgba(
+                    _assets, item, rendered.Width, rendered.Height, rendered.Pixels));
+            }
+            else
+            {
+                var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+                {
+                    Title = "Выберите иконку предмета",
+                    AllowMultiple = false,
+                    FileTypeFilter = [new FilePickerFileType("PNG / DDS") { Patterns = ["*.png", "*.dds"] }]
+                });
+                if (_closed || files.Count == 0) return;
+                string path = files[0].TryGetLocalPath()
+                    ?? throw new InvalidDataException("Выберите локальный файл.");
+                relative = await Task.Run(() => ItemIconImporter.FromFile(_assets, item, path));
+            }
+
+            if (_closed || !ReferenceEquals(_items.SelectedItem, item)) return;
+            binding.Input.Text = relative;
+            _status.Text = relative == item.IconPath
+                ? "Эта иконка уже назначена."
+                : "Иконка выбрана. Нажмите Save Changes для сохранения.";
+        }
+        catch (Exception exception)
+        {
+            if (!_closed) _status.Text = $"Ошибка назначения иконки: {exception.Message}";
+        }
+        finally
+        {
+            if (!_closed) SetBusy(false);
+        }
+    }
+
     private sealed record V2IconControls(
         Control Panel,
         Action<Grid, bool> AttachPreview,
@@ -138,9 +183,15 @@ public sealed partial class ItemEditorWindow
             Content = "Render Icon / Рендер иконки"
         };
 
+        var assign = new Button
+        {
+            Content = "Назначить иконку предмету",
+            IsEnabled = false
+        };
+
         var save = new Button
         {
-            Content = "Save Icon / Сохранить PNG",
+            Content = "Экспорт PNG…",
             IsEnabled = false
         };
 
@@ -192,7 +243,7 @@ public sealed partial class ItemEditorWindow
             Orientation = Orientation.Horizontal
         };
 
-        foreach (Button button in new[] { render, save, reset })
+        foreach (Button button in new[] { render, assign, save, reset })
         {
             button.Margin = new Thickness(0, 0, 6, 4);
 
@@ -286,6 +337,12 @@ public sealed partial class ItemEditorWindow
 
         render.Click += async (_, _) =>
             await RenderAsync();
+
+        assign.Click += async (_, _) =>
+        {
+            if (!disposed && pending == null && frame != null && renderedRevision == revision)
+                await AssignIconAsync(item, frame);
+        };
 
         save.Click += async (_, _) =>
             await SaveIconAsync();
@@ -472,7 +529,7 @@ public sealed partial class ItemEditorWindow
 
             revision++;
 
-            save.IsEnabled = false;
+            assign.IsEnabled = save.IsEnabled = false;
 
             pending?.Cancel();
 
@@ -514,7 +571,7 @@ public sealed partial class ItemEditorWindow
             rotatedBitmap = null;
             frame = null;
 
-            save.IsEnabled = false;
+            assign.IsEnabled = save.IsEnabled = false;
         }
 
         void AttachPreview(
@@ -649,7 +706,7 @@ public sealed partial class ItemEditorWindow
 
             pending = cancellation;
 
-            save.IsEnabled = false;
+            assign.IsEnabled = save.IsEnabled = false;
 
             status.Text =
                 $"Рендер TypeID {item.TypeId}: " +
@@ -724,7 +781,7 @@ public sealed partial class ItemEditorWindow
                 diagnostics.IsVisible =
                     result.Warnings.Count > 0;
 
-                save.IsEnabled = true;
+                assign.IsEnabled = save.IsEnabled = true;
 
                 status.Text =
                     $"Рендер завершён: {result.Width} × " +
@@ -793,7 +850,7 @@ public sealed partial class ItemEditorWindow
 
                 status.Text = path == null
                     ? "Экспорт отменён."
-                    : $"PNG сохранён:\n{path}";
+                    : $"PNG экспортирован. Иконка предмета не изменена.\n{path}";
 
                 _status.Text = status.Text;
             }

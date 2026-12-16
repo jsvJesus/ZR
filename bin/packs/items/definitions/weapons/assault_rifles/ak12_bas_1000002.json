@@ -109,15 +109,15 @@
     "isOldItem": false
   },
   "resources": {
-    "IconName": "soGUI/maps/Icons/weapons/rifle/ak_rpk_groza/ak101.dds",
+    "IconName": "characters2/new_weapons/item_1000002.dds",
     "InventorySound": "weapon",
     "LOD_MODEL": "characters2/basemodel/Basem/carabine_LOD.model",
-    "ModelPath": "characters2/new_weapons/item_1000002/wpn_ak12_bas.model",
+    "ModelPath": "characters2/new_weapons/item_1000002/wpn_ak12_bas_so.model",
     "soundPath": "guns/rifle/ak100",
     "ModelNames": {
       "$i:0": ""
     },
-    "OnFlorModel": "characters2/new_weapons/item_1000002/wpn_ak12_bas.model"
+    "OnFlorModel": "characters2/new_weapons/item_1000002/wpn_ak12_bas_so.model"
   },
   "durability": {
     "MaxCondition": 90000,
@@ -3430,7 +3430,7 @@
     }
   },
   "iconRender": {
-    "modelPath": "characters2/new_weapons/item_1000002/wpn_ak12_bas.model",
+    "modelPath": "characters2/new_weapons/item_1000002/wpn_ak12_bas_so.model",
     "rotationX": 0,
     "rotationY": 0,
     "rotationZ": 0,

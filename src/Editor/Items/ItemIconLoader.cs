@@ -4,7 +4,6 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Runtime.Viewport.Scene;
 using ZoneReborn.World.Assets;
-using ZoneReborn.World.Items;
 using ZoneReborn.World.Textures.Dds;
 
 namespace Editor.Items
@@ -13,12 +12,15 @@ namespace Editor.Items
     {
         public static WriteableBitmap? Load(
             AssetPaths assets,
-            ItemDefinition item)
+            string relativePath)
         {
-            string path = item.ResolveIconPath(assets);
+            if (string.IsNullOrWhiteSpace(relativePath))
+                return null;
+            if (!relativePath.EndsWith(".dds", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("Для PNG используйте кнопку «Выбрать иконку».");
 
-            if (string.IsNullOrWhiteSpace(path) ||
-                !File.Exists(path))
+            string path = AssetPathResolver.Resolve(assets.Root, relativePath);
+            if (!File.Exists(path))
             {
                 return null;
             }

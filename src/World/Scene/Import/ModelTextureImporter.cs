@@ -156,7 +156,10 @@ internal sealed partial class ModelTextureImporter
         }
     }
 
-    private void Publish(string destination, byte[] bytes, bool validateDds = true)
+    private void Publish(string destination, byte[] bytes, bool validateDds = true) =>
+        PublishFile(destination, bytes, _token, validateDds);
+
+    internal static void PublishFile(string destination, byte[] bytes, CancellationToken token, bool validateDds = true)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
         if (File.Exists(destination))
@@ -171,23 +174,23 @@ internal sealed partial class ModelTextureImporter
         {
             File.WriteAllBytes(temporary, bytes);
             if (validateDds) _ = DdsReader.Read(temporary); // Reject images the renderer cannot load before publishing the model.
-            _token.ThrowIfCancellationRequested();
+            token.ThrowIfCancellationRequested();
             File.Move(temporary, destination);
         }
         finally { if (File.Exists(temporary)) File.Delete(temporary); }
     }
 
-    private static byte[] ToDds(byte[] bytes)
+    internal static byte[] ToDds(byte[] bytes)
     {
         if (bytes.Length >= 4 && BinaryPrimitives.ReadUInt32LittleEndian(bytes) == 0x20534444) return bytes;
         var image = ImageResult.FromMemory(bytes, ColorComponents.RedGreenBlueAlpha);
         return RgbaDds(image.Width, image.Height, image.Data);
     }
 
-    private static byte[] RgbaDds(int width, int height, byte[] rgba)
+    internal static byte[] RgbaDds(int width, int height, byte[] rgba)
     {
         if (width <= 0 || height <= 0 || width > 16384 || height > 16384 || rgba.Length != checked(width * height * 4))
-            throw new InvalidDataException("Некорректный размер текстуры FBX.");
+            throw new InvalidDataException("Некорректный размер текстуры.");
         var bytes = new byte[checked(128 + rgba.Length)];
         Put(0, 0x20534444); Put(4, 124); Put(8, 0x100F);
         Put(12, (uint)height); Put(16, (uint)width); Put(20, (uint)(width * 4));

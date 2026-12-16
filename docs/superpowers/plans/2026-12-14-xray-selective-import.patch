@@ -1,0 +1,889 @@
+--- before/formats/contexts.py
++++ after/formats/contexts.py
+@@ -75,6 +75,23 @@
+ 
+ 
+ class ImportMeshContext(MeshContext):
++    def configure_level_paths(self, file_path):
++        self.level_path = os.path.dirname(file_path)
++        self.level_name = os.path.basename(self.level_path)
++        levels_dir = os.path.dirname(self.level_path)
++        data_dir = os.path.dirname(levels_dir)
++        if not self.lvl_folder:
++            self.lvl_folder = levels_dir
++        if not self.tex_dir or not os.path.isdir(self.tex_dir):
++            candidates = (
++                os.path.join(data_dir, 'textures'),
++                os.path.join(os.path.dirname(data_dir), 'gamedata', 'textures')
++            )
++            for candidate in candidates:
++                if os.path.isdir(candidate):
++                    self.tex_dir = candidate
++                    break
++
+     def image(self, relpath):
+         relpath = utils.tex.normalize_tex_relpath(relpath)
+ 
+--- before/formats/details/imp.py
++++ after/formats/details/imp.py
+@@ -8,6 +8,7 @@
+ from . import fmt
+ from . import read
+ from . import utility
++from . import scatter
+ from ... import text
+ from ... import utils
+ from ... import log
+@@ -15,7 +16,8 @@
+ 
+ 
+ def _import(file_path, context, chunked_reader):
+-    context.level_name = os.path.basename(os.path.dirname(file_path))
++    context.configure_level_paths(file_path)
++    scatter_enabled = getattr(context, 'scatter_details', False)
+ 
+     has_header = False
+     has_meshes = False
+@@ -42,8 +44,9 @@
+ 
+         # slots
+         elif chunk_id == fmt.Chunks.SLOTS:
+-            if context.load_slots:
++            if context.load_slots or scatter_enabled:
+                 pr_slots = rw.read.PackedReader(chunk_data)
++                slots_data = chunk_data
+             has_slots = True
+ 
+     if not has_header:
+@@ -52,7 +55,7 @@
+     if not has_meshes:
+         raise log.AppError(text.error.details_no_meshes)
+ 
+-    if not has_slots and context.load_slots:
++    if not has_slots and (context.load_slots or scatter_enabled):
+         raise log.AppError(text.error.details_no_slots)
+ 
+     base_name = os.path.basename(file_path.lower())
+@@ -66,6 +69,9 @@
+         color_indices,
+         header
+     )
++
++    if scatter_enabled:
++        scatter.import_instances(base_name, context, slots_data, header, meshes_obj)
+ 
+     if context.load_slots:
+ 
+--- before/formats/details/ops.py
++++ after/formats/details/ops.py
+@@ -21,6 +21,7 @@
+         self.format_version = None
+         self.models_in_row = None
+         self.load_slots = None
++        self.scatter_details = False
+ 
+ 
+ class ExportDetailsContext(contexts.ExportMeshContext):
+@@ -33,6 +34,13 @@
+ op_text = 'Level Details'
+ 
+ 
++def _update_scatter(self, context):
++    if self.scatter_details:
++        # The editable slots grid is independent of the visible distribution.
++        # On large levels it is much heavier than compact instances.
++        self.load_slots = False
++
++
+ class XRAY_OT_import_details(
+         utils.ie.BaseOperator,
+         bpy_extras.io_utils.ImportHelper
+@@ -66,6 +74,17 @@
+     models_in_row = ie.prop_models_in_row()
+     load_slots = ie.prop_load_slots()
+     details_format = ie.prop_details_fmt()
++    scatter_details = bpy.props.BoolProperty(
++        name='Scatter Vegetation', default=False,
++        description='Preview vegetation from density slots; turns off the editable slots grid',
++        update=_update_scatter
++    )
++    scatter_spacing = bpy.props.FloatProperty(name='Spacing', default=1.0, min=0.1, max=10.0)
++    scatter_limit = bpy.props.IntProperty(name='Instance Limit', default=100000, min=1, max=10000000)
++    scatter_seed = bpy.props.IntProperty(name='Random Seed', default=0, min=0)
++    scatter_use_region = bpy.props.BoolProperty(name='Limit Scatter to Area', default=False)
++    scatter_center = bpy.props.FloatVectorProperty(name='Area Center XY', size=2, default=(0.0, 0.0))
++    scatter_radius = bpy.props.FloatProperty(name='Area Half Size', default=100.0, min=1.0)
+ 
+     # system properties
+     processed = bpy.props.BoolProperty(default=False, options={'HIDDEN'})
+@@ -88,6 +107,9 @@
+         imp_ctx.format_version = self.details_format
+         imp_ctx.models_in_row = self.models_in_row
+         imp_ctx.load_slots = self.load_slots
++        for prop in ('scatter_details', 'scatter_spacing', 'scatter_limit',
++                     'scatter_seed', 'scatter_use_region', 'scatter_center', 'scatter_radius'):
++            setattr(imp_ctx, prop, getattr(self, prop))
+ 
+         # import
+         utils.ie.import_files(
+@@ -108,9 +130,19 @@
+ 
+         layout.prop(self, 'models_in_row')
+         layout.prop(self, 'load_slots')
++        layout.prop(self, 'scatter_details')
++        if self.scatter_details:
++            layout.label(text='Density preview; original grass positions are not stored')
++            layout.prop(self, 'scatter_spacing')
++            layout.prop(self, 'scatter_limit')
++            layout.prop(self, 'scatter_seed')
++            layout.prop(self, 'scatter_use_region')
++            if self.scatter_use_region:
++                layout.prop(self, 'scatter_center')
++                layout.prop(self, 'scatter_radius')
+ 
+         col = layout.column()
+-        col.active = self.load_slots
++        col.active = self.load_slots or self.scatter_details
+ 
+         utils.draw.draw_fmt_ver_prop(
+             col,
+--- before/formats/details/scatter.py
++++ after/formats/details/scatter.py
+@@ -0,0 +1,143 @@
++"""Density preview with compact point meshes and shared Geometry Nodes instances.
++
++Slot data stores densities and a vertical range, not per-blade transforms or
++the exact ground surface. Sampling therefore deliberately produces a preview.
++"""
++import math
++import random
++import struct
++
++import bpy
++
++from . import fmt
++from ... import log
++from ... import utils
++
++
++def _slot(data, offset, version):
++    if version == fmt.FORMAT_VERSION_3:
++        first, second, d0, d1, d2, d3 = struct.unpack_from('<2I4H', data, offset)
++        height = (first & 0xfff) * 0.2 - 200.0
++        models = ((first >> 20) & 63, (first >> 26) & 63, second & 63, (second >> 6) & 63)
++        return height, models, (d0, d1, d2, d3)
++    values = struct.unpack_from('<2fBHBHBHB2H', data, offset)
++    models = tuple(63 if values[i] == 255 else values[i] for i in (2, 4, 6, 8))
++    return values[0], models, tuple(values[i] for i in (3, 5, 7, 9))
++
++
++def _density(packed, x, y):
++    corners = [((packed >> (i * 4)) & 15) / 15.0 for i in range(4)]
++    # Same corner order as details.read / PIXELS_OFFSET_1.
++    return (corners[0] * (1 - x) * (1 - y) + corners[1] * x * (1 - y) +
++            corners[2] * (1 - x) * y + corners[3] * x * y)
++
++
++def _make_emitter(source, positions, rotations, scales, collection):
++    mesh = bpy.data.meshes.new(source.name + ' points')
++    mesh.from_pydata(positions, (), ())
++    mesh.update()
++    for name, values in (('detail_rotation', rotations), ('detail_scale', scales)):
++        attribute = mesh.attributes.new(name=name, type='FLOAT_VECTOR', domain='POINT')
++        attribute.data.foreach_set('vector', [component for value in values for component in value])
++    obj = bpy.data.objects.new(source.name + ' instances', mesh)
++    collection.objects.link(obj)
++    utils.stats.created_msh()
++    utils.stats.created_obj()
++
++    group = bpy.data.node_groups.new(source.name + ' vegetation', 'GeometryNodeTree')
++    if bpy.app.version >= (4, 0, 0):
++        group.interface.new_socket(name='Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
++        group.interface.new_socket(name='Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
++    else:
++        group.inputs.new('NodeSocketGeometry', 'Geometry')
++        group.outputs.new('NodeSocketGeometry', 'Geometry')
++    nodes, links = group.nodes, group.links
++    input_node = nodes.new('NodeGroupInput')
++    output_node = nodes.new('NodeGroupOutput')
++    output_node.is_active_output = True
++    source_node = nodes.new('GeometryNodeObjectInfo')
++    source_node.transform_space = 'ORIGINAL'
++    source_node.inputs['Object'].default_value = source
++    source_node.inputs['As Instance'].default_value = False
++    instances = nodes.new('GeometryNodeInstanceOnPoints')
++    links.new(input_node.outputs['Geometry'], instances.inputs['Points'])
++    links.new(source_node.outputs['Geometry'], instances.inputs['Instance'])
++    for name, socket in (('detail_rotation', 'Rotation'), ('detail_scale', 'Scale')):
++        attribute = nodes.new('GeometryNodeInputNamedAttribute')
++        attribute.data_type = 'FLOAT_VECTOR'
++        attribute.inputs['Name'].default_value = name
++        links.new(attribute.outputs['Attribute'], instances.inputs[socket])
++    links.new(instances.outputs['Instances'], output_node.inputs['Geometry'])
++    modifier = obj.modifiers.new('Vegetation Instances', 'NODES')
++    modifier.node_group = group
++    return obj
++
++
++def import_instances(base_name, context, data, header, models_root):
++    if bpy.app.version < (3, 0, 0):
++        raise log.AppError('Vegetation scatter requires Blender 3.0 or newer')
++    slot_size = 16 if header.format_version == fmt.FORMAT_VERSION_3 else 22
++    if len(data) != header.slots_count * slot_size:
++        raise log.AppError('Invalid vegetation slot data size')
++    models = {obj.xray.detail.model.index: obj for obj in models_root.children if obj.type == 'MESH'}
++    samples = {index: ([], [], []) for index in models}
++    collection = bpy.data.collections.new(base_name + ' vegetation')
++    bpy.context.scene.collection.children.link(collection)
++    count = 0
++    subdivisions = max(1, int(math.ceil(header.slot_size / context.scatter_spacing)))
++    # One deterministic random stream per sample makes an area's placement stable
++    # when changing the area bounds or generating the whole map later.
++    min_x, min_y, max_x, max_y = 0, 0, header.size.x, header.size.y
++    if context.scatter_use_region:
++        cx, cy = context.scatter_center
++        radius = context.scatter_radius
++        min_x = max(0, int(math.floor((cx - radius) / header.slot_size + header.offset.x)))
++        min_y = max(0, int(math.floor((cy - radius) / header.slot_size + header.offset.y)))
++        max_x = min(header.size.x, int(math.ceil((cx + radius) / header.slot_size + header.offset.x)))
++        max_y = min(header.size.y, int(math.ceil((cy + radius) / header.slot_size + header.offset.y)))
++    for sy in range(min_y, max_y):
++        for sx in range(min_x, max_x):
++            slot_index = sy * header.size.x + sx
++            height, indices, densities = _slot(data, slot_index * slot_size, header.format_version)
++            if not math.isfinite(height):
++                continue
++            if not any(index in models and density for index, density in zip(indices, densities)):
++                continue
++            for gy in range(subdivisions):
++                for gx in range(subdivisions):
++                    seed = ((context.scatter_seed + slot_index * 1000003) * 1000003 +
++                            gy * subdivisions + gx)
++                    rng = random.Random(seed)
++                    u = (gx + rng.random()) / subdivisions
++                    v = (gy + rng.random()) / subdivisions
++                    x = (sx - header.offset.x + u) * header.slot_size
++                    y = (sy - header.offset.y + v) * header.slot_size
++                    if context.scatter_use_region and (abs(x - cx) > radius or abs(y - cy) > radius):
++                        continue
++                    for index, packed_density in zip(indices, densities):
++                        if index not in models or rng.random() >= _density(packed_density, u, v):
++                            continue
++                        model = models[index].xray.detail.model
++                        scale = rng.uniform(model.min_scale, model.max_scale)
++                        positions, rotations, scales = samples[index]
++                        positions.append((x, y, height))
++                        rotations.append((0.0, 0.0, rng.random() * math.tau))
++                        scales.append((scale, scale, scale))
++                        count += 1
++                        if count >= context.scatter_limit:
++                            break
++                    if count >= context.scatter_limit:
++                        break
++                if count >= context.scatter_limit:
++                    break
++            if count >= context.scatter_limit:
++                break
++        if count >= context.scatter_limit:
++            break
++    for index, (positions, rotations, scales) in samples.items():
++        if positions:
++            _make_emitter(models[index], positions, rotations, scales, collection)
++    if count >= context.scatter_limit:
++        log.warn('Vegetation instance limit reached; increase Instance Limit or select an area', count=count)
++    if not count:
++        log.warn('No vegetation matches the selected area')
+--- before/formats/level/imp/buffers.py
++++ after/formats/level/imp/buffers.py
+@@ -0,0 +1,136 @@
++"""Indexed file-backed buffers: decode only the requested model's vertices."""
++import os
++import struct
++
++from . import vb
++from .. import fmt
++from .... import rw
++from .... import log
++
++
++class GeometryFile:
++    def __init__(self, path, version):
++        self.path = path
++        self.file = open(path, 'rb')
++        try:
++            self.size = os.fstat(self.file.fileno()).st_size
++            self.chunks = {}
++            while self.file.tell() < self.size:
++                chunk_id, size = struct.unpack('<2I', self.read(8))
++                offset = self.file.tell()
++                if chunk_id & 0x80000000 or offset + size > self.size:
++                    raise ValueError('Invalid or compressed geometry chunk')
++                self.chunks[chunk_id] = (offset, size)
++                self.file.seek(size, 1)
++            offset, size = self.chunks[fmt.HEADER]
++            self.file.seek(offset)
++            if size != 4 or struct.unpack('<H', self.read(2))[0] != version:
++                raise ValueError('level and geometry versions differ')
++        except Exception:
++            self.close()
++            raise
++
++    def read(self, size):
++        data = self.file.read(size)
++        if len(data) != size:
++            raise ValueError('Truncated geometry buffer')
++        return data
++
++    def close(self):
++        self.file.close()
++
++    def load(self, level, chunks):
++        offset, size = self.chunks[fmt.Chunks14.VB]
++        self.file.seek(offset)
++        count = struct.unpack('<I', self.read(4))[0]
++        level.vertex_buffers = []
++        for _ in range(count):
++            declaration = []
++            stride = 0
++            while True:
++                item = struct.unpack('<2H4B', self.read(8))
++                stream, item_offset, kind, method, usage, usage_index = item
++                if kind == fmt.types_values[fmt.UNUSED]:
++                    break
++                if stream != 0 or method != 0:
++                    raise ValueError('Unsupported geometry vertex declaration')
++                stride = max(stride, item_offset + struct.calcsize('<' + fmt.types_struct[kind]))
++                declaration.append(item)
++            vertices = struct.unpack('<I', self.read(4))[0]
++            start = self.file.tell()
++            if not stride or start + stride * vertices > offset + size:
++                raise ValueError('Invalid vertex buffer range')
++            level.vertex_buffers.append(VertexBuffer(self, start, vertices, stride, declaration, level.xrlc_version))
++            self.file.seek(start + stride * vertices)
++        offset, size = self.chunks[fmt.Chunks14.IB]
++        self.file.seek(offset)
++        count = struct.unpack('<I', self.read(4))[0]
++        level.indices_buffers = []
++        for _ in range(count):
++            indices = struct.unpack('<I', self.read(4))[0]
++            start = self.file.tell()
++            if start + indices * 2 > offset + size:
++                raise ValueError('Invalid index buffer range')
++            level.indices_buffers.append(IndexBuffer(self, start, indices))
++            self.file.seek(start + indices * 2)
++        if fmt.Chunks14.SWIS in self.chunks:
++            offset, size = self.chunks[fmt.Chunks14.SWIS]
++            self.file.seek(offset)
++            chunks[fmt.Chunks14.SWIS] = self.read(size)
++
++
++class VertexBuffer:
++    float_normals = False
++
++    def __init__(self, owner, offset, count, stride, declaration, version):
++        self.owner, self.offset, self.count = owner, offset, count
++        self.stride, self.declaration, self.version = stride, declaration, version
++
++    def load_range(self, offset, count):
++        if offset < 0 or count < 0 or offset + count > self.count:
++            raise ValueError('Visual vertex range exceeds its geometry buffer')
++        self.owner.file.seek(self.offset + offset * self.stride)
++        data = self.owner.read(count * self.stride)
++        result = vb.VertexBuffer()
++        # The original decoder expects tightly packed declarations. Account for
++        # declaration offsets/padding before handing it a model-sized buffer.
++        packed_stride = sum(struct.calcsize('<' + fmt.types_struct[item[2]]) for item in self.declaration)
++        sequential = [item[1] for item in self.declaration]
++        expected = []
++        cursor = 0
++        for item in self.declaration:
++            expected.append(cursor)
++            cursor += struct.calcsize('<' + fmt.types_struct[item[2]])
++        if packed_stride != self.stride or sequential != expected:
++            packed = bytearray()
++            for index in range(count):
++                for item in self.declaration:
++                    begin = index * self.stride + item[1]
++                    size = struct.calcsize('<' + fmt.types_struct[item[2]])
++                    packed.extend(data[begin:begin + size])
++            data = packed
++        vb._import_vertices_d3d9(self.version, rw.read.PackedReader(data), result, count, self.declaration)
++        return result
++
++
++class IndexBuffer:
++    def __init__(self, owner, offset, count):
++        self.owner, self.offset, self.count = owner, offset, count
++
++    def __getitem__(self, key):
++        if ((key.start is not None and key.start < 0) or
++                (key.stop is not None and key.stop > self.count)):
++            raise ValueError('Visual index range exceeds its geometry buffer')
++        start, stop, step = key.indices(self.count)
++        self.owner.file.seek(self.offset + start * 2)
++        count = max(0, stop - start)
++        return struct.unpack('<{}H'.format(count), self.owner.read(count * 2))[::step]
++
++
++def load(level, chunks, path):
++    try:
++        geometry = GeometryFile(path, level.xrlc_version)
++        level.geometry_files.append(geometry)
++        geometry.load(level, chunks)
++    except (OSError, ValueError, KeyError, struct.error) as error:
++        raise log.AppError('Cannot read level geometry: {}'.format(error), log.props(path=path))
+--- before/formats/level/imp/fastpath.py
++++ after/formats/level/imp/fastpath.py
+@@ -0,0 +1,49 @@
++"""Import the nested FASTPATH GCONTAINER against level.geomx buffers."""
++import bpy
++import struct
++
++from ... import ogf
++from .... import rw
++from .... import utils
++from .... import log
++from . import name
++
++
++def import_visual(data, visual_id, level):
++    ids = ogf.fmt.Chunks_v4
++    chunks = ogf.imp.utility.get_ogf_chunks(data)
++    fp_chunks = rw.utils.get_chunks(chunks[ids.FASTPATH])
++    vb_id, vb_start, vb_count, ib_id, ib_start, ib_count = ogf.imp.gcontainer.read_gcontainer_v4(fp_chunks[ids.GCONTAINER])
++    key = ('FASTPATH', vb_id, vb_start, vb_count, ib_id, ib_start, ib_count)
++    mesh = level.loaded_geometry.get(key)
++    if mesh is None:
++        vertices = level.vertex_buffers[vb_id].load_range(vb_start, vb_count).position
++        indices = level.indices_buffers[ib_id][ib_start:ib_start + ib_count]
++        if len(indices) != ib_count or ib_count % 3 or any(index >= vb_count for index in indices):
++            raise log.AppError('Invalid FastPath index range', log.props(visual=visual_id))
++        faces = [(indices[i], indices[i + 2], indices[i + 1]) for i in range(0, ib_count, 3)]
++        mesh = bpy.data.meshes.new('fastpath_{:06d}'.format(visual_id))
++        mesh.from_pydata(vertices, (), faces)
++        mesh.update()
++        utils.stats.created_msh()
++        level.loaded_geometry[key] = mesh
++    obj = utils.obj.create_object('fastpath_{:06d}'.format(visual_id), mesh, False)
++    collection = level.collections.get('FastPath')
++    if collection is None:
++        collection = utils.version.create_collection(
++            'FastPath', level.collections[name.LEVEL_VISUALS_COLLECTION_NAME]
++        )
++        level.collections['FastPath'] = collection
++    collection.objects.link(obj)
++    obj.xray.version = level.addon_version
++    obj.xray.isroot = False
++    obj.xray.is_level = True
++    obj.xray.level.object_type = 'VISUAL'
++    obj.xray.level.visual_type = 'NORMAL'
++    obj.xray.level.use_fastpath = False
++    obj['xray_geometry_source'] = 'level.geomx / FASTPATH'
++    model_type = chunks[ogf.fmt.HEADER][1]
++    if model_type in (ogf.fmt.ModelType_v4.TREE_ST, ogf.fmt.ModelType_v4.TREE_PM):
++        transform = struct.unpack_from('<16f', chunks[ids.TREEDEF2])
++        ogf.imp.tree.set_tree_transforms(obj, transform)
++    return obj
+--- before/formats/level/imp/geom.py
++++ after/formats/level/imp/geom.py
+@@ -2,28 +2,24 @@
+ import os
+ 
+ # addon modules
+-from . import header
++from . import buffers
+ from .. import fmt
+ from .... import text
+ from .... import log
+-from .... import rw
+ 
+ 
+ def read_geom(level, chunks, context):
++    if context.import_mode == 'LODS':
++        return
+     if level.xrlc_version <= fmt.VERSION_12:
++        if context.import_mode == 'FASTPATH':
++            raise log.AppError('FastPath import requires level version 13 or 14')
+         return
+ 
+-    geom_path = context.filepath + os.extsep + 'geom'
++    geom_path = context.geometry_path
+ 
+     if os.path.exists(geom_path):
+-        geom_reader = rw.utils.get_file_reader(
+-            geom_path,
+-            chunked=True,
+-            update_log=False
+-        )
+-        geom_chunks = rw.utils.get_reader_chunks(geom_reader)
+-        header.get_version(None, geom_chunks, geom_path)
+-        chunks.update(geom_chunks)
++        buffers.load(level, chunks, geom_path)
+ 
+     else:
+         raise log.AppError(
+--- before/formats/level/imp/main.py
++++ after/formats/level/imp/main.py
+@@ -1,5 +1,6 @@
+ # standart modules
+ import os
++import struct
+ 
+ # blender modules
+ import bpy
+@@ -18,6 +19,7 @@
+ from . import sector
+ from . import portal
+ from . import name
++from . import selection
+ from .. import fmt
+ from .... import log
+ from .... import text
+@@ -52,6 +54,7 @@
+         self.collections = {}
+         self.sectors_objects = {}
+         self.loaded_geometry = {}
++        self.geometry_files = []
+ 
+ 
+ def _create_level_object(level, level_collection):
+@@ -81,7 +84,11 @@
+     level.collections[name.LEVEL_MAIN_COLLECTION_NAME] = level_collection
+ 
+     # create level collections
+-    for collection_name in name.LEVEL_COLLECTION_NAMES:
++    component = (level.context.import_mode != 'FULL' or
++                 level.context.use_region or level.context.max_visuals)
++    collection_names = ((name.LEVEL_VISUALS_COLLECTION_NAME, ) if component
++                        else name.LEVEL_COLLECTION_NAMES)
++    for collection_name in collection_names:
+         collection = utils.version.create_collection(
+             collection_name,
+             level_collection
+@@ -101,23 +108,36 @@
+ 
+ 
+ def _import_level(level, context, chunks, chunks_ids, level_object):
++    visual.prepare_visuals(level, chunks, chunks_ids)
+     # shaders
+-    shader.import_shaders(level, context, chunks, chunks_ids)
++    if context.import_mode != 'FASTPATH':
++        shader.import_shaders(level, context, chunks, chunks_ids)
+ 
+     # textures
+-    shader.import_textures(level, chunks, chunks_ids)
++    if context.import_mode != 'FASTPATH':
++        shader.import_textures(level, chunks, chunks_ids)
+ 
+     # vertices
+-    vb.import_vertex_buffers(level, chunks, chunks_ids)
++    if context.import_mode != 'LODS' and level.vertex_buffers is None:
++        vb.import_vertex_buffers(level, chunks, chunks_ids)
+ 
+     # indices
+-    ib.import_indices_buffers(level, chunks, chunks_ids)
++    if context.import_mode != 'LODS' and level.indices_buffers is None:
++        ib.import_indices_buffers(level, chunks, chunks_ids)
+ 
+     # swis
+-    swi.import_swi_buffers(level, chunks, chunks_ids)
++    if context.import_mode != 'LODS':
++        swi.import_swi_buffers(level, chunks, chunks_ids)
+ 
+     # visuals
+     visual.import_visuals(level, chunks, chunks_ids)
++
++    # Component imports are flat and keep only the requested visible models.
++    if (context.import_mode != 'FULL' or context.use_region or context.max_visuals):
++        for obj in level.visuals:
++            if obj is not None and obj.parent is None:
++                obj.parent = level_object
++        return
+ 
+     # sectors
+     sector.import_sectors(level, level_object, chunks, chunks_ids)
+@@ -169,6 +189,11 @@
+ @log.with_context(name='import-game-level')
+ @utils.stats.timer
+ def import_file(imp_ctx):
++    selection.resolve(imp_ctx)
++    # Public/script callers predating the selection properties retain full import.
++    for prop, value in (('use_region', False), ('max_visuals', 0)):
++        if not hasattr(imp_ctx, prop):
++            setattr(imp_ctx, prop, value)
+     utils.stats.status('Import File', imp_ctx.filepath)
+ 
+     level = Level()
+@@ -178,8 +203,16 @@
+     level.name = _get_level_name(imp_ctx.filepath)
+     level.path = os.path.dirname(imp_ctx.filepath)
+ 
+-    imp_ctx.level_path = os.path.dirname(level.file)
+-    imp_ctx.level_name = level.name
++    imp_ctx.configure_level_paths(level.file)
+ 
+     _check_levels_folder(imp_ctx)
+-    _import_main(imp_ctx, level)
++    try:
++        _import_main(imp_ctx, level)
++    except (OSError, ValueError, IndexError, KeyError, struct.error) as error:
++        raise log.AppError(
++            'Cannot import selected level data: {}'.format(error),
++            log.props(path=level.file, mode=imp_ctx.import_mode)
++        )
++    finally:
++        for geometry in level.geometry_files:
++            geometry.close()
+--- before/formats/level/imp/ops.py
++++ after/formats/level/imp/ops.py
+@@ -17,7 +17,7 @@
+ if utils.version.broken_file_browser_filter():
+     FILE_FILTER_IMPORT = '*'
+ else:
+-    FILE_FILTER_IMPORT = 'level'
++    FILE_FILTER_IMPORT = 'level;*.geom;*.geomx'
+ 
+ 
+ class XRAY_OT_import_level(
+@@ -30,7 +30,7 @@
+     bl_description = 'Imports X-Ray compiled level'
+     bl_options = {'REGISTER', 'UNDO'}
+ 
+-    text = 'Game Level'
++    text = 'Game Level / Geometry'
+     ext = 'level'
+     filename_ext = ''
+ 
+@@ -48,8 +48,30 @@
+     )
+     processed = bpy.props.BoolProperty(default=False, options={'HIDDEN'})
+ 
++    import_mode = bpy.props.EnumProperty(
++        name='Import', default='AUTO', items=(
++            ('AUTO', 'From Selected File', 'level: full import; geom: models; geomx: FastPath'),
++            ('FULL', 'Full Level', 'All visuals, sectors, lights and collision'),
++            ('GEOMETRY', 'Models Only', 'Regular geometry and trees, without LODs or service objects'),
++            ('LODS', 'LODs Only', 'LOD billboards from level; level.geom is not needed'),
++            ('TREES', 'Trees Only', 'Tree visuals with their world transforms'),
++            ('FASTPATH', 'FastPath (.geomx)', 'Position-only auxiliary geometry, without materials')
++        )
++    )
++    use_region = bpy.props.BoolProperty(name='Limit to Area', default=False)
++    region_center = bpy.props.FloatVectorProperty(name='Area Center XY', size=2, default=(0.0, 0.0))
++    region_radius = bpy.props.FloatProperty(name='Area Half Size', default=100.0, min=1.0)
++    max_visuals = bpy.props.IntProperty(name='Object Limit (0 = All)', default=0, min=0)
++
+     def draw(self, context):    # pragma: no cover
+         utils.ie.open_imp_exp_folder(self, 'levels_folder')
++        layout = self.layout
++        layout.prop(self, 'import_mode')
++        layout.prop(self, 'max_visuals')
++        layout.prop(self, 'use_region')
++        if self.use_region:
++            layout.prop(self, 'region_center')
++            layout.prop(self, 'region_radius')
+ 
+     @log.execute_with_logger
+     @utils.stats.execute_with_stats
+@@ -67,6 +89,8 @@
+         import_context = ImportLevelContext()
+         import_context.operator = self
+         import_context.filepath = self.filepath
++        for prop in ('import_mode', 'use_region', 'region_center', 'region_radius', 'max_visuals'):
++            setattr(import_context, prop, getattr(self, prop))
+ 
+         # import file
+         try:
+@@ -78,7 +102,7 @@
+         for err in import_context.errors:
+             log.err(err)
+ 
+-        return {'FINISHED'}
++        return {'CANCELLED'} if import_context.errors else {'FINISHED'}
+ 
+     @utils.ie.run_imp_exp_operator
+     def invoke(self, context, event):    # pragma: no cover
+--- before/formats/level/imp/selection.py
++++ after/formats/level/imp/selection.py
+@@ -0,0 +1,80 @@
++"""Selection shared by the level operator and visual reader."""
++import os
++import struct
++
++from ...ogf import fmt as ogf_fmt
++from .... import log
++
++
++def resolve(context):
++    selected = os.path.abspath(context.filepath)
++    stem, extension = os.path.splitext(selected)
++    extension = extension.lower()
++    mode = getattr(context, 'import_mode', 'AUTO')
++    if mode == 'AUTO':
++        mode = {'.geom': 'GEOMETRY', '.geomx': 'FASTPATH'}.get(extension, 'FULL')
++    context.import_mode = mode
++    context.filepath = stem if extension in ('.geom', '.geomx') else selected
++    if not os.path.isfile(context.filepath):
++        raise log.AppError(
++            'Companion level file is required for model descriptions',
++            log.props(path=context.filepath)
++        )
++    context.geometry_path = context.filepath + ('.geomx' if mode == 'FASTPATH' else '.geom')
++
++
++def accepts(level, data):
++    from ...ogf.imp import utility
++    chunks = utility.get_ogf_chunks(data)
++    header = chunks[ogf_fmt.HEADER]
++    version, model_type = struct.unpack_from('<2B', header)
++    mode = level.context.import_mode
++    if version == 4:
++        types = ogf_fmt.ModelType_v4
++        trees = (types.TREE_ST, types.TREE_PM)
++    elif version == 3:
++        types = ogf_fmt.ModelType_v3
++        trees = (types.TREE, )
++    else:
++        types = ogf_fmt.ModelType_v2
++        trees = ()
++
++    lod_type = getattr(types, 'LOD', -1)
++    if mode == 'LODS' and model_type != lod_type:
++        return False
++    if mode == 'TREES' and model_type not in trees:
++        return False
++    if mode == 'GEOMETRY' and model_type in (lod_type, types.HIERRARHY):
++        return False
++    if mode == 'FASTPATH':
++        return version == 4 and ogf_fmt.Chunks_v4.FASTPATH in chunks and in_region(level, chunks, header, model_type in trees)
++    # A component import has a flat root; unused hierarchy empties add no geometry.
++    if model_type == types.HIERRARHY and (
++            mode != 'FULL' or getattr(level.context, 'use_region', False) or
++            getattr(level.context, 'max_visuals', 0)):
++        return False
++    return in_region(level, chunks, header, model_type in trees)
++
++
++def in_region(level, chunks, header, is_tree):
++    context = level.context
++    if not getattr(context, 'use_region', False):
++        return True
++    version = header[0]
++    if is_tree:
++        ids = ogf_fmt.Chunks_v4 if version == 4 else ogf_fmt.Chunks_v3
++        transform = struct.unpack_from('<16f', chunks[ids.TREEDEF2])
++        x, y = transform[12], transform[14]
++        extent = 0.0
++    elif version == 4:
++        minimum = struct.unpack_from('<3f', header, 4)
++        maximum = struct.unpack_from('<3f', header, 16)
++        x = (minimum[0] + maximum[0]) * 0.5
++        y = (minimum[2] + maximum[2]) * 0.5
++        extent = max(maximum[0] - minimum[0], maximum[2] - minimum[2]) * 0.5
++    else:
++        # Older headers keep bounds in separate chunks; retain them conservatively.
++        return True
++    cx, cy = context.region_center
++    radius = context.region_radius + extent
++    return abs(x - cx) <= radius and abs(y - cy) <= radius
+--- before/formats/level/imp/shader.py
++++ after/formats/level/imp/shader.py
+@@ -53,10 +53,11 @@
+         level.materials = []
+         level.images = []
+ 
+-        for _ in range(shaders_count):
++        used = getattr(level, 'used_shader_ids', None)
++        for shader_id in range(shaders_count):
+             shader = packed_reader.gets()
+ 
+-            if shader:
++            if shader and (used is None or shader_id in used):
+                 bpy_mat, bpy_img = import_shader(level, context, shader)
+             else:
+                 # first empty shader
+--- before/formats/level/imp/visual.py
++++ after/formats/level/imp/visual.py
+@@ -1,6 +1,10 @@
+ # addon modules
+ from ... import ogf
+ from .... import rw
++from .... import log
++import struct
++from . import selection
++from . import fastpath
+ 
+ 
+ def _set_hierrarhy_children(level):
+@@ -8,14 +12,50 @@
+         for child_index in hierrarhy_visual.children:
+             hierrarhy_obj = level.visuals[hierrarhy_visual.index]
+             child_obj = level.visuals[child_index]
+-            child_obj.parent = hierrarhy_obj
++            if hierrarhy_obj is not None and child_obj is not None:
++                child_obj.parent = hierrarhy_obj
++
++
++def prepare_visuals(level, chunks, chunks_ids):
++    data = chunks.pop(chunks_ids.VISUALS)
++    chunked_reader = rw.read.ChunkedReader(data)
++    level.selected_visuals = []
++    level.used_shader_ids = None if level.context.import_mode == 'FULL' else set()
++    limit = getattr(level.context, 'max_visuals', 0)
++    for visual_id, visual_data in chunked_reader:
++        while len(level.visuals) <= visual_id:
++            level.visuals.append(None)
++        if limit and len(level.selected_visuals) >= limit:
++            continue
++        if not selection.accepts(level, visual_data):
++            continue
++        level.selected_visuals.append((visual_id, visual_data))
++        if level.used_shader_ids is not None:
++            visual_chunks = ogf.imp.utility.get_ogf_chunks(visual_data)
++            header = visual_chunks[ogf.fmt.HEADER]
++            if header[0] == 4:
++                level.used_shader_ids.add(struct.unpack_from('<H', header, 2)[0])
++            else:
++                # Old visuals may override the header shader via TEXTURE_L.
++                level.used_shader_ids = None
+ 
+ 
+ def import_visuals(level, chunks, chunks_ids):
+-    data = chunks.pop(chunks_ids.VISUALS)
+-    chunked_reader = rw.read.ChunkedReader(data)
+-
+-    for visual_id, visual_data in chunked_reader:
+-        ogf.imp.main.import_level_visual(visual_data, visual_id, level)
++    imported = 0
++    limit = getattr(level.context, 'max_visuals', 0)
++    for visual_id, visual_data in level.selected_visuals:
++        if level.context.import_mode == 'FASTPATH':
++            obj = fastpath.import_visual(visual_data, visual_id, level)
++        else:
++            # Existing model readers append; move that object to its original ID.
++            ogf.imp.main.import_level_visual(visual_data, visual_id, level)
++            obj = level.visuals.pop()
++        level.visuals[visual_id] = obj
++        imported += 1
+ 
+     _set_hierrarhy_children(level)
++    level.selected_visuals = []
++    if limit and imported >= limit:
++        log.warn('Object limit reached; increase Object Limit to import more', count=imported)
++    if not imported:
++        log.warn('No visuals match the selected import mode and area')
+--- before/formats/ogf/imp/gcontainer.py
++++ after/formats/ogf/imp/gcontainer.py
+@@ -4,7 +4,11 @@
+ 
+ def load_vcontainer(visual, lvl, vb_index, vb_offset, vb_size):
+     vb = lvl.vertex_buffers[vb_index]
+-    vb_slice = slice(vb_offset, vb_offset + vb_size)
++    if hasattr(vb, 'load_range'):
++        vb = vb.load_range(vb_offset, vb_size)
++        vb_slice = slice(None)
++    else:
++        vb_slice = slice(vb_offset, vb_offset + vb_size)
+ 
+     visual.vertices = vb.position[vb_slice]
+     visual.normals = vb.normal[vb_slice]

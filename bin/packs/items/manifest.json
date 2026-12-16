@@ -3,9 +3,9 @@
   "catalogFormat": "typed-json-v2",
   "packageKind": "source",
   "status": "active",
-  "catalogVersion": "633587894572286eaf74c37b57d8f7f6447b7803f4c22848c64f5fd8a1393f61",
+  "catalogVersion": "4004cecaa8b4c1669d1804fce3e766550a7c61fd915435de5a78849be3de820d",
   "sourceCatalogVersion": "123cc255a39843fa979aa529249db617",
-  "totalItems": 2230,
+  "totalItems": 2231,
   "categoryCount": 95,
   "originalItems": 2227,
   "effects": 484,
@@ -18,7 +18,7 @@
   "migrationApproved": true,
   "migrationActivated": true,
   "classCounts": {
-    "Weapon": 81,
+    "Weapon": 82,
     "Cloth": 210,
     "Artifact": 70,
     "Gadget": 37,
@@ -11731,7 +11731,12 @@
     },
     {
       "path": "definitions/weapons/assault_rifles/ak12_bas_1000002.json",
-      "sha256": "d702f6dda045aa8d3df364358c64398ff8433738d3222755d67f23134cde98a0",
+      "sha256": "ab276449b9c2915d4baba5e8cd59903d8b9838394ea014ebbeb28c0de4a8cd0f",
+      "kind": "item"
+    },
+    {
+      "path": "definitions/weapons/assault_rifles/wpn_ak104_alfa_so_1000003.json",
+      "sha256": "ddd6b0cf66f2e18f4fc40f39c890595034fbff9c990e880768c14637a304a47d",
       "kind": "item"
     }
   ]

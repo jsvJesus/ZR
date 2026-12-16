@@ -32,11 +32,11 @@
           "loot": [
             {
               "category": "AMMO",
-              "typeId": 610083,
+              "typeId": 631,
               "chance": 100.0,
               "rarity": "Common",
-              "minCount": 1,
-              "maxCount": 1
+              "minCount": 16,
+              "maxCount": 35
             }
           ]
         },
@@ -115,7 +115,7 @@
           "loot": [
             {
               "category": "WEAPON",
-              "typeId": 5220,
+              "typeId": 1000003,
               "chance": 100,
               "rarity": "Common",
               "minCount": 1,
