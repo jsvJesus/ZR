@@ -9,6 +9,8 @@ namespace Runtime.Gameplay.Player
 
         public long Credits { get; init; }
 
+        public long? Silver { get; init; }
+
         public long Gold { get; init; }
 
         public string Faction { get; init; } = string.Empty;
@@ -63,6 +65,7 @@ namespace Runtime.Gameplay.Player
                 Name = profile.Name.Trim(),
 
                 Credits = Math.Max(0, profile.Credits),
+                Silver = profile.Silver is long silver ? Math.Max(0, silver) : null,
                 Gold = Math.Max(0, profile.Gold),
 
                 Faction = profile.Faction ?? string.Empty,

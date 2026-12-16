@@ -646,6 +646,8 @@ namespace Runtime.UI.Inventory
             }
         }
 
+        public void RotateDraggedItem() => _browser.RotateDraggedItem();
+
         public void CancelInteraction()
         {
             _browser.CancelInteraction();

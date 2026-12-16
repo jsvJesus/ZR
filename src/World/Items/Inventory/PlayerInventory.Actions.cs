@@ -2,73 +2,6 @@ namespace ZoneReborn.World.Items.Inventory
 {
     public sealed partial class PlayerInventory
     {
-        public bool TryMoveBackpack(
-            Guid sourceId,
-            Guid? targetId,
-            bool insert = false)
-        {
-            int sourceIndex =
-                _backpack.IndexOf(sourceId);
-
-            if (sourceIndex < 0)
-            {
-                return false;
-            }
-
-            if (targetId == null)
-            {
-                return TryMoveToEnd(sourceId);
-            }
-
-            if (sourceId == targetId.Value)
-            {
-                return true;
-            }
-
-            int targetIndex =
-                _backpack.IndexOf(targetId.Value);
-
-            if (targetIndex < 0)
-            {
-                return false;
-            }
-
-            if (insert)
-            {
-                _backpack.RemoveAt(sourceIndex);
-
-                _backpack.Insert(
-                    targetIndex,
-                    sourceId);
-
-                NotifyChanged();
-
-                return true;
-            }
-
-            ItemInstance source = _items[sourceId];
-
-            ItemInstance target =
-                _items[targetId.Value];
-
-            if (target.CanStackWith(_database, source))
-            {
-                ItemDefinition definition =
-                    _database.Get(target.TypeId);
-
-                if (target.Quantity < definition.MaxStack)
-                {
-                    return TryMerge(
-                        sourceId,
-                        targetId.Value);
-                }
-            }
-
-            return TrySwap(
-                sourceId,
-                targetId.Value);
-        }
-
         public bool TryMoveEquipment(
             Guid instanceId,
             EquipmentSlot target)
@@ -144,7 +77,7 @@ namespace ZoneReborn.World.Items.Inventory
 
         public bool TryAutoEquip(Guid instanceId)
         {
-            if (!_backpack.Contains(instanceId))
+            if (!_grid.Contains(instanceId))
             {
                 return false;
             }
@@ -264,8 +197,8 @@ namespace ZoneReborn.World.Items.Inventory
                     pair.Value);
             }
 
-            preview._backpack.AddRange(
-                _backpack);
+            preview._grid = _grid.Copy();
+            preview.AutoSort = AutoSort;
 
             foreach (var pair in _equipment)
             {
@@ -383,10 +316,8 @@ namespace ZoneReborn.World.Items.Inventory
                     _quickSlots.Length);
             }
 
-            _backpack.Clear();
-
-            _backpack.AddRange(
-                preview._backpack);
+            _grid = preview._grid.Copy();
+            AutoSort = preview.AutoSort;
 
             _equipment.Clear();
 

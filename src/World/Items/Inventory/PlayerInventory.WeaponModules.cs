@@ -108,7 +108,7 @@ namespace ZoneReborn.World.Items.Inventory
             WeaponModuleKind kind)
         {
             if (weaponId == moduleId ||
-                !_backpack.Contains(moduleId) ||
+                !_grid.Contains(moduleId) ||
                 !_items.TryGetValue(weaponId, out ItemInstance? weapon) ||
                 !_items.TryGetValue(moduleId, out ItemInstance? module) ||
                 module.Quantity != 1 ||
@@ -137,7 +137,7 @@ namespace ZoneReborn.World.Items.Inventory
             ItemInstance updatedWeapon =
                 weapon.WithWeaponModules(modules);
 
-            _backpack.Remove(moduleId);
+            _grid.Remove(moduleId);
             _items.Remove(moduleId);
 
             ReplaceQuickSlotReferences(moduleId, null);
@@ -171,7 +171,8 @@ namespace ZoneReborn.World.Items.Inventory
             ItemDefinition definition =
                 _database.Get(module.TypeId);
 
-            if (!definition.ReadBool("CanDetach"))
+            if (!definition.ReadBool("CanDetach") ||
+                !_grid.Copy().TryAdd(module.InstanceId, GetFootprint(module)))
             {
                 return false;
             }
@@ -211,8 +212,10 @@ namespace ZoneReborn.World.Items.Inventory
             ItemInstance updatedWeapon =
                 weapon.WithWeaponModules(modules);
 
+            if (!_grid.TryAdd(module.InstanceId, GetFootprint(module)))
+                return false;
+
             _items.Add(module.InstanceId, module);
-            _backpack.Add(module.InstanceId);
 
             _items[weaponId] = updatedWeapon;
 

@@ -242,27 +242,36 @@ function renderBackpack() {
 
     elements.grid.replaceChildren();
 
-    const items = inventory.backpack.filter(
-        matchesFilter
-    );
-
-    for (let index = 0;
-         index < inventory.maxSlots;
-         index++) {
-        const slot = createElement("div", "slot");
-
-        slot.dataset.slotIndex = index;
-        slot.dataset.container = "backpack";
-        slot.classList.toggle("backpack-extension", index >= inventory.baseSlots);
-
-        const item = items[index];
-
-        if (item) {
-            renderItem(slot, item);
-        }
-
-        elements.grid.appendChild(slot);
+    const grid = elements.grid;
+    grid.style.gridTemplateColumns = `repeat(${inventory.columns}, var(--cell-size))`;
+    for (let index = 0; index < inventory.maxSlots; index++) {
+        const cell = createElement("div", "slot grid-cell");
+        cell.dataset.container = "backpack";
+        cell.dataset.slotIndex = index;
+        cell.style.gridColumn = index % inventory.columns + 1;
+        cell.style.gridRow = Math.floor(index / inventory.columns) + 1;
+        cell.classList.toggle("backpack-extension", index >= inventory.baseSlots);
+        grid.appendChild(cell);
     }
+
+    let count = 0;
+    for (const item of inventory.backpack) {
+        const slot = createElement("div", "slot grid-item");
+        slot.dataset.container = "backpack";
+        slot.setAttribute("aria-label", item.name);
+        renderItem(slot, item);
+        placeGridItem(slot, item);
+        if (matchesFilter(item)) count++;
+        else slot.classList.add("filtered-out");
+        grid.appendChild(slot);
+    }
+    document.getElementById("inventory-count").textContent =
+        count === inventory.backpack.length ? `Предметов ${count}` :
+            `Показано ${count} из ${inventory.backpack.length}`;
+    document.getElementById("auto-sort").checked = inventory.autoSort;
+    const silver = inventory.profile?.silver;
+    document.getElementById("silver").textContent = silver == null ? "—" :
+        Number(silver).toLocaleString("ru-RU");
 
     scroll.scrollTop = scrollTop;
 }
@@ -442,7 +451,7 @@ function renderItem(slot, item) {
             createElement(
                 "span",
                 "item-quantity",
-                item.usesRemaining
+                item.initialUses > 1 ? `${item.usesRemaining}/${item.initialUses}` : item.usesRemaining
             )
         );
     }
@@ -622,15 +631,12 @@ function formatModuleModifier(value) {
     return `${sign}${delta.toFixed(1)}%`;
 }
 
-function showTooltip(item, event) {
-    elements.tooltipName.textContent =
-        item.name;
-
-    elements.tooltipDescription.textContent =
-        item.description || "";
-
+function itemProperties(item) {
     const properties = [];
-
+    if (item.grid) {
+        const {width, height} = gridShape(item);
+        properties.push(`Размер: ${width} × ${height}${item.grid.canRotate ? " · поворот R" : ""}`);
+    }
     if (item.categoryName) {
         properties.push(`Категория: ${item.categoryName}`);
     }
@@ -844,8 +850,20 @@ function showTooltip(item, event) {
         }
     }
 
-    elements.tooltipProperties.textContent =
-        properties.join("\n");
+    return properties;
+}
+
+function showTooltip(item, event) {
+    if (document.body.classList.contains("inventory-dragging")) return;
+    elements.tooltipName.textContent = item.name;
+    elements.tooltipDescription.textContent = "";
+    const summary = [];
+    if (item.quantity > 1) summary.push(`Количество: ${item.quantity} / ${item.maxStack}`);
+    if (item.usesRemaining != null) summary.push(`Использований: ${item.usesRemaining}`);
+    if (item.totalWeight != null) summary.push(`Вес: ${item.totalWeight.toFixed(2)} кг`);
+    if (item.condition != null) summary.push(`Состояние: ${item.condition.toFixed(1)}%`);
+    if (item.magazine) summary.push(`Заряд: ${item.magazine.count}/${item.magazine.capacity}`);
+    elements.tooltipProperties.textContent = summary.join("\n");
 
     elements.tooltip.hidden = false;
 

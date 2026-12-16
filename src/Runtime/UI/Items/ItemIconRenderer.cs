@@ -1,3 +1,4 @@
+using ZoneReborn.World.Characters;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using Runtime.Viewport.Scene;
@@ -30,9 +31,18 @@ public static class ItemIconRenderer
         CancellationToken cancellationToken = default,
         ItemIconSettings? settings = null)
     {
+        ItemIconFrame? result = null;
+        RenderViews(assets, modelPath, width, height, cancellationToken,
+            [settings ?? ItemIconSettings.Default], frame => result = frame);
+        return result!;
+    }
+
+    // One D3D device and one set of targets for the lifetime of an open inspection.
+    internal static void RenderViews(AssetPaths assets, string modelPath, int width, int height,
+        CancellationToken cancellationToken, IEnumerable<ItemIconSettings> views,
+        Action<ItemIconFrame> publish, ItemDatabase? database = null, ItemInstance? item = null)
+    {
         ArgumentNullException.ThrowIfNull(assets);
-        settings ??= ItemIconSettings.Default;
-        settings.Validate();
 
         ValidateResolution(
             width,
@@ -65,16 +75,23 @@ public static class ItemIconRenderer
                 $"Cannot load model: {normalizedPath}\n" +
                 string.Join("\n", scene.Warnings));
 
-        Matrix4x4 modelTransform = CreateModelTransform(
-            model.Bounds,
-            settings);
-
-        var camera = CreateCamera(
-            model.Bounds,
-            modelTransform,
-            width,
-            height,
-            settings);
+        var parts = new List<(SceneModel Model, Matrix4x4 Transform)>();
+        SceneBounds bounds = model.Bounds;
+        if (item != null && database != null && database.Get(item.TypeId).Class == ItemClass.Weapon)
+        {
+            model = CharacterLoader.ReadWorldWeaponBody(assets, database,
+                database.Get(item.TypeId), normalizedPath) ?? model;
+            bounds = model.Bounds;
+            foreach (var (path, transform) in CharacterLoader.ReadWorldModules(assets, database, item, normalizedPath))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var part = scene.Models.Get(path) ?? throw new InvalidDataException($"Missing module: {path}");
+                parts.Add((part, transform));
+                var box = part.Bounds.Transform(transform);
+                bounds = new SceneBounds(Vector3.Min(bounds.Minimum, box.Minimum),
+                    Vector3.Max(bounds.Maximum, box.Maximum));
+            }
+        }
 
         cancellationToken.ThrowIfCancellationRequested();
 
@@ -174,94 +191,114 @@ public static class ItemIconRenderer
             objectPreview: true,
             itemIconMode: true);
 
-        byte[] pixels;
-
-        try
+        foreach (var settings in views)
         {
-            context.ClearState();
+            cancellationToken.ThrowIfCancellationRequested();
+            settings.Validate();
+            Matrix4x4 modelTransform = CreateModelTransform(
+                bounds,
+                settings);
 
-            context.OutputMerger.SetRenderTargets(
-                depthTarget,
-                target);
-
-            context.ClearRenderTargetView(
-                target,
-                new RawColor4(
-                    0f,
-                    0f,
-                    0f,
-                    0f));
-
-            context.ClearDepthStencilView(
-                depthTarget,
-                DepthStencilClearFlags.Depth |
-                DepthStencilClearFlags.Stencil,
-                1f,
-                0);
-
-            context.Rasterizer.SetViewport(
-                0,
-                0,
-                width,
-                height);
-
-            renderer.RenderItemIcon(
-                model,
-                camera.Position,
-                camera.ViewProjection,
-                cancellationToken,
+            var camera = CreateCamera(
+                bounds,
                 modelTransform,
-                settings.Exposure);
+                width,
+                height,
+                settings);
 
-            context.ClearState();
+            byte[] pixels;
+
+            try
+            {
+                context.ClearState();
+
+                context.OutputMerger.SetRenderTargets(
+                    depthTarget,
+                    target);
+
+                context.ClearRenderTargetView(
+                    target,
+                    new RawColor4(
+                        0f,
+                        0f,
+                        0f,
+                        0f));
+
+                context.ClearDepthStencilView(
+                    depthTarget,
+                    DepthStencilClearFlags.Depth |
+                    DepthStencilClearFlags.Stencil,
+                    1f,
+                    0);
+
+                context.Rasterizer.SetViewport(
+                    0,
+                    0,
+                    width,
+                    height);
+
+                renderer.RenderItemIcon(
+                    model,
+                    camera.Position,
+                    camera.ViewProjection,
+                    cancellationToken,
+                    modelTransform,
+                    settings.Exposure);
+
+                foreach (var part in parts)
+                    renderer.RenderItemIcon(part.Model, camera.Position, camera.ViewProjection,
+                        cancellationToken, part.Transform * modelTransform, settings.Exposure);
+
+                context.ClearState();
+
+                cancellationToken.ThrowIfCancellationRequested();
+
+                context.CopyResource(
+                    color,
+                    staging);
+
+                pixels = ReadPixels(
+                    context,
+                    staging,
+                    width,
+                    height);
+            }
+            finally
+            {
+                context.ClearState();
+            }
 
             cancellationToken.ThrowIfCancellationRequested();
 
-            context.CopyResource(
-                color,
-                staging);
+            ConvertToStraightAlpha(pixels);
 
-            pixels = ReadPixels(
-                context,
-                staging,
-                width,
-                height);
-        }
-        finally
-        {
-            context.ClearState();
-        }
+            bool hasVisiblePixels = false;
 
-        cancellationToken.ThrowIfCancellationRequested();
-
-        ConvertToStraightAlpha(pixels);
-
-        bool hasVisiblePixels = false;
-
-        for (int i = 3; i < pixels.Length; i += 4)
-        {
-            if (pixels[i] == 0)
+            for (int i = 3; i < pixels.Length; i += 4)
             {
-                continue;
+                if (pixels[i] == 0)
+                {
+                    continue;
+                }
+
+                hasVisiblePixels = true;
+
+                break;
             }
 
-            hasVisiblePixels = true;
+            if (!hasVisiblePixels)
+            {
+                throw new InvalidDataException(
+                    $"The rendered item icon is empty: {normalizedPath}");
+            }
 
-            break;
+            publish(new ItemIconFrame(
+                width,
+                height,
+                pixels,
+                normalizedPath,
+                scene.Warnings.Distinct().ToArray()));
         }
-
-        if (!hasVisiblePixels)
-        {
-            throw new InvalidDataException(
-                $"The rendered item icon is empty: {normalizedPath}");
-        }
-
-        return new ItemIconFrame(
-            width,
-            height,
-            pixels,
-            normalizedPath,
-            scene.Warnings.Distinct().ToArray());
     }
 
     public static (int Width, int Height)

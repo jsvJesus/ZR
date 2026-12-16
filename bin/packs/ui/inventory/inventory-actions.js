@@ -58,7 +58,8 @@
             slot: -1,
             sourceSlot: -1,
             quantity: 0,
-            insert: false,
+            sourceStorageId: inventory.storageId,
+            destinationStorageId: inventory.storageId,
             ...data
         };
 
@@ -98,7 +99,7 @@
     window.requestLootAction = function (
         action,
         sourceId,
-        containerId
+        containerId, lootRevision
     ) {
         if (
             action !== "takeLoot" &&
@@ -111,7 +112,9 @@
             action,
             sourceId,
             {
-                targetId: containerId
+                targetId: containerId,
+                sourceStorageId: containerId,
+                lootRevision
             }
         );
     };
@@ -298,8 +301,7 @@
 
     function getDropCommand(
         source,
-        target,
-        insert = false
+        target
     ) {
         if (!source?.item ||
             !target ||
@@ -307,7 +309,7 @@
             return null;
         }
 
-        if (source.node === target.node) {
+        if (source.node === target.node && target.container !== "backpack") {
             return null;
         }
 
@@ -435,28 +437,46 @@
             };
         }
 
-        if (target.container === "backpack") {
-            if (source.container === "equipment") {
-                if (!hasFreeSlots()) {
-                    return null;
+        if (target.container !== "backpack" || !pointer?.dragging) return null;
+
+        const item = source.item;
+        const {left, top, step} = gridMetrics();
+        const rotated = pointer.rotated;
+        const position = {
+            x: Math.round((pointer.left - left) / step),
+            y: Math.round((pointer.top - top) / step),
+            rotated
+        };
+        const rect = gridRect(item, position);
+        const other = target.id && source.id !== target.id ? target.item : null;
+        const cells = source.container === "equipment" && source.index === 127
+            ? inventory.baseSlots : inventory.maxSlots;
+        let command = null;
+        if (source.container === "equipment") {
+            if (gridFits(rect, cells, []) && inventory.backpack.every(existing => {
+                const r = gridRect(existing);
+                return (r.y + r.height - 1) * inventory.columns + r.x + r.width <= cells;
+            })) command = {action: "unequip", slot: source.index, position};
+        } else if (source.container === "backpack") {
+            if (other && other.typeId === item.typeId && other.quantity < other.maxStack &&
+                other.condition === item.condition && other.usesRemaining === item.usesRemaining) {
+                command = {action: "merge", targetId: other.instanceId};
+            } else if (gridFits(rect, cells, [source.id])) {
+                command = {action: "move", position};
+            } else if (other && position.x === other.position.x && position.y === other.position.y) {
+                const reverse = gridRect(other, {...item.position, rotated: other.position.rotated});
+                const skip = [source.id, other.instanceId];
+                if (!rectanglesOverlap(rect, reverse) && gridFits(rect, cells, skip) &&
+                    gridFits(reverse, cells, skip)) {
+                    command = {action: "swap", targetId: other.instanceId, position};
                 }
-
-                return {
-                    action: "unequip",
-                    slot: source.index
-                };
-            }
-
-            if (source.container === "backpack") {
-                return {
-                    action: "move",
-                    targetId: target.id,
-                    insert: insert
-                };
             }
         }
-
-        return null;
+        if (ghost && command?.action !== "merge") {
+            ghost.style.left = left + position.x * step + "px";
+            ghost.style.top = top + position.y * step + "px";
+        }
+        return command;
     }
 
     function createGhost(item) {
@@ -502,9 +522,42 @@
             return;
         }
 
-        ghost.style.left = `${x - 32}px`;
-        ghost.style.top = `${y - 32}px`;
+        const {step, gap} = gridMetrics();
+        const shape = gridShape(pointer.source.item, pointer.rotated);
+        const width = shape.width * step - gap;
+        const height = shape.height * step - gap;
+        pointer.clientX = x;
+        pointer.clientY = y;
+        pointer.left = x - pointer.fx * width;
+        pointer.top = y - pointer.fy * height;
+        Object.assign(ghost.style, {
+            left: pointer.left + "px", top: pointer.top + "px",
+            width: width + "px", height: height + "px"
+        });
+        orientGridIcon(ghost, pointer.rotated);
     }
+
+    window.rotateInventoryItem = () => {
+        if (!pointer?.dragging || !pointer.source.item.grid.canRotate ||
+            !["backpack", "equipment"].includes(pointer.source.container)) return;
+        pointer.rotated = !pointer.rotated;
+        const {fx, fy, clientX, clientY} = pointer;
+        pointer.fx = pointer.rotated ? 1 - fy : fy;
+        pointer.fy = pointer.rotated ? fx : 1 - fx;
+        moveGhost(clientX, clientY);
+        highlightTarget(pointer);
+    };
+
+    document.addEventListener("keydown", event => {
+        if (!event.repeat && event.code === "KeyR") window.rotateInventoryItem();
+        if (event.code === "Escape") cancelInteraction();
+    });
+
+    document.getElementById("inventory-scroll").addEventListener("scroll", () => {
+        if (!pointer?.dragging) return;
+        moveGhost(pointer.clientX, pointer.clientY);
+        highlightTarget(pointer);
+    });
 
     function startDrag(event) {
         if (!pointer || pointer.dragging) {
@@ -544,6 +597,7 @@
         document.querySelectorAll(
             ".slot[data-container]"
         ).forEach(node => {
+            if (node.dataset.container === "backpack") return;
             const target = readSlot(node);
 
             node.classList.toggle(
@@ -575,22 +629,13 @@
 
         const target = readSlot(slot);
 
-        if (!target ||
-            target.node === pointer.source.node) {
-            return;
+        const valid = getDropCommand(pointer.source, target);
+        ghost.classList.toggle("valid", Boolean(valid));
+        ghost.classList.toggle("invalid", !valid);
+        ghost.dataset.action = ({merge: "Объединить", swap: "Обменять"})[valid?.action] || "";
+        if (target && (target.container !== "backpack" || valid?.action === "merge")) {
+            target.node.classList.add(valid ? "drop-target" : "drop-forbidden");
         }
-
-        const valid = getDropCommand(
-            pointer.source,
-            target,
-            event.shiftKey
-        );
-
-        target.node.classList.add(
-            valid
-                ? "drop-target"
-                : "drop-forbidden"
-        );
     }
 
     function releasePointer() {
@@ -759,7 +804,11 @@
                 return;
             }
 
+            const bounds = source.node.getBoundingClientRect();
             pointer = {
+                rotated: source.container === "backpack" && source.item.position.rotated,
+                fx: (event.clientX - bounds.left) / bounds.width,
+                fy: (event.clientY - bounds.top) / bounds.height,
                 source: source,
                 pointerId: event.pointerId,
                 x: event.clientX,
@@ -859,15 +908,11 @@
                 )
             );
 
+            if (dragging) moveGhost(event.clientX, event.clientY);
+            const command = dragging ? getDropCommand(source, target) : null;
             releasePointer();
 
             if (dragging) {
-                const command = getDropCommand(
-                    source,
-                    target,
-                    event.shiftKey
-                );
-
                 if (!command) {
                     if (target &&
                         target.node !== source.node) {
@@ -1036,6 +1081,7 @@
                 );
             }
 
+            addMenuButton("Информация", () => openInfoDialog(item));
             positionMenu(x, y);
 
             return;
@@ -1054,10 +1100,7 @@
         }
 
         if (source.container === "backpack") {
-            if (item.allowedSlots.length > 0) {
-                const customization =
-                    item.wearableCategory === "Customization";
-
+            if (item.canDrop) {
                 addMenuButton(
                     "Выбросить",
                     () => sendCommand(
@@ -1065,7 +1108,10 @@
                         source.id
                     )
                 );
+            }
 
+            if (item.allowedSlots.length > 0) {
+                const customization = item.wearableCategory === "Customization";
                 addMenuButton(
                     customization
                         ? "Надеть"
@@ -1189,6 +1235,7 @@
     }
 
     function closeModal() {
+        window.stopItemInspection?.();
         modal.hidden = true;
 
         modal.replaceChildren();
@@ -1379,41 +1426,65 @@
         updateQuantity(1);
     }
 
+    function showSortPreview(automatic) {
+        if (!inventory || pending) return;
+        if (!inventory.sortPreview) {
+            showNotice("Не удалось разместить все предметы. Раскладка сохранена.");
+            return;
+        }
+        const dialog = createDialog(automatic ? "Включить автосортировку?" : "Сортировка по размеру");
+        const preview = createElement("div", "sort-grid");
+        preview.style.gridTemplateColumns = `repeat(${inventory.columns}, 44px)`;
+        for (let index = 0; index < inventory.maxSlots; index++) {
+            const cell = createElement("div", "sort-cell");
+            cell.style.gridColumn = index % inventory.columns + 1;
+            cell.style.gridRow = Math.floor(index / inventory.columns) + 1;
+            preview.appendChild(cell);
+        }
+        for (const item of inventory.backpack) {
+            const node = createElement("div", "sort-item");
+            placeGridItem(node, item, inventory.sortPreview[item.instanceId]);
+            node.title = item.name;
+            if (item.icon) node.appendChild(createImage(item.icon, "item-icon"));
+            else node.textContent = item.name;
+            preview.appendChild(node);
+        }
+        const buttons = createElement("div", "inventory-dialog-buttons");
+        buttons.append(dialogButton("Отмена", closeModal), dialogButton("Применить", () => {
+            closeModal();
+            sendCommand(automatic ? "autoSort" : "sort", inventory.storageId);
+        }));
+        dialog.append(preview, buttons);
+    }
+
+    document.getElementById("sort-preview").addEventListener("click", () => {
+        showSortPreview(inventory?.autoSort);
+    });
+    document.getElementById("auto-sort").addEventListener("change", event => {
+        event.target.checked = Boolean(inventory?.autoSort);
+        if (!inventory || pending) return;
+        if (inventory.autoSort) sendCommand("manualSort", inventory.storageId);
+        else showSortPreview(true);
+    });
+
     function openInfoDialog(item) {
         const dialog = createDialog(
             item.name
         );
 
-        const properties = [];
-
-        if (item.description) {
-            properties.push(
-                item.description,
-                ""
-            );
+        dialog.classList.add("item-details");
+        const artwork = createElement("div", "details-artwork");
+        if (item.icon) artwork.appendChild(createImage(item.icon, "details-icon"));
+        if (item.hasModel && ["backpack", "equipment", "quick"].some(container =>
+            document.querySelector(`[data-container="${container}"][data-instance-id="${item.instanceId}"]`))) {
+            const inspect = dialogButton("Осмотреть в 3D", () => {
+                startItemInspection(dialog, item, () => openInfoDialog(item));
+            });
+            artwork.appendChild(inspect);
         }
-
-        properties.push(
-            `Количество: ${item.quantity}`
-        );
-
-        if (item.unitWeight != null) {
-            properties.push(
-                `Вес: ${(item.unitWeight * item.quantity).toFixed(2)} кг`
-            );
-        }
-
-        if (item.condition != null) {
-            properties.push(
-                `Состояние: ${item.condition.toFixed(1)}%`
-            );
-        }
-
-        if (item.usesRemaining != null) {
-            properties.push(
-                `Использований: ${item.usesRemaining}`
-            );
-        }
+        dialog.appendChild(artwork);
+        const properties = itemProperties(item);
+        if (item.description) properties.push("", item.description);
 
         dialog.appendChild(
             createElement(

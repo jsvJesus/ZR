@@ -43,6 +43,7 @@
         cell.className = "loot-item";
 
         cell.title = item.name;
+        placeGridItem(cell, item);
 
         cell.setAttribute(
             "aria-label",
@@ -110,7 +111,7 @@
             window.requestLootAction?.(
                 "takeLoot",
                 item.id,
-                currentLoot.id
+                currentLoot.id, currentLoot.revision
             );
         });
 
@@ -126,7 +127,7 @@
             window.requestLootAction?.(
                 "takeLoot",
                 item.id,
-                currentLoot.id
+                currentLoot.id, currentLoot.revision
             );
         });
 
@@ -142,7 +143,7 @@
         window.requestLootAction?.(
             "takeAllLoot",
             currentLoot.id,
-            currentLoot.id
+            currentLoot.id, currentLoot.revision
         );
     });
 
@@ -186,6 +187,9 @@
             panel.style.borderImage = "";
         }
 
+        const size = Math.floor((282 - 4 * (snapshot.columns - 1)) / snapshot.columns);
+        items.style.gridTemplateColumns = `repeat(${snapshot.columns}, ${size}px)`;
+        items.style.gridAutoRows = size + "px";
         for (const item of snapshot.items) {
             items.appendChild(
                 createLootItem(item)

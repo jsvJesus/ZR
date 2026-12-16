@@ -102,7 +102,7 @@ namespace Runtime.Gameplay.Loot
 
         private void GenerateLoot(LootNode node)
         {
-            node.Items.Clear();
+            var generated = new List<ItemInstance>();
 
             node.IsSearched = false;
 
@@ -154,7 +154,7 @@ namespace Runtime.Gameplay.Loot
 
                     try
                     {
-                        node.Items.Add(
+                        generated.Add(
                             ItemInstance.Create(
                                 _database,
                                 definition.TypeId,
@@ -175,6 +175,7 @@ namespace Runtime.Gameplay.Loot
                 }
             }
 
+            node.Storage = PlayerInventory.CreateLootStorage(_database, node.Id, generated);
             node.Touch();
 
             if (node.Items.Count == 0)
@@ -351,16 +352,9 @@ namespace Runtime.Gameplay.Loot
                 return false;
             }
 
-            ItemInstance? item = node.Items.FirstOrDefault(
-                value => value.InstanceId == instanceId);
-
-            if (item == null ||
-                !inventory.TryAdd(item))
-            {
+            if (!node.Storage.TryTransferTo(inventory, instanceId,
+                    node.Storage.Revision, inventory.Revision))
                 return false;
-            }
-
-            node.Items.Remove(item);
 
             node.Touch();
 
@@ -376,19 +370,15 @@ namespace Runtime.Gameplay.Loot
             LootNode node,
             PlayerInventory inventory)
         {
-            int count = 0;
+            if (!Contains(node) || ((node.IsContainer || node.IsGatherable) && !node.IsSearched))
+                return 0;
 
-            foreach (ItemInstance item in node.Items.ToArray())
-            {
-                if (TryTake(
-                        node,
-                        item.InstanceId,
-                        inventory))
-                {
-                    count++;
-                }
-            }
+            int count = node.Items.Count;
+            if (!node.Storage.TryTransferAllTo(inventory, node.Storage.Revision, inventory.Revision))
+                return 0;
 
+            node.Touch();
+            ScheduleRespawn(node);
             return count;
         }
 
@@ -413,7 +403,7 @@ namespace Runtime.Gameplay.Loot
                     _time + DroppedLifetimeSeconds
             };
 
-            node.Items.Add(item);
+            node.Storage = PlayerInventory.CreateLootStorage(_database, node.Id, [item]);
 
             _nodes.Add(node);
         }

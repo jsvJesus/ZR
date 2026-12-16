@@ -1,3 +1,5 @@
+using ZoneReborn.World.Items.Inventory.Grid;
+
 namespace ZoneReborn.World.Items.Inventory
 {
     public sealed partial class PlayerInventory
@@ -8,7 +10,7 @@ namespace ZoneReborn.World.Items.Inventory
 
         private readonly Dictionary<Guid, ItemInstance> _items = new();
 
-        private readonly List<Guid> _backpack = new();
+        private InventoryGrid _grid;
 
         private readonly Dictionary<EquipmentSlot, Guid> _equipment = new();
 
@@ -19,29 +21,17 @@ namespace ZoneReborn.World.Items.Inventory
 
         public long Revision { get; private set; }
 
-        public int BaseSlots { get; }
+        public int BaseSlots { get; private set; }
 
         private ItemInstance? EquippedBackpack => GetEquipped(EquipmentSlot.Backpack);
 
-        public int BackpackSlotBonus => EquippedBackpack is { } pack
-            ? _database.Get(pack.TypeId).AdditionalInventorySlots : 0;
+        public int BackpackSlotBonus => MaxSlots - BaseSlots;
 
-        public float BackpackWeightBonus
-        {
-            get
-            {
-                if (EquippedBackpack is not { } pack)
-                    return 0f;
+        public float BackpackWeightBonus => (float)GetJigsawBackpackCapacity().CarryWeightBonusKg;
 
-                ItemDefinition definition = _database.Get(pack.TypeId);
-                return pack.Condition is <= 0 && definition.ReadBool("EquipEffectDisableIfBroken")
-                    ? 0f : definition.CarryWeightBonus;
-            }
-        }
+        public int MaxSlots => _grid.Cells;
 
-        public int MaxSlots => (int)Math.Min(int.MaxValue, (long)BaseSlots + BackpackSlotBonus);
-
-        public int UsedSlots => _backpack.Count;
+        public int UsedSlots => _grid.UsedCells;
 
         public int FreeSlots => Math.Max(
             0,
@@ -58,7 +48,7 @@ namespace ZoneReborn.World.Items.Inventory
                 item.GetUnknownWeightCount(_database));
 
         public IReadOnlyList<ItemInstance> Backpack =>
-            _backpack
+            _grid.Ids
                 .Select(id => _items[id])
                 .ToArray();
 
@@ -74,7 +64,9 @@ namespace ZoneReborn.World.Items.Inventory
 
         public PlayerInventory(
             ItemDatabase database,
-            int maxSlots)
+            int maxSlots,
+            int columns = DefaultColumns,
+            Guid? storageId = null)
         {
             ArgumentNullException.ThrowIfNull(database);
 
@@ -86,6 +78,7 @@ namespace ZoneReborn.World.Items.Inventory
 
             _database = database;
             BaseSlots = maxSlots;
+            _grid = new InventoryGrid(storageId ?? Guid.NewGuid(), columns, maxSlots);
         }
 
         public ItemDefinition GetDefinition(
@@ -132,7 +125,8 @@ namespace ZoneReborn.World.Items.Inventory
                 !definition.IsSpawnable ||
                 quantity < 1 ||
                 quantity > definition.MaxStack ||
-                FreeSlots == 0)
+                (quantity != 1 && (definition.Class == ItemClass.Weapon ||
+                    WeaponModuleRules.IsMagazine(definition))))
             {
                 return false;
             }
@@ -143,41 +137,6 @@ namespace ZoneReborn.World.Items.Inventory
                 quantity);
 
             return TryAdd(item);
-        }
-
-        public bool TryAdd(
-            ItemInstance item)
-        {
-            ArgumentNullException.ThrowIfNull(item);
-
-            if (FreeSlots == 0 ||
-                item.InstanceId == Guid.Empty ||
-                _items.ContainsKey(item.InstanceId))
-            {
-                return false;
-            }
-
-            if (!_database.TryGet(
-                    item.TypeId,
-                    out ItemDefinition? definition) ||
-                definition == null ||
-                !definition.IsSpawnable ||
-                item.Quantity < 1 ||
-                item.Quantity > definition.MaxStack)
-            {
-                return false;
-            }
-
-            _items.Add(
-                item.InstanceId,
-                item);
-
-            _backpack.Add(
-                item.InstanceId);
-
-            NotifyChanged();
-
-            return true;
         }
 
         public bool TryEquip(
@@ -229,38 +188,32 @@ namespace ZoneReborn.World.Items.Inventory
                 return false;
             }
 
-            bool fromBackpack =
-                _backpack.Contains(instanceId);
-
-            int usedAfter =
-                UsedSlots -
-                (fromBackpack ? 1 : 0) +
-                conflicts.Length;
-
-            int slotBonusAfter = BackpackSlotBonus;
+            int cells = MaxSlots;
             if (required.Contains(EquipmentSlot.Backpack))
             {
-                slotBonusAfter = definition.AdditionalInventorySlots;
+                int bonus = ResolveCapacity(item).AdditionalCells;
+                if (bonus > int.MaxValue - BaseSlots)
+                    return false;
+                cells = BaseSlots + bonus;
             }
             else if (EquippedBackpack is { } pack && conflicts.Contains(pack.InstanceId))
             {
-                slotBonusAfter = 0;
+                cells = BaseSlots;
             }
 
-            if (usedAfter > (long)BaseSlots + slotBonusAfter)
-            {
+            var plan = _grid.Copy();
+            plan.Remove(instanceId);
+            if (!plan.TryResize(cells) ||
+                !conflicts.OrderByDescending(id => CatalogV2GridRules.GetArea(GetFootprint(_items[id])))
+                    .All(id => plan.TryAdd(id, GetFootprint(_items[id]))))
                 return false;
-            }
 
-            _backpack.Remove(instanceId);
-
+            _grid = plan;
             ClearEquipmentSlots(instanceId);
 
             foreach (Guid conflict in conflicts)
             {
                 ClearEquipmentSlots(conflict);
-
-                _backpack.Add(conflict);
             }
 
             foreach (EquipmentSlot slot in required)
@@ -274,7 +227,7 @@ namespace ZoneReborn.World.Items.Inventory
         }
 
         public bool TryUnequip(
-            EquipmentSlot slot)
+            EquipmentSlot slot, InventoryPosition? position = null)
         {
             if (!_equipment.TryGetValue(
                     slot,
@@ -289,68 +242,15 @@ namespace ZoneReborn.World.Items.Inventory
             }
 
             int slotsAfter = EquippedBackpack?.InstanceId == instanceId ? BaseSlots : MaxSlots;
-            if (UsedSlots >= slotsAfter)
+            var plan = _grid.Copy();
+            if (!plan.TryResize(slotsAfter) ||
+                !plan.TryAdd(instanceId, GetFootprint(_items[instanceId]), position))
                 return false;
 
+            _grid = plan;
+            if (position.HasValue)
+                AutoSort = false;
             ClearEquipmentSlots(instanceId);
-
-            _backpack.Add(instanceId);
-
-            NotifyChanged();
-
-            return true;
-        }
-
-        public bool TrySwap(
-            Guid sourceId,
-            Guid targetId)
-        {
-            if (sourceId == targetId)
-            {
-                return false;
-            }
-
-            int sourceIndex =
-                _backpack.IndexOf(sourceId);
-
-            int targetIndex =
-                _backpack.IndexOf(targetId);
-
-            if (sourceIndex < 0 ||
-                targetIndex < 0)
-            {
-                return false;
-            }
-
-            (_backpack[sourceIndex],
-                _backpack[targetIndex]) =
-                (_backpack[targetIndex],
-                    _backpack[sourceIndex]);
-
-            NotifyChanged();
-
-            return true;
-        }
-
-        public bool TryMoveToEnd(
-            Guid instanceId)
-        {
-            int index =
-                _backpack.IndexOf(instanceId);
-
-            if (index < 0)
-            {
-                return false;
-            }
-
-            if (index == _backpack.Count - 1)
-            {
-                return true;
-            }
-
-            _backpack.RemoveAt(index);
-
-            _backpack.Add(instanceId);
 
             NotifyChanged();
 
@@ -364,7 +264,7 @@ namespace ZoneReborn.World.Items.Inventory
         {
             separatedId = Guid.Empty;
 
-            if (!_backpack.Contains(instanceId) ||
+            if (!_grid.Contains(instanceId) ||
                 !_items.TryGetValue(
                     instanceId,
                     out ItemInstance? item) ||
@@ -379,18 +279,14 @@ namespace ZoneReborn.World.Items.Inventory
             var (remaining, separated) =
                 item.Split(quantity);
 
+            if (!_grid.TryAdd(separated.InstanceId, GetFootprint(separated)))
+                return false;
+
             _items[instanceId] = remaining;
 
             _items.Add(
                 separated.InstanceId,
                 separated);
-
-            int index =
-                _backpack.IndexOf(instanceId);
-
-            _backpack.Insert(
-                index + 1,
-                separated.InstanceId);
 
             separatedId = separated.InstanceId;
 
@@ -404,8 +300,8 @@ namespace ZoneReborn.World.Items.Inventory
             Guid targetId)
         {
             if (sourceId == targetId ||
-                !_backpack.Contains(sourceId) ||
-                !_backpack.Contains(targetId))
+                !_grid.Contains(sourceId) ||
+                !_grid.Contains(targetId))
             {
                 return false;
             }
@@ -441,7 +337,7 @@ namespace ZoneReborn.World.Items.Inventory
             if (remaining == null)
             {
                 _items.Remove(sourceId);
-                _backpack.Remove(sourceId);
+                _grid.Remove(sourceId);
 
                 ReplaceQuickSlotReferences(
                     sourceId,
@@ -538,7 +434,7 @@ namespace ZoneReborn.World.Items.Inventory
         {
             removed = null;
 
-            if (!_backpack.Contains(instanceId) ||
+            if (!_grid.Contains(instanceId) ||
                 !_items.Remove(
                     instanceId,
                     out ItemInstance? item))
@@ -546,7 +442,7 @@ namespace ZoneReborn.World.Items.Inventory
                 return false;
             }
 
-            _backpack.Remove(instanceId);
+            _grid.Remove(instanceId);
 
             ReplaceQuickSlotReferences(
                 instanceId,
@@ -588,10 +484,17 @@ namespace ZoneReborn.World.Items.Inventory
             }
         }
 
-        private void NotifyChanged()
+        private void CommitRevision(bool sort = true)
         {
-            Revision++;
+            if (sort && AutoSort && _grid.Sorted() is { } sorted)
+                _grid = sorted;
 
+            Revision++;
+        }
+
+        private void NotifyChanged(bool sort = true)
+        {
+            CommitRevision(sort);
             Changed?.Invoke();
         }
     }

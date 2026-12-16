@@ -1,3 +1,4 @@
+using ZoneReborn.World.Items.Inventory.Grid;
 using ZoneReborn.World.Items;
 using ZoneReborn.World.Items.Inventory;
 
@@ -12,7 +13,11 @@ namespace Runtime.UI.Inventory
         int Slot,
         int SourceSlot,
         int Quantity,
-        bool Insert);
+        bool Insert,
+        Guid? SourceStorageId = null,
+        Guid? DestinationStorageId = null,
+        InventoryPosition? Position = null,
+        long? LootRevision = null);
 
     internal sealed record InventoryCommandResult(
         int RequestId,
@@ -33,6 +38,27 @@ namespace Runtime.UI.Inventory
                     command,
                     false,
                     "Инвентарь изменился. Повторите действие.");
+            }
+
+            if (command.Action is "move" or "swap" or "merge" or "sort" or "autoSort" or "manualSort" ||
+                command.Position.HasValue)
+            {
+                if (command.DestinationStorageId != inventory.StorageId ||
+                    command.SourceStorageId != inventory.StorageId)
+                    return Result(inventory, command, false, "Хранилище изменилось.");
+
+                if (command.Action == "manualSort")
+                {
+                    inventory.DisableAutoSort();
+                    return Result(inventory, command, true, "");
+                }
+
+                if (command.Action is "sort" or "autoSort")
+                {
+                    bool sorted = inventory.TrySort(command.Action == "autoSort");
+                    return Result(inventory, command, sorted,
+                        sorted ? "" : "Не удалось уложить все предметы. Раскладка сохранена.");
+                }
             }
 
             if (command.Action is
@@ -134,14 +160,17 @@ namespace Runtime.UI.Inventory
                     break;
 
                 case "move":
-                    success = inventory.TryMoveBackpack(
-                        item.InstanceId,
-                        command.TargetId,
-                        command.Insert);
+                case "swap":
+                    success = command.Position is { } position &&
+                        (command.Action == "swap") == command.TargetId.HasValue &&
+                        inventory.TryMove(item.InstanceId, position, command.TargetId);
+                    error = "Недостаточно места для перемещения.";
+                    break;
 
-                    error =
-                        "Невозможно переместить предмет.";
-
+                case "merge":
+                    success = command.TargetId is Guid stackId &&
+                        inventory.TryMerge(item.InstanceId, stackId);
+                    error = "Эти предметы нельзя объединить.";
                     break;
 
                 case "equip":
@@ -165,10 +194,7 @@ namespace Runtime.UI.Inventory
                     break;
 
                 case "unequip":
-                    success = TryUnequip(
-                        inventory,
-                        item,
-                        command.Slot);
+                    success = TryUnequip(inventory, item, command.Slot, command.Position);
 
                     error =
                         "Невозможно снять предмет. Проверьте вместимость.";
@@ -269,7 +295,7 @@ namespace Runtime.UI.Inventory
         private static bool TryUnequip(
             PlayerInventory inventory,
             ItemInstance item,
-            int slotId)
+            int slotId, InventoryPosition? position)
         {
             if (!Enum.IsDefined(
                     typeof(EquipmentSlot),
@@ -286,7 +312,7 @@ namespace Runtime.UI.Inventory
                 return false;
             }
 
-            return inventory.TryUnequip(slot);
+            return inventory.TryUnequip(slot, position);
         }
 
         private static InventoryCommandResult Result(

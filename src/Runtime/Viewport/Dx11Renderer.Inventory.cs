@@ -116,6 +116,8 @@ namespace Runtime.Viewport
                 buttons);
         }
 
+        public void RotateInventoryItem() => _inventoryUi?.RotateDraggedItem();
+
         public void CancelInventoryInteraction()
         {
             _inventoryUi?.CancelInteraction();

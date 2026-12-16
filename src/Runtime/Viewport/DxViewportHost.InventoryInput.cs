@@ -176,6 +176,13 @@ namespace Runtime.Viewport
                     (lParam.ToInt64() &
                      (1L << 30)) == 0;
 
+                if (_inventoryOpen && key == 0x52) // R
+                {
+                    if (firstPress)
+                        _renderer?.RotateInventoryItem();
+                    return true;
+                }
+
                 if (key == KeyInventory &&
                     IsPlaying &&
                     !IsCharacterEditing &&
@@ -200,6 +207,12 @@ namespace Runtime.Viewport
                     if (_inventoryOpen)
                     {
                         _inventoryEscapeHeld = true;
+                        if (_inventoryPointerCaptured)
+                        {
+                            ReleaseInventoryPointer();
+                            _renderer?.CancelInventoryInteraction();
+                            return true;
+                        }
 
                         SetInventoryOpen(false);
 

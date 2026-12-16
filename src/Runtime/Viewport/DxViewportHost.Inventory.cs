@@ -113,14 +113,12 @@ namespace Runtime.Viewport
                 return;
             }
 
-            if (!inventory.TryCreate(typeId))
+            ItemInstance item = ItemInstance.Create(inventory.Database, typeId);
+            if (!inventory.TryAdd(item))
             {
                 throw new InvalidOperationException(
                     $"Не удалось создать предмет {typeId}.");
             }
-
-            ItemInstance item =
-                inventory.Backpack.Last();
 
             if (!inventory.TryEquip(
                     item.InstanceId,
@@ -161,7 +159,8 @@ namespace Runtime.Viewport
             foreach (ItemClass itemClass in classes)
             {
                 ItemDefinition? definition =
-                    database.Items.FirstOrDefault(item =>
+                    database.Items.OrderByDescending(item => item.Grid != null)
+                        .FirstOrDefault(item =>
                         item.Class == itemClass &&
                         item.IsSpawnable &&
                         !item.IsProtected &&
@@ -194,8 +193,8 @@ namespace Runtime.Viewport
                     continue;
                 }
 
-                ItemInstance created =
-                    inventory.Backpack.Last();
+                ItemInstance created = inventory.Backpack.First(value =>
+                    value.TypeId == definition.TypeId);
 
                 if (itemClass == ItemClass.Ammo)
                 {
@@ -281,7 +280,8 @@ namespace Runtime.Viewport
                             File.Exists(
                                 item.ResolveIconPath(assets)))
 
-                        .OrderBy(item => item.TypeId)
+                        .OrderByDescending(item => slot == EquipmentSlot.Backpack && item.Grid != null)
+                        .ThenBy(item => item.TypeId)
 
                         .FirstOrDefault();
 
@@ -435,7 +435,10 @@ namespace Runtime.Viewport
                         continue;
                     }
 
-                    item = inventory.Backpack.Last();
+                    item = inventory.Backpack.FirstOrDefault(value =>
+                        value.TypeId == typeId && inventory.CanConsume(value));
+                    if (item == null)
+                        continue;
                 }
 
                 inventory.TryAssignQuickSlot(

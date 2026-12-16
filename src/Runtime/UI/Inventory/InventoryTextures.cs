@@ -1,3 +1,4 @@
+using ZoneReborn.World.Items;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Avalonia;
@@ -55,6 +56,9 @@ namespace Runtime.UI.Inventory
                 ["weight"] = Get(
                     "soGUI/frame/inventory/weight.dds"),
 
+                ["storage"] = Get("soGUI/frame/inventory/storage.dds"),
+                ["trash"] = Get("soGUI/frame/inventory/trashcan.dds"),
+
                 ["slots"] = Get(
                     "soGUI/frame/inventory/slots.dds"),
 
@@ -92,6 +96,12 @@ namespace Runtime.UI.Inventory
             return Get(
                 $"soGUI/maps/Icons/equipment/icon_equip_{name}.dds");
         }
+
+        public string? ItemIcon(ItemDefinition definition) =>
+            Get($"ui/items/generated/item_{definition.TypeId}.png") ??
+            Get($"items/item_{definition.TypeId}.png") ??
+            Get(definition.IconPath, trimTransparent: true) ??
+            Get(definition.ShopIconPath, trimTransparent: true);
 
         public string? Get(
             string relativePath,
@@ -294,7 +304,7 @@ namespace Runtime.UI.Inventory
             return cropped;
         }
 
-        private static string EncodePng(
+        internal static string EncodePng(
             byte[] pixels,
             int width,
             int height)

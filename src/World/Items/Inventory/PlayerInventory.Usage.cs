@@ -7,7 +7,7 @@ namespace ZoneReborn.World.Items.Inventory
         public bool CanConsume(
             ItemInstance item)
         {
-            if (!_backpack.Contains(item.InstanceId) ||
+            if (!_grid.Contains(item.InstanceId) ||
                 !_items.TryGetValue(item.InstanceId, out var current) ||
                 current != item ||
                 item.Quantity <= 0 ||
@@ -48,9 +48,9 @@ namespace ZoneReborn.World.Items.Inventory
             {
                 _items.Remove(expected.InstanceId);
 
-                _backpack.Remove(expected.InstanceId);
+                _grid.Remove(expected.InstanceId);
 
-                Guid? replacement = _backpack
+                Guid? replacement = _grid.Ids
                     .Select(id => _items[id])
                     .FirstOrDefault(item =>
                         item.TypeId == expected.TypeId &&

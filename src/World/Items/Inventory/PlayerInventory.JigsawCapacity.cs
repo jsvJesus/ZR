@@ -12,12 +12,22 @@ public sealed partial class PlayerInventory
             return BackpackCapacity.Empty;
         }
 
-        ItemDefinition definition =
-            _database.Get(backpack.TypeId);
+        return ResolveCapacity(backpack);
+    }
 
-        return BackpackCapacityRules.ResolveEquipped(
-            definition,
-            backpack.Condition);
+    private BackpackCapacity ResolveCapacity(ItemInstance backpack)
+    {
+        ItemDefinition definition = _database.Get(backpack.TypeId);
+        if (definition.HasBackpackCapacity)
+            return BackpackCapacityRules.ResolveEquipped(definition, backpack.Condition);
+
+        // Existing V2 items without explicit capacity still use the legacy effects.
+        return new BackpackCapacity
+        {
+            AdditionalCells = definition.AdditionalInventorySlots,
+            CarryWeightBonusKg = backpack.Condition is <= 0 && definition.ReadBool("EquipEffectDisableIfBroken")
+                ? 0d : definition.CarryWeightBonus
+        };
     }
 
     public int GetJigsawTotalCells(

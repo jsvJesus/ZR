@@ -1,3 +1,4 @@
+using ZoneReborn.World.Items.Inventory.Grid;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Collections.Concurrent;
@@ -36,6 +37,7 @@ namespace Runtime.UI.Inventory
 
         private readonly ChromiumWebBrowser _browser;
         private readonly InventoryTextures _textures;
+        private readonly InventoryVisuals _visuals;
         private readonly Runtime.Gameplay.Player.LocalPlayerProfile _profile;
         private readonly PlayerStatsSettings _statsSettings;
 
@@ -106,6 +108,8 @@ namespace Runtime.UI.Inventory
                 snapshot = new
                 {
                     Id = node.Id,
+                    node.Revision,
+                    node.Storage.Columns,
 
                     Name = node.Name,
 
@@ -138,14 +142,14 @@ namespace Runtime.UI.Inventory
                         return new
                         {
                             Id = item.InstanceId,
+                            Grid = node.Storage.GetFootprint(item),
+                            Position = node.Storage.GetPlacement(item.InstanceId)?.Position,
 
                             Name = definition.Name,
 
                             Quantity = item.Quantity,
 
-                            Icon = _textures.Get(
-                                definition.IconPath,
-                                trimTransparent: true),
+                            Icon = _textures.ItemIcon(definition),
 
                             Condition =
                                 definition.MaxCondition is > 0 &&
@@ -254,6 +258,7 @@ namespace Runtime.UI.Inventory
             ArgumentNullException.ThrowIfNull(profile);
 
             _textures = new InventoryTextures(assets);
+            _visuals = new InventoryVisuals(assets);
             _profile = profile;
 
             _statsSettings = PlayerStatsSettings.Load(
@@ -404,6 +409,12 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
+            if (message.StartsWith("visual:", StringComparison.Ordinal))
+            {
+                _visuals.Receive(message["visual:".Length..], JsonOptions);
+                return;
+            }
+
             if (!message.StartsWith(
                     prefix,
                     StringComparison.Ordinal) ||
@@ -513,6 +524,12 @@ namespace Runtime.UI.Inventory
             }
         }
 
+        public void RotateDraggedItem()
+        {
+            if (!_disposed && _browser.IsBrowserInitialized && _browser.CanExecuteJavascriptInMainFrame)
+                _browser.ExecuteScriptAsync("window.rotateInventoryItem?.();");
+        }
+
         public void CancelInteraction()
         {
             if (_disposed ||
@@ -577,13 +594,11 @@ namespace Runtime.UI.Inventory
 
         public void SetCommandInputEnabled(bool enabled)
         {
-            Volatile.Write(
-                ref _commandInputEnabled,
-                enabled ? 1 : 0);
-
-            if (!enabled)
+            int previous = Interlocked.Exchange(ref _commandInputEnabled, enabled ? 1 : 0);
+            if (!enabled && previous != 0)
             {
                 _commands.Clear();
+                _visuals.Stop();
             }
         }
 
@@ -650,6 +665,15 @@ namespace Runtime.UI.Inventory
                     $"window.setInventoryTextures({textures});");
 
                 _publishedPageVersion = version;
+            }
+
+            if (Volatile.Read(ref _commandInputEnabled) != 0)
+            {
+                _visuals.Update(inventory, (id, inspect, image) =>
+                {
+                    string data = JsonSerializer.Serialize(new { id, inspect, image }, JsonOptions);
+                    _browser.ExecuteScriptAsync($"window.inventoryVisual?.({data});");
+                });
             }
 
             if (!newPage &&
@@ -779,6 +803,7 @@ namespace Runtime.UI.Inventory
                 Profile = new
                 {
                     _profile.Credits,
+                    _profile.Silver,
                     _profile.Gold,
                     _profile.Faction,
                     _profile.Level,
@@ -806,6 +831,10 @@ namespace Runtime.UI.Inventory
                 BackpackSlotBonus = inventory.BackpackSlotBonus,
                 MaxSlots = inventory.MaxSlots,
 
+                inventory.StorageId,
+                inventory.Columns,
+                inventory.AutoSort,
+                SortPreview = inventory.PreviewSort()?.ToDictionary(p => p.InstanceId, p => p.Position),
                 Backpack = backpack,
                 Equipment = equipment,
                 CombatEquipment = combatEquipment,
@@ -871,12 +900,7 @@ namespace Runtime.UI.Inventory
                 item.GetConditionPercentForView(definition),
                 item.UsesRemaining,
                 definition.Weight,
-                _textures.Get(
-                    definition.IconPath,
-                    trimTransparent: true) ??
-                _textures.Get(
-                    definition.ShopIconPath,
-                    trimTransparent: true),
+                _textures.ItemIcon(definition),
                 definition.MaxStack,
                 definition.IsEnabled,
                 allowedSlots,
@@ -887,7 +911,15 @@ namespace Runtime.UI.Inventory
                 inventory.GetMagazineView(item),
                 inventory.GetItemWeight(item),
                 ReadWeaponModuleInfo(definition),
-                installedModules) { Grid = definition.Grid };
+                installedModules)
+            {
+                Grid = inventory.GetFootprint(item),
+                Position = inventory.GetPlacement(item.InstanceId)?.Position,
+                CanDrop = definition.DropOnDeath && !PlayerInventory.IsAppearanceOnly(definition),
+                HasModel = !string.IsNullOrWhiteSpace(definition.FloorModelPath) ||
+                    !string.IsNullOrWhiteSpace(definition.ModelPath) || definition.ModelNames.Count > 0,
+                InitialUses = definition.InitialUses
+            };
         }
 
         public void MouseMove(
@@ -994,6 +1026,7 @@ namespace Runtime.UI.Inventory
             }
 
             _disposed = true;
+            _visuals.Dispose();
             _commands.Clear();
 
             _browser.Paint -= OnPaint;
@@ -1048,7 +1081,11 @@ namespace Runtime.UI.Inventory
             WeaponModuleInfoView? ModuleInfo,
             InstalledWeaponModuleView[] InstalledModules)
         {
-            public CatalogV2Grid? Grid { get; init; }
+            public required CatalogV2Grid Grid { get; init; }
+            public InventoryPosition? Position { get; init; }
+            public bool CanDrop { get; init; }
+            public bool HasModel { get; init; }
+            public int? InitialUses { get; init; }
         }
     }
 

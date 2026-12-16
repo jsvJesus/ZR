@@ -53,7 +53,7 @@ namespace ZoneReborn.World.Items.Inventory
             if (weapon == null ||
                 ammo == null ||
                 !IsEquippedModularWeapon(weaponId) ||
-                !_backpack.Contains(ammoId))
+                !_grid.Contains(ammoId))
             {
                 return 0;
             }
@@ -156,10 +156,7 @@ namespace ZoneReborn.World.Items.Inventory
                 return false;
             }
 
-            int backpackIndex =
-                _backpack.IndexOf(magazineId);
-
-            if (backpackIndex < 0 ||
+            if (!_grid.Contains(magazineId) ||
                 !CanReplaceWeaponMagazine(
                     weapon,
                     _database.Get(magazine.TypeId)))
@@ -188,6 +185,12 @@ namespace ZoneReborn.World.Items.Inventory
             ItemInstance updatedWeapon =
                 weapon.WithWeaponModules(modules);
 
+            var plan = _grid.Copy();
+            plan.Remove(magazineId);
+            if (previous != null && !plan.TryAdd(previous.InstanceId, GetFootprint(previous)))
+                return false;
+
+            _grid = plan;
             _items.Remove(magazineId);
 
             ReplaceQuickSlotReferences(
@@ -199,13 +202,6 @@ namespace ZoneReborn.World.Items.Inventory
                 _items.Add(
                     previous.InstanceId,
                     previous);
-
-                _backpack[backpackIndex] =
-                    previous.InstanceId;
-            }
-            else
-            {
-                _backpack.RemoveAt(backpackIndex);
             }
 
             _items[weaponId] =

@@ -1,3 +1,4 @@
+using ZoneReborn.World.Items.Inventory;
 using System.Numerics;
 using ZoneReborn.World.Actors;
 using ZoneReborn.World.Items;
@@ -39,7 +40,23 @@ namespace Runtime.Gameplay.Loot
         public IReadOnlyList<LootSpawnEntry> Entries { get; init; } =
             [];
 
-        public List<ItemInstance> Items { get; } = [];
+        public PlayerInventory Storage { get; set; } = null!;
+
+        private IReadOnlyList<ItemInstance>? _items;
+        private long _itemsRevision = -1;
+
+        public IReadOnlyList<ItemInstance> Items
+        {
+            get
+            {
+                if (_items == null || _itemsRevision != Storage.Revision)
+                {
+                    _items = Storage.Backpack;
+                    _itemsRevision = Storage.Revision;
+                }
+                return _items;
+            }
+        }
 
         public bool IsContainer =>
             Kind is ActorKind.LootContainer
@@ -61,6 +78,7 @@ namespace Runtime.Gameplay.Loot
 
         public void Touch()
         {
+            _items = null;
             Revision++;
         }
     }

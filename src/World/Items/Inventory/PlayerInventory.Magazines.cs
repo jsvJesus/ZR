@@ -66,7 +66,7 @@ namespace ZoneReborn.World.Items.Inventory
         {
             if (quantity <= 0 ||
                 ammoId == ownerId ||
-                !_backpack.Contains(ammoId) ||
+                !_grid.Contains(ammoId) ||
                 !_items.TryGetValue(
                     ammoId,
                     out ItemInstance? ammo) ||
@@ -134,7 +134,7 @@ namespace ZoneReborn.World.Items.Inventory
             if (transferred == ammo.Quantity)
             {
                 _items.Remove(ammoId);
-                _backpack.Remove(ammoId);
+                _grid.Remove(ammoId);
 
                 ReplaceQuickSlotReferences(
                     ammoId,
@@ -185,7 +185,7 @@ namespace ZoneReborn.World.Items.Inventory
             var createdStacks =
                 new List<ItemInstance>();
 
-            foreach (Guid id in _backpack)
+            foreach (Guid id in _grid.Ids)
             {
                 if (remaining == 0)
                 {
@@ -258,6 +258,11 @@ namespace ZoneReborn.World.Items.Inventory
                 remaining -= quantity;
             }
 
+            var plan = _grid.Copy();
+            foreach (ItemInstance stack in createdStacks)
+                if (!plan.TryAdd(stack.InstanceId, GetFootprint(stack)))
+                    return false;
+
             ItemInstance updatedMagazine =
                 magazine.WithMagazineState(null);
 
@@ -266,6 +271,7 @@ namespace ZoneReborn.World.Items.Inventory
                     owner,
                     updatedMagazine);
 
+            _grid = plan;
             foreach (var pair in updatedStacks)
             {
                 _items[pair.Key] = pair.Value;
@@ -276,8 +282,6 @@ namespace ZoneReborn.World.Items.Inventory
                 _items.Add(
                     item.InstanceId,
                     item);
-
-                _backpack.Add(item.InstanceId);
             }
 
             _items[ownerId] = updatedOwner;

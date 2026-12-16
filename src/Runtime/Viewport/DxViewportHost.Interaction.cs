@@ -548,7 +548,7 @@ namespace Runtime.Viewport
                             value => value.InstanceId ==
                                      item.InstanceId))
                     {
-                        error = "Предмет отсутствует в рюкзаке.";
+                        error = "Предмет отсутствует в инвентаре.";
 
                         break;
                     }
@@ -598,6 +598,9 @@ namespace Runtime.Viewport
                     if (node == null ||
                         !node.IsSearched ||
                         command.TargetId != node.Id ||
+                        command.LootRevision != node.Revision ||
+                        command.SourceStorageId != node.Id ||
+                        command.DestinationStorageId != inventory.StorageId ||
                         !_lootWorld.Contains(node) ||
                         !_lootWorld.IsInRange(
                             node,
@@ -623,8 +626,9 @@ namespace Runtime.Viewport
                     }
                     else
                     {
-                        error =
-                            "Нет предметов или свободного места.";
+                        error = command.Action == "takeAllLoot" && node.Items.Count > 0
+                            ? "Не всё помещается. Вещи остались в контейнере."
+                            : "Нет предметов или свободного места.";
                     }
 
                     break;

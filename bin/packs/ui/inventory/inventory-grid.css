@@ -1,0 +1,271 @@
+/* The character preview stays fixed behind the movable inventory panel. */
+#inventory-window {
+    z-index: 40;
+    left: 6px;
+    width: 418px;
+    background: linear-gradient(#111410c9, #070907dc), var(--ui-metal) center / 420px;
+}
+
+#inventory-window .window-header,
+#loot-title {
+    cursor: move;
+    touch-action: none;
+}
+
+#inventory-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #f0e6d1;
+    font-weight: 400;
+}
+
+#inventory-title::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: var(--storage, none) center / contain no-repeat;
+}
+
+#inventory-count {
+    margin: 0 12px 0 auto;
+    font-size: 13px;
+    color: #bbb7a5;
+}
+
+#inventory-filters {
+    top: 37px;
+    grid-template-columns: 34px 57px 53px 59px 73px 63px 52px;
+    height: 27px;
+    gap: 1px;
+}
+
+#inventory-filters button:nth-child(n) {
+    grid-column: auto;
+    padding: 0;
+    font-weight: 400;
+}
+
+#inventory-subcategory {
+    top: 72px;
+    width: 155px;
+    font-size: 13px;
+    color: #c1bdad;
+    background: #131513;
+}
+
+#sort-controls {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    top: 72px;
+    right: 11px;
+    left: 176px;
+    height: 24px;
+    font-size: 13px;
+}
+
+#sort-controls label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 5px;
+}
+
+#sort-controls input {
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+#sort-preview {
+    background: var(--ui-surface);
+    border: 1px solid #615a47;
+    color: #e6c896;
+    height: 24px;
+    min-width: 99px;
+}
+
+#sort-preview:hover { border-color: var(--accent); }
+body.customization-open #sort-controls,
+body.customization-open #inventory-count { display: none; }
+
+#inventory-scroll {
+    top: 103px;
+    left: 11px;
+    right: 9px;
+    bottom: 61px;
+    scrollbar-gutter: stable;
+}
+
+#inventory-grid {
+    isolation: isolate;
+    gap: 3px;
+    grid-auto-rows: var(--cell-size);
+}
+
+#inventory-grid .grid-cell {
+    outline-color: #393a32;
+    background: #10120fe0;
+    box-shadow: inset 0 0 9px #0009;
+}
+
+#inventory-grid .backpack-extension {
+    outline-color: #596348;
+    background: #191e16;
+}
+
+#inventory-grid .grid-item,
+.sort-item,
+#loot-items .loot-item {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+    container-type: size;
+    background: radial-gradient(ellipse, #2a2c25, #131511 95%);
+    outline: 1px solid #686553;
+    outline-offset: -1px;
+    cursor: grab;
+}
+
+#inventory-grid .grid-item:hover,
+#loot-items .loot-item:hover {
+    outline-color: #d4b370;
+    background: radial-gradient(ellipse, #484234, #1b1c16 95%);
+}
+
+#inventory-grid .filtered-out {
+    filter: grayscale(1);
+    opacity: .24;
+    pointer-events: none;
+}
+
+#inventory-grid .item-quantity {
+    top: 3px;
+    bottom: auto;
+    right: 3px;
+    padding: 0 2px;
+    color: #ffdf8a;
+    background: #0c0d0ac9;
+    font-size: 13px;
+}
+
+#inventory-grid .item-icon { padding: 4px; }
+#inventory-grid .condition-track { bottom: 4px; }
+
+#loot-items .loot-item-icon {
+    inset: 0;
+    padding: 3px;
+    width: 100%;
+    height: 100%;
+}
+
+/* The rotated image's intrinsic canvas exchanges width and height. Labels stay upright. */
+.rotated > .item-icon,
+.rotated > .loot-item-icon,
+.inventory-drag-ghost.rotated > img,
+#loot-items .rotated > img {
+    inset: 50% auto auto 50%;
+    width: 100cqh;
+    height: 100cqw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    object-fit: contain;
+}
+
+.inventory-drag-ghost {
+    container-type: size;
+    opacity: .92;
+    border: none;
+}
+
+.inventory-drag-ghost.valid {
+    outline: 2px solid #c3dc86;
+    background: #465b2dd9;
+}
+
+.inventory-drag-ghost.invalid {
+    outline: 2px solid #dc7761;
+    background: #65271ed9;
+}
+
+.inventory-drag-ghost[data-action]:not([data-action=""])::after {
+    content: attr(data-action);
+    position: absolute;
+    z-index: 5;
+    bottom: -23px;
+    left: 0;
+    background: #10130f;
+    color: #e1e5b8;
+    padding: 2px 5px;
+    font-size: 13px;
+}
+
+.inventory-footer {
+    height: 48px;
+    padding: 0 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+#silver {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 14px;
+}
+
+#silver::before {
+    content: "";
+    width: 19px;
+    height: 16px;
+    background: var(--creditsIcon, none) center / contain no-repeat;
+    filter: grayscale(1);
+}
+
+#backpack-bonus { font-size: 13px; }
+#loot-panel { left: 915px; z-index: 45; }
+#item-tooltip { z-index: 60; width: max-content; max-width: 305px; }
+#tooltip-description:empty { display: none; }
+#tooltip-properties { margin: 3px 0 0; }
+
+.sort-grid {
+    display: grid;
+    grid-auto-rows: 44px;
+    gap: 2px;
+    overflow-y: auto;
+    max-height: 485px;
+}
+
+.sort-cell { border: 1px solid #484b3b; background: #0a0b09; }
+.sort-item { font-size: 11px; overflow-wrap: anywhere; }
+.item-details { width: 438px; }
+.item-details .details-icon {
+    display: block;
+    width: 100%;
+    height: 130px;
+    padding: 9px;
+    object-fit: contain;
+    background: var(--ui-recess);
+    margin-bottom: 12px;
+}
+
+.details-artwork { position: relative; }
+.details-artwork button {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+}
+.item-details.inspecting { width: 592px; }
+.inspection-stage {
+    width: 560px;
+    height: 350px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse, #292a24, #080a08);
+    cursor: grab;
+}
+.inspection-stage:active { cursor: grabbing; }
+.inspection-stage > * { grid-area: 1 / 1; pointer-events: none; }
+.inspecting .inventory-dialog-buttons { align-items: center; justify-content: space-between; }

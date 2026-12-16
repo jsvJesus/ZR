@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="inventory-layout.css">
     <link rel="stylesheet" href="inventory-theme.css">
     <link rel="stylesheet" href="inventory-loot.css">
+    <link rel="stylesheet" href="inventory-grid.css">
 </head>
 
 <body>
@@ -52,9 +53,9 @@
 
     <section id="inventory-window" class="window">
         <header class="window-header">
-                <span id="inventory-title">
-                    Инвентарь игрока
-                </span>
+            <span id="inventory-title">Инвентарь [I]</span>
+            <span id="inventory-count"></span>
+            <button data-close class="close-button" aria-label="Закрыть"></button>
         </header>
 
         <div id="inventory-filters">
@@ -91,6 +92,11 @@
             <option value="">Все подкатегории</option>
         </select>
 
+        <div id="sort-controls">
+            <label><input type="checkbox" id="auto-sort"> Автосортировка</label>
+            <button id="sort-preview">Сортировка</button>
+        </div>
+
         <div id="inventory-scroll">
             <div id="inventory-grid"></div>
         </div>
@@ -105,6 +111,7 @@
                 <span class="capacity-icon"></span>
                 <span id="capacity-value">—</span>
             </div>
+            <span id="silver" title="Серебро"></span>
             <span id="backpack-bonus" hidden></span>
         </footer>
 
@@ -193,15 +200,18 @@
 
         <span class="inventory-hint">
                 <kbd>ЛКМ</kbd>
-                Переместить предмет
+                Переместить
             </span>
 
         <span class="inventory-hint">
                 <kbd>ПКМ</kbd>
-                Действия с предметом
+                Действия
             </span>
 
         <span class="inventory-hint">
+                <kbd>R</kbd> Повернуть при переносе
+            </span>
+            <span class="inventory-hint">
                 <kbd>H</kbd>
                 Достать / спрятать оружие
             </span>
@@ -222,8 +232,10 @@
 
 </div>
 
+<script src="inventory-grid.js"></script>
 <script src="inventory-loot.js"></script>
 <script src="inventory.js"></script>
+<script src="inventory-visuals.js"></script>
 <script src="inventory-actions.js"></script>
 <script src="inventory-preview.js"></script>
 <script src="inventory-usage.js"></script>

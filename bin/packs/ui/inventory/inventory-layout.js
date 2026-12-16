@@ -689,7 +689,7 @@ function setGamePage(page) {
     document.getElementById("inventory-title").textContent =
         customization
             ? "Внешний вид"
-            : "Инвентарь игрока";
+            : "Инвентарь [I]";
 
     document.getElementById("character-title").textContent =
         customization
@@ -729,6 +729,7 @@ renderInventory = function () {
     }
 
     renderPlayerProfile();
+    window.observeInventoryIcons?.();
 
     if (activeGamePage === "customization") {
         renderWardrobe();
@@ -1036,7 +1037,9 @@ const originalUpdateInventoryUsage =
     window.updateInventoryUsage;
 
 window.updateInventoryUsage = function (state) {
+    const wasOpen = document.body.classList.contains("inventory-window-open");
     originalUpdateInventoryUsage?.(state);
+    if (wasOpen !== Boolean(state?.open)) window.observeInventoryIcons?.();
 
     if (!state?.open &&
         activeGamePage !== "inventory") {
