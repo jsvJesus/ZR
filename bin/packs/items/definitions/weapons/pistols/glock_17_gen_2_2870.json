@@ -78,7 +78,10 @@
     "Weight": 0.625,
     "gabarite_depth": 0.3,
     "gabarite_height": 0.1,
-    "gabarite_width": 0.05
+    "gabarite_width": 0.05,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "Glock 17|Glock 17 Gen 2",
@@ -3202,6 +3205,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_PM_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

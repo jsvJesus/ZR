@@ -3426,11 +3426,11 @@
   "iconRender": {
     "modelPath": "",
     "rotationX": 0,
-    "rotationY": 180,
+    "rotationY": 0,
     "rotationZ": 0,
-    "scale": 1.4641,
-    "offsetX": -0,
-    "offsetY": -0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
     "exposure": 1
   }
 }

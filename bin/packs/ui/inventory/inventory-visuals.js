@@ -4,6 +4,28 @@
     const emptyId = "00000000-0000-0000-0000-000000000000";
     let inspection = null;
     const requested = new Set();
+    const resolved = new Map();
+
+    function visibleItems(snapshot) {
+        return [...snapshot.backpack, ...Object.values(snapshot.equipment),
+            ...Object.values(snapshot.combatEquipment), ...snapshot.quickSlots].filter(Boolean);
+    }
+
+    // A new snapshot contains static icons even when only the positions changed.
+    // Restore the previous assembly before creating any DOM nodes.
+    window.restoreInventoryIcons = snapshot => {
+        const retained = new Set();
+        for (const item of visibleItems(snapshot)) {
+            const cached = resolved.get(item.instanceId);
+            if (!cached || cached.typeId !== item.typeId || cached.base !== item.icon ||
+                cached.modules !== JSON.stringify(item.installedModules)) continue;
+            item.icon = cached.image;
+            retained.add(item.instanceId);
+        }
+        for (const id of resolved.keys()) {
+            if (!retained.has(id)) resolved.delete(id);
+        }
+    };
     const visible = new IntersectionObserver(entries => {
         for (const entry of entries) {
             if (!entry.isIntersecting || !entry.target.isConnected) continue;
@@ -24,10 +46,10 @@
         visible.disconnect();
         requested.clear();
         if (!inventory || !document.body.classList.contains("inventory-window-open")) return;
-        const targets = new Set([...inventory.backpack, ...Object.values(inventory.combatEquipment)]
-            .filter(item => item?.installedModules?.length).map(item => item.instanceId));
-        document.querySelectorAll(".slot[data-instance-id]").forEach(node => {
-            if (targets.has(node.dataset.instanceId)) visible.observe(node);
+        const panel = elements.bagWindow.hidden ? elements.gearWindow : elements.bagWindow;
+        panel.querySelectorAll(".slot[data-instance-id]").forEach(node => {
+            const id = node.dataset.instanceId;
+            if (node.inventoryItem?.installedModules?.length && !resolved.has(id)) visible.observe(node);
         });
     };
 
@@ -40,10 +62,13 @@
             return;
         }
         if (!image) return;
-        const item = [...inventory.backpack, ...Object.values(inventory.equipment)]
-            .find(value => value?.instanceId === id);
-        if (!item) return;
-        item.icon = image;
+        const matches = visibleItems(inventory).filter(item => item.instanceId === id);
+        const item = matches[0];
+        if (!item?.installedModules?.length || resolved.has(id)) return;
+        resolved.set(id, {
+            typeId: item.typeId, base: item.icon, modules: JSON.stringify(item.installedModules), image
+        });
+        for (const match of matches) match.icon = image;
         document.querySelectorAll(".slot[data-instance-id]").forEach(node => {
             if (node.dataset.instanceId !== id) return;
             const icon = node.querySelector(".item-icon");

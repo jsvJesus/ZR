@@ -126,11 +126,14 @@
     "Weight": 3.2,
     "gabarite_depth": 0.67,
     "gabarite_height": 0.1,
-    "gabarite_width": 0.05
+    "gabarite_width": 0.05,
+    "gridWidth": 4,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "AK102|AK102",
-    "nameRU": "АК102|АК102"
+    "nameRU": "\u0410\u041A102|\u0410\u041A102"
   },
   "source": {
     "BarterableCondition": 0,
@@ -3371,6 +3374,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.07,
     "unjamm_animation": "reload_AK_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

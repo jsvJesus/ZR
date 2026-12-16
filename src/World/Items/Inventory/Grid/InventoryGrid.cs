@@ -102,7 +102,10 @@ public sealed class InventoryGrid
         return true;
     }
 
-    public bool TryAdd(Guid id, CatalogV2Grid footprint, InventoryPosition? position = null)
+    public bool TryAdd(Guid id, CatalogV2Grid footprint, InventoryPosition? position = null) =>
+        TryPlace(id, footprint, position, preferRotated: false);
+
+    private bool TryPlace(Guid id, CatalogV2Grid footprint, InventoryPosition? position, bool preferRotated)
     {
         if (id == Guid.Empty || Contains(id) || footprint is not
             { Width: >= 1 and <= CatalogV2GridRules.MaximumDimension,
@@ -111,7 +114,7 @@ public sealed class InventoryGrid
 
         var entry = new InventoryPlacement(id, StorageId, position ?? default, footprint);
         if (Math.Min(footprint.Width, footprint.Height) > Columns ||
-            (position.HasValue ? !Free(entry) : !FindSpace(ref entry)))
+            (position.HasValue ? !Free(entry) : !FindSpace(ref entry, preferRotated)))
             return false;
 
         _entries.Add(id, entry);
@@ -119,9 +122,9 @@ public sealed class InventoryGrid
         return true;
     }
 
-    private bool FindSpace(ref InventoryPlacement entry)
+    private bool FindSpace(ref InventoryPlacement entry, bool preferRotated)
     {
-        // Row-major, original orientation first at each origin.
+        // Keep the current orientation when repacking if it fits at the same origin.
         var occupied = Occupied();
         while (_firstFree < Cells && occupied.Contains(_firstFree))
             _firstFree++;
@@ -131,13 +134,13 @@ public sealed class InventoryGrid
             if (occupied.Contains(index))
                 continue;
 
-            var pos = new InventoryPosition(index % Columns, index / Columns);
+            var pos = new InventoryPosition(index % Columns, index / Columns, preferRotated);
             entry = entry with { Position = pos };
             if (Free(entry))
                 return true;
             if (entry.Footprint.CanRotate && entry.Width != entry.Height)
             {
-                entry = entry with { Position = pos with { Rotated = true } };
+                entry = entry with { Position = pos with { Rotated = !preferRotated } };
                 if (Free(entry))
                     return true;
             }
@@ -177,7 +180,7 @@ public sealed class InventoryGrid
         var plan = new InventoryGrid(StorageId, Columns, Cells);
         foreach (var p in Placements.OrderByDescending(p => p.Width * p.Height)
                      .ThenBy(p => p.Position.Y).ThenBy(p => p.Position.X))
-            if (!plan.TryAdd(p.InstanceId, p.Footprint))
+            if (!plan.TryPlace(p.InstanceId, p.Footprint, null, p.Position.Rotated))
                 return null;
         return plan;
     }

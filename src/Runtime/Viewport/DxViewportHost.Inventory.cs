@@ -25,7 +25,9 @@ namespace Runtime.Viewport
 
             var inventory = new PlayerInventory(
                 database,
-                maxSlots: 40);
+                maxSlots: 80,
+                columns: 10,
+                autoSort: true);
 
             inventory.ConfigureSkins(skins);
 

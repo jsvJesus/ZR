@@ -85,7 +85,7 @@ namespace Runtime.Viewport
                 _inventoryPlayerName,
                 _inventoryMaxWeight,
                 InventoryCommandExecutor,
-                InventoryUsage.Open
+                InventoryUsage.EquipmentOpen
                     ? _character?.Asset
                     : null,
                 InventoryUsage,

@@ -61,11 +61,14 @@
     "Weight": 0.73,
     "gabarite_depth": 0.25,
     "gabarite_height": 0.1,
-    "gabarite_width": 0.05
+    "gabarite_width": 0.05,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "PM|Makarov pistol",
-    "nameRU": "ПМ|Пистолет Макарова"
+    "nameRU": "\u041F\u041C|\u041F\u0438\u0441\u0442\u043E\u043B\u0435\u0442 \u041C\u0430\u043A\u0430\u0440\u043E\u0432\u0430"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3189,6 +3192,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_PM_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

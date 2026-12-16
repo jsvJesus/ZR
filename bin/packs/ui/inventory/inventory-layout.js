@@ -734,8 +734,7 @@ renderInventory = function () {
         return;
     }
 
-    renderPlayerProfile();
-    window.observeInventoryIcons?.();
+    if (!document.getElementById("profile-window").hidden) renderPlayerProfile();
 
     if (activeGamePage === "customization") {
         renderWardrobe();
@@ -745,8 +744,11 @@ renderInventory = function () {
 function renderPlayerProfile() {
     const profile = inventory.profile || {};
     const number = value => Number(value || 0).toLocaleString("ru-RU");
-    document.getElementById("credits-value").textContent = number(profile.credits);
-    document.getElementById("gold-value").textContent = number(profile.gold);
+    for (const key of ["credits", "gold"]) {
+        const value = profile[key] == null ? "—" : number(profile[key]);
+        document.getElementById(key + "-value").textContent = value;
+        document.getElementById("inventory-" + key).textContent = value;
+    }
     document.getElementById("player-faction").textContent = profile.faction || "—";
     document.getElementById("player-level").textContent = number(profile.level || 1);
     document.getElementById("player-reputation").textContent = profile.reputation || "—";
@@ -878,6 +880,7 @@ function addStatValue(group, title, value) {
 }
 
 window.updateInventoryStats = function (stats) {
+    if (document.getElementById("profile-window").hidden) return;
     const container =
         document.getElementById("player-statistics");
 
@@ -1036,19 +1039,5 @@ window.updateInventoryStats = function (stats) {
                 }) + suffix);
         }
         container.appendChild(parameters);
-    }
-};
-
-const originalUpdateInventoryUsage =
-    window.updateInventoryUsage;
-
-window.updateInventoryUsage = function (state) {
-    const wasOpen = document.body.classList.contains("inventory-window-open");
-    originalUpdateInventoryUsage?.(state);
-    if (wasOpen !== Boolean(state?.open)) window.observeInventoryIcons?.();
-
-    if (!state?.open &&
-        activeGamePage !== "inventory") {
-        setGamePage("inventory");
     }
 };

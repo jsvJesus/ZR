@@ -19,7 +19,7 @@
 <body>
 <div id="inventory-root">
 
-    <header id="game-menu">
+    <header id="game-menu" hidden>
         <nav class="menu-navigation">
             <button data-page="customization" aria-pressed="false">
                 Кастомизация
@@ -51,54 +51,28 @@
         </div>
     </header>
 
-    <section id="inventory-window" class="window">
+    <section id="inventory-window" class="window storage-window" hidden>
         <header class="window-header">
-            <span id="inventory-title">Инвентарь [I]</span>
-            <span id="inventory-count"></span>
+            <span id="inventory-title" class="storage-title">Инвентарь [I]</span>
+            <div id="inventory-filters" class="storage-filters" role="group" aria-label="Фильтр предметов">
+                <button data-filter="Weapon" aria-label="Оружие"></button>
+                <button data-filter="Cloth" aria-label="Одежда"></button>
+                <button data-filter="Ammo" aria-label="Патроны"></button>
+                <button data-filter="Buff" aria-label="Расходники"></button>
+                <button data-filter="Gadget" aria-label="Снаряжение"></button>
+                <button data-filter="Artifact" aria-label="Артефакты"></button>
+                <button data-filter="Other" aria-label="Прочее"></button>
+            </div>
             <button data-close class="close-button" aria-label="Закрыть"></button>
         </header>
 
-        <div id="inventory-filters">
-            <button data-filter="All" class="active">
-                Все
-            </button>
-
-            <button data-filter="Weapon">
-                Оружие
-            </button>
-
-            <button data-filter="Cloth">
-                Одежда
-            </button>
-
-            <button data-filter="Ammo">
-                Патроны
-            </button>
-
-            <button data-filter="Buff">
-                Расходники
-            </button>
-
-            <button data-filter="Artifact">
-                Артефакты
-            </button>
-
-            <button data-filter="Other">
-                Прочее
-            </button>
-        </div>
-
-        <select id="inventory-subcategory" aria-label="Подкатегория предметов">
-            <option value="">Все подкатегории</option>
-        </select>
-
         <div id="sort-controls">
-            <label><input type="checkbox" id="auto-sort"> Автосортировка</label>
-            <button id="sort-preview">Сортировка</button>
+            <label>Автосортировка <input type="checkbox" id="auto-sort"></label>
+            <span id="inventory-count" aria-live="polite"></span>
         </div>
 
-        <div id="inventory-scroll">
-            <div id="inventory-grid"></div>
+        <div id="inventory-scroll" class="storage-scroll">
+            <div id="inventory-grid" class="storage-grid"></div>
         </div>
 
         <footer class="inventory-footer">
@@ -111,50 +85,48 @@
                 <span class="capacity-icon"></span>
                 <span id="capacity-value">—</span>
             </div>
-            <span id="silver" title="Серебро"></span>
-            <span id="backpack-bonus" hidden></span>
+            <div class="balance credits" aria-label="Кредиты" title="Кредиты">
+                <span class="credit-icon"></span><span id="inventory-credits">—</span>
+            </div>
+            <div class="balance gold" aria-label="Золото" title="Золото">
+                <span class="gold-icon"></span><span id="inventory-gold">—</span>
+            </div>
+            <div id="inventory-trash" class="slot" data-container="trash"
+                 aria-label="Перетащите предмет, чтобы выбросить"></div>
         </footer>
 
         <div id="wardrobe" hidden></div>
     </section>
 
-    <aside id="loot-panel" hidden>
-        <div id="loot-title"></div>
-
-        <div id="loot-divider"></div>
-
-        <div id="loot-items"></div>
-
-        <div id="loot-empty" hidden>
-            Пусто
+    <aside id="loot-panel" class="window storage-window" hidden>
+        <header class="window-header">
+            <span id="loot-title" class="storage-title"></span>
+            <div id="loot-filters" class="storage-filters" role="group" aria-label="Фильтр добычи" hidden></div>
+            <button data-close class="close-button" aria-label="Закрыть"></button>
+        </header>
+        <div id="loot-hint">Двойной щелчок или ПКМ — забрать</div>
+        <div id="loot-scroll" class="storage-scroll">
+            <div id="loot-items" class="storage-grid"></div>
+            <div id="loot-empty" hidden>Пусто</div>
         </div>
-
-        <div id="loot-footer">
+        <footer id="loot-footer">
             <span id="loot-count"></span>
-
-            <button id="loot-take-all" type="button">
-                Забрать всё
-            </button>
-        </div>
+            <button id="loot-take-all" type="button">Забрать всё</button>
+        </footer>
     </aside>
 
-    <section id="character-window" class="window">
+    <section id="character-window" class="window" hidden>
         <header class="window-header">
-                <span id="character-title">
-                    Экипировка игрока
-                </span>
+            <span id="character-title">Экипировка игрока [U]</span>
+            <button data-close class="close-button" aria-label="Закрыть экипировку"></button>
         </header>
 
         <div id="character-background"></div>
         <div id="character-preview"></div>
         <div id="equipment-slots"></div>
-
-        <div id="quick-slots-title">
-            Быстрые слоты
-        </div>
     </section>
 
-    <section id="profile-window" class="window">
+    <section id="profile-window" class="window" hidden>
         <div id="player-card">
             <div id="player-portrait" aria-label="Портрет персонажа"></div>
 
@@ -195,7 +167,7 @@
 
     <div id="quick-slots"></div>
 
-    <footer id="information-bar">
+    <footer id="information-bar" hidden>
         <strong>Информация</strong>
 
         <span class="inventory-hint">
@@ -233,8 +205,8 @@
 </div>
 
 <script src="inventory-grid.js"></script>
-<script src="inventory-loot.js"></script>
 <script src="inventory.js"></script>
+<script src="inventory-loot.js"></script>
 <script src="inventory-visuals.js"></script>
 <script src="inventory-actions.js"></script>
 <script src="inventory-preview.js"></script>

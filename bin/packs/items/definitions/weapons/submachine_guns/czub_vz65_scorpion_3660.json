@@ -61,11 +61,14 @@
     "Weight": 1.28,
     "gabarite_depth": 0.36,
     "gabarite_height": 0.1,
-    "gabarite_width": 0.05
+    "gabarite_width": 0.05,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
-    "nameEN": "VZ65|CZUB VZ65 \"Scorpion\"",
-    "nameRU": "VZ65|CZUB VZ65 \"Scorpion\""
+    "nameEN": "VZ65|CZUB VZ65 \u0022Scorpion\u0022",
+    "nameRU": "VZ65|CZUB VZ65 \u0022Scorpion\u0022"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3277,6 +3280,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_Scorpion_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

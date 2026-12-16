@@ -4,6 +4,8 @@ const quickSlotKeys = ["5", "6", "7", "8", "9", "0"];
 
 const elements = {
     root: document.documentElement,
+    bagWindow: document.getElementById("inventory-window"),
+    gearWindow: document.getElementById("character-window"),
     grid: document.getElementById("inventory-grid"),
     equipment: document.getElementById("equipment-slots"),
     quickSlots: document.getElementById("quick-slots"),
@@ -52,8 +54,6 @@ const equipmentSlots = [
 
 let textures = {};
 let inventory = null;
-let activeFilter = "All";
-let activeSubcategory = "";
 let activeCharacterTab = "equipment";
 
 const additionalClothingSlots = [
@@ -169,9 +169,8 @@ window.setInventoryTextures = function (data) {
 };
 
 window.updateInventory = function (snapshot) {
+    window.restoreInventoryIcons?.(snapshot);
     inventory = snapshot;
-
-    renderSubcategories();
     renderInventory();
 };
 
@@ -180,100 +179,27 @@ function renderInventory() {
         return;
     }
 
-    elements.playerName.textContent =
-        inventory.playerName || "";
-
-    renderBackpack();
-    renderEquipment();
-    renderQuickSlots();
-    renderWeight();
-}
-
-function matchesClassFilter(item) {
-    if (activeFilter === "All") {
-        return true;
+    if (!elements.bagWindow.hidden) {
+        renderBackpack();
+        renderWeight();
+    } else if (!elements.gearWindow.hidden) {
+        renderEquipment();
+    } else {
+        renderQuickSlots();
     }
-
-    if (activeFilter === "Other") {
-        return [
-            "Gadget",
-            "Part",
-            "Loot",
-            "Explosion"
-        ].includes(item.itemClass);
-    }
-
-    return item.itemClass === activeFilter;
+    window.observeInventoryIcons?.();
 }
-
-function matchesFilter(item) {
-    return matchesClassFilter(item) &&
-        (activeSubcategory === "" || String(item.categoryId) === activeSubcategory);
-}
-
-function renderSubcategories() {
-    const selector = document.getElementById("inventory-subcategory");
-    const names = new Map();
-    (inventory?.backpack || []).filter(matchesClassFilter).forEach(item => {
-        if (item.categoryId != null) {
-            names.set(String(item.categoryId), item.categoryName || `Категория ${item.categoryId}`);
-        }
-    });
-    if (!names.has(activeSubcategory)) activeSubcategory = "";
-    selector.replaceChildren(new Option("Все подкатегории", ""));
-    [...names].sort((a, b) => a[1].localeCompare(b[1], "ru")).forEach(([id, name]) => {
-        selector.add(new Option(name, id));
-    });
-    selector.value = activeSubcategory;
-}
-
-document.getElementById("inventory-subcategory").addEventListener("change", event => {
-    activeSubcategory = event.target.value;
-    hideTooltip();
-    if (inventory) renderBackpack();
-});
 
 function renderBackpack() {
-    const scroll = document.getElementById(
-        "inventory-scroll"
-    );
-
-    const scrollTop = scroll.scrollTop;
-
-    elements.grid.replaceChildren();
-
-    const grid = elements.grid;
-    grid.style.gridTemplateColumns = `repeat(${inventory.columns}, var(--cell-size))`;
-    for (let index = 0; index < inventory.maxSlots; index++) {
-        const cell = createElement("div", "slot grid-cell");
-        cell.dataset.container = "backpack";
-        cell.dataset.slotIndex = index;
-        cell.style.gridColumn = index % inventory.columns + 1;
-        cell.style.gridRow = Math.floor(index / inventory.columns) + 1;
-        cell.classList.toggle("backpack-extension", index >= inventory.baseSlots);
-        grid.appendChild(cell);
-    }
-
-    let count = 0;
-    for (const item of inventory.backpack) {
-        const slot = createElement("div", "slot grid-item");
-        slot.dataset.container = "backpack";
-        slot.setAttribute("aria-label", item.name);
-        renderItem(slot, item);
-        placeGridItem(slot, item);
-        if (matchesFilter(item)) count++;
-        else slot.classList.add("filtered-out");
-        grid.appendChild(slot);
-    }
-    document.getElementById("inventory-count").textContent =
-        count === inventory.backpack.length ? `Предметов ${count}` :
-            `Показано ${count} из ${inventory.backpack.length}`;
+    renderStorageGrid(elements.grid, inventory.backpack, inventory.columns,
+        inventory.maxSlots, inventory.baseSlots, item => {
+            const slot = createElement("div", "slot grid-item");
+            slot.dataset.container = "backpack";
+            renderItem(slot, item);
+            return slot;
+        });
+    filterStorage(elements.grid, document.getElementById("inventory-count"));
     document.getElementById("auto-sort").checked = inventory.autoSort;
-    const silver = inventory.profile?.silver;
-    document.getElementById("silver").textContent = silver == null ? "—" :
-        Number(silver).toLocaleString("ru-RU");
-
-    scroll.scrollTop = scrollTop;
 }
 
 function renderEquipment() {
@@ -386,7 +312,8 @@ function renderQuickSlots() {
 
 function renderItem(slot, item) {
     slot.dataset.instanceId = item.instanceId;
-    slot.dataset.typeId = item.typeId;
+    if (item.typeId != null) slot.dataset.typeId = item.typeId;
+    slot.inventoryItem = item;
 
     const isWeapon =
         item.itemClass === "Weapon";
@@ -483,7 +410,7 @@ function renderItem(slot, item) {
 
     slot.addEventListener(
         "mouseenter",
-        event => showTooltip(item, event)
+        event => showTooltip(slot.inventoryItem, event)
     );
 
     slot.addEventListener(
@@ -574,6 +501,12 @@ function renderCondition(slot, condition) {
 }
 
 function renderWeight() {
+    for (const key of ["credits", "gold"]) {
+        const value = inventory.profile?.[key];
+        document.getElementById("inventory-" + key).textContent =
+            value == null ? "—" : Number(value).toLocaleString("ru-RU");
+    }
+
     const weight = Number(inventory.weight);
     const maximum = Number(inventory.maxWeight);
 
@@ -591,15 +524,11 @@ function renderWeight() {
         weight > maximum
     );
 
-    elements.capacity.textContent =
-        `${inventory.usedSlots} / ${inventory.maxSlots}`;
-
-    const bonus = document.getElementById("backpack-bonus");
-    bonus.hidden = !inventory.backpackSlotBonus && !inventory.backpackWeightBonus;
-    if (!bonus.hidden) {
-        const kg = Number(inventory.backpackWeightBonus).toLocaleString("ru-RU");
-        bonus.textContent = `Рюкзак  +${kg} кг · +${inventory.backpackSlotBonus} яч.`;
-    }
+    const bonus = inventory.backpackSlotBonus;
+    elements.capacity.textContent = `${inventory.usedSlots} / ${inventory.maxSlots}` +
+        (bonus ? ` (+${bonus})` : "");
+    const kg = inventory.backpackWeightBonus;
+    if (kg) elements.weight.textContent += ` (+${Number(kg.toFixed(2))})`;
 }
 
 const weaponModuleNames = {
@@ -863,7 +792,8 @@ function showTooltip(item, event) {
     elements.tooltipName.textContent = item.name;
     elements.tooltipDescription.textContent = "";
     const summary = [];
-    if (item.quantity > 1) summary.push(`Количество: ${item.quantity} / ${item.maxStack}`);
+    if (item.quantity > 1) summary.push(`Количество: ${item.quantity}` +
+        (item.maxStack ? ` / ${item.maxStack}` : ""));
     if (item.usesRemaining != null) summary.push(`Использований: ${item.usesRemaining}`);
     if (item.totalWeight != null) summary.push(`Вес: ${item.totalWeight.toFixed(2)} кг`);
     if (item.condition != null) summary.push(`Состояние: ${item.condition.toFixed(1)}%`);
@@ -913,25 +843,7 @@ function hideTooltip() {
     elements.tooltip.hidden = true;
 }
 
-document.querySelectorAll("[data-filter]").forEach(button => {
-    button.addEventListener("click", () => {
-        activeFilter = button.dataset.filter;
-
-        document.querySelectorAll("[data-filter]").forEach(other => {
-            other.classList.toggle(
-                "active",
-                other === button
-            );
-        });
-
-        hideTooltip();
-
-        if (inventory) {
-            renderSubcategories();
-            renderBackpack();
-        }
-    });
-});
+bindStorageFilters(elements.grid, document.getElementById("inventory-count"));
 
 document.querySelectorAll("[data-close]").forEach(button => {
     button.addEventListener("click", () => {

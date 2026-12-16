@@ -91,11 +91,14 @@
     "Weight": 2.2,
     "gabarite_depth": 0.45,
     "gabarite_height": 0.1,
-    "gabarite_width": 0.1
+    "gabarite_width": 0.1,
+    "gridWidth": 4,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "SR3M|SR3M",
-    "nameRU": "СР3М|СР3М"
+    "nameRU": "\u0421\u04203\u041C|\u0421\u04203\u041C"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3453,6 +3456,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_AK_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

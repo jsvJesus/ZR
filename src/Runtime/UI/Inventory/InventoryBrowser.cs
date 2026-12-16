@@ -41,7 +41,17 @@ namespace Runtime.UI.Inventory
         private readonly Runtime.Gameplay.Player.LocalPlayerProfile _profile;
         private readonly PlayerStatsSettings _statsSettings;
 
-        private byte[]? _pendingFrame;
+        private sealed record BrowserFrame(int Width, int Height, byte[] Pixels);
+        private BrowserFrame? _pendingFrame;
+        private byte[]? _sparePixels;
+
+        public void ReleaseFrame(byte[] pixels) =>
+            Interlocked.Exchange(ref _sparePixels, pixels);
+
+        public void Resize(int width, int height)
+        {
+            _browser.Size = new System.Drawing.Size(width, height);
+        }
 
         private long _lastRevision = -1;
         private float _lastMaxWeight = -1;
@@ -113,26 +123,6 @@ namespace Runtime.UI.Inventory
 
                     Name = node.Name,
 
-                    Textures = new
-                    {
-                        Cell = _textures.Get(
-                            "soGUI/items/cell.dds",
-                            true),
-
-                        Frame = _textures.Get(
-                            "soGUI/frame/tt_frame_2.dds",
-                            true),
-
-                        Button = _textures.Get(
-                            "soGUI/elements/button_1_norm.dds"),
-
-                        ButtonHover = _textures.Get(
-                            "soGUI/elements/button_1_hover.dds"),
-
-                        Divider = _textures.Get(
-                            "soGUI/elements/divider_green.dds")
-                    },
-
                     Items = node.Items.Select(item =>
                     {
                         ItemDefinition definition =
@@ -146,7 +136,10 @@ namespace Runtime.UI.Inventory
                             Position = node.Storage.GetPlacement(item.InstanceId)?.Position,
 
                             Name = definition.Name,
-
+                            ItemClass = definition.Class.ToString(),
+                            item.UsesRemaining,
+                            InitialUses = definition.FlaskCapacity ?? definition.InitialUses,
+                            definition.MaxStack,
                             Quantity = item.Quantity,
 
                             Icon = _textures.ItemIcon(definition),
@@ -837,7 +830,6 @@ namespace Runtime.UI.Inventory
                 inventory.StorageId,
                 inventory.Columns,
                 inventory.AutoSort,
-                SortPreview = inventory.PreviewSort()?.ToDictionary(p => p.InstanceId, p => p.Position),
                 Backpack = backpack,
                 Equipment = equipment,
                 CombatEquipment = combatEquipment,
@@ -887,6 +879,7 @@ namespace Runtime.UI.Inventory
                     .Select(pair =>
                         new InstalledWeaponModuleView(
                             pair.Key.ToString(),
+                            pair.Value.TypeId,
                             inventory.GetDefinition(
                                 pair.Value.TypeId).Name))
                     .ToArray();
@@ -995,14 +988,18 @@ namespace Runtime.UI.Inventory
         {
             if (_disposed ||
                 e.IsPopup ||
-                e.Width != Width ||
-                e.Height != Height)
+                e.Width <= 0 ||
+                e.Height <= 0)
             {
                 return;
             }
 
-            var pixels = new byte[
-                Width * Height * 4];
+            // A native-resolution frame can be several MiB. Reuse the previous
+            // upload buffer only after the render thread has finished reading it.
+            int length = checked(e.Width * e.Height * 4);
+            var pixels = Interlocked.Exchange(ref _sparePixels, null);
+            if (pixels == null || pixels.Length != length)
+                pixels = new byte[length];
 
             Marshal.Copy(
                 e.BufferHandle,
@@ -1010,18 +1007,21 @@ namespace Runtime.UI.Inventory
                 0,
                 pixels.Length);
 
-            Interlocked.Exchange(
+            var superseded = Interlocked.Exchange(
                 ref _pendingFrame,
-                pixels);
+                new BrowserFrame(e.Width, e.Height, pixels));
+            if (superseded != null)
+                ReleaseFrame(superseded.Pixels);
 
             e.Handled = true;
         }
 
-        public byte[]? TakeFrame()
+        public byte[]? TakeFrame(int width, int height)
         {
-            return Interlocked.Exchange(
-                ref _pendingFrame,
-                null);
+            // A paint for the old viewport can arrive after CefSharp has been resized.
+            var frame = Interlocked.Exchange(ref _pendingFrame, null);
+            return frame != null && frame.Width == width && frame.Height == height
+                ? frame.Pixels : null;
         }
 
         public void Dispose()
@@ -1042,6 +1042,7 @@ namespace Runtime.UI.Inventory
                 OnJavascriptMessage;
 
             _browser.Dispose();
+            Interlocked.Exchange(ref _sparePixels, null);
 
             Interlocked.Exchange(
                 ref _pendingFrame,
@@ -1060,6 +1061,7 @@ namespace Runtime.UI.Inventory
 
         private sealed record InstalledWeaponModuleView(
             string Kind,
+            int TypeId,
             string Name);
 
         private sealed record InventoryItemView(

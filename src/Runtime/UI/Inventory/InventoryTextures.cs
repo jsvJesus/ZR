@@ -35,12 +35,6 @@ namespace Runtime.UI.Inventory
                 ["metal"] = Get(
                     "textures/materials/metal/metal_scrath_tile.dds"),
 
-                ["creditsIcon"] = Get(
-                    "soGUI/frame/inventory/moneyIcon.dds"),
-
-                ["goldIcon"] = Get(
-                    "soGUI/frame/inventory/gold.dds"),
-
                 ["background"] = Get(
                     "soGUI/frame/equipment/background.dds"),
 
@@ -57,6 +51,8 @@ namespace Runtime.UI.Inventory
                     "soGUI/frame/inventory/weight.dds"),
 
                 ["storage"] = Get("soGUI/frame/inventory/storage.dds"),
+                ["filters"] = Get("soGUI/elements/filterBtns.dds"),
+                ["ammoFilter"] = Get("soGUI/frame/donatshop/sort_pics/bullet_filtr.dds"),
                 ["trash"] = Get("soGUI/frame/inventory/trashcan.dds"),
 
                 ["slots"] = Get(

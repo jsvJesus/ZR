@@ -2,188 +2,6 @@
   "version": 1,
   "actors": [
     {
-      "id": "b52d1517-505b-4eae-92fd-001e4a31fd40",
-      "kind": "LootSpawn",
-      "name": "Loot Spawn",
-      "enabled": true,
-      "x": 540.0277,
-      "y": -31.70877,
-      "z": 253.96439,
-      "yaw": 1.4871006,
-      "templateId": "",
-      "npcId": 0,
-      "npcFlags": 1,
-      "npcHeadPreset": "",
-      "npcAppearance": "Civilian",
-      "npcBarterList": "",
-      "npcFactionId": 0,
-      "radius": 0.65,
-      "count": 1,
-      "respawnSeconds": 600,
-      "searchSeconds": 3,
-      "interactionModel": "",
-      "lootCategory": "AMMO",
-      "lootLocations": [
-        {
-          "id": "b50f0c98-9c1f-4f91-aec9-d568a2e4ad68",
-          "x": 1.5456518,
-          "y": 0,
-          "z": -0.06566159,
-          "loot": [
-            {
-              "category": "AMMO",
-              "typeId": 631,
-              "chance": 100.0,
-              "rarity": "Common",
-              "minCount": 16,
-              "maxCount": 35
-            }
-          ]
-        },
-        {
-          "id": "caab6226-778f-417e-98b4-3cd21a7f1269",
-          "x": 1.7035898,
-          "y": 0,
-          "z": 1.29167,
-          "loot": [
-            {
-              "category": "AMMO",
-              "typeId": 610023,
-              "chance": 100.0,
-              "rarity": "Common",
-              "minCount": 1,
-              "maxCount": 1
-            }
-          ]
-        },
-        {
-          "id": "134a0d02-2341-4c0a-905e-564d271e9e36",
-          "x": 2.540967,
-          "y": 0,
-          "z": 0.3106402,
-          "loot": [
-            {
-              "category": "AMMO",
-              "typeId": 680,
-              "chance": 100.0,
-              "rarity": "Common",
-              "minCount": 1,
-              "maxCount": 1
-            }
-          ]
-        }
-      ],
-      "loot": [
-        {
-          "category": "AMMO",
-          "typeId": 635,
-          "chance": 100.0,
-          "rarity": "Common",
-          "minCount": 1,
-          "maxCount": 1
-        }
-      ]
-    },
-    {
-      "id": "f9d057db-cd8d-4771-a238-b660fa9e4b4b",
-      "kind": "LootSpawn",
-      "name": "Loot Spawn",
-      "enabled": true,
-      "x": 537.0862,
-      "y": -31.70877,
-      "z": 250.64946,
-      "yaw": 1.4990025,
-      "templateId": "",
-      "npcId": 0,
-      "npcFlags": 1,
-      "npcHeadPreset": "",
-      "npcAppearance": "Civilian",
-      "npcBarterList": "",
-      "npcFactionId": 0,
-      "radius": 0.65,
-      "count": 1,
-      "respawnSeconds": 600,
-      "searchSeconds": 3,
-      "interactionModel": "",
-      "lootCategory": "WEAPON",
-      "lootLocations": [
-        {
-          "id": "3518cc64-6ece-45c5-bd24-7a8526aa367b",
-          "x": 1.8127264,
-          "y": 0,
-          "z": -0.23041692,
-          "loot": [
-            {
-              "category": "WEAPON",
-              "typeId": 1000003,
-              "chance": 100,
-              "rarity": "Common",
-              "minCount": 1,
-              "maxCount": 1
-            }
-          ]
-        },
-        {
-          "id": "fe2edd27-9b5b-4a7c-b7cd-326215e8ee91",
-          "x": 1.9215117,
-          "y": 0,
-          "z": -1.4569563,
-          "loot": [
-            {
-              "category": "WEAPON",
-              "typeId": 4200,
-              "chance": 100,
-              "rarity": "Common",
-              "minCount": 1,
-              "maxCount": 1
-            }
-          ]
-        },
-        {
-          "id": "576d53c2-cb14-4965-9cec-e35cb5bad981",
-          "x": 3.3622334,
-          "y": 0,
-          "z": 0.33475518,
-          "loot": [
-            {
-              "category": "WEAPON",
-              "typeId": 5070,
-              "chance": 100,
-              "rarity": "Common",
-              "minCount": 1,
-              "maxCount": 1
-            }
-          ]
-        },
-        {
-          "id": "393f5ad5-7cb0-4000-a64b-9fcab150a287",
-          "x": 3.3114793,
-          "y": 0,
-          "z": -1.1890892,
-          "loot": [
-            {
-              "category": "WEAPON",
-              "typeId": 6400,
-              "chance": 100,
-              "rarity": "Common",
-              "minCount": 1,
-              "maxCount": 1
-            }
-          ]
-        }
-      ],
-      "loot": [
-        {
-          "category": "WEAPON",
-          "typeId": 5220,
-          "chance": 100,
-          "rarity": "Common",
-          "minCount": 1,
-          "maxCount": 1
-        }
-      ]
-    },
-    {
       "id": "cd9f2eeb-7fa1-40b0-977d-ca70b8766eb9",
       "kind": "PlayerSpawn",
       "name": "ClientSpawn",
@@ -209,14 +27,14 @@
       "loot": []
     },
     {
-      "id": "b1ed9b46-8a75-497c-86f9-34a00314fc30",
+      "id": "3483c1c5-162b-4dc8-8302-7f07b0399acb",
       "kind": "LootContainer",
-      "name": "Loot Container",
+      "name": "Weapons",
       "enabled": true,
-      "x": 541.0776,
+      "x": 532.4174,
       "y": -31.70877,
-      "z": 246.52312,
-      "yaw": 0.7129612,
+      "z": 262.24048,
+      "yaw": -0.082680225,
       "templateId": "",
       "npcId": 0,
       "npcFlags": 1,
@@ -227,14 +45,4144 @@
       "radius": 0.65,
       "count": 1,
       "respawnSeconds": 600,
-      "searchSeconds": 5,
-      "interactionModel": "",
+      "searchSeconds": 2,
+      "interactionModel": "objects/props/warehouse/wooden_box_cap.model",
+      "lootCategory": "WEAPON",
+      "lootLocations": [],
+      "loot": [
+        {
+          "category": "WEAPON",
+          "typeId": 5280,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5281,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5282,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5283,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 1000003,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5284,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5300,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5301,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5302,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5210,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5250,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 1000002,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5190,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5192,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5212,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5220,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5500,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5070,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5501,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 8919,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 8918,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 4031,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6800,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5441,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5444,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2094,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 3270,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 7210,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 7220,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 8100,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2050,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2053,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2051,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 8657,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6900,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 4200,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5100,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5350,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5510,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 5515,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 4030,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2074,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6710,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 8450,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 4809,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6300,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6305,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6310,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6312,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2450,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6325,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 3660,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 4705,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6400,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6411,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6110,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6200,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 7715,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 4720,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2870,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2874,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 3721,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 3713,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 2920,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 3620,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 3680,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 4651,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6500,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6510,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 3760,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6445,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "WEAPON",
+          "typeId": 6700,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    },
+    {
+      "id": "d2543eb0-08fb-45b7-b9b7-d79ba2bfdcbb",
+      "kind": "LootContainer",
+      "name": "Ammo",
+      "enabled": true,
+      "x": 533.74084,
+      "y": -31.70877,
+      "z": 262.31757,
+      "yaw": -0.07366228,
+      "templateId": "",
+      "npcId": 0,
+      "npcFlags": 1,
+      "npcHeadPreset": "",
+      "npcAppearance": "Civilian",
+      "npcBarterList": "",
+      "npcFactionId": 0,
+      "radius": 0.65,
+      "count": 1,
+      "respawnSeconds": 600,
+      "searchSeconds": 2,
+      "interactionModel": "objects/props/warehouse/wooden_box_cap.model",
+      "lootCategory": "AMMO",
+      "lootLocations": [],
+      "loot": [
+        {
+          "category": "AMMO",
+          "typeId": 644,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 646,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 645,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700511,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700509,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700507,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700500,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700505,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700502,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700501,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700503,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700508,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700506,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700504,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 700510,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 647,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602007,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602006,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 651,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602009,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602001,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602002,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 678,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602003,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602004,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 639,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 638,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 669,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 641,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 606,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 640,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610043,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610041,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610040,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610042,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 670,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 643,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 607,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 642,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610073,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610071,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610070,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610072,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 663,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 627,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 628,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 601,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610033,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610031,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610030,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610032,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 664,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 608,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610081,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610080,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 631,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 630,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610083,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610082,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 660,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 622,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 621,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 661,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 600,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 665,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 633,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 680,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 632,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610023,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610021,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610022,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 666,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 655,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 654,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 603,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 635,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 667,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 636,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 656,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 613,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 637,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 653,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 605,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 624,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 614,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 610,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 658,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 615,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 616,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 671,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 662,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 625,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 672,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 604,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 626,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 657,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 659,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 602008,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 612,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 649,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 648,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "AMMO",
+          "typeId": 673,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    },
+    {
+      "id": "05e47e50-c15e-4644-9aad-5151f0c86093",
+      "kind": "LootContainer",
+      "name": "Cloth",
+      "enabled": true,
+      "x": 535.00714,
+      "y": -31.70877,
+      "z": 262.2583,
+      "yaw": 0.016334057,
+      "templateId": "",
+      "npcId": 0,
+      "npcFlags": 1,
+      "npcHeadPreset": "",
+      "npcAppearance": "Civilian",
+      "npcBarterList": "",
+      "npcFactionId": 0,
+      "radius": 0.65,
+      "count": 1,
+      "respawnSeconds": 600,
+      "searchSeconds": 2,
+      "interactionModel": "objects/props/warehouse/wooden_box_cap.model",
       "lootCategory": "CLOTH",
       "lootLocations": [],
       "loot": [
         {
           "category": "CLOTH",
-          "typeId": 10903,
+          "typeId": 18011,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 17020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 17024,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 13010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 42650,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10556,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10563,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41113,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41120,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10505,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41130,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41030,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41040,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41050,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41200,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 41210,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16410,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 46010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 49900,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10550,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 13030,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 12910,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 12920,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 12930,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 12510,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 64020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 68018,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 17010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10510,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 19910,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 19923,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 12005,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 12010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 13020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 13510,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10558,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10561,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 51210,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 51020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 51610,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 30019,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 42630,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10560,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16530,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16550,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16555,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16540,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10536,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 45510,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16510,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16520,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 46020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 46040,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 48010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 49010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10541,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 49020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 17995,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16030,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 46030,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 46031,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 16032,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 14020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 13410,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 51010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 42610,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 12030,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 13040,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 13041,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10559,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 15080,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 15074,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 15070,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 15100,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 15010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 15120,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 15110,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10569,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "CLOTH",
+          "typeId": 10590,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    },
+    {
+      "id": "ff71b289-4f5f-4867-bf80-113dba3b793e",
+      "kind": "LootContainer",
+      "name": "Explosion",
+      "enabled": true,
+      "x": 532.2505,
+      "y": -31.70877,
+      "z": 260.9405,
+      "yaw": -1.2617421,
+      "templateId": "",
+      "npcId": 0,
+      "npcFlags": 1,
+      "npcHeadPreset": "",
+      "npcAppearance": "Civilian",
+      "npcBarterList": "",
+      "npcFactionId": 0,
+      "radius": 0.65,
+      "count": 1,
+      "respawnSeconds": 600,
+      "searchSeconds": 2,
+      "interactionModel": "objects/props/warehouse/wooden_box_cap.model",
+      "lootCategory": "EXPLOSION",
+      "lootLocations": [],
+      "loot": [
+        {
+          "category": "EXPLOSION",
+          "typeId": 710008,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710005,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710007,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710003,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710004,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 791,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710001,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710002,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 792,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 704,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 707,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 706,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 790,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 700,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 714,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710015,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710013,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 702,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 715,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710014,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710011,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710012,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710009,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 710006,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 794,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 793,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 716,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 717,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 718,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 701,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 719,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 721,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 705,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "EXPLOSION",
+          "typeId": 720,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    },
+    {
+      "id": "5df2413f-4330-4e66-808e-481a8d8a674c",
+      "kind": "LootContainer",
+      "name": "Parts",
+      "enabled": true,
+      "x": 532.1466,
+      "y": -31.70877,
+      "z": 259.65237,
+      "yaw": -1.2617421,
+      "templateId": "",
+      "npcId": 0,
+      "npcFlags": 1,
+      "npcHeadPreset": "",
+      "npcAppearance": "Civilian",
+      "npcBarterList": "",
+      "npcFactionId": 0,
+      "radius": 0.65,
+      "count": 1,
+      "respawnSeconds": 600,
+      "searchSeconds": 2,
+      "interactionModel": "objects/props/warehouse/wooden_box_cap.model",
+      "lootCategory": "PART",
+      "lootLocations": [],
+      "loot": [
+        {
+          "category": "PART",
+          "typeId": 532,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 541,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 520511,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510082,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510084,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510086,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510100,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510089,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510103,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510157,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510042,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510154,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510105,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 503,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 523,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 525100,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 525210,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 531,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 501,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 529,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 533,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 530,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 594,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 600100,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522120,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522121,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522122,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510142,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 520905,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 520906,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 506,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 507,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510138,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 593,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 520540,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 520550,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522104,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522125,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510113,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510132,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510133,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510128,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510143,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510144,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510130,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 551,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510135,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 550,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510134,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510211,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510212,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510206,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510207,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510208,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510201,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510087,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510090,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510047,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510095,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510146,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510044,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510050,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510051,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510108,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510106,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510107,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510078,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510149,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510150,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510147,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510148,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510043,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510109,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510110,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510111,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510153,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510199,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510198,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510152,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510046,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510115,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510112,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510048,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510049,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510063,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510064,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510058,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510059,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510060,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510061,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510062,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510055,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510124,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510125,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510056,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510057,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510116,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510117,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510118,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510076,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510052,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510053,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510080,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510081,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510045,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510119,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510123,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510120,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510121,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510122,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510097,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510098,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510099,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510102,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522210,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 546,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510155,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510156,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 519,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 520,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 514,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 513,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 592,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522132,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522130,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522131,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510083,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510093,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510085,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510094,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510088,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510101,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510091,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510096,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510104,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510092,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510067,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 540,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 558,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 560,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510131,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510158,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 553,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 549,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510126,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 534,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 502,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510136,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 535,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510145,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 516,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 591,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510071,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510072,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510070,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510066,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510068,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510073,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510075,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510074,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510069,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 520001,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 520006,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522600,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522650,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522590,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 525710,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 510141,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "PART",
+          "typeId": 522660,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    },
+    {
+      "id": "cc9da6dd-2e83-4181-84a7-a44756debac6",
+      "kind": "LootContainer",
+      "name": "Gadget",
+      "enabled": true,
+      "x": 532.22736,
+      "y": -31.70877,
+      "z": 258.40253,
+      "yaw": -1.4445882,
+      "templateId": "",
+      "npcId": 0,
+      "npcFlags": 1,
+      "npcHeadPreset": "",
+      "npcAppearance": "Civilian",
+      "npcBarterList": "",
+      "npcFactionId": 0,
+      "radius": 0.65,
+      "count": 1,
+      "respawnSeconds": 600,
+      "searchSeconds": 2,
+      "interactionModel": "objects/props/warehouse/wooden_box_cap.model",
+      "lootCategory": "GADGET",
+      "lootLocations": [],
+      "loot": [
+        {
+          "category": "GADGET",
+          "typeId": 360,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 301,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 350,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 330,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310018,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 300,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 306,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310016,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 386,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 391,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310008,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310501,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310009,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310010,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 320,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310017,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 302,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 305,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 304,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310020,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310012,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 380,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 385,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 390,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310007,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310006,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310019,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310011,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310500,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 319,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 355,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310003,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 308,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310015,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310014,
+          "chance": 100,
+          "rarity": "Common",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "category": "GADGET",
+          "typeId": 310013,
           "chance": 100,
           "rarity": "Common",
           "minCount": 1,

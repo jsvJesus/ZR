@@ -112,11 +112,6 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
     padding: 5px;
 }
 
-#inventory-window {
-    left: 0;
-    width: 422px;
-}
-
 #profile-window {
     width: 404px;
 }
@@ -126,8 +121,7 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
     flex-shrink: 0;
 }
 
-.menu-navigation button,
-#inventory-filters button {
+.menu-navigation button {
     border: 1px solid #535348;
     color: #b5b1a4;
     background: linear-gradient(#36373230, #07090866), var(--ui-metal) center / 280px;
@@ -140,8 +134,7 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
     border-image: var(--ui-frame) 5.5% stretch;
 }
 
-.menu-navigation button.active,
-#inventory-filters button.active {
+.menu-navigation button.active {
     color: #ffc15d;
     border-color: #9a7845;
     background: radial-gradient(ellipse at bottom, #a16b244d, transparent 80%),
@@ -154,8 +147,7 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
     border-image: none;
 }
 
-.menu-navigation button:not(:disabled):hover,
-#inventory-filters button:hover {
+.menu-navigation button:not(:disabled):hover {
     border-color: #a39a7c;
     color: #e7ddbf;
 }
@@ -188,7 +180,7 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
 }
 
 .credit-icon {
-    background-image: url("assets/currency-credits.png");
+    background-image: url("../mainmenu/currency/credits.png");
 }
 
 .credit-icon::before {
@@ -201,7 +193,7 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
 }
 
 .gold-icon {
-    background-image: url("assets/currency-gold.png");
+    background-image: url("../mainmenu/currency/gold.png");
 }
 
 .slot {

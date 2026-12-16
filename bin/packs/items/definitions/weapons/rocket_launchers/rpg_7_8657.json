@@ -76,11 +76,14 @@
     "Weight": 6.3,
     "gabarite_depth": 0.45,
     "gabarite_height": 0.1,
-    "gabarite_width": 0.1
+    "gabarite_width": 0.1,
+    "gridWidth": 4,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "RPG-7|RPG-7",
-    "nameRU": "РПГ-7|РПГ-7"
+    "nameRU": "\u0420\u041F\u0413-7|\u0420\u041F\u0413-7"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3067,6 +3070,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

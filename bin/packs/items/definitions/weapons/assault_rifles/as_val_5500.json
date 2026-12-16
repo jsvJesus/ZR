@@ -91,11 +91,14 @@
     "Weight": 2.5,
     "gabarite_depth": 0.69,
     "gabarite_height": 0.1,
-    "gabarite_width": 0.05
+    "gabarite_width": 0.05,
+    "gridWidth": 4,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
-    "nameEN": "AS \"Val\"|AS \"Val\"",
-    "nameRU": "АС \"Вал\"|АС \"Вал\""
+    "nameEN": "AS \u0022Val\u0022|AS \u0022Val\u0022",
+    "nameRU": "\u0410\u0421 \u0022\u0412\u0430\u043B\u0022|\u0410\u0421 \u0022\u0412\u0430\u043B\u0022"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3447,6 +3450,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_AK_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

@@ -66,7 +66,8 @@ namespace ZoneReborn.World.Items.Inventory
             ItemDatabase database,
             int maxSlots,
             int columns = DefaultColumns,
-            Guid? storageId = null)
+            Guid? storageId = null,
+            bool autoSort = false)
         {
             ArgumentNullException.ThrowIfNull(database);
 
@@ -78,6 +79,7 @@ namespace ZoneReborn.World.Items.Inventory
 
             _database = database;
             BaseSlots = maxSlots;
+            AutoSort = autoSort;
             _grid = new InventoryGrid(storageId ?? Guid.NewGuid(), columns, maxSlots);
         }
 
@@ -248,8 +250,6 @@ namespace ZoneReborn.World.Items.Inventory
                 return false;
 
             _grid = plan;
-            if (position.HasValue)
-                AutoSort = false;
             ClearEquipmentSlots(instanceId);
 
             NotifyChanged();

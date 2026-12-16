@@ -40,6 +40,8 @@ namespace Runtime.UI.Inventory
         private RasterizerState _rasterizer = null!;
         private SamplerState _sampler = null!;
 
+        private int _viewWidth = InventoryBrowser.Width;
+        private int _viewHeight = InventoryBrowser.Height;
         private bool _hasFrame;
         private bool _disposed;
 
@@ -107,36 +109,7 @@ namespace Runtime.UI.Inventory
                 device,
                 previewPixel.Bytecode);
 
-            _texture = new Texture2D(
-                device,
-                new Texture2DDescription
-                {
-                    Width = InventoryBrowser.Width,
-                    Height = InventoryBrowser.Height,
-
-                    MipLevels = 1,
-                    ArraySize = 1,
-
-                    Format = Format.B8G8R8A8_UNorm,
-
-                    SampleDescription =
-                        new SampleDescription(1, 0),
-
-                    Usage = ResourceUsage.Dynamic,
-
-                    BindFlags =
-                        BindFlags.ShaderResource,
-
-                    CpuAccessFlags =
-                        CpuAccessFlags.Write,
-
-                    OptionFlags =
-                        ResourceOptionFlags.None
-                });
-
-            _textureView = new ShaderResourceView(
-                device,
-                _texture);
+            CreateSurface(_viewWidth, _viewHeight);
 
             var blend = BlendStateDescription.Default();
 
@@ -205,6 +178,54 @@ namespace Runtime.UI.Inventory
                 });
         }
 
+        private void CreateSurface(int width, int height)
+        {
+            _texture = new Texture2D(
+                _device,
+                new Texture2DDescription
+                {
+                    Width = width,
+                    Height = height,
+
+                    MipLevels = 1,
+                    ArraySize = 1,
+
+                    Format = Format.B8G8R8A8_UNorm,
+
+                    SampleDescription =
+                        new SampleDescription(1, 0),
+
+                    Usage = ResourceUsage.Dynamic,
+
+                    BindFlags =
+                        BindFlags.ShaderResource,
+
+                    CpuAccessFlags =
+                        CpuAccessFlags.Write,
+
+                    OptionFlags =
+                        ResourceOptionFlags.None
+                });
+
+            _textureView = new ShaderResourceView(
+                _device,
+                _texture);
+        }
+
+        private void ResizeSurface(int width, int height)
+        {
+            if (_viewWidth == width && _viewHeight == height)
+                return;
+
+            _hasFrame = false;
+            _textureView.Dispose();
+            _texture.Dispose();
+            CreateSurface(width, height);
+            _viewWidth = width;
+            _viewHeight = height;
+            _browser.Resize(width, height);
+        }
+
         private void Upload(
             DeviceContext context,
             byte[] pixels)
@@ -218,10 +239,10 @@ namespace Runtime.UI.Inventory
             try
             {
                 int stride =
-                    InventoryBrowser.Width * 4;
+                    _viewWidth * 4;
 
                 for (int y = 0;
-                     y < InventoryBrowser.Height;
+                     y < _viewHeight;
                      y++)
                 {
                     Marshal.Copy(
@@ -336,6 +357,12 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
+            // The standalone grid uses physical pixels. The HUD and equipment screen
+            // keep their existing reference canvas and character preview coordinates.
+            bool standalone = usage.Open && !usage.EquipmentOpen;
+            ResizeSurface(standalone ? screenWidth : InventoryBrowser.Width,
+                standalone ? screenHeight : InventoryBrowser.Height);
+
             _browser.PublishUsage(usage);
 
             _browser.ProcessCommands(
@@ -351,19 +378,24 @@ namespace Runtime.UI.Inventory
                 inventory,
                 usage.Open ? lootContainer : null);
 
-            if (usage.Open)
+            if (usage.EquipmentOpen)
             {
                 _browser.PublishStats(stats);
             }
 
             byte[]? pixels =
-                _browser.TakeFrame();
+                _browser.TakeFrame(_viewWidth, _viewHeight);
 
             if (pixels != null)
             {
-                Upload(
-                    context,
-                    pixels);
+                try
+                {
+                    Upload(context, pixels);
+                }
+                finally
+                {
+                    _browser.ReleaseFrame(pixels);
+                }
             }
 
             if (!_hasFrame)
@@ -376,11 +408,11 @@ namespace Runtime.UI.Inventory
                 screenHeight,
                 usage.Open);
 
-            float scaleX = bounds.Width / (float)InventoryBrowser.Width;
-            float scaleY = bounds.Height / (float)InventoryBrowser.Height;
+            float scaleX = bounds.Width / (float)_viewWidth;
+            float scaleY = bounds.Height / (float)_viewHeight;
 
             bool customization =
-                usage.Open &&
+                usage.EquipmentOpen &&
                 _browser.IsCustomizationPreview;
 
             var previewBounds =
@@ -563,19 +595,19 @@ namespace Runtime.UI.Inventory
 
             int localX = (int)Math.Floor(
                 (x - bounds.X) *
-                (double)InventoryBrowser.Width /
+                (double)_viewWidth /
                 bounds.Width);
 
             int localY = (int)Math.Floor(
                 (y - bounds.Y) *
-                (double)InventoryBrowser.Height /
+                (double)_viewHeight /
                 bounds.Height);
 
             bool outside =
                 localX < 0 ||
                 localY < 0 ||
-                localX >= InventoryBrowser.Width ||
-                localY >= InventoryBrowser.Height;
+                localX >= _viewWidth ||
+                localY >= _viewHeight;
 
             CefEventFlags flags =
                 CefEventFlags.None;

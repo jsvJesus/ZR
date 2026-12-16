@@ -15,9 +15,6 @@ public sealed partial class PlayerInventory
     public CatalogV2Grid GetFootprint(ItemInstance item) =>
         _database.Get(item.TypeId).Grid ?? SingleCell;
 
-    public IReadOnlyList<InventoryPlacement>? PreviewSort() =>
-        _grid.Sorted()?.Placements.ToArray();
-
     public bool TrySort(bool autoSort)
     {
         if (_grid.Sorted() is not { } plan)
@@ -44,7 +41,6 @@ public sealed partial class PlayerInventory
         if (!_grid.TryMove(id, position, swapId))
             return false;
 
-        AutoSort = false;
         NotifyChanged();
         return true;
     }
@@ -114,8 +110,6 @@ public sealed partial class PlayerInventory
             return false;
 
         RemoveTransferredItem(id);
-        if (position.HasValue)
-            destination.AutoSort = false;
 
         CompleteTransfer(destination);
         return true;

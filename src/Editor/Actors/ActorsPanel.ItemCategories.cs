@@ -48,13 +48,14 @@ public sealed partial class ActorsPanel
         }
     }
 
-    private void BuildLootSubcategoryFilter(string itemClass)
+    private void BuildLootSubcategoryFilter(string? itemClass)
     {
         if (_catalog == null) return;
         var values = new[] { new LootSubcategory(null, "Все подкатегории") }
             .Concat(_catalog.Database.CatalogV2Categories
-                .Where(category => category.VisibleInEditor && category.AllowedClasses.Any(value =>
-                    value.ToString().Equals(itemClass, StringComparison.OrdinalIgnoreCase)))
+                .Where(category => category.VisibleInEditor && (itemClass == null ||
+                    category.AllowedClasses.Any(value =>
+                        value.ToString().Equals(itemClass, StringComparison.OrdinalIgnoreCase))))
                 .Select(category => new LootSubcategory(category.Id,
                     $"[{category.Id}] {category.NameRu}")))
             .ToArray();

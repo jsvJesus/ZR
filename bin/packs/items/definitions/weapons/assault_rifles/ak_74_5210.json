@@ -139,11 +139,14 @@
     "Weight": 3.07,
     "gabarite_depth": 0.76,
     "gabarite_height": 0.09,
-    "gabarite_width": 0.05
+    "gabarite_width": 0.05,
+    "gridWidth": 4,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "AK-74|AK-74",
-    "nameRU": "АК-74|АК-74"
+    "nameRU": "\u0410\u041A-74|\u0410\u041A-74"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3485,6 +3488,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_AK_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

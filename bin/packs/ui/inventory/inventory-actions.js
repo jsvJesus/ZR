@@ -320,6 +320,11 @@
             return null;
         }
 
+        if (target.container === "trash") {
+            return source.container === "backpack" && source.item.canDrop
+                ? {action: "dropItem"} : null;
+        }
+
         if (source.node === target.node && target.container !== "backpack") {
             return null;
         }
@@ -533,10 +538,13 @@
             return;
         }
 
-        const {step, gap} = gridMetrics();
-        const shape = gridShape(pointer.source.item, pointer.rotated);
-        const width = shape.width * step - gap;
-        const height = shape.height * step - gap;
+        let {width, height} = pointer.source.node.getBoundingClientRect();
+        if (pointer.source.container === "backpack") {
+            const {step, gap} = gridMetrics();
+            const shape = gridShape(pointer.source.item, pointer.rotated);
+            width = shape.width * step - gap;
+            height = shape.height * step - gap;
+        }
         pointer.clientX = x;
         pointer.clientY = y;
         pointer.left = x - pointer.fx * width;
@@ -549,8 +557,8 @@
     }
 
     window.rotateInventoryItem = () => {
-        if (!pointer?.dragging || !pointer.source.item.grid.canRotate ||
-            !["backpack", "equipment"].includes(pointer.source.container)) return;
+        if (!pointer?.dragging || pointer.source.container !== "backpack" ||
+            !pointer.source.item.grid.canRotate) return;
         pointer.rotated = !pointer.rotated;
         const {fx, fy, clientX, clientY} = pointer;
         pointer.fx = pointer.rotated ? 1 - fy : fy;
@@ -643,7 +651,7 @@
         const valid = getDropCommand(pointer.source, target);
         ghost.classList.toggle("valid", Boolean(valid));
         ghost.classList.toggle("invalid", !valid);
-        ghost.dataset.action = ({merge: "Объединить", swap: "Обменять"})[valid?.action] || "";
+        ghost.dataset.action = ({merge: "Объединить", swap: "Обменять", dropItem: "Выбросить"})[valid?.action] || "";
         if (target && (target.container !== "backpack" || valid?.action === "merge")) {
             target.node.classList.add(valid ? "drop-target" : "drop-forbidden");
         }
@@ -932,6 +940,17 @@
                         );
                     }
 
+                    return;
+                }
+
+                if (command.action === "dropItem") {
+                    const dialog = createDialog("Выбросить предмет?");
+                    const buttons = createElement("div", "inventory-dialog-buttons");
+                    buttons.append(dialogButton("Отмена", closeModal), dialogButton("Выбросить", () => {
+                        closeModal();
+                        sendCommand("dropItem", source.id);
+                    }));
+                    dialog.append(createElement("div", "inventory-dialog-description", source.item.name), buttons);
                     return;
                 }
 
@@ -1446,45 +1465,12 @@
         updateQuantity(1);
     }
 
-    function showSortPreview(automatic) {
-        if (!inventory || pending) return;
-        if (!inventory.sortPreview) {
-            showNotice("Не удалось разместить все предметы. Раскладка сохранена.");
-            return;
-        }
-        const dialog = createDialog(automatic ? "Включить автосортировку?" : "Сортировка по размеру");
-        const preview = createElement("div", "sort-grid");
-        preview.style.gridTemplateColumns = `repeat(${inventory.columns}, 44px)`;
-        for (let index = 0; index < inventory.maxSlots; index++) {
-            const cell = createElement("div", "sort-cell");
-            cell.style.gridColumn = index % inventory.columns + 1;
-            cell.style.gridRow = Math.floor(index / inventory.columns) + 1;
-            preview.appendChild(cell);
-        }
-        for (const item of inventory.backpack) {
-            const node = createElement("div", "sort-item");
-            placeGridItem(node, item, inventory.sortPreview[item.instanceId]);
-            node.title = item.name;
-            if (item.icon) node.appendChild(createImage(item.icon, "item-icon"));
-            else node.textContent = item.name;
-            preview.appendChild(node);
-        }
-        const buttons = createElement("div", "inventory-dialog-buttons");
-        buttons.append(dialogButton("Отмена", closeModal), dialogButton("Применить", () => {
-            closeModal();
-            sendCommand(automatic ? "autoSort" : "sort", inventory.storageId);
-        }));
-        dialog.append(preview, buttons);
-    }
-
-    document.getElementById("sort-preview").addEventListener("click", () => {
-        showSortPreview(inventory?.autoSort);
-    });
     document.getElementById("auto-sort").addEventListener("change", event => {
+        const enabled = event.target.checked;
+        // Only a confirmed inventory snapshot changes the persistent toggle.
         event.target.checked = Boolean(inventory?.autoSort);
         if (!inventory || pending) return;
-        if (inventory.autoSort) sendCommand("manualSort", inventory.storageId);
-        else showSortPreview(true);
+        sendCommand(enabled ? "autoSort" : "manualSort", inventory.storageId);
     });
 
     function openInfoDialog(item) {

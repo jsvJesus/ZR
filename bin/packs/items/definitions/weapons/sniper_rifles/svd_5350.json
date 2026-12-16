@@ -98,11 +98,14 @@
     "Weight": 3.8,
     "gabarite_depth": 1.08,
     "gabarite_height": 0.09,
-    "gabarite_width": 0.04
+    "gabarite_width": 0.04,
+    "gridWidth": 4,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "SVD|SVD",
-    "nameRU": "СВД|Снайперская Винтовка Драгунова"
+    "nameRU": "\u0421\u0412\u0414|\u0421\u043D\u0430\u0439\u043F\u0435\u0440\u0441\u043A\u0430\u044F \u0412\u0438\u043D\u0442\u043E\u0432\u043A\u0430 \u0414\u0440\u0430\u0433\u0443\u043D\u043E\u0432\u0430"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3234,6 +3237,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_AK_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

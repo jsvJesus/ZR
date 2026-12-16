@@ -180,90 +180,6 @@ body {
     box-shadow: 0 3px #71551e;
 }
 
-/* Левая колонка */
-
-#inventory-window {
-    left: 12px;
-    right: auto;
-    top: 52px;
-
-    width: 410px;
-    height: 628px;
-}
-
-#inventory-filters {
-    left: 10px;
-    right: 10px;
-    top: 36px;
-    height: 56px;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 4px;
-}
-
-#inventory-filters button:nth-child(n + 5) {
-    grid-column: span 4;
-}
-
-#inventory-filters button {
-    grid-column: span 3;
-    min-width: 0;
-    padding: 0 2px;
-
-    background:
-        linear-gradient(
-            #272a23,
-            #141713
-        );
-
-    border: 1px solid #41453b;
-    color: #aaa99e;
-
-    font-size: 12px;
-}
-
-#inventory-filters button.active {
-    color: #efbd69;
-    background: #3c3828;
-    border-color: #85734d;
-}
-
-#inventory-scroll {
-    top: 127px;
-    left: 9px;
-    right: 6px;
-    bottom: 57px;
-    padding: 2px;
-}
-
-#inventory-subcategory {
-    position: absolute;
-    top: 98px;
-    left: 10px;
-    right: 10px;
-    width: calc(100% - 20px);
-    height: 24px;
-    color: #d3d0c1;
-    background: #20241e;
-    border: 1px solid #41453b;
-    font: inherit;
-}
-
-body.customization-open #inventory-subcategory {
-    display: none;
-}
-
-#inventory-grid {
-    grid-template-columns: repeat(6, var(--cell-size));
-    grid-auto-rows: var(--cell-size);
-    gap: 3px;
-}
-
-#inventory-grid .slot {
-    width: var(--cell-size);
-    height: var(--cell-size);
-}
-
 .slot {
     background:
         linear-gradient(
@@ -306,19 +222,6 @@ body.customization-open #inventory-subcategory {
     left: 4px;
     right: 4px;
     height: 3px;
-}
-
-.inventory-footer {
-    bottom: 7px;
-    height: 43px;
-    flex-wrap: wrap;
-    align-content: center;
-    row-gap: 3px;
-}
-
-.weight-block,
-.capacity-block {
-    font-size: 13px;
 }
 
 /* Центральная колонка */
@@ -994,11 +897,10 @@ summary:focus-visible {
     border: none;
     border-radius: 0;
     box-shadow: none;
-    background: var(--creditsIcon, none) center / contain no-repeat;
+    background: center / contain no-repeat;
 }
 
 .gold-icon {
-    background-image: var(--goldIcon, none);
     width: 24px;
     height: 21px;
 }
@@ -1009,13 +911,6 @@ summary:focus-visible {
 
 .slot.backpack-extension:hover {
     outline-color: #b4bf83;
-}
-
-#backpack-bonus {
-    width: 100%;
-    color: #9daa72;
-    font-size: 11px;
-    text-align: right;
 }
 
 .item-icon,

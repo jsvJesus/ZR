@@ -1,208 +1,84 @@
 "use strict";
 
 (() => {
-    const panel =
-        document.getElementById("loot-panel");
-
-    const title =
-        document.getElementById("loot-title");
-
-    const items =
-        document.getElementById("loot-items");
-
-    const empty =
-        document.getElementById("loot-empty");
-
-    const count =
-        document.getElementById("loot-count");
-
-    const takeAll =
-        document.getElementById("loot-take-all");
+    const panel = document.getElementById("loot-panel");
+    const title = document.getElementById("loot-title");
+    const grid = document.getElementById("loot-items");
+    const empty = document.getElementById("loot-empty");
+    const count = document.getElementById("loot-count");
+    const takeAll = document.getElementById("loot-take-all");
+    const filters = document.getElementById("loot-filters");
+    const inventoryFilters = document.getElementById("inventory-filters");
+    for (const button of inventoryFilters.children) filters.appendChild(button.cloneNode(true));
+    bindStorageFilters(grid, count);
 
     let currentLoot = null;
+    let lastClick = null;
 
-    function applyTexture(name, value) {
-        if (!value) {
-            panel.style.removeProperty(name);
-
-            return;
-        }
-
-        panel.style.setProperty(
-            name,
-            `url("${value}")`
-        );
+    function take(id) {
+        if (!currentLoot) return;
+        lastClick = null;
+        hideTooltip();
+        window.requestLootAction?.("takeLoot", id, currentLoot.id, currentLoot.revision);
     }
 
     function createLootItem(item) {
-        const cell =
-            document.createElement("button");
-
+        const cell = createElement("button", "slot grid-item loot-item");
         cell.type = "button";
-
-        cell.className = "loot-item";
-
-        cell.title = item.name;
-        placeGridItem(cell, item);
-
-        cell.setAttribute(
-            "aria-label",
-            item.name
-        );
-
-        if (item.icon) {
-            const icon =
-                document.createElement("img");
-
-            icon.className =
-                "loot-item-icon";
-
-            icon.src = item.icon;
-
-            icon.draggable = false;
-
-            cell.appendChild(icon);
-        }
-
-        if (item.quantity > 1) {
-            const quantity =
-                document.createElement("span");
-
-            quantity.className =
-                "loot-item-quantity";
-
-            quantity.textContent =
-                String(item.quantity);
-
-            cell.appendChild(quantity);
-        }
-
-        if (item.condition != null) {
-            const condition =
-                document.createElement("div");
-
-            condition.className =
-                "loot-item-condition";
-
-            const fill =
-                document.createElement("div");
-
-            fill.className =
-                "loot-item-condition-fill";
-
-            fill.style.width =
-                `${Math.max(
-                    0,
-                    Math.min(100, item.condition)
-                )}%`;
-
-            condition.appendChild(fill);
-
-            cell.appendChild(condition);
-        }
-
-        cell.addEventListener("dblclick", event => {
-            event.stopPropagation();
-
-            if (!currentLoot) {
-                return;
-            }
-
-            window.requestLootAction?.(
-                "takeLoot",
-                item.id,
-                currentLoot.id, currentLoot.revision
-            );
+        renderItem(cell, item);
+        // The Win32 host forwards each click to the offscreen browser separately.
+        cell.addEventListener("click", () => {
+            const now = performance.now();
+            if (lastClick?.id === item.id && now - lastClick.time <= 400) take(item.id);
+            else lastClick = {id: item.id, time: now};
         });
-
         cell.addEventListener("contextmenu", event => {
             event.preventDefault();
-
-            event.stopPropagation();
-
-            if (!currentLoot) {
-                return;
-            }
-
-            window.requestLootAction?.(
-                "takeLoot",
-                item.id,
-                currentLoot.id, currentLoot.revision
-            );
+            take(item.id);
         });
-
         return cell;
     }
 
     takeAll.addEventListener("click", () => {
-        if (!currentLoot ||
-            currentLoot.items.length === 0) {
-            return;
-        }
-
-        window.requestLootAction?.(
-            "takeAllLoot",
-            currentLoot.id,
-            currentLoot.id, currentLoot.revision
-        );
+        if (!currentLoot?.items.length) return;
+        window.requestLootAction?.("takeAllLoot", currentLoot.id, currentLoot.id, currentLoot.revision);
     });
 
-    window.updateLoot = function (snapshot) {
+    window.updateLoot = snapshot => {
+        const changed = currentLoot?.id !== snapshot?.id;
         currentLoot = snapshot;
-
+        lastClick = null;
         panel.hidden = !snapshot;
-
-        items.replaceChildren();
-
         if (!snapshot) {
+            grid.replaceChildren();
+            delete grid.dataset.layout;
             return;
         }
 
+        if (changed) {
+            grid.parentElement.scrollTop = 0;
+            grid.parentElement.scrollLeft = 0;
+            panel.classList.add("in-front");
+            document.getElementById("inventory-window").classList.remove("in-front");
+        }
+        filters.hidden = !snapshot.items.some(item => item.itemClass);
+        if (changed || filters.hidden) {
+            grid.dataset.filter = "";
+            for (const button of filters.children) {
+                button.classList.remove("active");
+                button.setAttribute("aria-pressed", "false");
+            }
+        }
         title.textContent = snapshot.name;
-
-        applyTexture(
-            "--loot-cell",
-            snapshot.textures?.cell
-        );
-
-        applyTexture(
-            "--loot-button",
-            snapshot.textures?.button
-        );
-
-        applyTexture(
-            "--loot-button-hover",
-            snapshot.textures?.buttonHover
-        );
-
-        applyTexture(
-            "--loot-divider",
-            snapshot.textures?.divider
-        );
-
-        if (snapshot.textures?.frame) {
-            panel.style.borderImage =
-                `url("${snapshot.textures.frame}") 33% stretch`;
-        } else {
-            panel.style.borderImage = "";
-        }
-
-        const size = Math.floor((282 - 4 * (snapshot.columns - 1)) / snapshot.columns);
-        items.style.gridTemplateColumns = `repeat(${snapshot.columns}, ${size}px)`;
-        items.style.gridAutoRows = size + "px";
+        const columns = snapshot.columns;
+        let rows = 8;
         for (const item of snapshot.items) {
-            items.appendChild(
-                createLootItem(item)
-            );
+            item.instanceId = item.id;
+            rows = Math.max(rows, item.position.y + gridShape(item).height);
         }
-
-        empty.hidden =
-            snapshot.items.length > 0;
-
-        takeAll.disabled =
-            snapshot.items.length === 0;
-
-        count.textContent =
-            `Предметов: ${snapshot.items.length}`;
+        renderStorageGrid(grid, snapshot.items, columns, rows * columns, rows * columns, createLootItem);
+        filterStorage(grid, count);
+        empty.hidden = snapshot.items.length > 0;
+        takeAll.disabled = !snapshot.items.length;
     };
 })();

@@ -5,12 +5,14 @@ namespace Runtime.Viewport
     public sealed partial class DxViewportHost
     {
         private const int KeyInventory = 0x49;
+        private const int KeyEquipment = 0x55;
         private const int KeyEscape = 0x1B;
 
         private const uint WmInventoryDoubleClick =
             0x0203;
 
         private bool _inventoryOpen;
+        private bool _equipmentOpen;
         private bool _inventoryEscapeHeld;
         private bool _inventoryPointerCaptured;
 
@@ -20,7 +22,9 @@ namespace Runtime.Viewport
         public event Action<bool>?
             InventoryVisibilityChanged;
 
-        public void SetInventoryOpen(bool open)
+        public void SetInventoryOpen(bool open) => SetInventoryOpen(open, equipment: false);
+
+        private void SetInventoryOpen(bool open, bool equipment)
         {
             if (open &&
                 (!IsPlaying ||
@@ -34,12 +38,20 @@ namespace Runtime.Viewport
 
             if (_inventoryOpen == open)
             {
+                if (open && _equipmentOpen != equipment)
+                {
+                    ReleaseInventoryPointer();
+                    _renderer?.CancelInventoryInteraction();
+                    _equipmentOpen = equipment;
+                    _openedLoot = null;
+                }
                 return;
             }
 
             _renderer?.TakeInventoryCloseRequest();
 
             _inventoryOpen = open;
+            _equipmentOpen = open && equipment;
 
             _pressedKeys.Clear();
 
@@ -133,6 +145,7 @@ namespace Runtime.Viewport
             bool wasOpen = _inventoryOpen;
 
             _inventoryOpen = false;
+            _equipmentOpen = false;
             _inventoryEscapeHeld = false;
             _openedLoot = null;
 
@@ -164,7 +177,7 @@ namespace Runtime.Viewport
                     return true;
                 }
 
-                if (key == KeyInventory && IsPlaying)
+                if ((key == KeyInventory || key == KeyEquipment) && IsPlaying)
                 {
                     return true;
                 }
@@ -183,15 +196,16 @@ namespace Runtime.Viewport
                     return true;
                 }
 
-                if (key == KeyInventory &&
+                if ((key == KeyInventory || key == KeyEquipment) &&
                     IsPlaying &&
                     !IsCharacterEditing &&
                     !IsPlayInspecting)
                 {
                     if (firstPress)
                     {
-                        SetInventoryOpen(
-                            !_inventoryOpen);
+                        bool equipment = key == KeyEquipment;
+                        bool open = !_inventoryOpen || _equipmentOpen != equipment;
+                        SetInventoryOpen(open, equipment);
                     }
 
                     return true;

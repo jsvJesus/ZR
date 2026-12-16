@@ -59,7 +59,7 @@
         notice
     );
 
-    let previousOpen = false;
+    let previousMode = "hud";
 
     window.updateInventoryUsage = function (state) {
         if (!state) {
@@ -67,19 +67,19 @@
         }
 
         const open = Boolean(state.open);
+        const mode = !open ? "hud" : state.equipmentOpen ? "equipment" : "inventory";
 
-        document.body.classList.toggle(
-            "inventory-window-open",
-            open
-        );
-
-        if (previousOpen !== open) {
+        if (mode !== previousMode) {
             hideTooltip();
-
             window.cancelInventoryInteraction?.();
+            document.body.classList.toggle("inventory-window-open", open);
+            document.body.classList.toggle("inventory-only", mode === "inventory");
+            elements.bagWindow.hidden = mode !== "inventory";
+            elements.gearWindow.hidden = mode !== "equipment";
+            previousMode = mode;
+            // Switching I ↔ U does not change the inventory revision.
+            renderInventory();
         }
-
-        previousOpen = open;
 
         hud.hidden = !state.active;
 

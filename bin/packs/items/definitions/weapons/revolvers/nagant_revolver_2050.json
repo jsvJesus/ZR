@@ -72,11 +72,14 @@
     "Weight": 0.795,
     "gabarite_depth": 0.31,
     "gabarite_height": 0.04,
-    "gabarite_width": 0.06
+    "gabarite_width": 0.06,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "Nagant|Nagant revolver",
-    "nameRU": "Наган|Револьвер Нагана"
+    "nameRU": "\u041D\u0430\u0433\u0430\u043D|\u0420\u0435\u0432\u043E\u043B\u044C\u0432\u0435\u0440 \u041D\u0430\u0433\u0430\u043D\u0430"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3170,6 +3173,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

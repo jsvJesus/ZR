@@ -63,11 +63,14 @@
     "Weight": 1.4,
     "gabarite_depth": 0.58,
     "gabarite_height": 0.1,
-    "gabarite_width": 0.05
+    "gabarite_width": 0.05,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "TOZ-34 s.|TOZ-34 shortened",
-    "nameRU": "ТОЗ-34 о.|Обрез ТОЗ-34"
+    "nameRU": "\u0422\u041E\u0417-34 \u043E.|\u041E\u0431\u0440\u0435\u0437 \u0422\u041E\u0417-34"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3094,6 +3097,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

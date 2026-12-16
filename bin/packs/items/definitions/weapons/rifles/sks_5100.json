@@ -90,11 +90,14 @@
     "Weight": 3.75,
     "gabarite_depth": 0.83,
     "gabarite_height": 0.05,
-    "gabarite_width": 0.05
+    "gabarite_width": 0.05,
+    "gridWidth": 4,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
     "nameEN": "SKS|SKS",
-    "nameRU": "СКС|СКС"
+    "nameRU": "\u0421\u041A\u0421|\u0421\u041A\u0421"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3235,6 +3238,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_sks_klin",
-    "weapon_motion_sens": 0.5
+    "weapon_motion_sens": 0.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

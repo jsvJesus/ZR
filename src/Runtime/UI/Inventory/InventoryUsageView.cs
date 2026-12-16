@@ -5,5 +5,6 @@ namespace Runtime.UI.Inventory
         bool Active,
         string Name,
         int Progress,
-        string Notice);
+        string Notice,
+        bool EquipmentOpen = false);
 }

@@ -65,11 +65,14 @@
     "Weight": 1.986,
     "gabarite_depth": 0.72,
     "gabarite_height": 0.09,
-    "gabarite_width": 0.07
+    "gabarite_width": 0.07,
+    "gridWidth": 4,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "localization": {
-    "nameEN": "PF-R|Portable Flamethrower «Shorty»",
-    "nameRU": "РО-К|Ручной Огнемет \"Коротыш\""
+    "nameEN": "PF-R|Portable Flamethrower \u00ABShorty\u00BB",
+    "nameRU": "\u0420\u041E-\u041A|\u0420\u0443\u0447\u043D\u043E\u0439 \u041E\u0433\u043D\u0435\u043C\u0435\u0442 \u0022\u041A\u043E\u0440\u043E\u0442\u044B\u0448\u0022"
   },
   "source": {
     "AddDamageKinetic": {
@@ -3136,6 +3139,26 @@
     "triggering_time": 0.0,
     "triggering_time_one_shot": 0.0,
     "unjamm_animation": "reload_poison_thrower",
-    "weapon_motion_sens": 1.5
+    "weapon_motion_sens": 1.5,
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

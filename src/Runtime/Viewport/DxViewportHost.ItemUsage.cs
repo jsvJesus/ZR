@@ -697,7 +697,8 @@ namespace Runtime.Viewport
                     progress * 100f,
                     0f,
                     100f),
-                _itemUseNotice);
+                _itemUseNotice,
+                EquipmentOpen: IsInventoryOpen && _equipmentOpen);
         }
 
         private void ReleaseItemUsage()
