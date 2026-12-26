@@ -1,29 +1,51 @@
 using Avalonia.Interactivity;
 using Runtime.UI.Networking;
 
-namespace Editor;
-
-public sealed partial class MainWindow
+namespace Editor
 {
-    private NetworkSessionWindow? _networkPlayWindow;
-
-    private void NetworkPlay_Click(object? sender, RoutedEventArgs e)
+    public sealed partial class MainWindow
     {
-        if (_isClosing || CharacterPanel.IsActive || Viewport.IsPlaying || Viewport.IsStarting) return;
-        if (_networkPlayWindow != null)
+        private NetworkSessionWindow? _networkPlayWindow;
+
+        private void NetworkPlay_Click(
+            object? sender,
+            RoutedEventArgs e)
         {
-            _networkPlayWindow.Activate();
-            return;
-        }
-        var window = new NetworkSessionWindow();
-        _networkPlayWindow = window;
-        window.Closed += (_, _) =>
-        {
-            _networkPlayWindow = null;
+            if (_isClosing ||
+                IsLocalPlayActive ||
+                CharacterPanel.IsActive ||
+                Viewport.IsPlaying ||
+                Viewport.IsStarting)
+            {
+                return;
+            }
+
+            if (_networkPlayWindow != null)
+            {
+                _networkPlayWindow.Activate();
+                return;
+            }
+
+            var window = new NetworkSessionWindow();
+
+            _networkPlayWindow = window;
+
+            window.Closed += (_, _) =>
+            {
+                _networkPlayWindow = null;
+
+                if (!_isClosing)
+                {
+                    UpdatePlayControls();
+                }
+            };
+
+            window.Show(this);
+
             UpdatePlayControls();
-        };
-        window.Show(this);
-        UpdatePlayControls();
-        StatusText.Text = "Network Play: изолированное сетевое лобби. Local Play доступен после закрытия сетевого окна.";
+
+            StatusText.Text =
+                "Network Play: изолированное сетевое лобби.";
+        }
     }
 }

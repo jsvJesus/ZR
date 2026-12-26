@@ -18,6 +18,7 @@ public sealed partial class MainWindow
 
     private bool CanSwitchWorkspace =>
         !_isClosing &&
+        !IsLocalPlayActive &&
         !_levelOpening &&
         !_levelSaving &&
         !_savingChangesOnClose &&

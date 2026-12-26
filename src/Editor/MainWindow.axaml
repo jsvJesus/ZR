@@ -164,8 +164,71 @@
           </Border>
         </StackPanel>
         <Border Grid.Row="2" Background="#101318">
-          <viewport:DxViewportHost x:Name="Viewport" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
-        </Border>
+          <Grid>
+              <viewport:DxViewportHost
+                  x:Name="Viewport"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch" />
+
+              <Border
+                  x:Name="LocalPlayPausedPanel"
+                  Background="#101318"
+                  IsVisible="False">
+
+                  <StackPanel
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Spacing="12">
+
+                      <StackPanel
+                          Orientation="Horizontal"
+                          HorizontalAlignment="Center"
+                          Spacing="8"
+                          Margin="0,0,0,8">
+
+                          <Border
+                              Width="9"
+                              Height="32"
+                              CornerRadius="2"
+                              Background="#89928B" />
+
+                          <Border
+                              Width="9"
+                              Height="32"
+                              CornerRadius="2"
+                              Background="#89928B" />
+                      </StackPanel>
+
+                      <TextBlock
+                          Text="PAUSED"
+                          FontSize="24"
+                          FontWeight="SemiBold"
+                          Foreground="#D0D5D1"
+                          HorizontalAlignment="Center" />
+
+                      <TextBlock
+                          Text="Local Play is running in a separate window"
+                          Foreground="#78817C"
+                          FontSize="12"
+                          HorizontalAlignment="Center" />
+
+                      <Button
+                          Content="Return to game"
+                          HorizontalAlignment="Center"
+                          Margin="0,12,0,0"
+                          Padding="20,8"
+                          Click="ActivateLocalPlay_Click" />
+
+                      <Button
+                          Content="Stop Local Play"
+                          HorizontalAlignment="Center"
+                          Padding="20,8"
+                          Click="StopLocalPlay_Click" />
+
+                  </StackPanel>
+              </Border>
+          </Grid>
+      </Border>
       </Grid>
       <GridSplitter x:Name="RightSplitter" Grid.Column="3" Width="5" HorizontalAlignment="Stretch" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" />
       <Border x:Name="RightSidebar" Grid.Column="4" Background="{DynamicResource EditorSurface}" BorderBrush="{DynamicResource EditorBorder}" BorderThickness="1,0,0,0">

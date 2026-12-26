@@ -219,7 +219,8 @@ namespace Runtime.Viewport
 
         private void OnFrame(object? sender, EventArgs e)
         {
-            if (_renderer == null ||
+            if (IsRenderingSuspended ||
+                _renderer == null ||
                 _windowHandle == nint.Zero)
             {
                 return;
@@ -387,7 +388,11 @@ namespace Runtime.Viewport
             SelectObject(null);
             ObjectPicked?.Invoke(null);
             _lastFrameTime = Stopwatch.GetTimestamp();
-            _timer.Start();
+
+            if (!IsRenderingSuspended)
+            {
+                _timer.Start();
+            }
             LevelChanged?.Invoke();
         }
 

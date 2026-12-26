@@ -81,11 +81,19 @@ namespace Editor
             Closed += (_, _) =>
             {
                 _isClosing = true;
+
+                StopLocalPlay();
+
                 _networkPlayWindow?.Close();
+
                 _importCancellation?.Cancel();
+
                 VegetationPanel.CancelLoading();
+
                 ObjectsPanel.CloseLibrary();
+
                 CharacterPanel.SetActive(false);
+
                 Viewport.StopPlay();
             };
         }
@@ -94,6 +102,25 @@ namespace Editor
             object? sender,
             KeyEventArgs e)
         {
+            if (IsLocalPlayActive)
+            {
+                if (e.Key == Key.Escape)
+                {
+                    e.Handled = true;
+
+                    StopLocalPlay();
+                }
+                else if (
+                    e.Key == Key.Delete ||
+                    (e.Key == Key.S &&
+                     (e.KeyModifiers & KeyModifiers.Control) != 0))
+                {
+                    e.Handled = true;
+                }
+
+                return;
+            }
+
             bool control =
                 (e.KeyModifiers & KeyModifiers.Control) != 0;
 
