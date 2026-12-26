@@ -30,6 +30,7 @@ public sealed partial class DxViewportHost
             ReleaseCapture();
         }
         IsPlayInspecting = enabled;
+        if (enabled) CloseInteractiveWidgets();
         UpdatePlayCamera();
         CameraChanged?.Invoke(ActivePlayCamera.Pose);
         PlayStateChanged?.Invoke();

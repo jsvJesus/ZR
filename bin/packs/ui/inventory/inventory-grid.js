@@ -42,28 +42,6 @@ function gridMetrics() {
     return {left: cell.left, top: cell.top, gap, step: cell.width + gap};
 }
 
-function makeMovable(panel, handle) {
-    let drag;
-    handle.addEventListener("pointerdown", event => {
-        if (event.button !== 0 || event.target.closest("button")) return;
-        const rect = panel.getBoundingClientRect();
-        drag = {x: event.clientX - rect.left, y: event.clientY - rect.top};
-        handle.setPointerCapture(event.pointerId);
-        event.preventDefault();
-    });
-    handle.addEventListener("pointermove", event => {
-        if (!drag || !handle.hasPointerCapture(event.pointerId)) return;
-        const prefix = panel.id === "inventory-window" &&
-            document.body.classList.contains("inventory-only") ? "--bag-" : "--panel-";
-        panel.style.setProperty(prefix + "x", Math.max(0, Math.min(innerWidth - panel.offsetWidth,
-            event.clientX - drag.x)) + "px");
-        panel.style.setProperty(prefix + "y", Math.max(0, Math.min(innerHeight - panel.offsetHeight,
-            event.clientY - drag.y)) + "px");
-    });
-    handle.addEventListener("lostpointercapture", () => drag = null);
-    window.addEventListener("blur", () => drag = null);
-}
-
 function renderStorageGrid(grid, items, columns, cells, baseSlots, createSlot) {
     const viewport = grid.parentElement;
     const {scrollTop, scrollLeft} = viewport;
@@ -208,10 +186,3 @@ function attachScrollbar(viewport) {
 }
 
 document.querySelectorAll(".storage-scroll").forEach(attachScrollbar);
-document.querySelectorAll(".storage-window").forEach(panel => {
-    makeMovable(panel, panel.querySelector(".window-header"));
-    panel.addEventListener("pointerdown", () => {
-        document.querySelector(".storage-window.in-front")?.classList.remove("in-front");
-        panel.classList.add("in-front");
-    });
-});

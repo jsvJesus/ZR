@@ -397,70 +397,6 @@ body {
     opacity: 0.6;
 }
 
-/* Быстрые слоты */
-
-#quick-slots-title {
-    position: absolute;
-    left: 15px;
-    right: 15px;
-    top: 529px;
-
-    height: 21px;
-
-    text-align: center;
-    font-size: 14px;
-    color: #c4c7bb;
-
-    border-top: 1px solid #454a3e;
-}
-
-#quick-slots {
-    width: 389px;
-    height: 76px;
-}
-
-body.inventory-window-open #quick-slots {
-    left: 462px;
-    top: 601px;
-    right: auto;
-    bottom: auto;
-
-    width: 375px;
-    height: var(--cell-size);
-
-    gap: 3px;
-
-    background: none;
-    z-index: 5;
-}
-
-body.inventory-window-open .quick-slot {
-    width: var(--cell-size);
-    height: var(--cell-size);
-
-    background:
-        linear-gradient(
-            #252921,
-            #10130f
-        );
-
-    border: 1px solid #505649;
-}
-
-body.inventory-window-open .quick-slot .item-icon {
-    top: 12px;
-    height: calc(var(--cell-size) - 12px);
-}
-
-body.inventory-window-open .quick-slot-number {
-    left: 5px;
-    right: auto;
-    top: 2px;
-
-    color: #cba56d;
-    font-size: 12px;
-}
-
 /* Правая колонка */
 
 #profile-window {
@@ -746,15 +682,6 @@ body.inventory-window-open .quick-slot-number {
     line-height: 19px;
 }
 
-body.customization-open #inventory-filters,
-body.customization-open #inventory-scroll,
-body.customization-open .inventory-footer,
-body.customization-open #equipment-slots,
-body.customization-open #quick-slots,
-body.customization-open #quick-slots-title {
-    display: none !important;
-}
-
 /* Нижняя панель */
 
 #information-bar {
@@ -796,10 +723,6 @@ body:not(.inventory-window-open) #game-menu,
 body:not(.inventory-window-open) #profile-window,
 body:not(.inventory-window-open) #information-bar {
     display: none !important;
-}
-
-body:not(.inventory-window-open) #quick-slots {
-    display: flex !important;
 }
 
 body.inventory-window-open #item-use-hud {
@@ -1479,29 +1402,4 @@ body.customization-open .wardrobe-hint {
 #equipment-slots .slot.drop-forbidden {
     outline: 2px solid #b74e42;
     outline-offset: -2px;
-}
-
-/* Quick access */
-
-#quick-slots-title {
-    left: 13px;
-    right: 13px;
-    top: 530px;
-
-    font-size: 13px;
-}
-
-body.inventory-window-open #quick-slots {
-    left: 431px;
-    right: auto;
-    top: 604px;
-    bottom: auto;
-
-    width: 436px;
-    height: 60px;
-
-    justify-content: center;
-    gap: 5px;
-
-    background: none;
 }

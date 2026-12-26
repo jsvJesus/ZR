@@ -90,6 +90,10 @@ namespace Runtime.Viewport
 
         public DxViewportHost()
         {
+            Bag = _widgets.Register("inventory-window");
+            Gear = _widgets.Register("character-window");
+            LootPanel = _widgets.Register("loot-panel");
+            _widgets.Register("quick-slots", movable: false, persistent: true);
             _windowProcedure = ProcessWindowMessage;
 
             _timer.Interval = TimeSpan.FromMilliseconds(16);

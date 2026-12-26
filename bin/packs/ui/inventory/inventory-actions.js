@@ -255,7 +255,7 @@
                 break;
 
             case "equipment":
-                item = inventory.equipment[index];
+                item = inventory.combatEquipment[index];
 
                 break;
 
@@ -539,7 +539,8 @@
         }
 
         let {width, height} = pointer.source.node.getBoundingClientRect();
-        if (pointer.source.container === "backpack") {
+        if (pointer.source.container === "backpack" ||
+            (pointer.source.container === "equipment" && !elements.bagWindow.hidden)) {
             const {step, gap} = gridMetrics();
             const shape = gridShape(pointer.source.item, pointer.rotated);
             width = shape.width * step - gap;
@@ -616,7 +617,7 @@
         document.querySelectorAll(
             ".slot[data-container]"
         ).forEach(node => {
-            if (node.dataset.container === "backpack") return;
+            if (node.dataset.container === "backpack" || node.closest("[hidden]")) return;
             const target = readSlot(node);
 
             node.classList.toggle(

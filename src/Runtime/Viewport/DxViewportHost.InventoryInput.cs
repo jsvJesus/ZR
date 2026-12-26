@@ -1,3 +1,4 @@
+using Runtime.UI.Widgets;
 using System.Runtime.InteropServices;
 
 namespace Runtime.Viewport
@@ -6,81 +7,121 @@ namespace Runtime.Viewport
     {
         private const int KeyInventory = 0x49;
         private const int KeyEquipment = 0x55;
+        private const int KeyAchievements = 0x4F;
+        private const int KeyCharacteristics = 0x50;
         private const int KeyEscape = 0x1B;
 
         private const uint WmInventoryDoubleClick =
             0x0203;
 
-        private bool _inventoryOpen;
-        private bool _equipmentOpen;
+        private readonly WidgetManager _widgets = new();
+        private GameWidget Bag { get; }
+        private GameWidget Gear { get; }
+        private GameWidget LootPanel { get; }
+        private string _equipmentTab = "equipment";
         private bool _inventoryEscapeHeld;
         private bool _inventoryPointerCaptured;
 
-        public bool IsInventoryOpen =>
-            _inventoryOpen;
+        public bool IsInventoryOpen => Bag.IsOpen;
+        public bool HasInteractiveWidgets => _widgets.HasInteractiveWidgets;
 
         public event Action<bool>?
             InventoryVisibilityChanged;
 
-        public void SetInventoryOpen(bool open) => SetInventoryOpen(open, equipment: false);
+        public void SetInventoryOpen(bool open) => ChangeWidget(Bag, open);
 
-        private void SetInventoryOpen(bool open, bool equipment)
+        private void ChangeWidget(GameWidget widget, bool open, string tab = "equipment")
         {
-            if (open &&
-                (!IsPlaying ||
-                 IsStarting ||
-                 IsCharacterEditing ||
-                 IsPlayInspecting ||
-                 _inventory == null))
-            {
+            if (open && (!IsPlaying || IsStarting || IsCharacterEditing ||
+                         IsPlayInspecting || _inventory == null))
                 return;
-            }
 
-            if (_inventoryOpen == open)
+            bool wasInteractive = HasInteractiveWidgets;
+            bool wasOpen = widget.IsOpen;
+            if (widget.IsOpen != open)
+                _widgets.Toggle(widget);
+            else if (open)
+                _widgets.BringToFront(widget);
+
+            bool tabChanged = widget == Gear && _equipmentTab != tab;
+            if (tabChanged)
+                _equipmentTab = tab;
+
+            if (wasOpen != widget.IsOpen && widget == Bag)
             {
-                if (open && _equipmentOpen != equipment)
+                if (!open)
                 {
-                    ReleaseInventoryPointer();
-                    _renderer?.CancelInventoryInteraction();
-                    _equipmentOpen = equipment;
                     _openedLoot = null;
+                    _widgets.Close(LootPanel);
                 }
-                return;
+                InventoryVisibilityChanged?.Invoke(open);
             }
 
-            _renderer?.TakeInventoryCloseRequest();
+            if (wasOpen != widget.IsOpen || tabChanged)
+            {
+                ReleaseInventoryPointer();
+                if (HasInteractiveWidgets)
+                    _renderer?.CancelInventoryInteraction();
+            }
 
-            _inventoryOpen = open;
-            _equipmentOpen = open && equipment;
+            if (wasInteractive == HasInteractiveWidgets)
+                return;
+
+            if (!HasInteractiveWidgets)
+            {
+                RestoreGameInput();
+                return;
+            }
 
             _pressedKeys.Clear();
-
             ReleasePlayerInput();
+            ReleasePlayMouse(true);
+            SetCursor(LoadCursor(nint.Zero, (nint)32512));
+        }
 
-            if (open)
+        private void CloseInteractiveWidgets()
+        {
+            if (!HasInteractiveWidgets)
+                return;
+
+            bool bagWasOpen = IsInventoryOpen;
+            _widgets.CloseAll();
+            _openedLoot = null;
+            _equipmentTab = "equipment";
+            ReleaseInventoryPointer();
+            RestoreGameInput();
+            if (bagWasOpen)
+                InventoryVisibilityChanged?.Invoke(false);
+        }
+
+        private void RestoreGameInput()
+        {
+            _pressedKeys.Clear();
+            ReleasePlayerInput();
+            CancelEquipmentChange();
+            _renderer?.CloseInventoryWindow();
+            UpdatePlayMouseCapture();
+        }
+
+        private void HandleWidgetEvent(WidgetEvent change)
+        {
+            if (change.Action == "layout")
             {
-                ReleasePlayMouse(true);
-
-                SetCursor(
-                    LoadCursor(
-                        nint.Zero,
-                        (nint)32512));
-            }
-            else
-            {
-                CancelEquipmentChange();
-                ReleaseInventoryPointer();
-
-                _renderer?.CloseInventoryWindow();
-                _openedLoot = null;
-
-                if (_windowHandle != nint.Zero)
-                {
-                    SetFocus(_windowHandle);
-                }
+                _widgets.UpdateLayout(change.Id, change.X, change.Y, change.Width, change.Height);
+                return;
             }
 
-            InventoryVisibilityChanged?.Invoke(open);
+            var widget = _widgets.Find(change.Id);
+            if (widget == null || !widget.IsOpen)
+                return;
+
+            if (change.Action == "close")
+                ChangeWidget(widget == LootPanel ? Bag : widget, false);
+            else if (change.Action == "front")
+                _widgets.BringToFront(widget);
+            else if (widget == Gear && change.Action is
+                     "equipment" or "achievements" or "characteristics" or "customization")
+                ChangeWidget(Gear, true, change.Action);
         }
 
         private void PublishInventoryUi()
@@ -90,11 +131,13 @@ namespace Runtime.Viewport
                 return;
             }
 
-            if (_renderer.TakeInventoryCloseRequest() &&
-                _inventoryOpen)
-            {
-                SetInventoryOpen(false);
-            }
+            while (_renderer.TakeWidgetEvent() is { } change)
+                HandleWidgetEvent(change);
+
+            if (LootPanel.IsOpen != (_openedLoot != null && IsInventoryOpen))
+                _widgets.Toggle(LootPanel);
+
+            _renderer.Widgets = _widgets;
 
             UpdateEquipmentChange();
             RefreshInventoryAppearance();
@@ -114,8 +157,7 @@ namespace Runtime.Viewport
                         command)
                 : null;
 
-            _renderer.InventoryUsage =
-                ReadItemUsageView();
+            _renderer.InventoryUsage = ReadItemUsageView();
 
             _renderer.LootContainer =
                 available && IsInventoryOpen
@@ -142,10 +184,9 @@ namespace Runtime.Viewport
 
         private void ReleaseInventoryWindow()
         {
-            bool wasOpen = _inventoryOpen;
-
-            _inventoryOpen = false;
-            _equipmentOpen = false;
+            bool wasOpen = IsInventoryOpen;
+            _widgets.CloseAll();
+            _equipmentTab = "equipment";
             _inventoryEscapeHeld = false;
             _openedLoot = null;
 
@@ -167,6 +208,13 @@ namespace Runtime.Viewport
         {
             int key = (int)wParam;
 
+            if (message == WmKillFocus)
+                _inventoryEscapeHeld = false;
+
+            bool widgetShortcut =
+                (key is KeyInventory or KeyEquipment or KeyAchievements or KeyCharacteristics) &&
+                IsPlaying && !IsCharacterEditing && !IsPlayInspecting;
+
             if (message is WmKeyUp or WmSysKeyUp)
             {
                 if (key == KeyEscape &&
@@ -177,7 +225,7 @@ namespace Runtime.Viewport
                     return true;
                 }
 
-                if ((key == KeyInventory || key == KeyEquipment) && IsPlaying)
+                if (widgetShortcut)
                 {
                     return true;
                 }
@@ -189,23 +237,30 @@ namespace Runtime.Viewport
                     (lParam.ToInt64() &
                      (1L << 30)) == 0;
 
-                if (_inventoryOpen && key == 0x52) // R
+                if (HasInteractiveWidgets && key == 0x52) // R
                 {
                     if (firstPress)
                         _renderer?.RotateInventoryItem();
                     return true;
                 }
 
-                if ((key == KeyInventory || key == KeyEquipment) &&
-                    IsPlaying &&
-                    !IsCharacterEditing &&
-                    !IsPlayInspecting)
+                if (widgetShortcut)
                 {
                     if (firstPress)
                     {
-                        bool equipment = key == KeyEquipment;
-                        bool open = !_inventoryOpen || _equipmentOpen != equipment;
-                        SetInventoryOpen(open, equipment);
+                        if (key == KeyInventory)
+                            SetInventoryOpen(!IsInventoryOpen);
+                        else
+                        {
+                            string tab = key switch
+                            {
+                                KeyAchievements => "achievements",
+                                KeyCharacteristics => "characteristics",
+                                _ => "equipment"
+                            };
+                            bool open = key != KeyEquipment || !Gear.IsOpen || _equipmentTab != tab;
+                            ChangeWidget(Gear, open, tab);
+                        }
                     }
 
                     return true;
@@ -218,7 +273,7 @@ namespace Runtime.Viewport
                         return true;
                     }
 
-                    if (_inventoryOpen)
+                    if (HasInteractiveWidgets)
                     {
                         _inventoryEscapeHeld = true;
                         if (_inventoryPointerCaptured)
@@ -228,14 +283,14 @@ namespace Runtime.Viewport
                             return true;
                         }
 
-                        SetInventoryOpen(false);
+                        CloseInteractiveWidgets();
 
                         return true;
                     }
                 }
             }
 
-            if (!_inventoryOpen)
+            if (!HasInteractiveWidgets)
             {
                 return false;
             }
@@ -371,7 +426,12 @@ namespace Runtime.Viewport
                 SetFocus(window);
             }
 
+            if (!GetClientRect(window, out var client))
+                return;
+
             _renderer?.SendInventoryMouse(
+                client.Right - client.Left,
+                client.Bottom - client.Top,
                 message,
                 x,
                 y,

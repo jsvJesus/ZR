@@ -254,6 +254,7 @@
 
     window.cancelInventoryInteraction =
         function () {
+            cancelWidgetDrag();
             stopRotation();
 
             cancelInventoryInteraction?.();

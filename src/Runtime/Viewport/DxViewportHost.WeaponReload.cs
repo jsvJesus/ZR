@@ -31,7 +31,7 @@ namespace Runtime.Viewport
         {
             if (!IsPlaying ||
                 IsStarting ||
-                IsInventoryOpen ||
+                HasInteractiveWidgets ||
                 IsCharacterEditing ||
                 IsPlayInspecting ||
                 _inventory == null ||
@@ -234,7 +234,7 @@ namespace Runtime.Viewport
 
             if (!IsPlaying ||
                 IsStarting ||
-                IsInventoryOpen ||
+                HasInteractiveWidgets ||
                 IsCharacterEditing ||
                 IsPlayInspecting ||
                 _player == null ||

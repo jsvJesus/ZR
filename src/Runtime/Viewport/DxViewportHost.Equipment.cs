@@ -257,7 +257,7 @@ namespace Runtime.Viewport
                     inventory) ||
 
                 !IsPlaying ||
-                (!IsInventoryOpen && !fromQuickSlot) ||
+                (!HasInteractiveWidgets && !fromQuickSlot) ||
                 IsCharacterEditing ||
                 IsPlayInspecting ||
 
@@ -589,7 +589,7 @@ namespace Runtime.Viewport
             }
 
             if (!IsPlaying ||
-                (!IsInventoryOpen && !pending.AllowClosedInventory) ||
+                (!HasInteractiveWidgets && !pending.AllowClosedInventory) ||
                 IsCharacterEditing ||
                 IsPlayInspecting ||
                 _playerStats?.IsAlive != true ||

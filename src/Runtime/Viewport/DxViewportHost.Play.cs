@@ -127,41 +127,13 @@ public sealed partial class DxViewportHost
 
             if (!IsCharacterEditing)
             {
-                int[] equipmentTypes =
-                    initialOutfit.ItemTypes
-                        .Where(typeId =>
-                        {
-                            ItemDefinition definition =
-                                itemDatabase.Get(typeId);
-
-                            return definition.IsCombatEquipment &&
-                                   !EquipmentModuleRules.UsesIndependentSlot(definition) &&
-                                   !PlayerInventory.IsAppearanceOnly(definition) &&
-                                   !accountSkins.SelectedModelTypes.Contains(typeId);
-                        })
-                        .ToArray();
-
-                var occupiedSlots = equipmentTypes
-                    .SelectMany(typeId =>
-                        EquipmentRules.GetOriginalClothingSlots(
-                            itemDatabase.Get(typeId)))
-                    .ToHashSet();
-
-                int[] appearanceTypes =
-                    accountSkins.SelectedModelTypes
-                        .Where(typeId =>
-                            !EquipmentRules
-                                .GetOriginalClothingSlots(
-                                    itemDatabase.Get(typeId))
-                                .Any(occupiedSlots.Contains))
-                        .ToArray();
+                int[] appearanceTypes = accountSkins.SelectedModelTypes
+                    .Distinct()
+                    .ToArray();
 
                 initialOutfit = new CharacterOutfit(
-                    equipmentTypes
-                        .Concat(appearanceTypes)
-                        .Distinct()
-                        .ToArray(),
-                    initialOutfit.WeaponType);
+                    appearanceTypes,
+                    null);
             }
 
             var parts = characterCatalog.Compose(
@@ -520,7 +492,7 @@ public sealed partial class DxViewportHost
             _fireHeld
         );
 
-        if (IsInventoryOpen || IsItemMovementBlocked)
+        if (HasInteractiveWidgets || IsItemMovementBlocked)
         {
             input = default;
         }

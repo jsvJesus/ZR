@@ -8,7 +8,7 @@
 
     function visibleItems(snapshot) {
         return [...snapshot.backpack, ...Object.values(snapshot.equipment),
-            ...Object.values(snapshot.combatEquipment), ...snapshot.quickSlots].filter(Boolean);
+            ...Object.values(snapshot.combatEquipment)].filter(Boolean);
     }
 
     // A new snapshot contains static icons even when only the positions changed.
@@ -46,8 +46,8 @@
         visible.disconnect();
         requested.clear();
         if (!inventory || !document.body.classList.contains("inventory-window-open")) return;
-        const panel = elements.bagWindow.hidden ? elements.gearWindow : elements.bagWindow;
-        panel.querySelectorAll(".slot[data-instance-id]").forEach(node => {
+        elements.root.querySelectorAll(".slot[data-instance-id]").forEach(node => {
+            if (node.closest("[hidden]")) return;
             const id = node.dataset.instanceId;
             if (node.inventoryItem?.installedModules?.length && !resolved.has(id)) visible.observe(node);
         });

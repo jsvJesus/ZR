@@ -31,20 +31,6 @@ namespace Runtime.Viewport
 
             inventory.ConfigureSkins(skins);
 
-            foreach (int typeId in outfit.ItemTypes)
-            {
-                AddInitialEquipment(
-                    inventory,
-                    typeId);
-            }
-
-            if (outfit.WeaponType is int weaponType)
-            {
-                AddInitialEquipment(
-                    inventory,
-                    weaponType);
-            }
-
             if (_assets != null)
             {
                 SeedTestInventory(

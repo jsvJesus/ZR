@@ -49,6 +49,7 @@
         currentLoot = snapshot;
         lastClick = null;
         panel.hidden = !snapshot;
+        scheduleWidgetLayout();
         if (!snapshot) {
             grid.replaceChildren();
             delete grid.dataset.layout;
@@ -58,8 +59,6 @@
         if (changed) {
             grid.parentElement.scrollTop = 0;
             grid.parentElement.scrollLeft = 0;
-            panel.classList.add("in-front");
-            document.getElementById("inventory-window").classList.remove("in-front");
         }
         filters.hidden = !snapshot.items.some(item => item.itemClass);
         if (changed || filters.hidden) {

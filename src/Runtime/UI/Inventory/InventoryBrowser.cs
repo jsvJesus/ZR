@@ -1,3 +1,4 @@
+using Runtime.UI.Widgets;
 using ZoneReborn.World.Items.Inventory.Grid;
 using System.Runtime.InteropServices;
 using System.Text.Json;
@@ -25,15 +26,14 @@ namespace Runtime.UI.Inventory
                     JsonNamingPolicy.CamelCase
             };
 
-        private int _customizationPreview;
-        public bool IsCustomizationPreview => Volatile.Read(ref _customizationPreview) == 1;
-
-        public void ResetCustomizationPreview()
-        {
-            Interlocked.Exchange(
-                ref _customizationPreview,
-                0);
-        }
+        internal sealed record Region(int X, int Y, int Width, int Height);
+        internal sealed record PreviewLayout(
+            int ScreenWidth, int ScreenHeight, Region? Bounds, Region[] Visible);
+        private PreviewLayout? _previewLayout;
+        private readonly ConcurrentQueue<WidgetEvent> _widgetEvents = new();
+        public PreviewLayout? LatestLayout => Volatile.Read(ref _previewLayout);
+        public WidgetEvent? TakeWidgetEvent() =>
+            _widgetEvents.TryDequeue(out var change) ? change : null;
 
         private readonly ChromiumWebBrowser _browser;
         private readonly InventoryTextures _textures;
@@ -41,7 +41,7 @@ namespace Runtime.UI.Inventory
         private readonly Runtime.Gameplay.Player.LocalPlayerProfile _profile;
         private readonly PlayerStatsSettings _statsSettings;
 
-        private sealed record BrowserFrame(int Width, int Height, byte[] Pixels);
+        private sealed record BrowserFrame(int Width, int Height, byte[] Pixels, PreviewLayout? Layout);
         private BrowserFrame? _pendingFrame;
         private byte[]? _sparePixels;
 
@@ -58,7 +58,7 @@ namespace Runtime.UI.Inventory
 
         private int _pageVersion;
         private int _publishedPageVersion;
-        private int _closeRequested;
+        private int _widgetVersion = -1;
 
         private InventoryUsageView? _lastUsage;
         private int _usagePageVersion = -1;
@@ -313,6 +313,8 @@ namespace Runtime.UI.Inventory
         {
             if (e.Frame.IsMain)
             {
+                _widgetEvents.Clear();
+                Interlocked.Exchange(ref _previewLayout, null);
                 Interlocked.Increment(
                     ref _pageVersion);
             }
@@ -328,28 +330,31 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            if (message == "close")
+            if (message.StartsWith("widget:", StringComparison.Ordinal) ||
+                message.StartsWith("geometry:", StringComparison.Ordinal))
             {
-                Interlocked.Exchange(
-                    ref _closeRequested,
-                    1);
+                try
+                {
+                    if (message.Length > 4096)
+                        return;
 
-                return;
-            }
-
-            if (message == "preview-layout:customization")
-            {
-                Interlocked.Exchange(
-                    ref _customizationPreview,
-                    1);
-
-                return;
-            }
-
-            if (message == "preview-layout:inventory")
-            {
-                ResetCustomizationPreview();
-
+                    if (message.StartsWith("widget:", StringComparison.Ordinal))
+                    {
+                        var change = JsonSerializer.Deserialize<WidgetEvent>(message[7..], JsonOptions);
+                        if (change != null && !string.IsNullOrEmpty(change.Id))
+                            _widgetEvents.Enqueue(change);
+                    }
+                    else
+                    {
+                        var layout = JsonSerializer.Deserialize<PreviewLayout>(message[9..], JsonOptions);
+                        if (layout?.Visible != null)
+                            Interlocked.Exchange(ref _previewLayout, layout);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // Ignore malformed layout messages from the browser.
+                }
                 return;
             }
 
@@ -532,8 +537,8 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            _browser.ExecuteScriptAsync(
-                "window.cancelInventoryInteraction?.();");
+            _browser.GetBrowserHost().SetFocus(false);
+            _browser.ExecuteScriptAsync("window.cancelInventoryInteraction?.();");
         }
 
         public (float Yaw, float Zoom) GetPreviewView()
@@ -578,27 +583,28 @@ namespace Runtime.UI.Inventory
                 $"window.setInventoryPreviewAvailable?.({value});");
         }
 
-        public bool TakeCloseRequest()
-        {
-            return Interlocked.Exchange(
-                ref _closeRequested,
-                0) != 0;
-        }
-
         public void SetCommandInputEnabled(bool enabled)
         {
             int previous = Interlocked.Exchange(ref _commandInputEnabled, enabled ? 1 : 0);
             if (!enabled && previous != 0)
             {
-                _commands.Clear();
+                while (_commands.TryDequeue(out var command))
+                {
+                    if (_browser.IsBrowserInitialized && _browser.CanExecuteJavascriptInMainFrame)
+                    {
+                        _browser.ExecuteScriptAsync(
+                            $"window.inventoryCommandResult?.({{requestId:{command.RequestId},ok:false}});");
+                    }
+                }
                 _visuals.Stop();
             }
         }
 
         public void PublishUsage(
-            InventoryUsageView state)
+            InventoryUsageView state,
+            WidgetManager? widgets)
         {
-            SetCommandInputEnabled(state.Open);
+            SetCommandInputEnabled(state.HasInteractiveWidgets);
 
             int version = Volatile.Read(ref _pageVersion);
 
@@ -608,6 +614,13 @@ namespace Runtime.UI.Inventory
                 !_browser.CanExecuteJavascriptInMainFrame)
             {
                 return;
+            }
+
+            if (widgets != null && (_usagePageVersion != version || _widgetVersion != widgets.Version))
+            {
+                string layout = JsonSerializer.Serialize(widgets.Layout, JsonOptions);
+                _browser.ExecuteScriptAsync($"window.updateWidgetLayout?.({layout});");
+                _widgetVersion = widgets.Version;
             }
 
             if (_usagePageVersion == version &&
@@ -702,19 +715,6 @@ namespace Runtime.UI.Inventory
                     pair => ReadItem(
                         inventory,
                         pair.Value));
-
-            var quickSlots = Enumerable
-                .Range(0, PlayerInventory.QuickSlotCount)
-                .Select(index =>
-                {
-                    ItemInstance? item =
-                        inventory.GetQuickSlot(index);
-
-                    return item == null
-                        ? null
-                        : ReadItem(inventory, item);
-                })
-                .ToArray();
 
             var appearanceOptions = inventory
                 .GetAppearanceOptions()
@@ -841,7 +841,7 @@ namespace Runtime.UI.Inventory
                 SelectedSkinIds = inventory.SelectedSkinIds,
                 AppearanceOptions = appearanceOptions,
 
-                QuickSlots = quickSlots
+                QuickSlots = inventory.QuickSlots
             };
 
             string json = JsonSerializer.Serialize(
@@ -1009,19 +1009,23 @@ namespace Runtime.UI.Inventory
 
             var superseded = Interlocked.Exchange(
                 ref _pendingFrame,
-                new BrowserFrame(e.Width, e.Height, pixels));
+                new BrowserFrame(e.Width, e.Height, pixels, LatestLayout));
             if (superseded != null)
                 ReleaseFrame(superseded.Pixels);
 
             e.Handled = true;
         }
 
-        public byte[]? TakeFrame(int width, int height)
+        public byte[]? TakeFrame(int width, int height, out PreviewLayout? layout)
         {
+            layout = null;
             // A paint for the old viewport can arrive after CefSharp has been resized.
             var frame = Interlocked.Exchange(ref _pendingFrame, null);
-            return frame != null && frame.Width == width && frame.Height == height
-                ? frame.Pixels : null;
+            if (frame == null || frame.Width != width || frame.Height != height)
+                return null;
+
+            layout = frame.Layout;
+            return frame.Pixels;
         }
 
         public void Dispose()
@@ -1034,6 +1038,7 @@ namespace Runtime.UI.Inventory
             _disposed = true;
             _visuals.Dispose();
             _commands.Clear();
+            _widgetEvents.Clear();
 
             _browser.Paint -= OnPaint;
             _browser.FrameLoadEnd -= OnFrameLoadEnd;

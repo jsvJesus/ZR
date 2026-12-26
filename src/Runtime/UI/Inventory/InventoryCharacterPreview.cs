@@ -12,38 +12,12 @@ namespace Runtime.UI.Inventory
 {
     internal sealed class InventoryCharacterPreview : IDisposable
     {
-        public const int UiX = 440;
-        public const int UiY = 87;
-
-        public const int UiWidth = 418;
-        public const int UiHeight = 396;
-
-        public const int CustomizationUiX = 440;
-        public const int CustomizationUiY = 87;
-
-        public const int CustomizationUiWidth = 418;
-        public const int CustomizationUiHeight = 584;
-
         private const int RenderScale = 2;
-
         private readonly int Width;
         private readonly int Height;
 
-        public static (int X, int Y, int Width, int Height)
-            GetUiBounds(bool customization)
-        {
-            return customization
-                ? (
-                    CustomizationUiX,
-                    CustomizationUiY,
-                    CustomizationUiWidth,
-                    CustomizationUiHeight)
-                : (
-                    UiX,
-                    UiY,
-                    UiWidth,
-                    UiHeight);
-        }
+        public bool MatchesSize(int width, int height) =>
+            Width == width * RenderScale && Height == height * RenderScale;
 
         private const float FieldOfView =
             32f * MathF.PI / 180f;
@@ -85,15 +59,13 @@ namespace Runtime.UI.Inventory
         public InventoryCharacterPreview(
             Device device,
             AssetPaths assets,
-            bool customization = false)
+            int width, int height)
         {
             _device = device;
             _assets = assets;
 
-            var bounds = GetUiBounds(customization);
-
-            Width = bounds.Width * RenderScale;
-            Height = bounds.Height * RenderScale;
+            Width = width * RenderScale;
+            Height = height * RenderScale;
 
             try
             {

@@ -156,7 +156,7 @@ const weaponModuleLayout = [
     }
 ];
 
-let activeGamePage = "inventory";
+let latestStats = null;
 
 function getPrimaryEquipmentSlots() {
     const result = new Map();
@@ -480,34 +480,6 @@ renderEquipment = function () {
     elements.equipment.appendChild(row);
 };
 
-renderQuickSlots = function () {
-    elements.quickSlots.replaceChildren();
-
-    inventory.quickSlots.forEach((item, index) => {
-        const slot = createElement(
-            "div",
-            "slot quick-slot"
-        );
-
-        slot.dataset.container = "quick";
-        slot.dataset.slotIndex = index;
-
-        slot.appendChild(
-            createElement(
-                "span",
-                "quick-slot-number",
-                quickSlotKeys[index] || ""
-            )
-        );
-
-        if (item) {
-            renderItem(slot, item);
-        }
-
-        elements.quickSlots.appendChild(slot);
-    });
-};
-
 function renderWardrobe() {
     const wardrobe =
         document.getElementById("wardrobe");
@@ -672,57 +644,28 @@ function renderWardrobe() {
     );
 }
 
-function setGamePage(page) {
-    activeGamePage = page;
+function setCharacterTab(tab) {
+    activeCharacterTab = tab;
+    const customization = tab === "customization";
+    document.body.classList.toggle("customization-open", customization);
+    elements.equipment.hidden = tab !== "equipment";
+    document.getElementById("character-preview").hidden = !customization && tab !== "equipment";
+    document.getElementById("wardrobe").hidden = !customization;
+    document.getElementById("profile-window").hidden = tab !== "characteristics";
+    document.getElementById("achievements").hidden = tab !== "achievements";
+    document.getElementById("character-title").textContent = customization
+        ? "Кастомизация персонажа" : "Экипировка игрока [U]";
 
-    const customization =
-        page === "customization";
-
-    window.CefSharp?.PostMessage(
-        customization
-            ? "preview-layout:customization"
-            : "preview-layout:inventory"
-    );
-
-    document.body.classList.toggle(
-        "customization-open",
-        customization
-    );
-
-    document.getElementById("wardrobe").hidden =
-        !customization;
-
-    document.getElementById("inventory-title").textContent =
-        customization
-            ? "Внешний вид"
-            : "Инвентарь [I]";
-
-    document.getElementById("character-title").textContent =
-        customization
-            ? "Кастомизация персонажа"
-            : "Экипировка игрока";
-
-    document.querySelectorAll("[data-page]").forEach(button => {
-        button.setAttribute("aria-pressed", String(button.dataset.page === page));
-        button.classList.toggle(
-            "active",
-            button.dataset.page === page
-        );
+    document.querySelectorAll("[data-character-tab]").forEach(button => {
+        const selected = button.dataset.characterTab === tab;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
     });
-
-    hideTooltip();
-
-    window.cancelInventoryInteraction?.();
-
-    if (inventory && customization) {
-        renderWardrobe();
-    }
+    if (tab === "characteristics") window.updateInventoryStats(latestStats);
 }
 
-document.querySelectorAll("[data-page]").forEach(button => {
-    button.addEventListener("click", () => {
-        setGamePage(button.dataset.page);
-    });
+document.querySelectorAll("[data-character-tab]").forEach(button => {
+    button.addEventListener("click", () => postWidgetEvent(elements.gearWindow, button.dataset.characterTab));
 });
 
 const originalRenderInventory = renderInventory;
@@ -734,9 +677,11 @@ renderInventory = function () {
         return;
     }
 
-    if (!document.getElementById("profile-window").hidden) renderPlayerProfile();
+    if (!elements.gearWindow.hidden && activeCharacterTab === "characteristics") {
+        renderPlayerProfile();
+    }
 
-    if (activeGamePage === "customization") {
+    if (!elements.gearWindow.hidden && activeCharacterTab === "customization") {
         renderWardrobe();
     }
 };
@@ -747,7 +692,6 @@ function renderPlayerProfile() {
     for (const key of ["credits", "gold"]) {
         const value = profile[key] == null ? "—" : number(profile[key]);
         document.getElementById(key + "-value").textContent = value;
-        document.getElementById("inventory-" + key).textContent = value;
     }
     document.getElementById("player-faction").textContent = profile.faction || "—";
     document.getElementById("player-level").textContent = number(profile.level || 1);
@@ -880,6 +824,7 @@ function addStatValue(group, title, value) {
 }
 
 window.updateInventoryStats = function (stats) {
+    latestStats = stats;
     if (document.getElementById("profile-window").hidden) return;
     const container =
         document.getElementById("player-statistics");

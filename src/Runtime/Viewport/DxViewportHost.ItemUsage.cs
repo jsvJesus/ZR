@@ -147,7 +147,7 @@ namespace Runtime.Viewport
             if (_inventory == null ||
                 _player == null ||
                 _playerStats?.IsAlive != true ||
-                IsInventoryOpen ||
+                HasInteractiveWidgets ||
                 IsWeaponReloading ||
                 IsUsingItem ||
                 IsEquipmentChanging ||
@@ -602,13 +602,31 @@ namespace Runtime.Viewport
                 return true;
             }
 
-            if (IsInventoryOpen)
+            bool pressed = message == WmKeyDown && firstPress;
+
+            int quickIndex = key switch
             {
-                return false;
+                0x35 => 0,
+                0x36 => 1,
+                0x37 => 2,
+                0x38 => 3,
+                0x39 => 4,
+                0x30 => 5,
+                _ => -1
+            };
+
+            if (quickIndex >= 0)
+            {
+                if (pressed)
+                {
+                    UseQuickSlot(quickIndex);
+                }
+
+                return true;
             }
 
-            bool pressed =
-                message == WmKeyDown && firstPress;
+            if (HasInteractiveWidgets)
+                return false;
 
             switch (key)
             {
@@ -652,27 +670,6 @@ namespace Runtime.Viewport
                     return true;
             }
 
-            int quickIndex = key switch
-            {
-                0x35 => 0,
-                0x36 => 1,
-                0x37 => 2,
-                0x38 => 3,
-                0x39 => 4,
-                0x30 => 5,
-                _ => -1
-            };
-
-            if (quickIndex >= 0)
-            {
-                if (pressed)
-                {
-                    UseQuickSlot(quickIndex);
-                }
-
-                return true;
-            }
-
             return false;
         }
 
@@ -698,7 +695,7 @@ namespace Runtime.Viewport
                     0f,
                     100f),
                 _itemUseNotice,
-                EquipmentOpen: IsInventoryOpen && _equipmentOpen);
+                EquipmentOpen: Gear.IsOpen, EquipmentTab: _equipmentTab);
         }
 
         private void ReleaseItemUsage()

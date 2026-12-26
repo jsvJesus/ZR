@@ -1,18 +1,7 @@
 /* I and U are independent windows over the world. */
-body.inventory-window-open #quick-slots,
-body.inventory-window-open #inventory-root::before,
-body:not(.inventory-only) #loot-panel {
-    display: none !important;
-}
-
 body.inventory-window-open #inventory-root {
     background: transparent;
     box-shadow: none;
-}
-
-#character-window {
-    /* Preserve the native preview anchor. The last equipment row ends at 524px. */
-    height: 536px;
 }
 
 .storage-window {
@@ -26,19 +15,17 @@ body.inventory-window-open #inventory-root {
     z-index: 40;
     width: var(--panel-width);
     height: var(--panel-height);
-    top: clamp(0px, var(--panel-y, 14px), 100vh - var(--panel-height));
-    left: clamp(0px, var(--panel-x, 100vw - var(--panel-width) - 14px), 100vw - var(--panel-width));
+    top: clamp(0px, 14px, 100vh - var(--panel-height));
+    left: clamp(0px, 100vw - var(--panel-width) - 14px, 100vw - var(--panel-width));
     right: auto;
     border: 0;
     background: transparent;
     box-shadow: none;
     font-weight: 400;
 }
-.storage-window.in-front { z-index: 45; }
-
-body.inventory-only #inventory-window {
-    left: clamp(0px, var(--bag-x, 14px), 100vw - var(--panel-width));
-    top: clamp(0px, var(--bag-y, 14px), 100vh - var(--panel-height));
+#inventory-window {
+    left: clamp(0px, 14px, 100vw - var(--panel-width));
+    top: clamp(0px, 14px, 100vh - var(--panel-height));
 }
 
 .storage-window::before {
@@ -48,18 +35,6 @@ body.inventory-only #inventory-window {
     background: rgba(0, 0, 0, .88);
     clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%, 16px 52px, 0 36px);
 }
-
-body.customization-open #inventory-window {
-    width: 418px;
-    height: 628px;
-    left: 6px;
-    top: 52px;
-    background: var(--ui-surface);
-}
-
-body.customization-open #inventory-window::before,
-body.customization-open #sort-controls,
-body.customization-open #inventory-window .storage-scrollbar { display: none; }
 
 .storage-window .window-header {
     cursor: move;
@@ -457,4 +432,95 @@ body.inventory-dragging #inventory-trash::after { content: none; }
     from { opacity: .3; transform: translateY(-6px) scale(.85); }
     60% { filter: brightness(1.5); }
     to { opacity: 1; transform: none; }
+}
+
+#character-window {
+    --gear-height: 562px;
+    width: 438px;
+    height: var(--gear-height);
+    transform: scale(var(--widget-scale, 1));
+    transform-origin: top left;
+    overflow: hidden;
+}
+
+#character-window .window-header {
+    cursor: move;
+    touch-action: none;
+}
+
+#character-window .character-tabs {
+    top: auto;
+    bottom: 8px;
+    height: 24px;
+}
+
+.character-tabs button {
+    flex: 1;
+    padding: 0 2px;
+    white-space: nowrap;
+    font-size: 12px;
+    background: var(--ui-recess);
+    border: 1px solid var(--border);
+}
+
+.character-tabs button:is(.active, :hover) {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+#profile-window, #achievements {
+    position: absolute;
+    inset: 36px 8px 37px;
+    width: auto;
+    height: auto;
+}
+
+#achievements {
+    padding: 15px;
+    text-align: center;
+}
+
+body.customization-open #character-window {
+    --gear-height: 656px;
+    width: 858px;
+}
+
+body.customization-open #wardrobe {
+    left: 438px;
+    bottom: 38px;
+}
+
+#quick-slots {
+    display: flex;
+    left: auto;
+    top: auto;
+    right: 8px;
+    bottom: 6px;
+    width: max-content;
+    height: 60px;
+    gap: 5px;
+    z-index: 50;
+    transform-origin: bottom right;
+    transform: scale(var(--widget-scale, 1));
+    background: none;
+}
+
+#quick-slots .quick-slot {
+    width: 60px;
+    height: 60px;
+    background: var(--ui-recess);
+    border: 1px solid #625d4d;
+    box-shadow: inset 0 0 0 2px #040605, inset 0 0 0 3px #5a594930;
+}
+
+#quick-slots .quick-slot-number {
+    left: 5px;
+    right: auto;
+    top: 2px;
+    color: #e3ad57;
+}
+
+#quick-slots .item-icon {
+    top: 12px;
+    height: 48px;
 }

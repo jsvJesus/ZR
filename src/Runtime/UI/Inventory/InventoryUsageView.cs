@@ -6,5 +6,9 @@ namespace Runtime.UI.Inventory
         string Name,
         int Progress,
         string Notice,
-        bool EquipmentOpen = false);
+        bool EquipmentOpen = false,
+        string EquipmentTab = "equipment")
+    {
+        public bool HasInteractiveWidgets => Open || EquipmentOpen;
+    }
 }

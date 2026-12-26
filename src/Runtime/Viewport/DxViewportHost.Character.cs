@@ -133,6 +133,7 @@ public sealed partial class DxViewportHost
         int version = ++_characterEditorVersion;
         _characterEditorOwnsPlay = !IsPlaying;
         IsCharacterEditing = true;
+        CloseInteractiveWidgets();
         ReleasePlayMouse(true);
         _pressedKeys.Clear();
         ReleasePlayerInput();

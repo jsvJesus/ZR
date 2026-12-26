@@ -35,7 +35,7 @@ namespace Runtime.Viewport
             !IsStarting &&
             !IsCharacterEditing &&
             !IsPlayInspecting &&
-            !IsInventoryOpen &&
+            !HasInteractiveWidgets &&
             !IsUsingItem &&
             !IsEquipmentChanging &&
             _pendingWeaponReload == null &&
@@ -220,7 +220,7 @@ namespace Runtime.Viewport
                 }
             }
 
-            if (IsInventoryOpen)
+            if (HasInteractiveWidgets)
             {
                 _interactionView = null;
 

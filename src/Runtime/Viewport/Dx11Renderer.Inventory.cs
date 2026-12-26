@@ -1,3 +1,4 @@
+using Runtime.UI.Widgets;
 using Runtime.UI.Inventory;
 using Runtime.Gameplay.Loot;
 using Runtime.Gameplay.Player;
@@ -17,6 +18,8 @@ namespace Runtime.Viewport
         private string _inventoryPlayerName = string.Empty;
 
         private float _inventoryMaxWeight;
+
+        internal WidgetManager? Widgets { get; set; }
 
         internal LootNode? LootContainer { get; set; }
 
@@ -85,15 +88,19 @@ namespace Runtime.Viewport
                 _inventoryPlayerName,
                 _inventoryMaxWeight,
                 InventoryCommandExecutor,
-                InventoryUsage.EquipmentOpen
+                InventoryUsage.EquipmentOpen &&
+                    (InventoryUsage.EquipmentTab is "equipment" or "customization")
                     ? _character?.Asset
                     : null,
                 InventoryUsage,
+                Widgets,
                 _hudSnapshot,
                 LootContainer);
         }
 
         public void SendInventoryMouse(
+            int clientWidth,
+            int clientHeight,
             uint message,
             int x,
             int y,
@@ -101,7 +108,7 @@ namespace Runtime.Viewport
             int buttons)
         {
             if (_inventoryUiState is null ||
-                !InventoryUsage.Open)
+                !InventoryUsage.HasInteractiveWidgets)
             {
                 return;
             }
@@ -110,8 +117,8 @@ namespace Runtime.Viewport
                 message,
                 x,
                 y,
-                _width,
-                _height,
+                clientWidth,
+                clientHeight,
                 wheelDelta,
                 buttons);
         }
@@ -123,17 +130,14 @@ namespace Runtime.Viewport
             _inventoryUi?.CancelInteraction();
         }
 
-        public bool TakeInventoryCloseRequest()
-        {
-            return _inventoryUi?.TakeCloseRequest()
-                ?? false;
-        }
+        internal WidgetEvent? TakeWidgetEvent() => _inventoryUi?.TakeWidgetEvent();
 
         public void CloseInventoryWindow()
         {
             InventoryUsage = InventoryUsage with
             {
-                Open = false
+                Open = false,
+                EquipmentOpen = false
             };
 
             _inventoryUi?.CloseWindow();
@@ -141,6 +145,7 @@ namespace Runtime.Viewport
 
         public void ClearInventory()
         {
+            Widgets = null;
             _inventoryUiState = null;
             _inventoryProfile = null;
 

@@ -34,40 +34,6 @@ body.inventory-window-open #inventory-root {
     box-shadow: inset 0 0 22px #000;
 }
 
-body.inventory-window-open #inventory-root::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: #090b0af5;
-    pointer-events: none;
-}
-
-body.inventory-window-open.inventory-preview-ready #inventory-root::before {
-    clip-path: polygon(
-        evenodd,
-        0 0,
-        100% 0,
-        100% 100%,
-        0 100%,
-        0 0,
-
-        440px 87px,
-        858px 87px,
-        858px 483px,
-        440px 483px,
-        440px 87px,
-
-        0 0
-    );
-}
-
-body.inventory-window-open.inventory-preview-ready.customization-open #inventory-root::before {
-    clip-path: polygon(evenodd,
-        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-        440px 87px, 858px 87px, 858px 671px, 440px 671px, 440px 87px, 0 0);
-}
-
 #game-menu,
 #information-bar,
 .window {
@@ -265,21 +231,6 @@ body.inventory-window-open.inventory-preview-ready.customization-open #inventory
 
 .module-slot img {
     filter: grayscale(1);
-}
-
-#quick-slots-title {
-    color: #c5bea9;
-    border-top-color: #575449;
-}
-
-body.inventory-window-open .quick-slot {
-    border-color: #625d4d;
-    background: var(--ui-recess);
-    box-shadow: inset 0 0 0 2px #040605, inset 0 0 0 3px #5a594930;
-}
-
-body.inventory-window-open .quick-slot-number {
-    color: #e3ad57;
 }
 
 #player-card {

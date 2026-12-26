@@ -81,7 +81,7 @@ namespace Runtime.Viewport
         {
             return IsPlaying &&
                    !IsStarting &&
-                   !IsInventoryOpen &&
+                   !HasInteractiveWidgets &&
                    !IsCharacterEditing &&
                    !IsPlayInspecting &&
                    !IsWeaponReloading &&

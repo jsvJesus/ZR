@@ -95,7 +95,6 @@
                  aria-label="Перетащите предмет, чтобы выбросить"></div>
         </footer>
 
-        <div id="wardrobe" hidden></div>
     </section>
 
     <aside id="loot-panel" class="window storage-window" hidden>
@@ -124,45 +123,52 @@
         <div id="character-background"></div>
         <div id="character-preview"></div>
         <div id="equipment-slots"></div>
-    </section>
+        <nav class="character-tabs" aria-label="Персонаж">
+            <button data-character-tab="equipment">Экипировка [U]</button>
+            <button data-character-tab="achievements">Достижения [O]</button>
+            <button data-character-tab="characteristics">Характеристики [P]</button>
+            <button data-character-tab="customization">Внешний вид</button>
+        </nav>
+        <div id="achievements" hidden>Достижений пока нет</div>
+        <div id="wardrobe" hidden></div>
+        <section id="profile-window" hidden>
+            <div id="player-card">
+                <div id="player-portrait" aria-label="Портрет персонажа"></div>
 
-    <section id="profile-window" class="window" hidden>
-        <div id="player-card">
-            <div id="player-portrait" aria-label="Портрет персонажа"></div>
+                <div class="player-identity">
+                    <div id="player-name">—</div>
 
-            <div class="player-identity">
-                <div id="player-name">—</div>
+                    <div class="profile-row">
+                        Фракция:
+                        <span id="player-faction">—</span>
+                    </div>
 
-                <div class="profile-row">
-                    Фракция:
-                    <span id="player-faction">—</span>
+                    <div class="player-level">
+                        Уровень:
+                        <span id="player-level">—</span>
+                    </div>
+
+                    <div class="experience-track">
+                        <div id="experience-progress"></div>
+                    </div>
+
+                    <div id="experience-value">— / —</div>
+
+                    <div class="profile-row">
+                        Репутация:
+                        <span id="player-reputation">—</span>
+                    </div>
                 </div>
 
-                <div class="player-level">
-                    Уровень:
-                    <span id="player-level">—</span>
-                </div>
-
-                <div class="experience-track">
-                    <div id="experience-progress"></div>
-                </div>
-
-                <div id="experience-value">— / —</div>
-
-                <div class="profile-row">
-                    Репутация:
-                    <span id="player-reputation">—</span>
-                </div>
+                <div id="faction-emblem"></div>
             </div>
 
-            <div id="faction-emblem"></div>
-        </div>
+            <div class="stats-header">
+                Статистика
+            </div>
 
-        <div class="stats-header">
-            Статистика
-        </div>
-
-        <div id="player-statistics"></div>
+            <div id="player-statistics"></div>
+        </section>
     </section>
 
     <div id="quick-slots"></div>
@@ -210,6 +216,7 @@
 <script src="inventory-visuals.js"></script>
 <script src="inventory-actions.js"></script>
 <script src="inventory-preview.js"></script>
+<script src="inventory-widgets.js"></script>
 <script src="inventory-usage.js"></script>
 <script src="inventory-layout.js"></script>
 </body>

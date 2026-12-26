@@ -59,26 +59,22 @@
         notice
     );
 
-    let previousMode = "hud";
-
     window.updateInventoryUsage = function (state) {
-        if (!state) {
-            return;
-        }
+        if (!state) return;
 
-        const open = Boolean(state.open);
-        const mode = !open ? "hud" : state.equipmentOpen ? "equipment" : "inventory";
-
-        if (mode !== previousMode) {
+        const bagOpen = Boolean(state.open);
+        const gearOpen = Boolean(state.equipmentOpen);
+        const visibilityChanged = bagOpen !== !elements.bagWindow.hidden ||
+            gearOpen !== !elements.gearWindow.hidden;
+        if (visibilityChanged || activeCharacterTab !== state.equipmentTab) {
             hideTooltip();
             window.cancelInventoryInteraction?.();
-            document.body.classList.toggle("inventory-window-open", open);
-            document.body.classList.toggle("inventory-only", mode === "inventory");
-            elements.bagWindow.hidden = mode !== "inventory";
-            elements.gearWindow.hidden = mode !== "equipment";
-            previousMode = mode;
-            // Switching I ↔ U does not change the inventory revision.
+            document.body.classList.toggle("inventory-window-open", state.hasInteractiveWidgets);
+            elements.bagWindow.hidden = !bagOpen;
+            elements.gearWindow.hidden = !gearOpen;
+            setCharacterTab(state.equipmentTab);
             renderInventory();
+            scheduleWidgetLayout();
         }
 
         hud.hidden = !state.active;

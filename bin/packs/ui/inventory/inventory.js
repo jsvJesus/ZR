@@ -169,6 +169,9 @@ window.setInventoryTextures = function (data) {
 };
 
 window.updateInventory = function (snapshot) {
+    const items = new Map(snapshot.backpack.map(item => [item.instanceId, item]));
+    for (const item of Object.values(snapshot.equipment)) items.set(item.instanceId, item);
+    snapshot.quickSlots = snapshot.quickSlots.map(id => items.get(id) || null);
     window.restoreInventoryIcons?.(snapshot);
     inventory = snapshot;
     renderInventory();
@@ -182,11 +185,11 @@ function renderInventory() {
     if (!elements.bagWindow.hidden) {
         renderBackpack();
         renderWeight();
-    } else if (!elements.gearWindow.hidden) {
-        renderEquipment();
-    } else {
-        renderQuickSlots();
     }
+    if (!elements.gearWindow.hidden && activeCharacterTab === "equipment") {
+        renderEquipment();
+    }
+    renderQuickSlots();
     window.observeInventoryIcons?.();
 }
 
@@ -849,7 +852,7 @@ document.querySelectorAll("[data-close]").forEach(button => {
     button.addEventListener("click", () => {
         hideTooltip();
 
-        window.CefSharp?.PostMessage("close");
+        postWidgetEvent(button.closest(".window") || elements.bagWindow, "close");
     });
 });
 
@@ -862,27 +865,3 @@ document.addEventListener("dragstart", event => {
 });
 
 document.addEventListener("mouseleave", hideTooltip);
-
-document.querySelectorAll(
-    "[data-character-tab]"
-).forEach(button => {
-    button.addEventListener("click", () => {
-        activeCharacterTab =
-            button.dataset.characterTab;
-
-        document.querySelectorAll(
-            "[data-character-tab]"
-        ).forEach(other => {
-            other.classList.toggle(
-                "active",
-                other === button
-            );
-        });
-
-        hideTooltip();
-
-        if (inventory) {
-            renderEquipment();
-        }
-    });
-});

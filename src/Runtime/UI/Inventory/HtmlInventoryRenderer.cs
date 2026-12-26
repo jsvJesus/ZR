@@ -1,3 +1,4 @@
+using Runtime.UI.Widgets;
 using System.Runtime.InteropServices;
 using System.Diagnostics;
 using CefSharp;
@@ -23,7 +24,7 @@ namespace Runtime.UI.Inventory
         private readonly AssetPaths _assets;
 
         private InventoryCharacterPreview? _characterPreview;
-        private bool _customizationPreview;
+        private InventoryBrowser.PreviewLayout? _layout;
 
         private CharacterAsset? _failedPreviewAsset;
 
@@ -157,7 +158,8 @@ namespace Runtime.UI.Inventory
                 {
                     FillMode = FillMode.Solid,
                     CullMode = CullMode.None,
-                    IsDepthClipEnabled = true
+                    IsDepthClipEnabled = true,
+                    IsScissorEnabled = true
                 });
 
             _sampler = new SamplerState(
@@ -218,6 +220,7 @@ namespace Runtime.UI.Inventory
                 return;
 
             _hasFrame = false;
+            _layout = null;
             _textureView.Dispose();
             _texture.Dispose();
             CreateSurface(width, height);
@@ -268,24 +271,24 @@ namespace Runtime.UI.Inventory
             DeviceContext context,
             CharacterAsset? asset,
             bool customization,
-            float aspectRatio)
+            InventoryBrowser.Region? bounds)
         {
-            if (_customizationPreview != customization)
-            {
-                _characterPreview?.Dispose();
-                _characterPreview = null;
-                _failedPreviewAsset = null;
-
-                _customizationPreview = customization;
-            }
-
-            if (asset == null)
+            if (asset == null || bounds == null ||
+                bounds.X < 0 || bounds.Y < 0 || bounds.Width <= 0 || bounds.Height <= 0 ||
+                bounds.Width > _viewWidth - bounds.X || bounds.Height > _viewHeight - bounds.Y)
             {
                 _characterPreview?.Dispose();
                 _characterPreview = null;
                 _failedPreviewAsset = null;
 
                 return null;
+            }
+
+            if (_characterPreview != null && !_characterPreview.MatchesSize(bounds.Width, bounds.Height))
+            {
+                _characterPreview.Dispose();
+                _characterPreview = null;
+                _failedPreviewAsset = null;
             }
 
             if (ReferenceEquals(
@@ -301,7 +304,7 @@ namespace Runtime.UI.Inventory
                     new InventoryCharacterPreview(
                         _device,
                         _assets,
-                        customization);
+                        bounds.Width, bounds.Height);
 
                 var view =
                     _browser.GetPreviewView();
@@ -312,7 +315,7 @@ namespace Runtime.UI.Inventory
                         asset,
                         view.Yaw,
                         customization ? view.Zoom : 1f,
-                        aspectRatio);
+                        bounds.Width / (float)bounds.Height);
 
                 _failedPreviewAsset = null;
 
@@ -347,6 +350,7 @@ namespace Runtime.UI.Inventory
                 Task<InventoryCommandResult>> execute,
             CharacterAsset? characterAsset,
             InventoryUsageView usage,
+            WidgetManager? widgets,
             PlayerStatsSnapshot? stats = null,
             LootNode? lootContainer = null)
         {
@@ -357,13 +361,8 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            // The standalone grid uses physical pixels. The HUD and equipment screen
-            // keep their existing reference canvas and character preview coordinates.
-            bool standalone = usage.Open && !usage.EquipmentOpen;
-            ResizeSurface(standalone ? screenWidth : InventoryBrowser.Width,
-                standalone ? screenHeight : InventoryBrowser.Height);
-
-            _browser.PublishUsage(usage);
+            ResizeSurface(screenWidth, screenHeight);
+            _browser.PublishUsage(usage, widgets);
 
             _browser.ProcessCommands(
                 inventory,
@@ -384,13 +383,14 @@ namespace Runtime.UI.Inventory
             }
 
             byte[]? pixels =
-                _browser.TakeFrame(_viewWidth, _viewHeight);
+                _browser.TakeFrame(_viewWidth, _viewHeight, out var layout);
 
             if (pixels != null)
             {
                 try
                 {
                     Upload(context, pixels);
+                    _layout = layout;
                 }
                 finally
                 {
@@ -403,32 +403,15 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            var bounds = GetBounds(
-                screenWidth,
-                screenHeight,
-                usage.Open);
+            // CEF can deliver the geometry message after the first paint of a new tab.
+            if (_layout?.Bounds == null && characterAsset != null)
+                _layout = _browser.LatestLayout;
 
-            float scaleX = bounds.Width / (float)_viewWidth;
-            float scaleY = bounds.Height / (float)_viewHeight;
-
-            bool customization =
-                usage.EquipmentOpen &&
-                _browser.IsCustomizationPreview;
-
-            var previewBounds =
-                InventoryCharacterPreview.GetUiBounds(
-                    customization);
-
-            float previewAspectRatio =
-                previewBounds.Width * scaleX /
-                (previewBounds.Height * scaleY);
-
-            ShaderResourceView? preview =
-                PrepareCharacterPreview(
-                    context,
-                    characterAsset,
-                    customization,
-                    previewAspectRatio);
+            var previewBounds = _layout != null &&
+                _layout.ScreenWidth == screenWidth && _layout.ScreenHeight == screenHeight
+                ? _layout.Bounds : null;
+            var preview = PrepareCharacterPreview(context, characterAsset,
+                usage.EquipmentTab == "customization", previewBounds);
 
             _browser.SetPreviewAvailable(
                 preview != null);
@@ -463,65 +446,23 @@ namespace Runtime.UI.Inventory
                     0,
                     _sampler);
 
-                if (preview != null)
+                if (preview != null && previewBounds != null)
                 {
-                    const float previewOverscan = 2f;
-
-                    float paddingX = Math.Max(
-                        2f,
-                        previewOverscan * scaleX);
-
-                    float paddingY = Math.Max(
-                        2f,
-                        previewOverscan * scaleY);
-
-                    float left = MathF.Floor(
-                        bounds.X +
-                        previewBounds.X * scaleX -
-                        paddingX);
-
-                    float top = MathF.Floor(
-                        bounds.Y +
-                        previewBounds.Y * scaleY -
-                        paddingY);
-
-                    float right = MathF.Ceiling(
-                        bounds.X +
-                        (previewBounds.X + previewBounds.Width) *
-                        scaleX +
-                        paddingX);
-
-                    float bottom = MathF.Ceiling(
-                        bounds.Y +
-                        (previewBounds.Y + previewBounds.Height) *
-                        scaleY +
-                        paddingY);
-
-                    context.Rasterizer.SetViewport(
-                        left,
-                        top,
-                        right - left,
-                        bottom - top);
-
-                    context.PixelShader.Set(
-                        _previewPixelShader);
-
-                    context.PixelShader.SetShaderResource(
-                        0,
-                        preview);
-
-                    context.Draw(3, 0);
-
-                    context.PixelShader.SetShaderResource(
-                        0,
-                        null);
+                    context.Rasterizer.SetViewport(previewBounds.X, previewBounds.Y,
+                        previewBounds.Width, previewBounds.Height);
+                    context.PixelShader.Set(_previewPixelShader);
+                    context.PixelShader.SetShaderResource(0, preview);
+                    foreach (var region in _layout!.Visible)
+                    {
+                        context.Rasterizer.SetScissorRectangle(region.X, region.Y,
+                            region.X + region.Width, region.Y + region.Height);
+                        context.Draw(3, 0);
+                    }
+                    context.PixelShader.SetShaderResource(0, null);
                 }
 
-                context.Rasterizer.SetViewport(
-                    bounds.X,
-                    bounds.Y,
-                    bounds.Width,
-                    bounds.Height);
+                context.Rasterizer.SetViewport(0, 0, screenWidth, screenHeight);
+                context.Rasterizer.SetScissorRectangle(0, 0, screenWidth, screenHeight);
 
                 context.PixelShader.Set(
                     _pixelShader);
@@ -540,38 +481,6 @@ namespace Runtime.UI.Inventory
             }
         }
 
-        private static (int X, int Y, int Width, int Height) GetBounds(
-            int screenWidth,
-            int screenHeight,
-            bool inventoryOpen)
-        {
-            if (inventoryOpen)
-            {
-                return (0, 0, screenWidth, screenHeight);
-            }
-
-            float scale = Math.Min(
-                screenWidth /
-                (float)InventoryBrowser.Width,
-
-                screenHeight /
-                (float)InventoryBrowser.Height);
-
-            int width = Math.Max(
-                1,
-                (int)(InventoryBrowser.Width * scale));
-
-            int height = Math.Max(
-                1,
-                (int)(InventoryBrowser.Height * scale));
-
-            return (
-                (screenWidth - width) / 2,
-                (screenHeight - height) / 2,
-                width,
-                height);
-        }
-
         public void SendMouse(
             uint message,
             int x,
@@ -588,20 +497,8 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            var bounds = GetBounds(
-                screenWidth,
-                screenHeight,
-                inventoryOpen: true);
-
-            int localX = (int)Math.Floor(
-                (x - bounds.X) *
-                (double)_viewWidth /
-                bounds.Width);
-
-            int localY = (int)Math.Floor(
-                (y - bounds.Y) *
-                (double)_viewHeight /
-                bounds.Height);
+            int localX = (int)Math.Floor(x * (double)_viewWidth / screenWidth);
+            int localY = (int)Math.Floor(y * (double)_viewHeight / screenHeight);
 
             bool outside =
                 localX < 0 ||
@@ -685,10 +582,7 @@ namespace Runtime.UI.Inventory
             _browser.CancelInteraction();
         }
 
-        public bool TakeCloseRequest()
-        {
-            return _browser.TakeCloseRequest();
-        }
+        public WidgetEvent? TakeWidgetEvent() => _browser.TakeWidgetEvent();
 
         public void CloseWindow()
         {
@@ -697,7 +591,7 @@ namespace Runtime.UI.Inventory
                 return;
             }
 
-            _browser.ResetCustomizationPreview();
+            _layout = null;
             _browser.SetCommandInputEnabled(false);
             _browser.CancelInteraction();
             _browser.SetPreviewAvailable(false);

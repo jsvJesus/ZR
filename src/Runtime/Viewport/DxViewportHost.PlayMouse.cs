@@ -24,7 +24,7 @@ namespace Runtime.Viewport
         {
             if (!IsPlaying ||
                 IsCharacterEditing ||
-                IsInventoryOpen ||
+                HasInteractiveWidgets ||
                 !HasPlayMouseFocus ||
                 !GetClientRect(_windowHandle, out var bounds) ||
                 bounds.Right <= bounds.Left ||
