@@ -5,7 +5,7 @@ body.inventory-window-open #inventory-root {
 }
 
 .storage-window {
-    --cell-size: 64px;
+    --cell-size: 40px;
     --columns: 10;
     --panel-width: min(calc(var(--columns) * (var(--cell-size) + 2px) + 44px), 100vw);
     --panel-height: min(calc(8 * (var(--cell-size) + 2px) + 130px), 100vh - 28px);
@@ -478,16 +478,6 @@ body.inventory-dragging #inventory-trash::after { content: none; }
 #achievements {
     padding: 15px;
     text-align: center;
-}
-
-body.customization-open #character-window {
-    --gear-height: 656px;
-    width: 858px;
-}
-
-body.customization-open #wardrobe {
-    left: 438px;
-    bottom: 38px;
 }
 
 #quick-slots {

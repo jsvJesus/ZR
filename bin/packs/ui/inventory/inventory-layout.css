@@ -604,84 +604,6 @@ body {
     color: #b7c6a2;
 }
 
-/* Кастомизация */
-
-#wardrobe {
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    top: 39px;
-    bottom: 10px;
-
-    overflow-y: auto;
-}
-
-.wardrobe-card {
-    margin-bottom: 12px;
-    padding: 12px;
-
-    border: 1px solid #4d5345;
-    background:
-        linear-gradient(
-            #242921,
-            #151914
-        );
-}
-
-.wardrobe-title {
-    font-size: 16px;
-    color: #c9b38a;
-    margin-bottom: 13px;
-}
-
-.wardrobe-selector {
-    display: grid;
-    grid-template-columns: 38px 1fr 38px;
-    align-items: stretch;
-    gap: 7px;
-}
-
-.wardrobe-selector button {
-    border: 1px solid #5b6250;
-    background: #242a21;
-    color: #c5c9b9;
-    font-size: 22px;
-}
-
-.wardrobe-selector button:disabled {
-    opacity: 0.3;
-}
-
-.wardrobe-selection {
-    min-height: 70px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    padding: 8px;
-
-    background: #111410;
-    border: 1px solid #454b3e;
-
-    text-align: center;
-    font-size: 14px;
-}
-
-.wardrobe-counter {
-    margin-top: 7px;
-    font-size: 11px;
-    color: #858d7c;
-}
-
-.wardrobe-note {
-    padding: 8px;
-    color: #969d8c;
-    font-size: 13px;
-    line-height: 19px;
-}
-
 /* Нижняя панель */
 
 #information-bar {
@@ -734,52 +656,6 @@ body.inventory-window-open #item-use-notice {
     top: 78px;
     z-index: 500;
 }
-
-/* Полноразмерное превью кастомизации */
-
-body.customization-open #character-preview {
-    left: 9px;
-    top: 34px;
-
-    width: 418px;
-    height: 584px;
-
-    outline: none;
-    border: none;
-}
-
-body.customization-open.inventory-preview-ready #character-window {
-    --preview-cutout: polygon(
-        evenodd,
-        0 0,
-        100% 0,
-        100% 100%,
-        0 100%,
-        0 0,
-
-        9px 34px,
-        427px 34px,
-        427px 618px,
-        9px 618px,
-        9px 34px,
-
-        0 0
-    );
-}
-
-body.customization-open #character-window {
-    overflow: hidden;
-}
-
-body.customization-open #character-preview {
-    cursor: grab;
-}
-
-body.customization-open #character-preview.preview-rotating {
-    cursor: grabbing;
-}
-
-/* ????? ??????? ? ????????? ????????????? ?????????. */
 
 button:focus-visible,
 summary:focus-visible {
@@ -935,36 +811,6 @@ summary:focus-visible {
     color: #f0d6ac;
     border-color: #8e7851;
     background: #60472866;
-}
-
-.wardrobe-card {
-    min-height: 150px;
-    box-shadow: inset 0 0 0 2px #0b0e0b;
-}
-
-.wardrobe-selection {
-    position: relative;
-    min-height: 88px;
-}
-
-.wardrobe-icon {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-    margin-bottom: 6px;
-    filter: drop-shadow(1px 2px 3px #000);
-}
-
-.wardrobe-hint {
-    display: none;
-}
-
-body.customization-open .inventory-hint {
-    display: none;
-}
-
-body.customization-open .wardrobe-hint {
-    display: inline;
 }
 
 #player-name {

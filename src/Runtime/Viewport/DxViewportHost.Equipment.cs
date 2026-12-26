@@ -348,7 +348,6 @@ namespace Runtime.Viewport
                 "autoEquip" or
                 "unequip" or
                 "selectWeapon" or
-                "customizeAppearance" or
                 "toggleHood" or
                 "attachWeaponModule" or
                 "detachWeaponModule" or
@@ -394,22 +393,6 @@ namespace Runtime.Viewport
                     !preview.TryToggleHood(command.Slot))
                     return Task.FromResult(EquipmentResult(inventory, command, false,
                         "Эта одежда или текущая экипировка не позволяет изменить капюшон."));
-            }
-            else if (command.Action == "customizeAppearance")
-            {
-                bool valid =
-                    command.Revision == inventory.Revision &&
-                    preview.TrySetAppearance(command.Slot);
-
-                if (!valid)
-                {
-                    return Task.FromResult(
-                        EquipmentResult(
-                            inventory,
-                            command,
-                            false,
-                            "Этот вариант внешнего вида недоступен."));
-                }
             }
             else if (command.Action == "selectWeapon")
             {

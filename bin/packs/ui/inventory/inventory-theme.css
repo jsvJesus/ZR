@@ -317,23 +317,6 @@ body.inventory-window-open #inventory-root {
     box-shadow: inset 0 1px 0 #e9e4ad29;
 }
 
-.wardrobe-card,
-.wardrobe-selection {
-    border-color: #5e594a;
-    background: var(--ui-recess);
-}
-
-.wardrobe-selector button {
-    border-color: #625c4b;
-    background: var(--ui-surface);
-    color: #d7c8a7;
-}
-
-.wardrobe-counter,
-.wardrobe-note {
-    color: #a29a85;
-}
-
 #information-bar {
     left: 0;
     right: 0;

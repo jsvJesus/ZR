@@ -270,7 +270,6 @@ namespace Runtime.UI.Inventory
         private ShaderResourceView? PrepareCharacterPreview(
             DeviceContext context,
             CharacterAsset? asset,
-            bool customization,
             InventoryBrowser.Region? bounds)
         {
             if (asset == null || bounds == null ||
@@ -306,15 +305,12 @@ namespace Runtime.UI.Inventory
                         _assets,
                         bounds.Width, bounds.Height);
 
-                var view =
-                    _browser.GetPreviewView();
-
                 ShaderResourceView texture =
                     _characterPreview.Render(
                         context,
                         asset,
-                        view.Yaw,
-                        customization ? view.Zoom : 1f,
+                        _browser.PreviewYaw,
+                        1f,
                         bounds.Width / (float)bounds.Height);
 
                 _failedPreviewAsset = null;
@@ -410,8 +406,7 @@ namespace Runtime.UI.Inventory
             var previewBounds = _layout != null &&
                 _layout.ScreenWidth == screenWidth && _layout.ScreenHeight == screenHeight
                 ? _layout.Bounds : null;
-            var preview = PrepareCharacterPreview(context, characterAsset,
-                usage.EquipmentTab == "customization", previewBounds);
+            var preview = PrepareCharacterPreview(context, characterAsset, previewBounds);
 
             _browser.SetPreviewAvailable(
                 preview != null);

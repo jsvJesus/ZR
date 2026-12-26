@@ -68,8 +68,8 @@ namespace Runtime.UI.Inventory
         private Task<InventoryCommandResult>? _pendingCommand;
         private int _pendingRequestId;
 
-        private sealed record PreviewViewState( float Yaw, float Zoom);
-        private PreviewViewState _previewView = new(0f, 1f);
+        private sealed record PreviewViewState(float Yaw);
+        private PreviewViewState _previewView = new(0f);
         private int _previewPageVersion = -1;
         private bool _previewAvailable;
 
@@ -376,21 +376,10 @@ namespace Runtime.UI.Inventory
                             message[previewPrefix.Length..],
                             JsonOptions);
 
-                    if (view != null &&
-                        float.IsFinite(view.Yaw) &&
-                        float.IsFinite(view.Zoom))
+                    if (view != null && float.IsFinite(view.Yaw))
                     {
-                        Interlocked.Exchange(
-                            ref _previewView,
-                            new PreviewViewState(
-                                MathF.IEEERemainder(
-                                    view.Yaw,
-                                    MathF.Tau),
-
-                                Math.Clamp(
-                                    view.Zoom,
-                                    0.75f,
-                                    1.65f)));
+                        Interlocked.Exchange(ref _previewView, new PreviewViewState(
+                            MathF.IEEERemainder(view.Yaw, MathF.Tau)));
                     }
                 }
                 catch (JsonException)
@@ -432,8 +421,7 @@ namespace Runtime.UI.Inventory
                 if (command == null ||
                     command.RequestId <= 0 ||
                     string.IsNullOrWhiteSpace(command.Action) ||
-                    (command.SourceId == Guid.Empty &&
-                     command.Action != "customizeAppearance"))
+                    command.SourceId == Guid.Empty)
                 {
                     return;
                 }
@@ -541,16 +529,7 @@ namespace Runtime.UI.Inventory
             _browser.ExecuteScriptAsync("window.cancelInventoryInteraction?.();");
         }
 
-        public (float Yaw, float Zoom) GetPreviewView()
-        {
-            PreviewViewState view =
-                Volatile.Read(
-                    ref _previewView);
-
-            return (
-                view.Yaw,
-                view.Zoom);
-        }
+        public float PreviewYaw => Volatile.Read(ref _previewView).Yaw;
 
         public void SetPreviewAvailable(
             bool available)
@@ -709,28 +688,6 @@ namespace Runtime.UI.Inventory
                         inventory,
                         pair.Value));
 
-            var customization = inventory.Customization
-                .ToDictionary(
-                    pair => (int)pair.Key,
-                    pair => ReadItem(
-                        inventory,
-                        pair.Value));
-
-            var appearanceOptions = inventory
-                .GetAppearanceOptions()
-                .Select(skin => new
-                {
-                    SkinId = skin.Id,
-                    skin.ModelTypeId,
-                    CanToggleHood = inventory.CanToggleHood(skin.ModelTypeId),
-                    HoodRaised = inventory.RaisedHoodType == skin.ModelTypeId,
-                    Name = skin.Name,
-                    Group = skin.Group,
-                    Icon = _textures.Get(inventory.GetDefinition(skin.ModelTypeId).IconPath),
-                    IsDefault = skin.IsDefault
-                })
-                .ToArray();
-
             EquipmentSlot[] moduleSlots =
             [
                 EquipmentSlot.HelmetDevice,
@@ -836,11 +793,6 @@ namespace Runtime.UI.Inventory
                 WeaponModules = weaponModules,
                 ModuleAvailability = moduleAvailability,
                 HelmetHasIntegratedVisor = inventory.HelmetHasIntegratedVisor,
-                Customization = customization,
-
-                SelectedSkinIds = inventory.SelectedSkinIds,
-                AppearanceOptions = appearanceOptions,
-
                 QuickSlots = inventory.QuickSlots
             };
 

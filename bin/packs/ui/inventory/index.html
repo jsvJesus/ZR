@@ -21,10 +21,6 @@
 
     <header id="game-menu" hidden>
         <nav class="menu-navigation">
-            <button data-page="customization" aria-pressed="false">
-                Кастомизация
-            </button>
-
             <button data-page="inventory" class="active" aria-pressed="true">
                 Инвентарь
             </button>
@@ -116,7 +112,7 @@
 
     <section id="character-window" class="window" hidden>
         <header class="window-header">
-            <span id="character-title">Экипировка игрока [U]</span>
+            <span id="character-title">Экипировка игрока</span>
             <button data-close class="close-button" aria-label="Закрыть экипировку"></button>
         </header>
 
@@ -124,13 +120,11 @@
         <div id="character-preview"></div>
         <div id="equipment-slots"></div>
         <nav class="character-tabs" aria-label="Персонаж">
-            <button data-character-tab="equipment">Экипировка [U]</button>
-            <button data-character-tab="achievements">Достижения [O]</button>
-            <button data-character-tab="characteristics">Характеристики [P]</button>
-            <button data-character-tab="customization">Внешний вид</button>
+            <button data-character-tab="equipment" data-title="Экипировка игрока">Экипировка [U]</button>
+            <button data-character-tab="achievements" data-title="Достижения">Достижения [O]</button>
+            <button data-character-tab="characteristics" data-title="Характеристики">Характеристики [P]</button>
         </nav>
         <div id="achievements" hidden>Достижений пока нет</div>
-        <div id="wardrobe" hidden></div>
         <section id="profile-window" hidden>
             <div id="player-card">
                 <div id="player-portrait" aria-label="Портрет персонажа"></div>
@@ -194,8 +188,6 @@
                 Достать / спрятать оружие
             </span>
 
-        <span class="wardrobe-hint"><kbd>ЛКМ</kbd> Вращать персонажа</span>
-        <span class="wardrobe-hint"><kbd>Колесо</kbd> Приблизить / отдалить</span>
         <span>
                 <kbd>Esc</kbd>
                 Назад

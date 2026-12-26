@@ -11,11 +11,7 @@
 
     const rotationSpeed = 0.012;
 
-    const minimumZoom = 0.75;
-    const maximumZoom = 1.65;
-
     let yaw = 0;
-    let zoom = 1;
 
     let available = false;
 
@@ -35,16 +31,6 @@
         ) % fullCircle - Math.PI;
     }
 
-    function clampZoom(value) {
-        return Math.max(
-            minimumZoom,
-            Math.min(
-                maximumZoom,
-                value
-            )
-        );
-    }
-
     function publishView() {
         frameRequested = false;
 
@@ -53,10 +39,7 @@
             return;
         }
 
-        const state = {
-            yaw: yaw,
-            zoom: zoom
-        };
+        const state = {yaw};
 
         window.CefSharp.PostMessage(
             "preview:" +
@@ -204,43 +187,6 @@
                 event.pointerId) {
                 stopRotation();
             }
-        }
-    );
-
-    preview.addEventListener(
-        "wheel",
-        event => {
-            event.preventDefault();
-            event.stopPropagation();
-
-            if (!available ||
-                document.body.classList.contains(
-                    "inventory-dragging")) {
-                return;
-            }
-
-            if (!document.body.classList.contains(
-                "customization-open")) {
-                return;
-            }
-
-            const delta = Math.max(
-                -240,
-                Math.min(
-                    240,
-                    event.deltaY
-                )
-            );
-
-            zoom = clampZoom(
-                zoom *
-                Math.exp(-delta * 0.0015)
-            );
-
-            scheduleViewUpdate();
-        },
-        {
-            passive: false
         }
     );
 

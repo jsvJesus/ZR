@@ -449,7 +449,7 @@ function createWeaponEquipmentBlock(
     return block;
 }
 
-renderEquipment = function () {
+function renderEquipment() {
     elements.equipment.replaceChildren();
 
     const primarySlots = getPrimaryEquipmentSlots();
@@ -478,186 +478,19 @@ renderEquipment = function () {
     });
 
     elements.equipment.appendChild(row);
-};
-
-function renderWardrobe() {
-    const wardrobe =
-        document.getElementById("wardrobe");
-
-    wardrobe.replaceChildren();
-
-    const groupNames = {
-        Jacket: "Куртка",
-        Pants: "Штаны",
-        Shoes: "Обувь",
-        Head: "Голова / головной убор",
-        Hat: "Головной убор",
-        Hands: "Руки",
-        Hair: "Волосы",
-        Moustache: "Усы",
-        Beard: "Борода",
-        Eyes: "Глаза",
-        Mouth: "Рот",
-        Ears: "Уши"
-    };
-    const groups = [...new Set(
-        (inventory.appearanceOptions || []).map(item => item.group)
-    )].map(id => ({ id, title: groupNames[id] || id }));
-
-    const selectedSkins = new Set(
-        inventory.selectedSkinIds || []
-    );
-
-    groups.forEach(group => {
-        const variants =
-            (inventory.appearanceOptions || [])
-                .filter(item => item.group === group.id);
-
-        const selectedIndex = variants.findIndex(
-            item => selectedSkins.has(item.skinId)
-        );
-
-        const selected =
-            variants[selectedIndex];
-
-        const card = createElement(
-            "div",
-            "wardrobe-card"
-        );
-
-        card.appendChild(
-            createElement(
-                "div",
-                "wardrobe-title",
-                group.title
-            )
-        );
-
-        const selector = createElement(
-            "div",
-            "wardrobe-selector"
-        );
-
-        const previous = createElement(
-            "button",
-            "",
-            "‹"
-        );
-
-        const next = createElement(
-            "button",
-            "",
-            "›"
-        );
-
-        const selection = createElement(
-            "div",
-            "wardrobe-selection"
-        );
-
-        if (selected?.icon) {
-            selection.appendChild(createImage(selected.icon, "wardrobe-icon"));
-        }
-
-        selection.appendChild(
-            createElement(
-                "div",
-                "",
-                selected?.name || "Не выбрано"
-            )
-        );
-
-        selection.appendChild(
-            createElement(
-                "div",
-                "wardrobe-counter",
-                variants.length > 0
-                    ? selectedIndex >= 0
-                        ? `${selectedIndex + 1} / ${variants.length}`
-                        : `Доступно: ${variants.length}`
-                    : "Нет доступных вариантов"
-            )
-        );
-
-        function selectVariant(direction) {
-            if (variants.length === 0) {
-                return;
-            }
-
-            let index;
-
-            if (selectedIndex < 0) {
-                index = direction > 0
-                    ? 0
-                    : variants.length - 1;
-            } else {
-                index = (
-                    selectedIndex +
-                    direction +
-                    variants.length
-                ) % variants.length;
-            }
-
-            window.requestAppearance?.(
-                variants[index].skinId
-            );
-        }
-
-        previous.disabled =
-            variants.length === 0 || (variants.length === 1 && selectedIndex >= 0);
-
-        next.disabled =
-            variants.length === 0 || (variants.length === 1 && selectedIndex >= 0);
-
-        previous.addEventListener(
-            "click",
-            () => selectVariant(-1)
-        );
-
-        next.addEventListener(
-            "click",
-            () => selectVariant(1)
-        );
-
-        selector.append(
-            previous,
-            selection,
-            next
-        );
-
-        card.appendChild(selector);
-        if (selected?.canToggleHood) {
-            const hood = createElement("button", "hood-button",
-                selected.hoodRaised ? "Снять капюшон" : "Надеть капюшон");
-            hood.addEventListener("click", () => window.toggleHood(selected.modelTypeId));
-            card.appendChild(hood);
-        }
-        wardrobe.appendChild(card);
-    });
-
-    wardrobe.appendChild(
-        createElement(
-            "div",
-            "wardrobe-note",
-            "Изменение внешнего вида не влияет на вес, защиту и вместимость инвентаря."
-        )
-    );
 }
 
 function setCharacterTab(tab) {
     activeCharacterTab = tab;
-    const customization = tab === "customization";
-    document.body.classList.toggle("customization-open", customization);
     elements.equipment.hidden = tab !== "equipment";
-    document.getElementById("character-preview").hidden = !customization && tab !== "equipment";
-    document.getElementById("wardrobe").hidden = !customization;
+    document.getElementById("character-preview").hidden = tab !== "equipment";
     document.getElementById("profile-window").hidden = tab !== "characteristics";
     document.getElementById("achievements").hidden = tab !== "achievements";
-    document.getElementById("character-title").textContent = customization
-        ? "Кастомизация персонажа" : "Экипировка игрока [U]";
-
     document.querySelectorAll("[data-character-tab]").forEach(button => {
         const selected = button.dataset.characterTab === tab;
+        if (selected) {
+            document.getElementById("character-title").textContent = button.dataset.title;
+        }
         button.classList.toggle("active", selected);
         button.setAttribute("aria-pressed", String(selected));
     });
@@ -667,24 +500,6 @@ function setCharacterTab(tab) {
 document.querySelectorAll("[data-character-tab]").forEach(button => {
     button.addEventListener("click", () => postWidgetEvent(elements.gearWindow, button.dataset.characterTab));
 });
-
-const originalRenderInventory = renderInventory;
-
-renderInventory = function () {
-    originalRenderInventory();
-
-    if (!inventory) {
-        return;
-    }
-
-    if (!elements.gearWindow.hidden && activeCharacterTab === "characteristics") {
-        renderPlayerProfile();
-    }
-
-    if (!elements.gearWindow.hidden && activeCharacterTab === "customization") {
-        renderWardrobe();
-    }
-};
 
 function renderPlayerProfile() {
     const profile = inventory.profile || {};

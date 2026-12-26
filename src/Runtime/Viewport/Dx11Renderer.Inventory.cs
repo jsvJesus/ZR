@@ -89,7 +89,7 @@ namespace Runtime.Viewport
                 _inventoryMaxWeight,
                 InventoryCommandExecutor,
                 InventoryUsage.EquipmentOpen &&
-                    (InventoryUsage.EquipmentTab is "equipment" or "customization")
+                    InventoryUsage.EquipmentTab == "equipment"
                     ? _character?.Asset
                     : null,
                 InventoryUsage,

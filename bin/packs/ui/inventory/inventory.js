@@ -18,104 +18,9 @@ const elements = {
     tooltipProperties: document.getElementById("tooltip-properties")
 };
 
-const equipmentSlots = [
-    { id: 105, x: 158, y: 66, name: "Шлем", icon: "helmet" },
-    { id: 106, x: 227, y: 66, name: "Очки" },
-    { id: 107, x: 296, y: 66, name: "Маска", icon: "mask" },
-    { id: 108, x: 365, y: 66, name: "Наушники" },
-
-    { id: 109, x: 21, y: 152, name: "Нижнее бельё" },
-    { id: 110, x: 89, y: 152, name: "Майка", icon: "shirt" },
-    { id: 111, x: 21, y: 220, name: "Нижние штаны", icon: "pants" },
-    { id: 112, x: 89, y: 220, name: "Рубашка", icon: "shirt" },
-    { id: 113, x: 21, y: 288, name: "Носки" },
-    { id: 114, x: 89, y: 288, name: "Средний слой", icon: "shirt" },
-
-    { id: 115, x: 434, y: 152, name: "Головной убор", icon: "helmet" },
-    { id: 116, x: 502, y: 152, name: "Декор головы", icon: "helmet" },
-    { id: 117, x: 434, y: 220, name: "Куртка", icon: "shirt" },
-    { id: 118, x: 502, y: 220, name: "Декор тела", icon: "shirt" },
-    { id: 119, x: 434, y: 288, name: "Штаны", icon: "pants" },
-    { id: 120, x: 502, y: 288, name: "Декор ног", icon: "pants" },
-    { id: 121, x: 434, y: 356, name: "Перчатки", icon: "hands" },
-    { id: 122, x: 502, y: 356, name: "Декор рук", icon: "hands" },
-    { id: 123, x: 434, y: 424, name: "Обувь", icon: "boots" },
-    { id: 124, x: 502, y: 424, name: "Декор обуви", icon: "boots" },
-
-    { id: 125, x: 21, y: 356, name: "Разгрузка" },
-    { id: 126, x: 89, y: 356, name: "Броня", icon: "armor" },
-    { id: 127, x: 21, y: 424, name: "Рюкзак", icon: "backpack" },
-    { id: 133, x: 89, y: 424, name: "Пояс" },
-
-    { id: 50, x: 190, y: 444, name: "Основное оружие", icon: "primary" },
-    { id: 51, x: 258, y: 444, name: "Второе основное оружие", icon: "primary" },
-    { id: 52, x: 326, y: 444, name: "Дополнительное оружие", icon: "secondary" }
-];
-
 let textures = {};
 let inventory = null;
 let activeCharacterTab = "equipment";
-
-const additionalClothingSlots = [
-    { id: 101, x: 89, y: 66, name: "Голова" },
-    { id: 102, x: 16, y: 510, name: "Тело" },
-    { id: 103, x: 85, y: 510, name: "Ноги" },
-    { id: 104, x: 154, y: 510, name: "Руки" },
-    { id: 128, x: 223, y: 510, name: "Ступни" },
-    { id: 129, x: 292, y: 510, name: "Предплечья" },
-    { id: 130, x: 361, y: 510, name: "Волосы" },
-    { id: 131, x: 430, y: 510, name: "Усы" },
-    { id: 132, x: 499, y: 510, name: "Борода" }
-];
-
-const defaultCombatSlots = new Set([
-    50, 51, 52,
-    105, 106, 107, 108,
-    121, 125, 126, 127
-]);
-
-function getCharacterSlotDefinitions() {
-    const definitions = [
-        ...equipmentSlots,
-        ...additionalClothingSlots
-    ];
-
-    if (activeCharacterTab === "customization") {
-        return definitions
-            .filter(definition =>
-                definition.id >= 101 &&
-                definition.id <= 133
-            )
-            .map(definition => ({
-                ...definition,
-                id: definition.id + 1000
-            }));
-    }
-
-    const availableSlots = new Set(
-        defaultCombatSlots
-    );
-
-    Object.keys(
-        inventory.combatEquipment || {}
-    ).forEach(id => {
-        availableSlots.add(Number(id));
-    });
-
-    inventory.backpack.forEach(item => {
-        if (item.wearableCategory !== "Equipment") {
-            return;
-        }
-
-        item.allowedSlots.forEach(id => {
-            availableSlots.add(id);
-        });
-    });
-
-    return definitions.filter(definition =>
-        availableSlots.has(definition.id)
-    );
-}
 
 function createElement(tag, className, text) {
     const node = document.createElement(tag);
@@ -186,8 +91,9 @@ function renderInventory() {
         renderBackpack();
         renderWeight();
     }
-    if (!elements.gearWindow.hidden && activeCharacterTab === "equipment") {
-        renderEquipment();
+    if (!elements.gearWindow.hidden) {
+        if (activeCharacterTab === "equipment") renderEquipment();
+        if (activeCharacterTab === "characteristics") renderPlayerProfile();
     }
     renderQuickSlots();
     window.observeInventoryIcons?.();
@@ -203,74 +109,6 @@ function renderBackpack() {
         });
     filterStorage(elements.grid, document.getElementById("inventory-count"));
     document.getElementById("auto-sort").checked = inventory.autoSort;
-}
-
-function renderEquipment() {
-    elements.equipment.replaceChildren();
-
-    const slots = getCharacterSlotDefinitions();
-
-    const equipped =
-        activeCharacterTab === "customization"
-            ? inventory.customization
-            : inventory.combatEquipment;
-
-    slots.forEach(definition => {
-        const slot = createElement(
-            "div",
-            "slot equipment-slot"
-        );
-
-        slot.style.left = `${definition.x}px`;
-        slot.style.top = `${definition.y}px`;
-
-        slot.dataset.container = "equipment";
-        slot.dataset.slotId = definition.id;
-
-        const item = equipped?.[definition.id];
-
-        if (item) {
-            renderItem(slot, item);
-        } else {
-            renderEmptySlot(slot, definition);
-        }
-
-        elements.equipment.appendChild(slot);
-    });
-}
-
-function renderGadgetSlots() {
-    for (let index = 0; index < 8; index++) {
-        const slot = createElement(
-            "div",
-            "slot equipment-slot"
-        );
-
-        slot.style.left = `${16 + index * 69}px`;
-        slot.style.top = "510px";
-
-        slot.dataset.container = "gadget";
-        slot.dataset.slotIndex = index;
-
-        if (textures.locked) {
-            slot.appendChild(
-                createImage(
-                    textures.locked,
-                    "empty-icon"
-                )
-            );
-        } else {
-            slot.appendChild(
-                createElement(
-                    "span",
-                    "slot-label",
-                    "Закрыто"
-                )
-            );
-        }
-
-        elements.equipment.appendChild(slot);
-    }
 }
 
 function renderEmptySlot(slot, definition) {

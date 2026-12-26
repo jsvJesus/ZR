@@ -120,7 +120,7 @@ namespace Runtime.Viewport
             else if (change.Action == "front")
                 _widgets.BringToFront(widget);
             else if (widget == Gear && change.Action is
-                     "equipment" or "achievements" or "characteristics" or "customization")
+                     "equipment" or "achievements" or "characteristics")
                 ChangeWidget(Gear, true, change.Action);
         }
 
@@ -258,7 +258,7 @@ namespace Runtime.Viewport
                                 KeyCharacteristics => "characteristics",
                                 _ => "equipment"
                             };
-                            bool open = key != KeyEquipment || !Gear.IsOpen || _equipmentTab != tab;
+                            bool open = !Gear.IsOpen || _equipmentTab != tab;
                             ChangeWidget(Gear, open, tab);
                         }
                     }
