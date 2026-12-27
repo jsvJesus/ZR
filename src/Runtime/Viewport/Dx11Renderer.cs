@@ -421,7 +421,7 @@ namespace Runtime.Viewport
                 return;
             }
 
-            using var frame = _profiler?.Begin(width, height);
+            using var profileFrame = _profiler?.Begin(width, height);
             Resize(width, height);
 
             if (_target == null || _ambientTarget == null)
@@ -491,21 +491,21 @@ namespace Runtime.Viewport
                 camera.Position,
                 farPlane);
 
-            frame?.Mark();
+            profileFrame?.Mark();
             RenderEnvironmentShadows(
                 camera,
                 sunDirection,
                 farPlane,
                 playing);
 
-            frame?.Mark();
+            profileFrame?.Mark();
             RenderEnvironmentSky(
                 camera,
                 sunDirection,
                 daylight,
                 playing);
 
-            frame?.Mark();
+            profileFrame?.Mark();
             _terrain?.Render(camera, viewProjection);
 
             RenderRoadModels(
@@ -523,16 +523,16 @@ namespace Runtime.Viewport
                 viewProjection,
                 farPlane);
 
-            frame?.Mark();
+            profileFrame?.Mark();
             _trees?.Render(
                 camera,
                 viewProjection,
                 playing);
 
-            frame?.Mark();
+            profileFrame?.Mark();
             RenderGroundCover(camera, viewProjection);
 
-            frame?.Mark();
+            profileFrame?.Mark();
             _terrain?.RenderWater(
                 viewProjection,
                 camera.Position,
@@ -637,13 +637,13 @@ namespace Runtime.Viewport
                 RenderRoadOverlay(viewProjection);
             }
 
-            frame?.Mark();
+            profileFrame?.Mark();
             RenderPostProcessing(
                 viewProjection,
                 camera.Position,
                 sunDirection);
 
-            frame?.Mark();
+            profileFrame?.Mark();
             if (!playing &&
                 _actorDocument != null &&
                 _backBufferTarget != null)
@@ -674,8 +674,8 @@ namespace Runtime.Viewport
                 RenderInventory();
             }
 
-            frame?.Mark();
-            frame?.Dispose();
+            profileFrame?.Mark();
+            profileFrame?.Dispose();
             _swapChain?.Present(Graphics?.VSync == false ? 0 : 1, PresentFlags.None);
         }
 
