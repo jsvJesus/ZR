@@ -16,7 +16,6 @@ cbuffer FrameConstants : register(b0)
 };
 
 #include "Environment/SunShadow.hlsli"
-#include "Environment/SkyVisibility.hlsli"
 #include "PostProcess/TemporalMotion.hlsli"
 
 Texture2D<float> DepthTexture : register(t0);
@@ -223,7 +222,7 @@ float SunMapVisibility(float3 worldPosition, float3 worldDx, float3 worldDy)
         return 0.0f;
     }
 
-    return SunShadowVisibility(worldPosition, Camera.xyz, worldDx, worldDy);
+    return SunShadowVisibility(worldPosition, Camera.xyz, worldDx, worldDy, 1.0f);
 }
 
 float ScreenContactShadow(
@@ -457,45 +456,28 @@ float4 PSComposite(PixelInput input) : SV_Target
     float3 worldDx = ddx(world);
     float3 worldDy = ddy(world);
 
-    float3 ambientReduction = 0.0f;
-
     if (depth < 0.999999f)
     {
-        float3 normal =
-            ContactNormal.Load(
-                int3(pixel, 0)).xyz *
-                2.0f - 1.0f;
-
-        normal = normalize(normal);
-
+        // The material pass already includes sky and side lighting in the
+        // ambient buffer. Apply local occlusion only to that contribution.
+        float3 ambient = min(hdr, AmbientLightingTexture.Load(int3(pixel, 0)).rgb);
+        float3 remaining = hdr - ambient;
         if (AoSettings.y > 0.5f)
         {
-            float visibility = saturate(
-                AmbientOcclusionTexture.Load(
-                    int3(pixel, 0)).x);
-
+            float visibility = saturate(AmbientOcclusionTexture.Load(int3(pixel, 0)).x);
             float localVisibility = max(0.05f,
                 1.0f - saturate((1.0f - visibility) * AoSettings.x));
-            float sky = SurfaceSkyVisibility(world, normal);
-            float existingAmbient = lerp(0.08f, 1.0f, sky);
-            // Sky light uses the stronger occluder, avoiding duplicate roof AO.
-            // Local AO also modulates residual bounce, so indoor contacts remain.
-            float combinedAmbient = 0.08f * localVisibility +
-                0.92f * min(sky, localVisibility);
-            ambientReduction = AmbientLightingTexture.Load(int3(pixel, 0)).rgb *
-                saturate(1.0f - combinedAmbient / existingAmbient);
+            ambient *= localVisibility;
         }
 
-    }
-
-    hdr = max(hdr - ambientReduction, 0.0f);
-    // All depth-dependent lighting remains in the jittered scene domain and is
-    // resolved with the color. Applying this after TAA reintroduced jitter.
-    if (Sun.w > 0.5f && depth < 0.999999f)
-    {
-        float3 normal = normalize(ContactNormal.Load(int3(pixel, 0)).xyz * 2.0f - 1.0f);
-        float shadow = ScreenContactShadow(uv, depth, normal, world, worldDx, worldDy);
-        hdr *= 1.0f - saturate(shadow * Camera.w);
+        // Contact shadows attenuate sunlight without darkening bounced light.
+        if (Sun.w > 0.5f)
+        {
+            float3 normal = normalize(ContactNormal.Load(int3(pixel, 0)).xyz * 2.0f - 1.0f);
+            float shadow = ScreenContactShadow(uv, depth, normal, world, worldDx, worldDy);
+            remaining *= 1.0f - saturate(shadow * Camera.w);
+        }
+        hdr = ambient + remaining;
     }
     return float4(hdr, depth < 0.999999f ? 1.0f : 0.0f);
 }

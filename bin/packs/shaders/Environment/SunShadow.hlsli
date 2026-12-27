@@ -87,16 +87,21 @@ float SunShadowVisibility(
     float3 worldPosition,
     float3 cameraPosition,
     float3 worldDx,
-    float3 worldDy)
+    float3 worldDy,
+    float distantVisibility)
 {
     float viewDepth = dot(
         worldPosition - cameraPosition,
         EnvironmentShadowCameraForward.xyz);
 
-    if (EnvironmentShadowParams.x < 0.5f ||
-        viewDepth < 0.0f || viewDepth > EnvironmentShadowSplits.w)
+    if (EnvironmentShadowParams.x < 0.5f || viewDepth < 0.0f)
     {
         return 1.0f;
+    }
+
+    if (viewDepth > EnvironmentShadowSplits.w)
+    {
+        return distantVisibility;
     }
 
     int cascade = 0;
@@ -114,21 +119,21 @@ float SunShadowVisibility(
 
     if (blend > 0.0f)
     {
-        float nextVisibility = 1.0f;
+        float nextVisibility = distantVisibility;
         if (cascade < 3)
         {
             nextVisibility = SampleSunCascade(cascade + 1, worldPosition, worldDx, worldDy);
         }
 
-        // Fade the final cascade into unshadowed distance as well.
+        // Beyond the last cascade, roof coverage still blocks direct sunlight.
         visibility = lerp(visibility, nextVisibility, blend);
     }
 
     return visibility;
 }
 
-float SunShadowVisibility(float3 worldPosition, float3 cameraPosition)
+float SunShadowVisibility(float3 worldPosition, float3 cameraPosition, float distantVisibility)
 {
     // Evaluate derivatives before per-pixel cascade selection/blending.
-    return SunShadowVisibility(worldPosition, cameraPosition, ddx(worldPosition), ddy(worldPosition));
+    return SunShadowVisibility(worldPosition, cameraPosition, ddx(worldPosition), ddy(worldPosition), distantVisibility);
 }

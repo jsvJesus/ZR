@@ -27,7 +27,7 @@ internal sealed class TerrainOverviewResources : IDisposable
     private readonly Dictionary<(int X, int Z), TerrainSurfaceGrid> _surfaceGrids = [];
     private VertexShader _vertexShader = null!;
     private PixelShader _pixelShader = null!;
-    private PixelShader _shadowPixelShader = null!;
+    private PixelShader _holeShadowShader = null!;
     private InputLayout _layout = null!;
     private Buffer _vertices = null!;
     private Buffer? _indices;
@@ -77,8 +77,8 @@ internal sealed class TerrainOverviewResources : IDisposable
 
             _vertexShader = new VertexShader(device, vertexCode.Bytecode);
             _pixelShader = new PixelShader(device, pixelCode.Bytecode);
-            using var shadowPixel = shaders.Compile("Terrain/TerrainOverview.hlsl", "PSShadow", "ps_5_0");
-            _shadowPixelShader = new PixelShader(device, shadowPixel.Bytecode);
+            using var shadow = shaders.Compile("Terrain/TerrainOverview.hlsl", "PSShadow", "ps_5_0");
+            _holeShadowShader = new PixelShader(device, shadow.Bytecode);
             _layout = new InputLayout(device, vertexCode.Bytecode, new[]
             {
                 new InputElement("POSITION", 0, Format.R32G32B32_Float, 0, 0),
@@ -179,7 +179,9 @@ internal sealed class TerrainOverviewResources : IDisposable
         context.InputAssembler.SetIndexBuffer(_indices, Format.R32_UInt, 0);
         context.VertexShader.Set(_vertexShader);
         context.VertexShader.SetConstantBuffer(0, _constants);
-        context.PixelShader.Set(shadowPass ? _shadowPixelShader : _pixelShader);
+        context.PixelShader.Set(!shadowPass
+            ? _pixelShader
+            : constants.WorldExtent.W > 0.5f ? _holeShadowShader : null);
         context.PixelShader.SetConstantBuffer(0, _constants);
         if (shadowPass)
         {
@@ -203,7 +205,7 @@ internal sealed class TerrainOverviewResources : IDisposable
         _vertices?.Dispose();
         _layout?.Dispose();
         _pixelShader?.Dispose();
-        _shadowPixelShader?.Dispose();
+        _holeShadowShader?.Dispose();
         _vertexShader?.Dispose();
     }
 

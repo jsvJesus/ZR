@@ -170,9 +170,6 @@ namespace Runtime.Viewport
             Buffer? sunShadowConstants,
             ShaderResourceView? sunShadowResource,
             SamplerState? sunShadowSampler,
-            Buffer? skyShadowConstants,
-            ShaderResourceView? skyShadowResource,
-            SamplerState? skyShadowSampler,
             bool firstPersonDepth,
             Action<Matrix4x4, Vector3, bool>? renderGeometryVelocity)
         {
@@ -263,9 +260,6 @@ namespace Runtime.Viewport
                 context.PixelShader.SetShaderResource(2, normalResource);
                 context.PixelShader.SetShaderResource(5, aoResource);
                 context.PixelShader.SetShaderResource(6, ambient);
-                context.PixelShader.SetConstantBuffer(3, skyShadowConstants);
-                context.PixelShader.SetShaderResource(23, skyShadowResource);
-                context.PixelShader.SetSampler(8, skyShadowSampler);
                 if (contactAvailable)
                 {
                     context.PixelShader.SetConstantBuffer(2, sunShadowConstants);

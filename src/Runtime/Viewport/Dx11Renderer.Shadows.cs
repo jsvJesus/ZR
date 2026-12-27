@@ -15,7 +15,7 @@ namespace Runtime.Viewport
     {
         private const int ShadowCascadeCount = 4;
         private int ShadowResolution = 2048;
-        private const int SkyShadowResolution = 1024;
+        private const int SkyShadowResolution = 2048;
         private const float CascadeSplitLambda = 0.65f;
         private const float CascadeBlendFraction = 0.12f;
 
@@ -499,7 +499,7 @@ namespace Runtime.Viewport
 
                 try
                 {
-                    _terrain?.Render(
+                    _terrain?.RenderShadow(
                         camera,
                         lightViewProjection,
                         shadowRasterizer);
@@ -594,8 +594,8 @@ namespace Runtime.Viewport
             float distance = Math.Clamp(
                 MathF.Max(
                     (Graphics?.ShadowDistance ?? _environmentSettings.ShadowDistance) * 1.5f,
-                    72f),
-                72f,
+                    224f),
+                224f,
                 400f);
 
             float skyTexelSize =
@@ -638,6 +638,7 @@ namespace Runtime.Viewport
 
             try
             {
+                _terrain?.RenderShadow(camera, lightViewProjection);
                 _objects?.RenderShadowCasters(
                     center,
                     distance + 40f,
@@ -650,7 +651,8 @@ namespace Runtime.Viewport
 
             SetSkyShadowConstants(
                 lightViewProjection,
-                true);
+                true,
+                skyTexelSize);
 
             _context.PixelShader.SetShaderResource(
                 23,
@@ -772,7 +774,8 @@ namespace Runtime.Viewport
 
         private void SetSkyShadowConstants(
             Matrix4x4 matrix,
-            bool enabled)
+            bool enabled,
+            float texelSize = 0f)
         {
             var constants = new SkyShadowConstants
             {
@@ -781,7 +784,7 @@ namespace Runtime.Viewport
                     enabled ? 1f : 0f,
                     SkyShadowResolution,
                     0.0002f,
-                    0f)
+                    texelSize)
             };
 
             _context.UpdateSubresource(

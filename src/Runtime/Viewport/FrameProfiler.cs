@@ -102,6 +102,8 @@ internal sealed class FrameProfiler : IDisposable
         private int _index;
         private int _draws;
         private long _triangles;
+        private int _shadowDraws;
+        private long _shadowTriangles;
         private int _objects;
         internal bool Pending { get; private set; }
 
@@ -153,6 +155,17 @@ internal sealed class FrameProfiler : IDisposable
 
         internal void Mark()
         {
+            // Setup ends at marker 1, the shadow pass ends at marker 2.
+            if (_index == 1)
+            {
+                _shadowDraws = _draws;
+                _shadowTriangles = _triangles;
+            }
+            else if (_index == 2)
+            {
+                _shadowDraws = _draws - _shadowDraws;
+                _shadowTriangles = _triangles - _shadowTriangles;
+            }
             _cpu[_index] = Stopwatch.GetTimestamp();
             _context.End(_timestamps[_index++]);
         }
@@ -198,6 +211,10 @@ internal sealed class FrameProfiler : IDisposable
                 cpu = Stopwatch.GetElapsedTime(_cpu[i], _cpu[i + 1]).TotalMilliseconds;
                 gpu = (stamps[i + 1] - stamps[i]) * scale;
                 text.Append($" | {Passes[i]} {cpu:F1}/{gpu:F1}");
+                if (i == 1)
+                {
+                    text.Append($" ({_shadowDraws} draws, {_shadowTriangles:N0} tris)");
+                }
             }
             result = text.ToString();
             return true;

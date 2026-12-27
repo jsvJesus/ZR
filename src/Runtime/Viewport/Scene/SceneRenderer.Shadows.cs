@@ -65,7 +65,7 @@ internal sealed partial class SceneRenderer
 
         var extent = new Vector3(reach);
 
-        Vector4[] planes = FrustumPlanes(
+        Vector4[] planes = ViewFrustum.FrustumPlanes(
             viewProjection);
 
         var groups = new Dictionary<
@@ -82,7 +82,7 @@ internal sealed partial class SceneRenderer
                 continue;
             }
 
-            if (!Visible(instance.Bounds, planes))
+            if (!ViewFrustum.Visible(instance.Bounds, planes))
             {
                 continue;
             }

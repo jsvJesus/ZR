@@ -13,11 +13,9 @@ cbuffer EnvironmentLighting : register(b1)
 
 #include "Environment/SkyVisibility.hlsli"
 
-float ShadowVisibility(float3 worldPosition)
+float ShadowVisibility(float3 worldPosition, float overhead)
 {
-    float visibility = SunShadowVisibility(worldPosition, EnvironmentCamera.xyz);
-
-    float overhead = SkyVisibility(worldPosition);
+    float visibility = SunShadowVisibility(worldPosition, EnvironmentCamera.xyz, overhead);
 
     // Apply full occlusion under a roof, while preserving
     // the user-defined shadow strength outdoors.
@@ -36,28 +34,23 @@ float3 ShadeEnvironment(
     float3 surfaceColor,
     float3 normal,
     float3 worldPosition,
-    out float3 ambientContribution)
+    out float3 ambientContribution,
+    out float sunlightVisibility)
 {
     float3 n = normalize(normal);
 
     float diffuse = saturate(
         dot(n, EnvironmentSun.xyz));
 
-    float sunlightVisibility = ShadowVisibility(
-        worldPosition);
+    float ambientFactor;
+    float skyVisibility = SurfaceSkyVisibility(worldPosition, n, ambientFactor);
+    sunlightVisibility = ShadowVisibility(worldPosition, skyVisibility);
 
-    float skyVisibility = SurfaceSkyVisibility(
-        worldPosition,
-        n);
-
-    float ambientFactor = lerp(
-        0.08f,
-        1.0f,
-        skyVisibility);
-
-    float3 ambientLighting =
-        EnvironmentAmbient.rgb *
-        ambientFactor;
+    // Reflected daylight fills outdoor shadows and surfaces facing away from the sun.
+    float daylight = saturate(EnvironmentSun.w * 2.0f);
+    float bounce = (1.0f - diffuse * sunlightVisibility) * daylight;
+    float3 ambientLighting = EnvironmentAmbient.rgb * ambientFactor *
+        (1.0f + 0.35f * bounce * ambientFactor);
 
     float3 directLighting =
         EnvironmentSunColor.rgb *
@@ -79,12 +72,13 @@ float3 ShadeEnvironment(
 
     return lerp(
         result,
-        EnvironmentFog.rgb,
+        // Outdoor fog must not add full daylight to a covered tunnel.
+        EnvironmentFog.rgb * ambientFactor,
         saturate(fog));
 }
 
-float3 ShadeEnvironment(float3 surfaceColor, float3 normal, float3 worldPosition)
+float3 ShadeEnvironment(float3 surfaceColor, float3 normal, float3 worldPosition, out float3 ambient)
 {
-    float3 ambient;
-    return ShadeEnvironment(surfaceColor, normal, worldPosition, ambient);
+    float visibility;
+    return ShadeEnvironment(surfaceColor, normal, worldPosition, ambient, visibility);
 }

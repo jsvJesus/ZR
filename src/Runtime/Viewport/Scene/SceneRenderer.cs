@@ -176,7 +176,7 @@ internal sealed partial class SceneRenderer : IDisposable
         // Hard visibility bounds also bound the number of spatial cells visited on large maps.
         float distance = float.IsFinite(farPlane) ? (_objectPreview ? Math.Max(farPlane, 1) : Math.Clamp(farPlane, 1, 1800)) : 1800;
         var extent = new Vector3(distance);
-        var planes = FrustumPlanes(viewProjection);
+        var planes = ViewFrustum.FrustumPlanes(viewProjection);
         var groups = new Dictionary<(string Model, bool Mirrored), DrawGroup>();
 
         IEnumerable<SceneInstance> candidates =
@@ -194,7 +194,7 @@ internal sealed partial class SceneRenderer : IDisposable
             if (instance.IsEnvironmentCollision) continue;
             float radius = instance.Bounds.Radius;
             float distanceSquared = Vector3.DistanceSquared(camera.Position, instance.Bounds.Center);
-            if (distanceSquared > (distance + radius) * (distance + radius) || !Visible(instance.Bounds, planes)) continue;
+            if (distanceSquared > (distance + radius) * (distance + radius) || !ViewFrustum.Visible(instance.Bounds, planes)) continue;
             bool mirrored = instance.World.GetDeterminant() < 0;
             var key = (instance.Model, mirrored);
             if (!groups.TryGetValue(key, out var group))
@@ -643,24 +643,6 @@ internal sealed partial class SceneRenderer : IDisposable
             if (oldest.Value == null) return false;
             oldest.Value.Texture.Dispose(); _textureBytes -= oldest.Value.Bytes; _textures.Remove(oldest.Key);
         }
-        return true;
-    }
-
-    private static Vector4[] FrustumPlanes(Matrix4x4 m) =>
-        [new(m.M14 + m.M11, m.M24 + m.M21, m.M34 + m.M31, m.M44 + m.M41),
-         new(m.M14 - m.M11, m.M24 - m.M21, m.M34 - m.M31, m.M44 - m.M41),
-         new(m.M14 + m.M12, m.M24 + m.M22, m.M34 + m.M32, m.M44 + m.M42),
-         new(m.M14 - m.M12, m.M24 - m.M22, m.M34 - m.M32, m.M44 - m.M42),
-         new(m.M13, m.M23, m.M33, m.M43),
-         new(m.M14 - m.M13, m.M24 - m.M23, m.M34 - m.M33, m.M44 - m.M43)];
-
-    private static bool Visible(SceneBounds bounds, Vector4[] planes)
-    {
-        // Positive AABB vertex against each clip plane: works without normalizing planes.
-        foreach (var p in planes)
-            if (p.X * (p.X >= 0 ? bounds.Maximum.X : bounds.Minimum.X)
-                + p.Y * (p.Y >= 0 ? bounds.Maximum.Y : bounds.Minimum.Y)
-                + p.Z * (p.Z >= 0 ? bounds.Maximum.Z : bounds.Minimum.Z) + p.W < 0) return false;
         return true;
     }
 

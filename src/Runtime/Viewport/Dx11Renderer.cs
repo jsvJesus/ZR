@@ -491,6 +491,7 @@ namespace Runtime.Viewport
                 camera.Position,
                 farPlane);
 
+            _terrain?.PrepareFrame(camera);
             profileFrame?.Mark();
             RenderEnvironmentShadows(
                 camera,

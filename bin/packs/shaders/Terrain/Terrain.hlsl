@@ -82,8 +82,7 @@ PixelInput VSMain(VertexInput input)
 
 float4 PSShadow(PixelInput input) : SV_TARGET
 {
-    if (WorldExtent.w > 0.5 &&
-        IsTerrainHole(input.World.xz, TerrainOrigin.xy, WorldExtent.z))
+    if (IsTerrainHole(input.World.xz, TerrainOrigin.xy, WorldExtent.z))
     {
         discard;
     }
@@ -656,14 +655,13 @@ SurfaceOutput PSMain(PixelInput input)
     ) / max(4.0 * noV * noL, 0.001);
 
     float3 ambient;
+    float visibility;
     float3 diffuseLighting = ShadeEnvironment(
         albedo * (1.0 - metallic),
         normal,
         input.World,
-        ambient);
-
-    float visibility = ShadowVisibility(
-        input.World);
+        ambient,
+        visibility);
 
     float3 directSpecular =
         specular *

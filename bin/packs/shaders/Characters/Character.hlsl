@@ -223,11 +223,13 @@ SurfaceOutput PSMain(PixelInput input, bool frontFace : SV_IsFrontFace)
         input.RelativeWorld + EnvironmentCamera.xyz;
 
     float3 ambient;
+    float visibility;
     color.rgb = ShadeEnvironment(
         color.rgb,
         surface.Normal,
         worldPosition,
-        ambient
+        ambient,
+        visibility
     );
     if (surface.Gloss > 0)
     {
@@ -235,7 +237,7 @@ SurfaceOutput PSMain(PixelInput input, bool frontFace : SV_IsFrontFace)
         float3 light = normalize(EnvironmentSun.xyz);
         float3 halfway = normalize(light + view);
         color.rgb += surface.Gloss * pow(saturate(dot(surface.Normal, halfway)), surface.SpecularPower)
-            * saturate(dot(surface.Normal, light)) * ShadowVisibility(worldPosition) * EnvironmentSun.w;
+            * saturate(dot(surface.Normal, light)) * visibility * EnvironmentSun.w;
     }
 
     return MakeSurfaceOutput(color, ambient);

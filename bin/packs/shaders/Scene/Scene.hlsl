@@ -119,15 +119,15 @@ SurfaceOutput PSMain(
     float facingLight = saturate(
         dot(n, lightDirection));
 
-    float visibility = ShadowVisibility(
-        input.WorldPosition);
+    float visibility;
 
     float3 ambient;
     color.rgb = ShadeEnvironment(
         color.rgb,
         n,
         input.WorldPosition,
-        ambient);
+        ambient,
+        visibility);
 
     float3 viewDirection = CameraPosition.xyz
         - input.WorldPosition;

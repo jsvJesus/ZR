@@ -38,7 +38,7 @@ internal sealed partial class TerrainRenderer : IDisposable
     private bool _overviewRefreshPending;
     private VertexShader _vertexShader = null!;
     private PixelShader _pixelShader = null!;
-    private PixelShader _shadowPixelShader = null!;
+    private PixelShader _holeShadowShader = null!;
     private InputLayout _layout = null!;
     private Buffer _constants = null!;
     private SamplerState _wrap = null!;
@@ -74,8 +74,8 @@ internal sealed partial class TerrainRenderer : IDisposable
 
             _vertexShader = new VertexShader(device, vertex.Bytecode);
             _pixelShader = new PixelShader(device, pixel.Bytecode);
-            using var shadowPixel = shaders.Compile("Terrain/Terrain.hlsl", "PSShadow", "ps_5_0");
-            _shadowPixelShader = new PixelShader(device, shadowPixel.Bytecode);
+            using var shadow = shaders.Compile("Terrain/Terrain.hlsl", "PSShadow", "ps_5_0");
+            _holeShadowShader = new PixelShader(device, shadow.Bytecode);
             _layout = new InputLayout(device, vertex.Bytecode, new[]
             {
                 new InputElement("POSITION", 0, Format.R32G32B32_Float, 0, 0),
@@ -125,7 +125,7 @@ internal sealed partial class TerrainRenderer : IDisposable
         }
     }
 
-    public void Render(FreeCamera camera, Matrix4x4 viewProjection, RasterizerState? shadowRasterizer = null)
+    public void PrepareFrame(FreeCamera camera)
     {
         if (_level.TerrainDocument is { } paintDocument && paintDocument.MaterialRevision != _paintRevision)
         {
@@ -228,32 +228,6 @@ internal sealed partial class TerrainRenderer : IDisposable
 
         _materials.BeginFrame();
         _overview.SetCoveredTiles(_tiles.Keys);
-        _context.InputAssembler.PrimitiveTopology = PrimitiveTopology.TriangleList;
-        _context.Rasterizer.State = shadowRasterizer ?? _rasterizer;
-        _context.OutputMerger.SetBlendState(null);
-        _context.OutputMerger.SetDepthStencilState(_depthWrite);
-        _context.PixelShader.SetSampler(0, _wrap);
-        _context.PixelShader.SetSampler(1, _clamp);
-        _context.PixelShader.SetShaderResource(5, _holes?.View);
-        _context.PixelShader.SetShaderResource(6, _paintOverview?.View);
-        _overview.Render(_context, viewProjection, _materials, _paintOverview != null, shadowRasterizer != null);
-        _context.InputAssembler.InputLayout = _layout;
-        _context.InputAssembler.PrimitiveTopology = PrimitiveTopology.TriangleList;
-        _context.VertexShader.Set(_vertexShader);
-        _context.VertexShader.SetConstantBuffer(0, _constants);
-        _context.PixelShader.Set(shadowRasterizer != null ? _shadowPixelShader : _pixelShader);
-        _context.PixelShader.SetConstantBuffer(0, _constants);
-        _context.PixelShader.SetSampler(0, _wrap);
-        _context.PixelShader.SetSampler(1, _clamp);
-        _context.Rasterizer.State = shadowRasterizer ?? _rasterizer;
-        var constants = new Constants
-        {
-            ViewProjection = viewProjection,
-            Camera = new Vector4(camera.Position, 1),
-            TerrainOrigin = new Vector4(descriptor.OriginX, descriptor.OriginZ, 0, 0),
-            WorldExtent = new Vector4(descriptor.SamplesX * descriptor.CellSize, descriptor.SamplesZ * descriptor.CellSize,
-                descriptor.CellSize, _holes == null ? 0 : 1)
-        };
         foreach (var reference in nearest)
         {
             if (!_tiles.TryGetValue((reference.X, reference.Z), out var tile)) continue;
@@ -272,12 +246,62 @@ internal sealed partial class TerrainRenderer : IDisposable
             if (reference.X > 0 && !_tiles.ContainsKey((reference.X - 1, reference.Z))) skirtEdges |= 4;
             if (reference.X + 1 < descriptor.TilesX && !_tiles.ContainsKey((reference.X + 1, reference.Z))) skirtEdges |= 8;
             tile.UpdateLodEdges(_context, skirtEdges);
+        }
+    }
+
+    public void Render(FreeCamera camera, Matrix4x4 viewProjection)
+    {
+        Render(camera, viewProjection, null);
+    }
+
+    public void RenderShadow(FreeCamera camera, Matrix4x4 viewProjection, RasterizerState? rasterizer = null)
+    {
+        Render(camera, viewProjection, rasterizer ?? _rasterizer);
+    }
+
+    private void Render(FreeCamera camera, Matrix4x4 viewProjection, RasterizerState? shadowRasterizer)
+    {
+        var descriptor = _level.Manifest.Terrain;
+        _context.InputAssembler.PrimitiveTopology = PrimitiveTopology.TriangleList;
+        _context.Rasterizer.State = shadowRasterizer ?? _rasterizer;
+        _context.OutputMerger.SetBlendState(null);
+        _context.OutputMerger.SetDepthStencilState(_depthWrite);
+        _context.PixelShader.SetSampler(0, _wrap);
+        _context.PixelShader.SetSampler(1, _clamp);
+        _context.PixelShader.SetShaderResource(5, _holes?.View);
+        if (shadowRasterizer == null)
+        {
+            _context.PixelShader.SetShaderResource(6, _paintOverview?.View);
+        }
+        _overview.Render(_context, viewProjection, _materials, _paintOverview != null, shadowRasterizer != null);
+        _context.InputAssembler.InputLayout = _layout;
+        _context.InputAssembler.PrimitiveTopology = PrimitiveTopology.TriangleList;
+        _context.VertexShader.Set(_vertexShader);
+        _context.VertexShader.SetConstantBuffer(0, _constants);
+        _context.PixelShader.Set(shadowRasterizer == null
+            ? _pixelShader
+            : _holes == null ? null : _holeShadowShader);
+        _context.PixelShader.SetConstantBuffer(0, _constants);
+        _context.PixelShader.SetSampler(0, _wrap);
+        _context.PixelShader.SetSampler(1, _clamp);
+        _context.Rasterizer.State = shadowRasterizer ?? _rasterizer;
+        var constants = new Constants
+        {
+            ViewProjection = viewProjection,
+            Camera = new Vector4(camera.Position, 1),
+            TerrainOrigin = new Vector4(descriptor.OriginX, descriptor.OriginZ, 0, 0),
+            WorldExtent = new Vector4(descriptor.SamplesX * descriptor.CellSize, descriptor.SamplesZ * descriptor.CellSize,
+                descriptor.CellSize, _holes == null ? 0 : 1)
+        };
+        if (shadowRasterizer != null) _context.UpdateSubresource(ref constants, _constants);
+        var planes = ViewFrustum.FrustumPlanes(viewProjection);
+        foreach (var tile in _tiles.Values)
+        {
+            if (!ViewFrustum.Visible(tile.Bounds, planes)) continue;
             _context.InputAssembler.SetVertexBuffers(0, new VertexBufferBinding(tile.Vertices, Utilities.SizeOf<TerrainVertex>(), 0));
             _context.InputAssembler.SetIndexBuffer(tile.Indices, Format.R32_UInt, 0);
             if (shadowRasterizer != null)
             {
-                // One depth-only draw per tile; keep the same mesh, skirts and hole mask.
-                _context.UpdateSubresource(ref constants, _constants);
                 DrawTileGeometry(tile);
                 continue;
             }
@@ -596,7 +620,7 @@ internal sealed partial class TerrainRenderer : IDisposable
         _constants?.Dispose();
         _layout?.Dispose();
         _pixelShader?.Dispose();
-        _shadowPixelShader?.Dispose();
+        _holeShadowShader?.Dispose();
         _vertexShader?.Dispose();
         _waterSurface?.Dispose();
         _waterSurface = null;

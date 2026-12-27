@@ -1,6 +1,8 @@
 using SharpDX;
 using SharpDX.Direct3D11;
 using ZoneReborn.World.Terrain.Models;
+using ZoneReborn.World.Scene;
+using Vector3 = System.Numerics.Vector3;
 using Buffer = SharpDX.Direct3D11.Buffer;
 using Device = SharpDX.Direct3D11.Device;
 
@@ -20,6 +22,7 @@ internal sealed class TerrainTileResources : IDisposable
     public Dictionary<int, TerrainTexture> Masks { get; } = [];
     public byte[] ActiveLayers { get; private set; }
     public long MaterialVersion { get; set; }
+    public SceneBounds Bounds { get; private set; }
     public int IndexCount { get; }
     public int EdgeIndexCount { get; }
     public int SkirtEdges { get; private set; } = -1;
@@ -35,6 +38,14 @@ internal sealed class TerrainTileResources : IDisposable
         {
             var mesh = TerrainMeshBuilder.Build(descriptor, tile, right, bottom, diagonal, overviewHeight);
             _sourceVertices = mesh.Vertices;
+            var minimum = new Vector3(float.PositiveInfinity);
+            var maximum = new Vector3(float.NegativeInfinity);
+            foreach (var vertex in _sourceVertices)
+            {
+                minimum = Vector3.Min(minimum, vertex.Position);
+                maximum = Vector3.Max(maximum, vertex.Position);
+            }
+            Bounds = new SceneBounds(minimum, maximum);
             int side = TerrainMeshBuilder.Side(descriptor);
             Surface = new TerrainSurfaceGrid(mesh.Vertices.Take(side * side)
                 .Select(v => v.Position).ToArray(), side);
@@ -76,6 +87,7 @@ internal sealed class TerrainTileResources : IDisposable
         int mainCount = side * side;
 
         var vertices = (TerrainVertex[])_sourceVertices.Clone();
+        var minimum = Bounds.Minimum;
 
         for (int edge = 0; edge < 4; edge++)
         {
@@ -125,6 +137,7 @@ internal sealed class TerrainTileResources : IDisposable
 
                 var lowerPosition = top.Position;
                 lowerPosition.Y = lowerHeight;
+                minimum.Y = MathF.Min(minimum.Y, lowerHeight);
 
                 vertices[skirtIndex + 1] = top with
                 {
@@ -134,6 +147,7 @@ internal sealed class TerrainTileResources : IDisposable
         }
 
         context.UpdateSubresource(vertices, Vertices);
+        Bounds = new SceneBounds(minimum, Bounds.Maximum);
 
         Surface = new TerrainSurfaceGrid(
             vertices

@@ -382,9 +382,6 @@ namespace Runtime.Viewport
                 _shadowConstantBuffer,
                 _shadowShaderView,
                 _shadowSampler,
-                _skyShadowConstantBuffer,
-                _skyShadowShaderView,
-                _skyShadowSampler,
                 firstPersonDepth,
                 geometryVelocity);
         }

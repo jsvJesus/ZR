@@ -189,7 +189,8 @@ SurfaceOutput PSMain(PixelInput input)
     float wetness = saturate(RoadWetness(input.WorldPosition.xz) * wetResponse);
     albedo *= lerp(1.0, 0.64, wetness);
     float3 ambient;
-    float3 color = ShadeEnvironment(albedo, normal, input.WorldPosition, ambient);
+    float visibility;
+    float3 color = ShadeEnvironment(albedo, normal, input.WorldPosition, ambient, visibility);
     float3 view = CameraPosition.xyz - input.WorldPosition;
     view *= rsqrt(max(dot(view, view), 0.000001));
     float3 halfway = EnvironmentSun.xyz + view;
@@ -197,7 +198,7 @@ SurfaceOutput PSMain(PixelInput input)
     float highlight = pow(saturate(dot(normal, halfway)), lerp(8.0, 256.0, lerp(gloss, 0.93, wetness)));
     float fogVisibility = exp(-max(EnvironmentFog.w, 0) * length(CameraPosition.xyz - input.WorldPosition));
     color += EnvironmentSunColor.rgb * (specular + wetness * 0.55) * highlight *
-        saturate(dot(normal, EnvironmentSun.xyz)) * ShadowVisibility(input.WorldPosition) *
+        saturate(dot(normal, EnvironmentSun.xyz)) * visibility *
         EnvironmentSun.w * fogVisibility;
     color = lerp(color, float3(1, 0.65, 0.12), Parameters.x * 0.22);
     return MakeSurfaceOutput(float4(color, 1), ambient * (1.0f - Parameters.x * 0.22f));
