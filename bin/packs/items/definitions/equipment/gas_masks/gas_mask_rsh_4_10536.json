@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/mask/icon_mask_rsh4.dds",
+    "IconName": "characters2/new_clothing/icons/item_10536-31a45fc1eac7e4d607b2f89a40689c760df0b325fb10601baba86ede62b3ce1a.dds",
     "InventorySound": "",
     "ModelNames": {
       "$i:0": "characters2/clothing/mask/mask_rsh4/mask_rsh4.model"
@@ -60,7 +60,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 0.68
+    "Weight": 0.68,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "Action_anim_action": "use_mask_filter",
@@ -143,6 +146,26 @@
     "isColorizableByNPC": false,
     "isEmblem": false,
     "item_type": 10536,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/mask/mask_rsh4/mask_rsh4.model",
+    "rotationX": 0,
+    "rotationY": -90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

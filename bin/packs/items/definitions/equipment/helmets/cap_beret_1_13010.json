@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_beret.dds",
+    "IconName": "characters2/new_clothing/icons/item_13010-873a669692652bc47060b43afe886ef76edb6b70bbd0168bfbe816c01ea94d7d.dds",
     "IconShopItem": "soGUI/maps/Icons/store/cap_beret.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -45,7 +45,10 @@
     "RepairSpentItems": "HAT_BASIC"
   },
   "inventory": {
-    "Weight": 0.28
+    "Weight": 0.28,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -85,6 +88,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_beret/cap_beret.model",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

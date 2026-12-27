@@ -429,6 +429,7 @@ namespace Runtime.UI.Hud
             context.PixelShader.Set(shader);
 
             context.Draw(3, 0);
+            Runtime.Viewport.FrameProfiler.Frame.Count(1);
         }
 
         public void Dispose()

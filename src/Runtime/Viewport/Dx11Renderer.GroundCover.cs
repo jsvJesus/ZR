@@ -18,6 +18,7 @@ public sealed partial class Dx11Renderer
     private bool _groundCoverBuilt;
     private bool _groundCoverWasObjectPreview;
     private float _groundCoverCapacityDistance;
+    private float _groundCoverRequestedDistance;
 
     private void SetGroundCover(LoadedLevel? level, AssetPaths? assets)
     {
@@ -44,16 +45,18 @@ public sealed partial class Dx11Renderer
             ForceCutout = true
         };
 
-        float distance = level.GroundCover.Settings.DrawDistance;
+        float distance = Math.Min(level.GroundCover.Settings.DrawDistance, Graphics?.GrassDistance ?? 100);
+        if (distance <= 0) return;
         var chunk = ((int)MathF.Floor(camera.Position.X / 8f), (int)MathF.Floor(camera.Position.Z / 8f));
         var revisions = (level.GroundCover.Revision, level.TerrainDocument?.Revision ?? 0,
             level.Roads.Revision, level.Objects?.Revision ?? 0);
         bool objectPreview = level.Objects?.HasTransformPreview == true;
-        if (!_groundCoverBuilt || chunk != _groundCoverChunk || revisions != _groundCoverRevisions ||
+        if (!_groundCoverBuilt || distance != _groundCoverRequestedDistance || chunk != _groundCoverChunk || revisions != _groundCoverRevisions ||
             objectPreview || objectPreview != _groundCoverWasObjectPreview)
         {
             var center = new Vector3(chunk.Item1 * 8f + 4f, camera.Position.Y, chunk.Item2 * 8f + 4f);
             var instances = GroundCoverGenerator.BuildVisible(level, assets, center, distance + 8f);
+            _groundCoverRequestedDistance = distance;
             _groundCoverCapacityDistance = distance;
             if (instances.Count >= GroundCoverGenerator.MaximumVisibleInstances)
             {

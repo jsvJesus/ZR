@@ -102,6 +102,26 @@
     "isColorizableByNPC": false,
     "isEmblem": false,
     "item_type": 10561,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

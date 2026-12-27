@@ -9,11 +9,14 @@
   },
   "inventory": {
     "AddInventorySlots": 100,
-    "Weight": 2.9
+    "Weight": 2.9,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/backpack/icon_backpack_alice.dds",
+    "IconName": "characters2/new_clothing/icons/item_49010-8bb8d254d7735b5bb076627216c46e831e6ed7edc338d1587308cfaa8de71ae0.dds",
     "IconShopItem": "soGUI/maps/Icons/store/backpack_alice.dds",
     "InventorySound": "clothes",
     "ModelNames": {
@@ -74,6 +77,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": true,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/backpack/backpack_alice/backpack_alice.model",
+    "rotationX": 0,
+    "rotationY": 90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

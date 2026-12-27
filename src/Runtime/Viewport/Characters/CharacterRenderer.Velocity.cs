@@ -182,6 +182,7 @@ internal sealed partial class CharacterRenderer
                     _context.PixelShader.SetShaderResource(1, mesh.OpacityMask.View);
                     _context.Rasterizer.State = source.Surface.DoubleSided ? _doubleSided : _rasterizer;
                     _context.DrawIndexed(source.Indices.Length, 0, 0);
+                    FrameProfiler.Frame.Count(source.Indices.Length / 3);
                 }
             }
         }

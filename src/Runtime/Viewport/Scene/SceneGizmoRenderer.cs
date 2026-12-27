@@ -115,6 +115,7 @@ internal sealed class SceneGizmoRenderer : IDisposable
             new VertexBufferBinding(buffer, Utilities.SizeOf<ObjectGizmoVertex>(), 0),
             new VertexBufferBinding(null, 0, 0));
         _context.Draw(count, 0);
+        FrameProfiler.Frame.Count(topology == PrimitiveTopology.TriangleList ? count / 3 : 0);
     }
 
     public void Dispose()

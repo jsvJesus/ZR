@@ -244,6 +244,7 @@ internal sealed class SceneCollisionOverlayRenderer : IDisposable
             _context.Rasterizer.State = _raster;
 
             _context.Draw(_lineCount, 0);
+            FrameProfiler.Frame.Count(0);
         }
         finally
         {

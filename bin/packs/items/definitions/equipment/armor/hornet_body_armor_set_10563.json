@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/armor/icon_armor_support.dds",
+    "IconName": "characters2/new_clothing/icons/item_10563-c4cac211dba56fcb59f6dcf7322ac57d1243f4184ad4c7cf0f78b7b07e558e16.dds",
     "InventorySound": "clothes",
     "ModelNames": {
       "$i:0": "characters2/clothing/armor/armor_support/armor_support.model"
@@ -89,7 +89,10 @@
     "RepairSpentItems": "BODYARMOR_6B13"
   },
   "inventory": {
-    "Weight": 8.0
+    "Weight": 8.0,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -148,6 +151,26 @@
     "isColorizableByNPC": true,
     "isEmblem": true,
     "item_type": 10563,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/armor/armor_support/armor_support.model",
+    "rotationX": 0,
+    "rotationY": 180,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

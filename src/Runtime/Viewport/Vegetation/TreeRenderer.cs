@@ -181,6 +181,7 @@ namespace Runtime.Viewport.Vegetation
                     model = new ModelResources(_device, asset);
                     _models[tree.Model] = model;
                 }
+                if (!shadowPass) FrameProfiler.Frame.Objects(1);
                 float height = Math.Max(1, asset.Maximum.Y - asset.Minimum.Y) * tree.Scale;
                 var constants = new Constants { World = world, ViewProjection = viewProjection,
                     CameraRight = new Vector4(right, tree.Scale), CameraUp = new Vector4(up, 0) };
@@ -200,6 +201,7 @@ namespace Runtime.Viewport.Vegetation
                     _context.PixelShader.SetShaderResource(0, Texture(part.Diffuse, false).View);
                     _context.PixelShader.SetShaderResource(1, Texture(part.Normal, true).View);
                     _context.DrawIndexed(part.Lods[lod].Length, 0, 0);
+                    FrameProfiler.Frame.Count(part.Lods[lod].Length / 3);
                     if (!shadowPass)
                         RecordVelocityDraw(tree, entry.Generated, asset, model, i, lod, constants);
                 }

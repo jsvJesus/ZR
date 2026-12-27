@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/armor/icon_armor_adrenalin_2.dds",
+    "IconName": "characters2/new_clothing/icons/item_10556-f65a38a0f0e42bdb5b7dbc9d058b09f8793af524082bb24973b6bcc3f937d7f3.dds",
     "InventorySound": "clothes",
     "ModelNames": {
       "$i:0": "characters2/clothing/armor/armor_adrenalin/armor_adrenalin_2.model"
@@ -88,7 +88,10 @@
     "RepairSpentItems": "BODYARMOR_6B13"
   },
   "inventory": {
-    "Weight": 12.0
+    "Weight": 12.0,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -142,6 +145,26 @@
     "isColorizableByNPC": false,
     "isEmblem": true,
     "item_type": 10556,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/armor/armor_adrenalin/armor_adrenalin_2.model",
+    "rotationX": 0,
+    "rotationY": 180,
+    "rotationZ": 0,
+    "scale": 0.90909094,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

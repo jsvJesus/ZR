@@ -120,7 +120,7 @@
     "DropPercent": 0.0
   },
   "resources": {
-    "IconName": "soGUI/maps/Icons/weapons/rifle/ak_rpk_groza/akm.dds",
+    "IconName": "characters2/new_weapons/icons/item_5190-da5f1127ec96a7281346d105886746953407776af6242c6f7b895c1660047806.dds",
     "InventorySound": "weapon",
     "LOD_MODEL": "characters2/basemodel/Basem/carabine_LOD.model",
     "ModelPath": "characters2/weapons/rifle/ak_rpk_groza/akm_lod1.model",
@@ -3513,7 +3513,7 @@
   "iconRender": {
     "modelPath": "",
     "rotationX": 0,
-    "rotationY": 0,
+    "rotationY": -45,
     "rotationZ": 0,
     "scale": 1,
     "offsetX": 0,

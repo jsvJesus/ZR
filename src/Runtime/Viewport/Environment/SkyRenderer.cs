@@ -209,6 +209,7 @@ namespace Runtime.Viewport.Environment
             _context.OutputMerger.SetBlendState(null);
 
             _context.Draw(3, 0);
+            FrameProfiler.Frame.Count(1);
 
             _context.PixelShader.SetShaderResource(0, null);
             _context.PixelShader.SetShaderResource(1, null);

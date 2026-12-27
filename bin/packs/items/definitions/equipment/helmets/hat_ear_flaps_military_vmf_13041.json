@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icons_cap_ushanka_vmf.dds",
+    "IconName": "characters2/new_clothing/icons/item_13041-8cc7b1ada583b7a4267f9536adff82cc28f964d9bea0744a6862a59d77bd6431.dds",
     "IconShopItem": "soGUI/maps/Icons/store/cap_ushanka_vmf.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -45,7 +45,10 @@
     "RepairSpentItems": "HAT_USHANKA"
   },
   "inventory": {
-    "Weight": 0.4
+    "Weight": 0.4,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -58,7 +61,7 @@
         "$i:18": 600
       }
     },
-    "DevComment": "Только за НГ событие",
+    "DevComment": "\u0422\u043E\u043B\u044C\u043A\u043E \u0437\u0430 \u041D\u0413 \u0441\u043E\u0431\u044B\u0442\u0438\u0435",
     "EquipEffectDisableIfBroken": false,
     "FixRollLeftHand": false,
     "GadjetSlots": 0,
@@ -86,6 +89,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_ushanka_vmf/cap_ushanka_vmf.model",
+    "rotationX": 0,
+    "rotationY": -125,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

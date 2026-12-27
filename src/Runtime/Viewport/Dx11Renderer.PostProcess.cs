@@ -248,7 +248,7 @@ namespace Runtime.Viewport
             }
 
             float contactStrength =
-                _environmentSettings.ShadowsEnabled &&
+                ShadowsEnabled &&
                 !_objectPreview &&
                 sunDirection.Y > 0.04f
                     ? _celestialFrame.MoonActive
@@ -258,18 +258,18 @@ namespace Runtime.Viewport
 
             _postProcessManager.ToneMappingEnabled = _environmentSettings.ToneMappingEnabled;
             _postProcessManager.Exposure = _environmentSettings.Exposure;
-            _postProcessManager.BloomIntensity = _environmentSettings.BloomIntensity;
+            _postProcessManager.BloomIntensity = Graphics?.Bloom == false ? 0f : _environmentSettings.BloomIntensity;
             _postProcessManager.BloomThreshold = _environmentSettings.BloomThreshold;
             _postProcessManager.ColorGradingStrength = _environmentSettings.ColorGradingStrength;
             _postProcessManager.GradingPreset = _environmentSettings.ColorGradingPreset;
             _postProcessManager.SkyDitherStrength = _environmentSettings.SkyDitherStrength;
 
-            _postProcessManager.AoEnabled = _environmentSettings.AoEnabled;
+            _postProcessManager.AoEnabled = Graphics != null ? Graphics.AmbientOcclusion > 0 : _environmentSettings.AoEnabled;
             _postProcessManager.AoIntensity = _environmentSettings.AoIntensity;
             _postProcessManager.AoRadius = _environmentSettings.AoRadius;
-            _postProcessManager.AoQuality = _environmentSettings.AoQuality;
+            _postProcessManager.AoQuality = Graphics?.AmbientOcclusion ?? _environmentSettings.AoQuality;
 
-            _postProcessManager.TaaEnabled = _environmentSettings.TaaEnabled && !_objectPreview;
+            _postProcessManager.TaaEnabled = TaaEnabled && !_objectPreview;
             _postProcessManager.TaaFeedback = _environmentSettings.TaaFeedback;
             _postProcessManager.TaaJitterPixels = _taaJitterPixels;
 

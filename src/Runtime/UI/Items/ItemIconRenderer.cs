@@ -1,6 +1,7 @@
 using ZoneReborn.World.Characters;
 using System.Numerics;
 using System.Runtime.InteropServices;
+using Runtime.Viewport.Characters;
 using Runtime.Viewport.Scene;
 using SharpDX.Direct3D;
 using SharpDX.Direct3D11;
@@ -29,18 +30,20 @@ public static class ItemIconRenderer
         int width,
         int height,
         CancellationToken cancellationToken = default,
-        ItemIconSettings? settings = null)
+        ItemIconSettings? settings = null,
+        ItemDefinition? definition = null)
     {
         ItemIconFrame? result = null;
         RenderViews(assets, modelPath, width, height, cancellationToken,
-            [settings ?? ItemIconSettings.Default], frame => result = frame);
+            [settings ?? ItemIconSettings.Default], frame => result = frame, definition: definition);
         return result!;
     }
 
     // One D3D device and one set of targets for the lifetime of an open inspection.
     internal static void RenderViews(AssetPaths assets, string modelPath, int width, int height,
         CancellationToken cancellationToken, IEnumerable<ItemIconSettings> views,
-        Action<ItemIconFrame> publish, ItemDatabase? database = null, ItemInstance? item = null)
+        Action<ItemIconFrame> publish, ItemDatabase? database = null, ItemInstance? item = null,
+        ItemDefinition? definition = null)
     {
         ArgumentNullException.ThrowIfNull(assets);
 
@@ -69,14 +72,34 @@ public static class ItemIconRenderer
             assets,
             Array.Empty<SceneInstance>());
 
-        SceneModel model =
+        if (item != null && database != null)
+            definition ??= database.Get(item.TypeId);
+
+        CharacterAsset? clothing = null;
+        if (definition?.Class == ItemClass.Cloth &&
+            normalizedPath.EndsWith(".model", StringComparison.OrdinalIgnoreCase) &&
+            definition.ModelNames.Contains(normalizedPath, StringComparer.OrdinalIgnoreCase))
+        {
+            var tints = new Dictionary<string, string>(StringComparer.Ordinal);
+            if (definition.GetProperty("Tint") is { ValueKind: System.Text.Json.JsonValueKind.Object } tintMap)
+            {
+                foreach (var tint in tintMap.EnumerateObject())
+                    tints.Add(tint.Name, tint.Value.GetString()!);
+            }
+
+            clothing = CharacterLoader.LoadForExport(assets,
+                [new CharacterPartSelection(normalizedPath, tints)],
+                includeAvatarRig: false, cancellationToken: cancellationToken);
+        }
+
+        SceneModel? model = clothing != null ? null :
             scene.Models.Get(normalizedPath)
             ?? throw new InvalidDataException(
                 $"Cannot load model: {normalizedPath}\n" +
                 string.Join("\n", scene.Warnings));
 
         var parts = new List<(SceneModel Model, Matrix4x4 Transform)>();
-        SceneBounds bounds = model.Bounds;
+        SceneBounds bounds = model?.Bounds ?? default;
         if (item != null && database != null && database.Get(item.TypeId).Class == ItemClass.Weapon)
         {
             model = CharacterLoader.ReadWorldWeaponBody(assets, database,
@@ -183,7 +206,11 @@ public static class ItemIconRenderer
             device,
             stagingDescription);
 
-        using var renderer = new SceneRenderer(
+        using var character = clothing == null ? null : new CharacterRenderer(device, context, assets, clothing);
+        if (character != null)
+            bounds = character.GetItemIconBounds();
+
+        using var renderer = character != null ? null : new SceneRenderer(
             device,
             context,
             assets,
@@ -237,17 +264,20 @@ public static class ItemIconRenderer
                     width,
                     height);
 
-                renderer.RenderItemIcon(
-                    model,
-                    camera.Position,
-                    camera.ViewProjection,
-                    cancellationToken,
-                    modelTransform,
-                    settings.Exposure);
+                if (character != null)
+                {
+                    character.RenderItemIcon(camera.Position, camera.ViewProjection,
+                        modelTransform, settings.Exposure);
+                }
+                else
+                {
+                    renderer!.RenderItemIcon(model!, camera.Position, camera.ViewProjection,
+                        cancellationToken, modelTransform, settings.Exposure);
 
-                foreach (var part in parts)
-                    renderer.RenderItemIcon(part.Model, camera.Position, camera.ViewProjection,
-                        cancellationToken, part.Transform * modelTransform, settings.Exposure);
+                    foreach (var part in parts)
+                        renderer.RenderItemIcon(part.Model, camera.Position, camera.ViewProjection,
+                            cancellationToken, part.Transform * modelTransform, settings.Exposure);
+                }
 
                 context.ClearState();
 

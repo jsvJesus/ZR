@@ -85,13 +85,6 @@ button {
     content: "×";
 }
 
-#character-window {
-    left: 8px;
-    top: 54px;
-    width: 576px;
-    height: 612px;
-}
-
 .character-tabs {
     position: absolute;
     top: 33px;
@@ -119,27 +112,6 @@ button {
     background: rgba(78, 84, 65, 0.9);
 }
 
-#character-background {
-    position: absolute;
-    left: 16px;
-    top: 51px;
-    width: 554px;
-    height: 531px;
-    background-image: var(--background, none);
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    pointer-events: none;
-}
-
-#character-preview {
-    position: absolute;
-    left: 155px;
-    top: 126px;
-    width: 266px;
-    height: 370px;
-    pointer-events: none;
-}
-
 #player-name {
     position: absolute;
     bottom: 0;
@@ -148,12 +120,6 @@ button {
     text-align: center;
     font-size: 16px;
     text-shadow: 1px 1px 2px black;
-}
-
-#equipment-slots {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
 }
 
 .slot {
@@ -178,10 +144,6 @@ button {
     outline: 1px solid #abb58e;
     outline-offset: -1px;
     background-color: rgba(90, 101, 68, 0.28);
-}
-
-.equipment-slot {
-    position: absolute;
 }
 
 .item-icon,
@@ -451,39 +413,4 @@ button {
     height: 100%;
 
     background: #72b6cf;
-}
-
-/* Installed weapon magazine */
-
-#equipment-slots .weapon-module-slot {
-    overflow: hidden;
-}
-
-#equipment-slots .weapon-module-slot .magazine-capacity-track {
-    left: 2px;
-    right: 2px;
-    bottom: 2px;
-
-    height: 3px;
-}
-
-#equipment-slots .weapon-module-slot .magazine-capacity-value {
-    background: #72b6cf;
-}
-
-/* Extended item information */
-
-#item-tooltip {
-    width: 320px;
-    max-width: calc(100vw - 8px);
-    max-height: calc(100vh - 8px);
-
-    overflow: hidden;
-}
-
-#tooltip-properties {
-    overflow-wrap: anywhere;
-
-    font-size: 13px;
-    line-height: 17px;
 }

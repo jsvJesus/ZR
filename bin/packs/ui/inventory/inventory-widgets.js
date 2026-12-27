@@ -108,7 +108,7 @@ function updateWidgetGeometry() {
 
     const gear = elements.gearWindow;
     const preview = document.getElementById("character-preview");
-    const bounds = gear.hidden || preview.hidden ? null : rectOf(preview);
+    const bounds = gear.hidden || preview.closest("[hidden]") ? null : rectOf(preview);
     let visible = bounds ? [bounds] : [];
     for (const panel of [...visiblePanels, quick]) {
         if (Number(panel.style.zIndex) <= Number(gear.style.zIndex)) continue;

@@ -466,6 +466,7 @@ namespace Runtime.Viewport
 
             _context.Rasterizer.State = null;
             _context.Draw(vertexCount, 0);
+            FrameProfiler.Frame.Count(0);
 
             _context.OutputMerger.SetBlendState(null);
             _context.OutputMerger.SetDepthStencilState(null);

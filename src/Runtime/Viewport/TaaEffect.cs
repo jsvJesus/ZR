@@ -211,6 +211,7 @@ namespace Runtime.Viewport
                 context.PixelShader.SetShaderResource(5, _hasHistory ? previousDepth.View : null);
 
                 context.Draw(3, 0);
+                FrameProfiler.Frame.Count(1);
 
                 _historyIndex = 1 - _historyIndex;
                 _hasHistory = true;

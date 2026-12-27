@@ -220,6 +220,7 @@ namespace Runtime.Viewport
                 context.PixelShader.SetShaderResource(0, depth);
                 context.PixelShader.Set(_surfacePixel);
                 context.Draw(3, 0);
+                FrameProfiler.Frame.Count(1);
                 context.PixelShader.SetShaderResource(0, null);
 
                 if (TaaEnabled &&
@@ -273,6 +274,7 @@ namespace Runtime.Viewport
                 }
                 context.PixelShader.Set(_composePixel);
                 context.Draw(3, 0);
+                FrameProfiler.Frame.Count(1);
                 context.ClearState();
 
                 ShaderResourceView resolvedColor =
@@ -335,6 +337,7 @@ namespace Runtime.Viewport
                 }
                 context.PixelShader.Set(_presentPixel);
                 context.Draw(3, 0);
+                FrameProfiler.Frame.Count(1);
 
                 _previousViewProjection = viewProjection;
                 _previousCameraPosition = cameraPosition;

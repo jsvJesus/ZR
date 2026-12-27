@@ -249,6 +249,7 @@ internal sealed class TerrainBrushOverlayRenderer : IDisposable
             _context.Rasterizer.State = _raster;
 
             _context.Draw(data.Length, 0);
+            FrameProfiler.Frame.Count(0);
         }
         finally
         {

@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/armors/icon_santahat_01.dds",
+    "IconName": "characters2/new_clothing/icons/item_12005-fc0ce5103411f946960e2b9a9cce88a29f024ed04883785cc0719b904a5c6038.dds",
     "InventorySound": "",
     "ModelNames": {
       "$i:0": "characters2/items/misc/santa_hat/santa_hat.model"
@@ -43,7 +43,10 @@
     "RepairSpentItems": "HAT_BASIC"
   },
   "inventory": {
-    "Weight": 0.2
+    "Weight": 0.2,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -80,6 +83,26 @@
     "exp_Level": 1,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/items/misc/santa_hat/santa_hat.model",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

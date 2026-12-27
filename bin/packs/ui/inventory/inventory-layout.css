@@ -224,179 +224,6 @@ body {
     height: 3px;
 }
 
-/* Центральная колонка */
-
-#character-window {
-    left: 430px;
-    top: 52px;
-
-    width: 438px;
-    height: 628px;
-}
-
-#character-background {
-    display: none;
-}
-
-#character-preview {
-    position: absolute;
-
-    left: 9px;
-    top: 34px;
-
-    width: 418px;
-    height: 396px;
-
-    z-index: 1;
-
-    outline: none;
-    border: none;
-}
-
-.inventory-preview-ready #character-window {
-    background: transparent;
-
-    --preview-cutout: polygon(
-        evenodd,
-        0 0,
-        100% 0,
-        100% 100%,
-        0 100%,
-        0 0,
-
-        9px 34px,
-        427px 34px,
-        427px 430px,
-        9px 430px,
-        9px 34px,
-
-        0 0
-    );
-}
-
-.inventory-preview-ready #character-window::before {
-    position: absolute;
-    inset: 0;
-
-    border: 0;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            #2c3228,
-            #111410 80%
-        );
-
-    clip-path: var(--preview-cutout);
-
-    z-index: -1;
-}
-
-.inventory-preview-ready #character-window::after {
-    display: none;
-}
-
-#equipment-slots {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.gear-block {
-    position: absolute;
-    background: none;
-    border: 0;
-    box-shadow: none;
-    pointer-events: auto;
-}
-
-.equipment-slot-key {
-    position: absolute;
-    top: 3px;
-    left: 5px;
-    z-index: 6;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 400;
-    text-shadow: 1px 1px 2px #000;
-    pointer-events: none;
-}
-
-.gear-block .equipment-slot {
-    position: absolute;
-
-    left: 50%;
-    right: auto;
-    top: 0;
-    bottom: auto;
-
-    width: var(--cell-size);
-    height: var(--cell-size);
-    transform: translateX(-50%);
-}
-
-.equipment-row {
-    position: absolute;
-    left: 50%;
-    top: 402px;
-
-    display: grid;
-    grid-template-columns: repeat(5, var(--cell-size));
-    gap: 8px;
-
-    transform: translateX(-50%);
-}
-
-.equipment-row .gear-block {
-    position: relative;
-    width: var(--cell-size);
-    height: var(--cell-size);
-}
-
-.equipment-row .equipment-slot {
-    left: 0;
-    top: 0;
-    transform: none;
-}
-
-.gear-modules {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--cell-size) + 8px);
-    width: var(--cell-size);
-    transform: translateX(-50%);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-    height: 18px;
-}
-
-.module-slot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid #41483a;
-    background: #111410;
-}
-
-.module-slot img {
-    width: 80%;
-    height: 80%;
-    object-fit: contain;
-    opacity: 0.45;
-}
-
-.module-slot span {
-    color: #50574a;
-    font-size: 17px;
-}
-
-.gear-locked {
-    opacity: 0.6;
-}
-
 /* Правая колонка */
 
 #profile-window {
@@ -723,23 +550,6 @@ summary:focus-visible {
     padding: 12px;
 }
 
-.gear-block .item-icon {
-    padding: 6px;
-}
-
-.module-slot {
-    position: relative;
-    width: auto;
-    height: auto;
-}
-
-.module-slot .item-icon {
-    width: 100%;
-    height: 100%;
-    opacity: 1;
-    padding: 2px;
-}
-
 .quick-slot-number {
     z-index: 6;
     text-shadow: 1px 1px 2px #000;
@@ -845,407 +655,121 @@ summary:focus-visible {
     margin-bottom: 0;
 }
 
-/* Equipment layout */
+/* Equipment */
+#equipment-layout {
+    position: absolute;
+    inset: var(--gear-top) var(--gear-side) 44px;
+    display: grid;
+    grid-template-columns: calc(2 * var(--gear-cell)) 1fr calc(2 * var(--gear-cell));
+    grid-template-rows: calc(2 * var(--gear-cell)) var(--preview-height) auto;
+    grid-template-areas:
+        "head head head"
+        "left preview right"
+        "weapons weapons weapons";
+    gap: var(--gear-gap);
+}
 
 #equipment-slots {
-    --gear-cell: 68px;
-    --module-cell: 36px;
-    --gear-border: #625e50;
-    --gear-title: #c9c2af;
+    display: contents;
 }
 
-#equipment-slots .gear-block {
-    position: absolute;
+#equipment-slots > div {
+    display: flex;
+    gap: var(--gear-gap);
+    justify-content: center;
+    align-items: center;
+}
 
+#equipment-slots .gear-head { grid-area: head; }
+#equipment-slots .gear-left { grid-area: left; }
+#equipment-slots .gear-right { grid-area: right; }
+#equipment-slots .gear-weapons {
+    grid-area: weapons;
     display: grid;
-
-    box-sizing: border-box;
-    pointer-events: auto;
-
-    background: var(--ui-surface);
-
-    border: 1px solid var(--gear-border);
-
-    box-shadow:
-        inset 0 0 0 1px #080a08,
-        inset 0 0 0 2px #5b5b4933,
-        0 2px 4px #0006;
+    grid-template-columns: calc(4 * var(--gear-cell)) calc(2 * var(--gear-cell));
 }
 
-/* Equipment group title */
+.gear-left, .gear-right {
+    flex-direction: column;
+}
 
-#equipment-slots .gear-group-title {
-    width: 100%;
+#equipment-slots .slot {
+    --caption-height: 0px;
+    position: relative;
+    flex: none;
+    width: calc(2 * var(--gear-cell));
+    height: calc(2 * var(--gear-cell));
+    overflow: hidden;
+    cursor: grab;
+}
 
-    color: var(--gear-title);
+#equipment-slots .slot[data-instance-id] { --caption-height: 18px; }
+#equipment-slots .gear-weapons .slot:nth-child(odd) { width: calc(4 * var(--gear-cell)); }
 
-    font-size: 12px;
-    font-weight: 300;
-    line-height: 16px;
-
-    text-align: center;
+.gear-caption {
+    position: absolute;
+    bottom: 2px;
+    left: 4px;
+    right: 4px;
     white-space: nowrap;
-
-    border-bottom: 1px solid #55544766;
-
-    text-shadow: 0 1px 2px #000;
-
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: var(--caption-height);
+    line-height: var(--caption-height);
+    text-align: center;
+    color: #dededc;
+    font-size: 13px;
+    font-weight: 400;
     pointer-events: none;
 }
 
-/* Single equipment slots */
-
-#equipment-slots .gear-single-group {
-    grid-template-columns: 1fr;
-    grid-template-rows: 16px var(--gear-cell);
-
-    justify-items: center;
-}
-
-#equipment-slots .gear-single-group > .gear-main-slot {
-    position: relative;
-    inset: auto;
-
-    width: var(--gear-cell);
-    height: var(--gear-cell);
-
-    transform: none;
-}
-
-/* Helmet and armor */
-
-#equipment-slots .gear-module-group {
-    grid-template-columns: repeat(3, var(--module-cell));
-    grid-template-rows: 18px repeat(3, var(--module-cell));
-
-    gap: 3px;
-    padding: 4px;
-
-    align-items: stretch;
-    justify-items: stretch;
-}
-
-#equipment-slots .gear-module-group > .gear-group-title {
-    grid-area: 1 / 1 / 2 / 4;
-
-    padding-left: 3px;
-    text-align: left;
-}
-
-#equipment-slots .gear-module-group > .gear-main-slot {
-    position: relative;
-    inset: auto;
-
-    grid-area: 2 / 1 / 4 / 3;
-
-    width: 100%;
-    height: 100%;
-
-    transform: none;
-}
-
-#equipment-slots .gear-module-group > .module-slot {
-    position: relative;
-    inset: auto;
-
-    width: var(--module-cell);
-    height: var(--module-cell);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0;
-
-    transform: none;
-}
-
-/* Unified slot appearance */
-
-#equipment-slots .equipment-slot,
-#equipment-slots .module-slot {
-    background: var(--ui-recess);
-
-    border: 0;
-
-    outline: 1px solid #625f51;
-    outline-offset: -1px;
-
-    box-shadow:
-        inset 0 0 0 2px #050705,
-        inset 0 0 0 3px #73706022,
-        inset 0 0 8px #0008;
-}
-
-#equipment-slots .slot::before {
-    inset: 2px;
-
-    border: 0;
-    border-image: none;
-
-    box-shadow:
-        inset 1px 1px 0 #89857122,
-        inset -1px -1px 0 #000;
-}
-
-#equipment-slots .slot:not(.gear-locked):hover {
-    outline-color: #b9ac87;
-
-    background:
-        linear-gradient(
-            #9a916e15,
-            #9a916e15
-        ),
-        var(--ui-recess);
-}
-
-/* Item icons */
-
-#equipment-slots .item-icon,
-#equipment-slots .empty-icon {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-    object-position: center;
-
-    pointer-events: none;
-}
-
-#equipment-slots .gear-main-slot .item-icon {
-    padding: 5px;
-}
-
-#equipment-slots .gear-main-slot .empty-icon {
-    padding: 10px;
-
-    opacity: 0.5;
-}
-
-#equipment-slots .module-slot .item-icon {
-    padding: 3px;
-
-    opacity: 1;
-
-    filter: drop-shadow(1px 2px 2px #000);
-}
-
-#equipment-slots .module-slot .empty-icon {
-    padding: 5px;
-
-    opacity: 0.45;
-}
-
-#equipment-slots .module-slot .condition-track {
-    left: 2px;
-    right: 2px;
-    bottom: 2px;
-
-    height: 2px;
-}
-
-#equipment-slots .module-slot .item-quantity {
-    right: 3px;
-    bottom: 3px;
-
-    font-size: 10px;
-}
-
-#equipment-slots .module-label {
-    position: relative;
-
-    color: #aaa493;
-    font-size: 10px;
-
-    pointer-events: none;
-}
-
-/* Disabled equipment */
-
-#equipment-slots .gear-locked {
-    cursor: default;
-
-    opacity: 1;
-
-    outline-color: #43443b;
-}
-
-#equipment-slots .gear-locked .empty-icon {
-    opacity: 0.2;
-}
-
-#equipment-slots .gear-locked .module-label {
-    color: #55574c;
-}
-
-#equipment-slots .integrated-module {
-    outline-color: #788852;
-}
-
-#equipment-slots .integrated-module .module-label {
-    color: #a6b483;
-    font-size: 8px;
-}
-
-/* Primary weapons */
-
-#equipment-slots .equipment-row {
-    position: absolute;
-
-    left: 50%;
-    top: 438px;
-
-    display: grid;
-    grid-template-columns: repeat(2, 202px);
-
-    gap: 8px;
-
-    transform: translateX(-50%);
-}
-
-#equipment-slots .equipment-row .weapon-module-group {
-    position: relative;
-
-    width: 202px;
-    height: 86px;
-
-    display: grid;
-
-    grid-template-columns: 62px 1fr;
-    grid-template-rows: 14px 62px;
-
-    column-gap: 8px;
-    row-gap: 2px;
-
-    padding: 3px 5px;
-
-    box-sizing: border-box;
-
-    align-items: center;
-    justify-items: center;
-}
-
-#equipment-slots .weapon-module-group > .gear-group-title {
-    grid-area: 1 / 1 / 2 / 3;
-
-    font-size: 12px;
-    line-height: 14px;
-
-    text-align: left;
-}
-
-#equipment-slots .weapon-module-group > .gear-main-slot {
-    position: relative;
-
-    grid-area: 2 / 1;
-
-    inset: auto;
-
-    width: 62px;
-    height: 62px;
-
-    transform: none;
-}
-
-#equipment-slots .weapon-modules {
-    grid-area: 2 / 2;
-
-    display: grid;
-
-    grid-template-columns: repeat(3, 30px);
-    grid-template-rows: repeat(2, 30px);
-
-    column-gap: 5px;
-    row-gap: 2px;
-
-    align-content: center;
-    justify-content: center;
-}
-
-#equipment-slots .weapon-module-slot {
-    position: relative;
-
-    inset: auto;
-
-    width: 30px;
-    height: 30px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0;
-
-    box-sizing: border-box;
-
-    pointer-events: auto;
-}
-
-#equipment-slots .weapon-module-slot .item-icon {
-    width: 100%;
-    height: 100%;
-
-    padding: 3px;
-
-    object-fit: contain;
-
-    filter: drop-shadow(1px 1px 2px #000);
-}
-
-#equipment-slots .weapon-module-slot .module-label {
-    font-size: 10px;
-    line-height: 12px;
-
-    color: #a6a28f;
-}
-
-#equipment-slots .weapon-module-slot.gear-locked .module-label {
-    color: #525449;
-}
-
-#equipment-slots .weapon-module-slot .condition-track {
-    left: 2px;
-    right: 2px;
-    bottom: 2px;
-
-    height: 2px;
-}
-
-/* Equipment keys */
-
-#equipment-slots .equipment-slot-key {
-    position: absolute;
-    left: 5px;
+#equipment-slots :is(.item-icon, .empty-icon, .broken-icon) {
     top: 4px;
+    height: calc(100% - var(--caption-height) - 8px);
+    padding: 3px 7px;
+}
 
+#equipment-slots .empty-icon {
+    opacity: .5;
+    filter: grayscale(1) brightness(1.45);
+}
+
+#equipment-slots .gear-weapons .slot:nth-child(odd) .empty-icon {
+    transform: scaleX(-1) scale(1.18);
+}
+
+#equipment-slots .gear-locked { cursor: default; }
+
+#equipment-slots .item-magazine-counter,
+#equipment-slots .item-quantity {
+    top: 5px;
+    right: 5px;
+    bottom: auto;
+    padding: 0 2px;
+    font-size: 11px;
+    line-height: 13px;
+    min-width: 0;
+}
+
+#equipment-slots .condition-track {
+    bottom: calc(var(--caption-height) + 2px);
+    left: 6px;
+    right: 6px;
+    height: 2px;
+}
+
+.equipment-slot-key {
+    position: absolute;
+    left: 6px;
+    top: 4px;
     z-index: 6;
-
     color: #e3ad57;
-
     font-size: 12px;
     font-weight: 400;
-
     text-shadow: 1px 1px 2px #000;
-
     pointer-events: none;
 }
 
-/* Drag and drop */
-
-#equipment-slots .slot.drop-allowed {
-    outline: 2px solid #86a858;
-    outline-offset: -2px;
-}
-
-#equipment-slots .slot.drop-target {
-    outline: 2px solid #c4df8a;
-    outline-offset: -2px;
-}
-
-#equipment-slots .slot.drop-forbidden {
-    outline: 2px solid #b74e42;
-    outline-offset: -2px;
-}
+#equipment-slots .slot.drop-allowed { outline: 2px solid #86a858; outline-offset: -2px; }
+#equipment-slots .slot.drop-target { outline: 2px solid #c4df8a; outline-offset: -2px; }
+#equipment-slots .slot.drop-forbidden { outline: 2px solid #b74e42; outline-offset: -2px; }

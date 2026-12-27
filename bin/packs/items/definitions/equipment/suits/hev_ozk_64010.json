@@ -154,7 +154,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 3.15
+    "Weight": 3.15,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "ArmorType": [],
@@ -235,6 +238,26 @@
     "exp_Level": 2,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": "players/ozk_movement"
+    "onStepSoundAdditional": "players/ozk_movement",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

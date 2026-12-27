@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_support.dds",
+    "IconName": "characters2/new_clothing/icons/item_10560-91507db9423be5c7ebe44ec15b6319ece30eeea27dabc7b57577492015ea38c6.dds",
     "InventorySound": "clothes",
     "ModelNames": {
       "$i:0": "characters2/clothing/cap/cap_support/cap_support.model"
@@ -69,7 +69,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 1.5
+    "Weight": 1.5,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "Action_anim_action": "use_mask_filter",
@@ -134,6 +137,26 @@
     "isColorizableByNPC": false,
     "isEmblem": false,
     "item_type": 10560,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_support/cap_support.model",
+    "rotationX": 0,
+    "rotationY": -90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

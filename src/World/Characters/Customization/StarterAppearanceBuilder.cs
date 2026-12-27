@@ -59,13 +59,12 @@ public static class StarterAppearanceBuilder
             new Dictionary<string, string>(
                 StringComparer.Ordinal);
 
+        CharacterPartSelection[] selections = catalog.ComposeStarterAppearance(
+            torsoType, legsType, bootsType);
+
         AddSlot(torsoType, 117, torsoColor);
         AddSlot(legsType, 119, legsColor);
         AddSlot(bootsType, 123, bootsColor);
-
-        CharacterPartSelection[] selections = catalog.Compose(
-            new CharacterOutfit(
-                [torsoType, legsType, bootsType]));
 
         var faceModels = new HashSet<string>(
             StringComparer.OrdinalIgnoreCase);

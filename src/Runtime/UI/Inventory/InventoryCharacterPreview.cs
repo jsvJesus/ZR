@@ -20,7 +20,7 @@ namespace Runtime.UI.Inventory
             Width == width * RenderScale && Height == height * RenderScale;
 
         private const float FieldOfView =
-            32f * MathF.PI / 180f;
+            24f * MathF.PI / 180f;
 
         private const double FrameInterval =
             1.0 / 30.0;
@@ -47,8 +47,6 @@ namespace Runtime.UI.Inventory
         private float _radius;
 
         private float _lastYaw;
-        private float _lastZoom = 1f;
-        private float _lastAspectRatio;
 
         private double _lastFrameTime =
             double.NegativeInfinity;
@@ -208,9 +206,7 @@ namespace Runtime.UI.Inventory
         public ShaderResourceView Render(
             DeviceContext context,
             CharacterAsset asset,
-            float yaw,
-            float zoom,
-            float aspectRatio)
+            float yaw)
         {
             ObjectDisposedException.ThrowIf(
                 _disposed,
@@ -226,24 +222,12 @@ namespace Runtime.UI.Inventory
                     MathF.Tau)
                 : 0f;
 
-            zoom = float.IsFinite(zoom)
-                ? Math.Clamp(
-                    zoom,
-                    0.75f,
-                    1.65f)
-                : 1f;
-
-            float aspect = float.IsFinite(aspectRatio) && aspectRatio > 0f
-                ? aspectRatio
-                : Width / (float)Height;
+            float aspect = Width / (float)Height;
 
             double now =
                 _clock.Elapsed.TotalSeconds;
 
-            bool viewChanged =
-                MathF.Abs(yaw - _lastYaw) > 0.0001f ||
-                MathF.Abs(zoom - _lastZoom) > 0.0001f ||
-                MathF.Abs(aspect - _lastAspectRatio) > 0.0001f;
+            bool viewChanged = MathF.Abs(yaw - _lastYaw) > 0.0001f;
 
             if (!_dirty &&
                 !viewChanged &&
@@ -275,9 +259,8 @@ namespace Runtime.UI.Inventory
                     halfHeight / tangentY,
                     _radius / tangentX);
 
-            float distance =
-                _radius +
-                requiredDistance * 1.12f / zoom;
+            // Keep the full silhouette inside the frame when the player rotates it.
+            float distance = _radius + requiredDistance / 0.94f;
 
             var cameraPosition = new Vector3(
                 0f,
@@ -341,8 +324,6 @@ namespace Runtime.UI.Inventory
 
             _lastFrameTime = now;
             _lastYaw = yaw;
-            _lastZoom = zoom;
-            _lastAspectRatio = aspect;
             _dirty = false;
 
             return _colorView;

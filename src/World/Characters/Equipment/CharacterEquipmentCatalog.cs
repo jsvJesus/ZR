@@ -196,7 +196,12 @@ public sealed partial class CharacterEquipmentCatalog
 
     private CharacterPartSelection[] Compose(CharacterOutfit outfit, int? raisedHoodType)
     {
-        var equipped = Validate(outfit);
+        return ComposeParts(Validate(outfit), raisedHoodType, outfit.WeaponType);
+    }
+
+    private CharacterPartSelection[] ComposeParts(
+        CharacterEquipmentItem[] equipped, int? raisedHoodType, int? weaponType)
+    {
         var tags = new Dictionary<int, HashSet<object?>>();
         foreach (var item in equipped)
             foreach (var (slot, tag) in item.OverrideSlots)
@@ -244,10 +249,10 @@ public sealed partial class CharacterEquipmentCatalog
         {
             FirstPersonVisible = firstPersonVisibility[part.Key]
         }).ToList();
-        if (outfit.WeaponType is int weaponType)
+        if (weaponType is int type)
         {
-            var weapon = Find(weaponType);
-            var definition = _database.Get(weaponType);
+            var weapon = Find(type);
+            var definition = _database.Get(type);
             var slot = weapon.Weapon?.WeaponSlot == 2
                 ? EquipmentSlot.SecondaryWeapon
                 : EquipmentSlot.PrimaryWeapon;

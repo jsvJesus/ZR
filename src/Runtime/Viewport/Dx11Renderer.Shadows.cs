@@ -14,12 +14,11 @@ namespace Runtime.Viewport
     public sealed partial class Dx11Renderer
     {
         private const int ShadowCascadeCount = 4;
-        private const int ShadowResolution = 2048;
+        private int ShadowResolution = 2048;
         private const int SkyShadowResolution = 1024;
         private const float CascadeSplitLambda = 0.65f;
         private const float CascadeBlendFraction = 0.12f;
 
-        private Texture2D? _shadowTexture;
         private readonly DepthStencilView?[] _shadowDepthViews =
             new DepthStencilView?[ShadowCascadeCount];
 
@@ -83,14 +82,14 @@ namespace Runtime.Viewport
             }
         }
 
-        private void CreateCascadedShadowMap()
+        private void CreateCascadedShadowMap(int resolution = 2048)
         {
-            _shadowTexture = new Texture2D(
+            using var texture = new Texture2D(
                 _device,
                 new Texture2DDescription
                 {
-                    Width = ShadowResolution,
-                    Height = ShadowResolution,
+                    Width = resolution,
+                    Height = resolution,
                     MipLevels = 1,
                     ArraySize = ShadowCascadeCount,
                     Format = Format.R32_Typeless,
@@ -103,41 +102,58 @@ namespace Runtime.Viewport
                     OptionFlags = ResourceOptionFlags.None
                 });
 
-            for (int index = 0; index < ShadowCascadeCount; index++)
+            var views = new DepthStencilView?[ShadowCascadeCount];
+            try
             {
-                _shadowDepthViews[index] = new DepthStencilView(
+                for (int index = 0; index < ShadowCascadeCount; index++)
+                {
+                    views[index] = new DepthStencilView(
+                        _device,
+                        texture,
+                        new DepthStencilViewDescription
+                        {
+                            Format = Format.D32_Float,
+                            Dimension = DepthStencilViewDimension.Texture2DArray,
+                            Texture2DArray =
+                                new DepthStencilViewDescription.Texture2DArrayResource
+                                {
+                                    MipSlice = 0,
+                                    FirstArraySlice = index,
+                                    ArraySize = 1
+                                }
+                        });
+                }
+
+                var shaderView = new ShaderResourceView(
                     _device,
-                    _shadowTexture,
-                    new DepthStencilViewDescription
+                    texture,
+                    new ShaderResourceViewDescription
                     {
-                        Format = Format.D32_Float,
-                        Dimension = DepthStencilViewDimension.Texture2DArray,
+                        Format = Format.R32_Float,
+                        Dimension = ShaderResourceViewDimension.Texture2DArray,
                         Texture2DArray =
-                            new DepthStencilViewDescription.Texture2DArrayResource
+                            new ShaderResourceViewDescription.Texture2DArrayResource
                             {
-                                MipSlice = 0,
-                                FirstArraySlice = index,
-                                ArraySize = 1
+                                MostDetailedMip = 0,
+                                MipLevels = 1,
+                                FirstArraySlice = 0,
+                                ArraySize = ShadowCascadeCount
                             }
                     });
-            }
-
-            _shadowShaderView = new ShaderResourceView(
-                _device,
-                _shadowTexture,
-                new ShaderResourceViewDescription
+                _shadowShaderView?.Dispose();
+                _shadowShaderView = shaderView;
+                for (int i = 0; i < views.Length; i++)
                 {
-                    Format = Format.R32_Float,
-                    Dimension = ShaderResourceViewDimension.Texture2DArray,
-                    Texture2DArray =
-                        new ShaderResourceViewDescription.Texture2DArrayResource
-                        {
-                            MostDetailedMip = 0,
-                            MipLevels = 1,
-                            FirstArraySlice = 0,
-                            ArraySize = ShadowCascadeCount
-                        }
-                });
+                    _shadowDepthViews[i]?.Dispose();
+                    _shadowDepthViews[i] = views[i];
+                }
+                ShadowResolution = resolution;
+            }
+            catch
+            {
+                foreach (var view in views) view?.Dispose();
+                throw;
+            }
         }
 
         private void CreateShadowMap(
@@ -257,7 +273,7 @@ namespace Runtime.Viewport
                 Matrix4x4.Identity,
                 false);
 
-            if (!_environmentSettings.ShadowsEnabled ||
+            if (!ShadowsEnabled ||
                 _objectPreview)
             {
                 return;
@@ -265,6 +281,11 @@ namespace Runtime.Viewport
 
             if (sunDirection.Y > 0.04f)
             {
+                int resolution = Graphics?.ShadowSize ?? 2048;
+                if (resolution != ShadowResolution)
+                {
+                    CreateCascadedShadowMap(resolution);
+                }
                 RenderSunCascades(
                     camera,
                     sunDirection,
@@ -298,7 +319,7 @@ namespace Runtime.Viewport
                 : 0.5f;
 
             float maximumDistance = Math.Clamp(
-                _environmentSettings.ShadowDistance,
+                (Graphics?.ShadowDistance ?? _environmentSettings.ShadowDistance),
                 25f,
                 400f);
 
@@ -572,7 +593,7 @@ namespace Runtime.Viewport
 
             float distance = Math.Clamp(
                 MathF.Max(
-                    _environmentSettings.ShadowDistance * 1.5f,
+                    (Graphics?.ShadowDistance ?? _environmentSettings.ShadowDistance) * 1.5f,
                     72f),
                 72f,
                 400f);
@@ -812,8 +833,7 @@ namespace Runtime.Viewport
                 _sunShadowRasterizers[index] = null;
             }
 
-            _shadowTexture?.Dispose();
-            _shadowTexture = null;
+
         }
 
         [StructLayout(LayoutKind.Sequential)]

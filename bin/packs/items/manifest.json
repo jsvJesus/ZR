@@ -3,7 +3,7 @@
   "catalogFormat": "typed-json-v2",
   "packageKind": "source",
   "status": "active",
-  "catalogVersion": "ff752135971decf486999592829423bfd03cde483e23656bb86257e00f91bd25",
+  "catalogVersion": "c3fa4439a4990112bd3df540ffd0e5c41ff468770b4679d432943461ce223c4c",
   "sourceCatalogVersion": "123cc255a39843fa979aa529249db617",
   "totalItems": 2231,
   "categoryCount": 95,
@@ -1936,57 +1936,57 @@
     },
     {
       "path": "definitions/equipment/armor/6b12_body_armor_series_zabralo_assigned_to_character_10505.json",
-      "sha256": "2e61d95a6fe34126b9b562d342b7008b276fba1e676519af45a8076b6154ef92",
+      "sha256": "06ce5377232a54c6d5ecd4667fffed90fa524e4cdbcd4b183bf7875139d465af",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_6b11_3_41113.json",
-      "sha256": "dc5466921d68bbf3a330c4d1dfb131890a9b050ee075ac15c16094fa8153cd04",
+      "sha256": "2ca7b168ce8b52bf0bb45dc3fcd24e9775bc3b2fe5f7f83c375d25c32e16ea47",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_6b12_41120.json",
-      "sha256": "1244d74acaceed57588390bfc5c034293b7c774b9875850833f16e68dd1b12fd",
+      "sha256": "bd99c138ea05f59ef4a8f014aa5988161a8bde1dd25d630538934230c592ad12",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_6b13_41130.json",
-      "sha256": "9a6069b993f8d56d618dcebf7498432edb2deec05ee7b62e9d227ae59fc4f1e6",
+      "sha256": "d0d1dbaae709ba310a5dbf76f43f8905ce073d2b55f4cc0bfbb4e8518e20aa0c",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_6b1_41010.json",
-      "sha256": "a1becd5344c580bfb53b0783953f63110a6d427a3b3ee4796b7a9c7d2ebcbff4",
+      "sha256": "7392840a61daddbd2646e82aeac3d6ee520aee851e09583a2856f0360d5fdfb8",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_6b2_41020.json",
-      "sha256": "629b888bc14ba1d4399e146677a2eced68a80a82c1623f728f621fb3a95bf73f",
+      "sha256": "77de6dafd17f731f77303fa157048ff96362fd864b52d2b36e74f2c92ac5b758",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_6b3_41030.json",
-      "sha256": "e6e904a866298fc30b83360a656cb8a88b3e28eb66d1e689066f9c1a62052e5d",
+      "sha256": "c40bccd7dc32e86dc99d29d9041aa163f2631ed58eb71c3756ac82e9ef773f22",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_6b4_41040.json",
-      "sha256": "d75e3461baa0f19e17088c3e3a982806b98dc73b316cd481d1f2c0676595aeaa",
+      "sha256": "d21cd4cc3264aa02e243aa6e617866848994a1c57c3b5279cd3539da9380ffda",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_6b5_41050.json",
-      "sha256": "c13fad6299da08a529a65722b3730a26f45ec01491fd2f8a6169c810a3dcdcb5",
+      "sha256": "989a84d555d97a162d4b7b37f7065669227c1d43f28e5599ad1f80b3d7a51444",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_m1952_41200.json",
-      "sha256": "d4b182a478fd647e622225a09e3f37f43b79f85a461823bb448a69622b452993",
+      "sha256": "c04dd32d429693bdf0e3b6615d10520547c92431242737e7af1511ea48e7cf34",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/armor_pasgt_41210.json",
-      "sha256": "0ef4d0228f9c9872c0261dff3c0fc2e941a1dd36cb9ff436be7cc227ce9fc23d",
+      "sha256": "7e36103fbcc50b03779dd72237d80d9b7128545bc4834a44fa42f50df0061df4",
       "kind": "item"
     },
     {
@@ -2011,42 +2011,42 @@
     },
     {
       "path": "definitions/equipment/armor/hornet_body_armor_set_10563.json",
-      "sha256": "3b0ad213a9f184f4292804dd4f8d3b20c5721f771c0e10625af971c7d191f614",
+      "sha256": "9fe4b5c5d0aa3f6e49d8f5cab174d1eaf0ae6a0b8bdfb09a36a4dc8cbcb45645",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/armor/vityaz_body_armor_set_10556.json",
-      "sha256": "b1da09c94db8503454a0f29d7ccda25023d9ef0c3fe8f0534fbf2fd433a5dde3",
+      "sha256": "e8dea27c3e56de003593e5d052201a284ccc684d50c51cfdec3a25a7a6b71b78",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/backpacks/alice_medium_backpack_with_awning_10541.json",
-      "sha256": "d64df65603b52b756f4ca4269a1bdc51ccd69e33a3ad39dd2ac45ffc2c87560d",
+      "sha256": "2f04a893fe84658594eb2081c78b196e3d8fc749ceed4b181e59208502aa088d",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/backpacks/backpack_alice_medium_49010.json",
-      "sha256": "1f707bde5266c5351927d4bafd76993f9cc49ee67d8db194ef0048fa950578df",
+      "sha256": "4c4d8d159cbb8ab408681abdf658102b2e57c3e2384a32cd74e0cc5745ba5e69",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/backpacks/backpack_bundeswehr_combat_49020.json",
-      "sha256": "2d2d9bbd35922f34aad122474a57e606790414d4431f37ebae09de2680be37d0",
+      "sha256": "a59efca12301cf43ca705159164c00437b5e60f3514466683ac84b8bd23c5855",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/backpacks/backpack_kolobok_46020.json",
-      "sha256": "aedc88970ea98ed5d9ae34d4f08ed9d013a483365f7bb977ec49c6de07f5e3ef",
+      "sha256": "e82ace4bda5f53e276c6836da93b398cbad36ef366ca13325be191593c05743d",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/backpacks/backpack_rd_54_48010.json",
-      "sha256": "aa508c701a4b8edf935ba97b65c54c6d75d46f5c4060559d09d293675ec15276",
+      "sha256": "07617fb51072ccb24fbe1857494c6a51c90da9e85d194146517358f72d8ba62e",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/backpacks/backpack_sack_1_46010.json",
-      "sha256": "8c36aba96100403d825e4d46f21cd65638f6e05bb5ea08564763adfd5ce58748",
+      "sha256": "5e3341459d5c9bb20a3328db425352034f520a1a34929a62fdff0d24043439c4",
       "kind": "item"
     },
     {
@@ -2061,7 +2061,7 @@
     },
     {
       "path": "definitions/equipment/backpacks/backpack_tourist_ermak_46040.json",
-      "sha256": "5a13f4614e8e54deaaaf5930889e429bc4ecf0172bfa1888f735f1213ef59bc1",
+      "sha256": "a0615654e8213aff50af10a9bad631c0184dc257de72425c42baa9a1c0b4cbec",
       "kind": "item"
     },
     {
@@ -2076,17 +2076,17 @@
     },
     {
       "path": "definitions/equipment/belts/vest_belt_b_42630.json",
-      "sha256": "54117aa8a2b917db05fcee7a7c43372e18c236f195d1eeefa05ef45b7fbdb722",
+      "sha256": "2ebe9147e009b48effb1f76213d4c5b56f83640bf65b564bef97758b448ba35b",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/belts/vest_chicom_42610.json",
-      "sha256": "63597060a48a240de4a55f3426e42a6584adfb2c508f393f8e9a2863e1cad970",
+      "sha256": "fc3bb99d06303ce19d989d92744a0e23db012c0e7a82d8a98d0c3b5cef77c4ea",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/breathing_systems/backpack_kip_8_49900.json",
-      "sha256": "ad8ab72b6818db41b8327b711e82fb5ee1affa993d58a9dafaff49071c5cc45d",
+      "sha256": "2548b214c6aa09cb730194d6e67558ca6480cb15b4aad59eb8c49fe8a723c120",
       "kind": "item"
     },
     {
@@ -2356,27 +2356,27 @@
     },
     {
       "path": "definitions/equipment/eyewear/eye_patch_left_16000.json",
-      "sha256": "5615f84e07ecace39de4efc85cb5171d83839e6f8dded41dec30ca0405d37337",
+      "sha256": "59832a0092cc1a7168c14ff2283ca6fa81455fefd09fb608dac2281632efc574",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/eyewear/glasses_protective_ns_1_16035.json",
-      "sha256": "e6570d483fb21956e41b69ad26dc52298df7239a8a80c124416d513081bffd69",
+      "sha256": "63c3c0c64ff8f62290e0ed466f8858e0f8e17d68d8c4c41d910013fcbb759f75",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/eyewear/glasses_protective_oz3_7_16044.json",
-      "sha256": "c5a0caf51d766236262d57d2f35c129bd42fc99374d5232261236935046d6b3d",
+      "sha256": "df5ef5284d59c27c6520ed9cb303f08e062e5bf3c869bfb9a7c7043289b198c0",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/eyewear/glasses_protective_zp1_80_16040.json",
-      "sha256": "f51303fbcd4c53dac8e1498a1cb054806f5ca690b1f61ce9ab3c210822492f04",
+      "sha256": "8934f5e1b50df88d12ac9e19f325d409bacd76077bb68998fecd0009aa4251cc",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/eyewear/glasses_protective_zp2_80_16041.json",
-      "sha256": "6e407b9c3ca9eacb9ea185f6d95eb3d64fa302bf9972c6084a2f9845156d6973",
+      "sha256": "8347193cf17298585e246a41a42728ac4c610d028eec043e3e58a924afefb7cd",
       "kind": "item"
     },
     {
@@ -2481,42 +2481,42 @@
     },
     {
       "path": "definitions/equipment/gas_masks/gas_mask_rsh_4_10536.json",
-      "sha256": "743ad16949a30c15bb88d1eac680527ff74a030726220526bdb75c32cbd99fef",
+      "sha256": "57b38935349539940339f3235df5f0b23b002e900fc0edbfa7bf20cb6bf887a7",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/gas_masks/gasmask_gp_5_16530.json",
-      "sha256": "c3a7ec223e33abf0a5b49fa41ed123fc59c01396d60a340b2227b5e1e3f90b69",
+      "sha256": "2383eb1999ba10330dcde3ec2384f3a53eaf016c5981f727fd82173693d93649",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/gas_masks/gasmask_gp_7_16550.json",
-      "sha256": "b99a937a9d1bf186c0f55b1d3e2c86f555f0e2f6c0ecb4f5ae31d2a976c22b7b",
+      "sha256": "af13400ac6d22746325f8f34e254c8a10c6382ec241bfd5572cddd738e2ac919",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/gas_masks/gasmask_gp_7vm_16555.json",
-      "sha256": "b8523586886a23190bdc7f500756f3f602f78ec4413b8ecf89c2add5251418e8",
+      "sha256": "585fdd346210c24ada5981af8984bd988f1c584f17a75a90a7a63667ac4c9461",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/gas_masks/gasmask_pbf_16540.json",
-      "sha256": "a18dd72c96b4a8f53389cfcc3546b952f71e9aa232f3953c11f82b56f2811ca5",
+      "sha256": "b0bcf0c3b94f6cabb2afe3f8043a82d86d8abb0a6a537dc3021902b1bf9955dc",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/gas_masks/gasmask_rpg_67_16510.json",
-      "sha256": "c88db76339bd7c58699e3c7877b864deef3360770d356d197732227f68ab4e0f",
+      "sha256": "1fadf05503d6741eb33ded733807f140c5ee5448baa007056e70642340864b0e",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/gas_masks/gasmask_u_2k_16520.json",
-      "sha256": "3431a9cc71992a080a4b5b287d5800c07c856bb59bd7cba0f92803c4006c1157",
+      "sha256": "2eb7be619e997459d62858ea869b4e1c76ecbf6827a1d4186bac54337d789020",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/gas_masks/hornet_gas_mask_set_10560.json",
-      "sha256": "a758a5b7cd98202affc0dfd7e9d3882345efa467e657b41f45a99e6be9791f7f",
+      "sha256": "717f005a0cfe28f44d253cef6118488a5b1264658bf0fd0bc12ede863790c9fd",
       "kind": "item"
     },
     {
@@ -2546,7 +2546,7 @@
     },
     {
       "path": "definitions/equipment/gloves/hornet_gloves_set_10561.json",
-      "sha256": "42de45db56e9144acf4e8d180c7257e978b9e4df6cda84adc18b1df865cb976f",
+      "sha256": "431cddbb9a23a736d168adcacae1413c03426faba6292341a7bb1de1b68c3419",
       "kind": "item"
     },
     {
@@ -2556,12 +2556,12 @@
     },
     {
       "path": "definitions/equipment/headwear/cap_bandana_1_13060.json",
-      "sha256": "8ce6ae97a34fc15a63a6bcc42bd2319df19c672605fd713918a260b6e6c6c9c0",
+      "sha256": "9225d66119b726a89cd36a64f3443503c23c96b3881f43a35d976346fa962db8",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/headwear/cap_hatvelur_12060.json",
-      "sha256": "69f82d87f01f5d0afc744d70c022186e2ca2f988921477ecda0acf047ec0a78c",
+      "sha256": "702ca99f93fa6f0a3d914b9e66682c56c8bf8da34dfc5ec7274d70f60b1a811d",
       "kind": "item"
     },
     {
@@ -2571,32 +2571,32 @@
     },
     {
       "path": "definitions/equipment/headwear/hat_knitted_1_12040.json",
-      "sha256": "f73a8826e4d315848e7d1e337843d3e791b941507e7216f262e09dce115eba71",
+      "sha256": "d099b654cb8be963a3e83dc6be16cd44b0ae01c636e9c0628e8fead913eee495",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/headwear/hat_knitted_2_12041.json",
-      "sha256": "0d90ff02f94b62c5b8d14c69da4c30c326b7ea3cda4039930f688014a6f4f19e",
+      "sha256": "0ce1bce5dd22bae7b8c34ea4ee8a97c1ad217638b368d12a5d504ecf8b70a86c",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/headwear/hat_knitted_3_12042.json",
-      "sha256": "f1e4a39ecc911a4ca7490902eba422ddc2ed23fcb8ebd4f8484c38ba9c544949",
+      "sha256": "ff6d824a64e5d82811dd8e8ab074c3e1a85f016fc28c8eb0c40966c4a551ba70",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/headwear/hat_knitted_4_12050.json",
-      "sha256": "50a74651a0fa7705971e56cef5770ffe74882a924f37421c82cfdcb8ea5c8301",
+      "sha256": "a8cfc4654e03d8228822dc599b36959bfd9c786ba42ac605e50045db7f94b996",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/headwear/hat_knitted_5_12043.json",
-      "sha256": "b230f364bc890c3f35ff63c9fd23f883165d3fa90f52e8cc5fda69333acff447",
+      "sha256": "6b481185d0d91f4b53fff0c36c314b30b770de52ebb71a7df45c5b780a329ef6",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/headwear/hat_knitted_rolled_up_13070.json",
-      "sha256": "cce2eb2ce07e6082723c0d1a48aea637bc75e2153cf27906b17d0977f4c25eb6",
+      "sha256": "2bbb1bfc6a4d54227b2b277fe5f6bfce20e131892918f6042812e387bc3f87b1",
       "kind": "item"
     },
     {
@@ -2661,47 +2661,47 @@
     },
     {
       "path": "definitions/equipment/helmets/cap_baceball_12010.json",
-      "sha256": "77da810666c82e55ff499003f01574b9439c8799326852c02d43c254d0aab300",
+      "sha256": "0e825502728ae31dcfa98466c4a00e0ad9a993e2b5cd8d19636dbb956c82326b",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/cap_beret_1_13010.json",
-      "sha256": "23c0e248fb26cb59bc14df24daf64a70bce7189994d3cac20c78055d7605358e",
+      "sha256": "48773025f21013c42c48c2dcaf8ed16b5d9745560489976e347392578c4377c0",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/cap_fabric_12930.json",
-      "sha256": "b022e1d732a61576cfaf16057aebed13fae6fe526283d6410bce64afc17a34db",
+      "sha256": "0af973ac2e79664a5cf18d3b3b03bbc40b33c0d9606dc5d501ee459a93387092",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/cap_furcap_12920.json",
-      "sha256": "f987ec364f9bce403235f2d974158a69d86d491d0bfede4b8348ec867e37281a",
+      "sha256": "45ce65cdcd9e52e96f6b6f8264b54598d61dadade3a27df6eca82a0be18af64b",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/cap_leather_thin_octagal_12910.json",
-      "sha256": "11f228c5f5d18d8d4c2777dba658a0912b1ff94f9892e68e8aadec03cc77a16a",
+      "sha256": "a653e7271d3e8c02dee0557902224c5647875b79d47b903d59ce54bd800f5686",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/cap_military_field_ussr_13030.json",
-      "sha256": "86bb782c9a79434f6f2e8bc0673abe705fac3e0118a73b3b7f7cdd63079f2cdb",
+      "sha256": "30aac579ff1daa51a6996240d6087d34868446b7f1cc50b4894e6759b4f290c6",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/cap_military_forage_13410.json",
-      "sha256": "a21d21b35ba49a238d64b7956e81667f65c07d403d5e229fa3a40306525842d6",
+      "sha256": "8c4f6df6bea6c515a4aaa63070d983e39ff92ac28256a21aacbdc6aeea04fd54",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/cap_panama_us_13510.json",
-      "sha256": "fecee42a3dac7ad42a5a83341b51e15948e1ab55d7ab2c5ec3d2e9f05292fa5f",
+      "sha256": "a49de0943acd2081e2b077cf3cdc9045bef938555606677e4088a247b52d1460",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/cap_panama_ussr_13020.json",
-      "sha256": "ea2cb99b6892bfe8c35fcca72818121d301a1f548d75a2018618ac71cd2f070c",
+      "sha256": "893eb25b5991db673e5705f129e4469b02a41a7df1423abc8ce7e57ceb775fcf",
       "kind": "item"
     },
     {
@@ -2711,82 +2711,82 @@
     },
     {
       "path": "definitions/equipment/helmets/hat_ear_flaps_1_12030.json",
-      "sha256": "9e332e996963dfcbaa017271b46d7b4b9ba3016861ce03f7d48ef6d42e83d58a",
+      "sha256": "e2532e9402cc9bf3169d91c65d266e84ff018fdb81b080473e4ab110d67b2c3c",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/hat_ear_flaps_military_13040.json",
-      "sha256": "b3658fb8d2cc27f0d5dd8836a66ac34f5377fc173a999f79f680d12fc1b3a288",
+      "sha256": "f5f8b29ea1ea6e25b013a5a8e18766278b27c2570b79a7383778dd86c8ac22ad",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/hat_ear_flaps_military_vmf_13041.json",
-      "sha256": "c80197d9999b4885655057aa6cfe79f78b4ade1982f73ef6152c570f7ce8b73e",
+      "sha256": "fb87417eff6b14a7c09e89844cfb5d68ecfffc31df09d645d380b0a9b370fe5f",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/helmet_6b7_15080.json",
-      "sha256": "ea867bd361b99c6e81420c7588b633354d8291f1e673f4aa936e5c04c674f9e1",
+      "sha256": "6ba4868487e76e810edaec478efdd8c1780100d25476c93b4958c25f778213e8",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/helmet_k6_z_15074.json",
-      "sha256": "57ed194063607050b296c784801cb82cc29bfd69d547223c7182a339954ecf17",
+      "sha256": "70e6c7dc25aae9a97f19268c7baaf9af5ebcb65318cfa809372449b46052c42c",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/helmet_k6_z_novisor_15070.json",
-      "sha256": "3ac340f072574cf7357019a1dfcaf8464a6e2609e67fd0ff71292442568a879e",
+      "sha256": "d728103707538292980c45e4b854669394d9a1e4dc5ef70b7c747229550ec540",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/helmet_m1_15100.json",
-      "sha256": "ff48a40b453160d93065297f5286e905ddcb5f8fccb842f1233c6eaad71330c3",
+      "sha256": "45bc973eb6edc53bd153dc2979afe83d567437e093a6e2be2aea46bde3005594",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/helmet_pasgt_15110.json",
-      "sha256": "d3d71e00da1c1df406e2d18dd30daed34cbbbfc1bef1e0f8c84cf5c568ad70a8",
+      "sha256": "07cab93ee46ee7323de9a29c7650d726c4be290e503dc0d24d23cc9f3360cb0f",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/helmet_tank_15120.json",
-      "sha256": "4aa5cc7a237edf20ca7f840c1bc20e4989ec21a7e5a0f1970edf5ee6060ce290",
+      "sha256": "b5bdfac57bc90cb5de659823a26c954cc8ea348ac17f8ae628a0287ac6b936c4",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/santahat_02_12005.json",
-      "sha256": "29e2f85a4b369a69cfeb2dd5fac31d9ffcccd9b7e38fee201999e68705c3533a",
+      "sha256": "5985011ae36c4cd366ec54dface44947240c25425b7082a01d57de68beb7e21e",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/ssh_68_helmet_15010.json",
-      "sha256": "b28e77701a2b7db674d354aedc525e3fd80d3630f567ed92c5c6fb440ed5dd1c",
+      "sha256": "d9e1d92ca90e3d968bc63d4599ce7abcfe9659cb597cd8ea872e83d94058ff6d",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/helmets/worker_s_helmet_10550.json",
-      "sha256": "914cf98d642f19a6611691e39bafc5a17026d925085f2ca68fa5e4ce81465302",
+      "sha256": "0e4b8e9adeefc8eaef79db461074885508fc34fe0133aeb64edf33ad9efe178c",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/masks/arafatka_1_18011.json",
-      "sha256": "040dc938b25d3b5c1de03de052ae33d0b40d2fbde5fc801e5f22b864e591f899",
+      "sha256": "83e522a01e1d85d83cc7ceacedf393aff11c66e39baa6d14428fb12796def931",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/masks/balaclava_elastic_1_17024.json",
-      "sha256": "d0433c25add0e446a5c3bebb919c381cd2c5ba06fc81eb0fe033ab2c516da466",
+      "sha256": "3e6621937af975548795dbe68aeab1800242bce5524fab27fbac33959e115c76",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/masks/balaclava_knitted_1_17020.json",
-      "sha256": "0ab487767da920359fa69837b110c6972b7900891876d801e5a99455d32c4555",
+      "sha256": "b02f72f0fc5daa1e22b49e0c4493a66da1265919c70a2c03142c8c42d6558354",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/masks/bandana_2_17010.json",
-      "sha256": "f8c31e774d13273b4bd55e019cf6782d7af936e86436bff52d0a2cf505963fb2",
+      "sha256": "ee832acbdabef6c274342116f612394081740130f5a77b22046ac9faf2c5fced",
       "kind": "item"
     },
     {
@@ -2796,12 +2796,12 @@
     },
     {
       "path": "definitions/equipment/masks/mask_gauze_16410.json",
-      "sha256": "206b4fd00bd2a5b3f7b257ce107c591dfefc843605ec1226c0ac3c221fddde58",
+      "sha256": "01d19ab5be3a3704a161d4c6830053a23af11946f900af572ec491d41200a77c",
       "kind": "item"
     },
     {
       "path": "definitions/equipment/masks/medical_mask_10510.json",
-      "sha256": "5a7f9013e685ef7076a4e4a67b07ab8763df932f9afe99f3f9efc259bb5275a2",
+      "sha256": "6d54c70bbc491933d3a8f21dd14cc240d3914264b7d6ef17fd395a2ab2016abf",
       "kind": "item"
     },
     {
@@ -2881,7 +2881,7 @@
     },
     {
       "path": "definitions/equipment/suits/hev_kih_5_64020.json",
-      "sha256": "49c86fba6870dd82d04e44b7d132f625998617a84a41743230a12b1526f5ccd7",
+      "sha256": "50effea0bff114b3dc0a2483e6287bcec039b1e6967d47a01abdd73897315d73",
       "kind": "item"
     },
     {
@@ -2891,7 +2891,7 @@
     },
     {
       "path": "definitions/equipment/suits/hev_ozk_64010.json",
-      "sha256": "3401170a55c14ec4c8ec711c488887e60989bc4d6a921f811bd1742d8527cd71",
+      "sha256": "b4d64468d7a49ddc87b0883b719a4c7797c049175bf4b00efb540a8f86151871",
       "kind": "item"
     },
     {
@@ -2906,7 +2906,7 @@
     },
     {
       "path": "definitions/equipment/suits/vityaz_helmet_set_10559.json",
-      "sha256": "87ef69ad49763bdffd7fa84590e16b7f7236d14841569c3c8e38191bf8f02f69",
+      "sha256": "17cab49e4a38e2068c18c0a63468fb9a2aaa3140e72ebe84db9505ac66ea06d9",
       "kind": "item"
     },
     {
@@ -2916,7 +2916,7 @@
     },
     {
       "path": "definitions/equipment/vests/vest_bvd_42650.json",
-      "sha256": "60567de68fdf60d217c6d79bb2dc511557da0e63af7d82ab3752d19669a1530b",
+      "sha256": "ff90b36f49e393dcc3e39a65a1c077c2f3f3545b175257dc66bc41bd6da1c2c5",
       "kind": "item"
     },
     {
@@ -11226,62 +11226,62 @@
     },
     {
       "path": "definitions/weapons/assault_rifles/ak101_5280.json",
-      "sha256": "dffcf45b44e62553962d210bcc0c0109e7efde3844625ede69719adcba1c4147",
+      "sha256": "b83d88c1df0bbe7f9a2d770e715903f64ce4d39451b51a180c28da072673135a",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak102_5281.json",
-      "sha256": "cf680122203c534169686eb5247168f7ee788d23311021994534835603ec3900",
+      "sha256": "8abb44c0a5df1305162760ff59241da1395ba9d5546187272032c1ad3b53b276",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak108_5301.json",
-      "sha256": "d346988fe6f1f1cf6e7324beca45d6936c6e7988b2992bc91d94eb6e9340f201",
+      "sha256": "4041808f14400fb0fc9c43e38e8d3a1bda67a0c35d8b62e3a993c97d7ccbfad4",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak_103_5282.json",
-      "sha256": "87143e1575063fa1f2fb8bfbdee204e353c3a2306e3b0fbaa101db1edd3fbc42",
+      "sha256": "79a99afcc9860d28aa7e5b6cce88eb6798f404a9dbbbb1dda1c76f3570254501",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak_104_5283.json",
-      "sha256": "9739040119ebb449266c6b1bc631b4bc9a24f7efd7bc4b20c80bfaf0aa947a9b",
+      "sha256": "d6b9807b1c5d5d0b8e2c31458880c95f139ce41091c183b795a7b69f12c8eab3",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak_105_5284.json",
-      "sha256": "b5505c06f139ead0acc8400d3ac71740e7f516ccee66152ee300d160e33e916b",
+      "sha256": "8cecce530f15d8697fc99c3dd3c6401cb6867107d571e42d37f6aaf7c45d0628",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak_107_5300.json",
-      "sha256": "143b57a285a8459b33f520e14216d989e58f7798f2b69c9e237bfe457d1bac8a",
+      "sha256": "accd441793e1bd6f126399ee110c5ebde77cf34686308366289d55109850bcfa",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak_109_5302.json",
-      "sha256": "4438def4988636f47751f9e30f401d1bdb1b3c45cbef60c4be2ad1e7dcd6d681",
+      "sha256": "58f3f4230115e2f6adc634f9ca370ee5b12478de75dfecbebe5875adebaa57ce",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak_74_5210.json",
-      "sha256": "f045c4df37e490aa227c8d9160db0222a65ca8d9a4814fab5293c835cbe73f08",
+      "sha256": "5e9f351313c2641147c96ce28d62a8800c2f369b609a8297351fc2abda8c6af7",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/ak_74m_5250.json",
-      "sha256": "56a173a41d04b25ca624092a6f47ef054d31044c35cf45559f5915254ad128cd",
+      "sha256": "d17ca169ec83129958c872d56d0c68fafdbb0d47a88eb66a3a3afb66d50992df",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/akm_5190.json",
-      "sha256": "386d4fb044cf3a491f464568480bfc69b3af23f5b7edf02d193d823eef841838",
+      "sha256": "17b0966979fbb72bf9f6a77c1fe766c78051178cbe7d76cc4eb5c1b61ba86507",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/akms_5192.json",
-      "sha256": "66d8a60002b4f477321833a59269c8b90485d1e8eb4dd3c91284e9a482380b14",
+      "sha256": "e2143c43887b285a997c81f3a9de2bb3c8fd32d00a7fd12b1ecb30cd67627947",
       "kind": "item"
     },
     {
@@ -11486,7 +11486,7 @@
     },
     {
       "path": "definitions/weapons/revolvers/nagant_revolver_2050.json",
-      "sha256": "7b9baa773e72da6a9856361c4f90f6ca130eb62582ad221f0c24b1f8de0353e4",
+      "sha256": "0975a719aba6ef2ef21b6c2ccda6122e2cb14b79ffddf03792167400b5926030",
       "kind": "item"
     },
     {
@@ -11731,12 +11731,12 @@
     },
     {
       "path": "definitions/weapons/assault_rifles/ak12_bas_1000002.json",
-      "sha256": "ab276449b9c2915d4baba5e8cd59903d8b9838394ea014ebbeb28c0de4a8cd0f",
+      "sha256": "0e09814599a14c2b38fdad0fed7f979d1ed4706dc35e404e99d023e0e7e03fa3",
       "kind": "item"
     },
     {
       "path": "definitions/weapons/assault_rifles/wpn_ak104_alfa_so_1000003.json",
-      "sha256": "ddd6b0cf66f2e18f4fc40f39c890595034fbff9c990e880768c14637a304a47d",
+      "sha256": "3f72a04c7920f12ce0c6be73a27fa546472e050d106f76ec9473a33836684351",
       "kind": "item"
     }
   ]

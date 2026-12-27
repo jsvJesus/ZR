@@ -328,6 +328,7 @@ namespace Runtime.Viewport
 
             context.PixelShader.Set(shader);
             context.Draw(3, 0);
+            FrameProfiler.Frame.Count(1);
 
             for (int slot = 0; slot < 4; slot++)
             {

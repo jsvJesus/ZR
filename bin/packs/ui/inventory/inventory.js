@@ -75,7 +75,10 @@ window.setInventoryTextures = function (data) {
 
 window.updateInventory = function (snapshot) {
     const items = new Map(snapshot.backpack.map(item => [item.instanceId, item]));
-    for (const item of Object.values(snapshot.equipment)) items.set(item.instanceId, item);
+    for (const item of snapshot.equippedItems) items.set(item.instanceId, item);
+    snapshot.combatEquipment = Object.fromEntries(
+        Object.entries(snapshot.equippedSlots).map(([slot, id]) => [slot, items.get(id)])
+    );
     snapshot.quickSlots = snapshot.quickSlots.map(id => items.get(id) || null);
     window.restoreInventoryIcons?.(snapshot);
     inventory = snapshot;

@@ -112,13 +112,14 @@
 
     <section id="character-window" class="window" hidden>
         <header class="window-header">
-            <span id="character-title">Экипировка игрока</span>
+            <span id="character-title" class="storage-title">Экипировка игрока</span>
             <button data-close class="close-button" aria-label="Закрыть экипировку"></button>
         </header>
 
-        <div id="character-background"></div>
-        <div id="character-preview"></div>
-        <div id="equipment-slots"></div>
+        <div id="equipment-layout">
+            <div id="character-preview"></div>
+            <div id="equipment-slots"></div>
+        </div>
         <nav class="character-tabs" aria-label="Персонаж">
             <button data-character-tab="equipment" data-title="Экипировка игрока">Экипировка [U]</button>
             <button data-character-tab="achievements" data-title="Достижения">Достижения [O]</button>

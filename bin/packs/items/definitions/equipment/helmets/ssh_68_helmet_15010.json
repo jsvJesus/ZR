@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_ssh68.dds",
+    "IconName": "characters2/new_clothing/icons/item_15010-84e0f71aacbd49548e4a51933126f644a9b952d7898407d812bd9fa8b46524a7.dds",
     "InventorySound": "clothes",
     "ModelNames": {
       "$i:0": "characters2/clothing/cap/cap_ssh68/cap_ssh68.model"
@@ -55,7 +55,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 1.3
+    "Weight": 1.3,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -103,6 +106,26 @@
     "hit_sfx": "sfx/hits/armor_helmet.xml",
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_ssh68/cap_ssh68.model",
+    "rotationX": 0,
+    "rotationY": -90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

@@ -5,7 +5,7 @@ body.inventory-window-open #inventory-root {
 }
 
 .storage-window {
-    --cell-size: 40px;
+    --cell-size: 48px;
     --columns: 10;
     --panel-width: min(calc(var(--columns) * (var(--cell-size) + 2px) + 44px), 100vw);
     --panel-height: min(calc(8 * (var(--cell-size) + 2px) + 130px), 100vh - 28px);
@@ -28,15 +28,25 @@ body.inventory-window-open #inventory-root {
     top: clamp(0px, 14px, 100vh - var(--panel-height));
 }
 
-.storage-window::before {
+.storage-window, #character-window {
+    --panel-shape: polygon(0 0, 100% 0, 100% 100%, 16px 100%, 16px 52px, 0 36px);
+}
+
+.storage-window::before,
+#character-window::before {
     inset: 0;
     border: none;
     border-image: none;
     background: rgba(0, 0, 0, .88);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%, 16px 52px, 0 36px);
 }
 
-.storage-window .window-header {
+.storage-window::before,
+#character-window {
+    clip-path: var(--panel-shape);
+}
+
+.storage-window .window-header,
+#character-window .window-header {
     cursor: move;
     touch-action: none;
     inset: 4px 9px auto;
@@ -69,19 +79,24 @@ body.inventory-window-open #inventory-root {
     background: var(--storage, none) center / contain no-repeat;
 }
 
-.storage-window .close-button {
+.storage-window .close-button,
+#character-window .close-button {
     flex: none;
+    width: 22px;
+    height: 22px;
+    background-size: contain;
     margin-left: 9px;
     opacity: .76;
 }
-.storage-window .close-button:hover { opacity: 1; }
+.storage-window .close-button:hover,
+#character-window .close-button:hover { opacity: 1; }
 
 .storage-filters {
     position: static;
     display: flex;
     align-items: center;
     margin-left: auto;
-    height: 22px;
+    height: 26px;
     gap: 0;
 }
 
@@ -89,8 +104,8 @@ body.inventory-window-open #inventory-root {
     position: relative;
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -99,20 +114,20 @@ body.inventory-window-open #inventory-root {
 
 .storage-filters button::before {
     content: "";
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     opacity: .65;
-    background: var(--filters, none) var(--sprite-x, 0px) 0 / 144px 36px no-repeat;
+    background: var(--filters, none) var(--sprite-x, 0px) 0 / 176px 44px no-repeat;
 }
 
-.storage-filters [data-filter="Cloth"] { --sprite-x: -36px; }
+.storage-filters [data-filter="Cloth"] { --sprite-x: -44px; }
 .storage-filters [data-filter="Ammo"]::before {
-    background: var(--ammoFilter, none) center / 14px auto no-repeat;
+    background: var(--ammoFilter, none) center / 17px auto no-repeat;
 }
-.storage-filters [data-filter="Buff"] { --sprite-x: -18px; }
-.storage-filters [data-filter="Gadget"] { --sprite-x: -108px; }
-.storage-filters [data-filter="Artifact"] { --sprite-x: -90px; }
-.storage-filters [data-filter="Other"] { --sprite-x: -54px; }
+.storage-filters [data-filter="Buff"] { --sprite-x: -22px; }
+.storage-filters [data-filter="Gadget"] { --sprite-x: -132px; }
+.storage-filters [data-filter="Artifact"] { --sprite-x: -110px; }
+.storage-filters [data-filter="Other"] { --sprite-x: -66px; }
 .storage-filters button:is(:hover, .active)::before {
     opacity: 1;
     filter: brightness(1.4);
@@ -232,6 +247,10 @@ body.inventory-window-open #inventory-root {
 .storage-grid .slot {
     width: auto;
     height: auto;
+}
+
+.storage-grid .slot,
+#equipment-slots .slot {
     min-width: 0;
     min-height: 0;
     background: #111;
@@ -239,7 +258,8 @@ body.inventory-window-open #inventory-root {
     outline: 1px solid #252525;
     outline-offset: -1px;
 }
-.storage-grid .slot::before { content: none; }
+.storage-grid .slot::before,
+#equipment-slots .slot::before { content: none; }
 .storage-grid .backpack-extension { outline-color: #383d32; }
 .storage-grid .grid-item {
     position: relative;
@@ -247,7 +267,8 @@ body.inventory-window-open #inventory-root {
     container-type: size;
     cursor: grab;
 }
-.storage-grid .grid-item:hover {
+.storage-grid .grid-item:hover,
+#equipment-slots .slot:not(.gear-locked):hover {
     outline-color: #998e6c;
     background: #23231f;
 }
@@ -435,21 +456,26 @@ body.inventory-dragging #inventory-trash::after { content: none; }
 }
 
 #character-window {
-    --gear-height: 562px;
-    width: 438px;
-    height: var(--gear-height);
+    --gear-top: 36px;
+    --gear-side: 24px;
+    --gear-cell: 48px;
+    --gear-gap: 4px;
+    --preview-height: clamp(200px, 100vh - 450px, 336px);
+    top: 52px;
+    width: calc(2 * var(--gear-side) + 9 * var(--gear-cell) + 2 * var(--gear-gap));
+    height: calc(var(--gear-top) + 6 * var(--gear-cell) + 3 * var(--gear-gap) + var(--preview-height) + 44px);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
     transform: scale(var(--widget-scale, 1));
     transform-origin: top left;
     overflow: hidden;
 }
 
-#character-window .window-header {
-    cursor: move;
-    touch-action: none;
-}
-
 #character-window .character-tabs {
     top: auto;
+    left: var(--gear-side);
+    right: var(--gear-side);
     bottom: 8px;
     height: 24px;
 }
@@ -459,18 +485,20 @@ body.inventory-dragging #inventory-trash::after { content: none; }
     padding: 0 2px;
     white-space: nowrap;
     font-size: 12px;
-    background: var(--ui-recess);
-    border: 1px solid var(--border);
+    background: #111;
+    border: 1px solid #252525;
+    color: #a2a2a2;
 }
 
 .character-tabs button:is(.active, :hover) {
-    color: var(--accent);
-    border-color: var(--accent);
+    color: #ededeb;
+    border-color: #998e6c;
+    background: #23231f;
 }
 
 #profile-window, #achievements {
     position: absolute;
-    inset: 36px 8px 37px;
+    inset: 36px var(--gear-side) 37px;
     width: auto;
     height: auto;
 }
@@ -481,13 +509,14 @@ body.inventory-dragging #inventory-trash::after { content: none; }
 }
 
 #quick-slots {
+    --cell-size: 64px;
     display: flex;
     left: auto;
     top: auto;
     right: 8px;
     bottom: 6px;
     width: max-content;
-    height: 60px;
+    height: var(--cell-size);
     gap: 5px;
     z-index: 50;
     transform-origin: bottom right;
@@ -496,8 +525,8 @@ body.inventory-dragging #inventory-trash::after { content: none; }
 }
 
 #quick-slots .quick-slot {
-    width: 60px;
-    height: 60px;
+    width: var(--cell-size);
+    height: var(--cell-size);
     background: var(--ui-recess);
     border: 1px solid #625d4d;
     box-shadow: inset 0 0 0 2px #040605, inset 0 0 0 3px #5a594930;
@@ -512,5 +541,5 @@ body.inventory-dragging #inventory-trash::after { content: none; }
 
 #quick-slots .item-icon {
     top: 12px;
-    height: 48px;
+    height: calc(var(--cell-size) - 12px);
 }

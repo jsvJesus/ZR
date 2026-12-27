@@ -1,489 +1,81 @@
 "use strict";
 
-const mainEquipmentLayout = [
-    {
-        id: 105,
-        name: "Шлем",
-        icon: "helmet",
-        x: 10,
-        y: 38,
-        width: 124,
-        height: 146,
-        modules: [
-            {
-                id: 107,
-                name: "Маска",
-                icon: "mask",
-                area: "2 / 3"
-            },
-            {
-                id: 201,
-                name: "ПНВ / Налобный фонарь",
-                short: "ПНВ",
-                area: "3 / 3"
-            },
-            {
-                id: 202,
-                name: "Забрало",
-                short: "ЗБ",
-                area: "4 / 3"
-            }
-        ]
-    },
-    {
-        id: 126,
-        name: "Бронежилет",
-        icon: "armor",
-        x: 302,
-        y: 38,
-        width: 124,
-        height: 146,
-        modules: [
-            {
-                id: 203,
-                name: "Бронепластина",
-                short: "БП",
-                area: "2 / 3"
-            },
-            {
-                id: 133,
-                name: "Пояс",
-                icon: "vest",
-                area: "3 / 3"
-            },
-            {
-                id: 204,
-                name: "Артефакт 1",
-                short: "А1",
-                area: "4 / 1"
-            },
-            {
-                id: 205,
-                name: "Артефакт 2",
-                short: "А2",
-                area: "4 / 2"
-            },
-            {
-                id: 206,
-                name: "Артефакт 3",
-                short: "А3",
-                area: "4 / 3"
-            }
-        ]
-    },
-    {
-        id: 121,
-        name: "Перчатки",
-        icon: "hands",
-        x: 25,
-        y: 194,
-        width: 94,
-        height: 86
-    },
-    {
-        id: 127,
-        name: "Рюкзак",
-        icon: "backpack",
-        x: 317,
-        y: 194,
-        width: 94,
-        height: 86
-    },
-    {
-        id: 52,
-        name: "Пистолет [3]",
-        icon: "secondary",
-        x: 25,
-        y: 290,
-        width: 94,
-        height: 86
-    },
-    {
-        id: null,
-        name: "Нож [B]",
-        icon: "melee",
-        x: 317,
-        y: 290,
-        width: 94,
-        height: 86
-    }
-];
-
-const lowerEquipmentLayout = [
-    {
-        id: 50,
-        name: "Основное оружие [1]",
-        icon: "primary"
-    },
-    {
-        id: 51,
-        name: "Вторичное оружие [2]",
-        icon: "primary"
-    }
-];
-
-const weaponModuleLayout = [
-    {
-        kind: 1,
-        name: "Прицел",
-        short: "ОП"
-    },
-    {
-        kind: 2,
-        name: "Дульное устройство",
-        short: "ДУ"
-    },
-    {
-        kind: 3,
-        hideWhenUnavailable: true,
-        name: "Магазин",
-        short: "МГ"
-    },
-    {
-        kind: 4,
-        name: "Подствольный модуль",
-        short: "ПМ"
-    },
-    {
-        kind: 5,
-        name: "Тактический модуль",
-        short: "ТМ"
-    },
-    {
-        kind: 6,
-        name: "Крепление",
-        short: "КР"
-    }
+const equipmentGroups = [
+    {name: "head", slots: [
+        {id: 107, name: "Mask", icon: "mask"},
+        {id: 105, name: "Head", icon: "helmet"},
+        {id: 106, name: "Face", icon: "glasses"}
+    ]},
+    {name: "left", slots: [
+        {id: 126, name: "Armor", icon: "armor"},
+        {id: 127, name: "Backpack", icon: "backpack"}
+    ]},
+    {name: "right", slots: [
+        {id: 121, name: "Gloves", icon: "hands"},
+        {id: 133, name: "Belt", icon: "belt"}
+    ]},
+    {name: "weapons", slots: [
+        {id: 50, name: "Primary Weapon", icon: "primary", key: "1"},
+        {id: 52, name: "Pistol", icon: "secondary", key: "3"},
+        {id: 51, name: "Secondary Weapon", icon: "primary", key: "2"},
+        {id: null, name: "Knife", icon: "melee", key: "B"}
+    ]}
 ];
 
 let latestStats = null;
 
 function getPrimaryEquipmentSlots() {
     const result = new Map();
-
-    const priorities = [
-        126, 127, 105, 121,
-        50, 51, 52,
-        133, 107,
-        201, 202, 203,
-        204, 205, 206
-    ];
-
-    priorities.forEach(slotId => {
-        const item = inventory.combatEquipment?.[slotId];
-
-        if (item && !result.has(item.instanceId)) {
-            result.set(item.instanceId, slotId);
-        }
-    });
-
+    const priorities = [126, 127, 105, 121, 50, 51, 52, 107, 106, 133];
+    for (const id of priorities) {
+        const item = inventory.combatEquipment?.[id];
+        if (item && !result.has(item.instanceId)) result.set(item.instanceId, id);
+    }
     return result;
 }
 
-function createGearSlot(definition, primarySlots, isModule = false) {
-    const slot = createElement(
-        "div",
-        isModule
-            ? "slot module-slot"
-            : "slot equipment-slot"
-    );
+function createGearSlot(definition, primarySlots) {
+    const {id, name, key} = definition;
+    const slot = createElement("div", "slot equipment-slot");
+    slot.setAttribute("aria-label", name);
 
-    slot.setAttribute("aria-label", definition.name);
-
-    const item = definition.id !== null
-        ? inventory.combatEquipment?.[definition.id]
-        : null;
-
-    const duplicate = item &&
-        primarySlots.get(item.instanceId) !== definition.id;
-
-    const integrated =
-        definition.id === 202 &&
-        inventory.helmetHasIntegratedVisor;
-
-    const available =
-        inventory.moduleAvailability?.[definition.id] !== false;
-
-    const locked =
-        definition.id === null ||
-        duplicate ||
-        integrated ||
-        !available;
-
-    if (locked) {
+    const item = inventory.combatEquipment?.[id];
+    const duplicate = item && primarySlots.get(item.instanceId) !== id;
+    if (id === null || duplicate) {
         slot.classList.add("gear-locked");
         slot.setAttribute("aria-disabled", "true");
-
-        if (integrated) {
-            slot.classList.add("integrated-module");
-
-            slot.appendChild(
-                createElement(
-                    "span",
-                    "module-label",
-                    "Встроено"
-                )
-            );
-
-            slot.title = "Встроенное забрало шлема";
-        } else if (duplicate) {
-            renderEmptySlot(slot, {
-                name: definition.name,
-                icon: "locked"
-            });
-
-            slot.title = "Занято другим предметом";
-        } else {
-            renderEmptySlot(slot, definition);
-
-            if (!textures[definition.icon] && definition.short) {
-                slot.appendChild(
-                    createElement(
-                        "span",
-                        "module-label",
-                        definition.short
-                    )
-                );
-            }
-
-            slot.title = definition.name +
-                " · Модуль недоступен";
-        }
+        renderEmptySlot(slot, duplicate ? {name, icon: "locked"} : definition);
+        if (duplicate) slot.title = "Занято другим предметом";
     } else {
         slot.dataset.container = "equipment";
-        slot.dataset.slotId = definition.id;
-
+        slot.dataset.slotId = id;
         if (item) {
             renderItem(slot, item);
+            slot.appendChild(createElement("span", "gear-caption", item.name));
         } else {
             renderEmptySlot(slot, definition);
-
-            if (!textures[definition.icon] && definition.short) {
-                slot.appendChild(
-                    createElement(
-                        "span",
-                        "module-label",
-                        definition.short
-                    )
-                );
-            }
         }
     }
 
-    const binding =
-        definition.name.match(/ \[([123B])\]$/);
-
-    if (binding) {
-        slot.appendChild(
-            createElement(
-                "span",
-                "equipment-slot-key",
-                binding[1]
-            )
-        );
-    }
-
+    if (key) slot.appendChild(createElement("span", "equipment-slot-key", key));
     return slot;
-}
-
-function createEquipmentBlock(definition, primarySlots) {
-    const block = createElement(
-        "div",
-        "gear-block"
-    );
-
-    if (definition.x !== undefined) {
-        block.style.left = `${definition.x}px`;
-        block.style.top = `${definition.y}px`;
-        block.style.width = `${definition.width}px`;
-        block.style.height = `${definition.height}px`;
-    }
-
-    const hasModules = Boolean(definition.modules?.length);
-
-    block.classList.add(
-        hasModules
-            ? "gear-module-group"
-            : "gear-single-group"
-    );
-
-    const caption = createElement(
-        "div",
-        "gear-group-title",
-        definition.name.replace(/ \[[123B]\]$/, "")
-    );
-
-    block.appendChild(caption);
-
-    const mainSlot = createGearSlot(
-        definition,
-        primarySlots
-    );
-
-    mainSlot.classList.add("gear-main-slot");
-
-    block.appendChild(mainSlot);
-
-    if (hasModules) {
-        definition.modules.forEach(module => {
-            const slot = createGearSlot(
-                module,
-                primarySlots,
-                true
-            );
-
-            slot.style.gridArea = module.area;
-
-            block.appendChild(slot);
-        });
-    }
-
-    return block;
-}
-
-function createWeaponModuleSlot(
-    weaponSlot,
-    definition,
-    state
-) {
-    const slot = createElement(
-        "div",
-        "slot module-slot weapon-module-slot"
-    );
-
-    const module = state?.slots.find(
-        value => value.kind === definition.kind
-    );
-
-    const item = module?.item;
-
-    const available =
-        Boolean(state) &&
-        (
-            Boolean(item) ||
-            (module?.compatibleTypeIds?.length || 0) > 0
-        );
-
-    slot.title = definition.name;
-
-    if (!available) {
-        slot.classList.add("gear-locked");
-        slot.setAttribute("aria-disabled", "true");
-
-        slot.title += " · Недоступно";
-    } else {
-        slot.dataset.container = "weapon-module";
-        slot.dataset.slotIndex = definition.kind;
-        slot.dataset.weaponSlot = weaponSlot;
-        slot.dataset.weaponId = state.weaponId;
-    }
-
-    if (item) {
-        renderItem(slot, item);
-    } else {
-        slot.appendChild(
-            createElement(
-                "span",
-                "module-label",
-                definition.short
-            )
-        );
-    }
-
-    return slot;
-}
-
-function createWeaponEquipmentBlock(
-    definition,
-    primarySlots
-) {
-    const block = createElement(
-        "div",
-        "gear-block weapon-module-group"
-    );
-
-    const title = createElement(
-        "div",
-        "gear-group-title",
-        definition.name.replace(/ \[[12]\]$/, "")
-    );
-
-    block.appendChild(title);
-
-    const mainSlot = createGearSlot(
-        definition,
-        primarySlots
-    );
-
-    mainSlot.classList.add("gear-main-slot");
-
-    block.appendChild(mainSlot);
-
-    const modules = createElement(
-        "div",
-        "weapon-modules"
-    );
-
-    const state =
-        inventory.weaponModules?.[definition.id];
-
-    weaponModuleLayout.forEach(module => {
-        if (state && module.hideWhenUnavailable) {
-            const magazine = state.slots.find(slot => slot.kind === module.kind);
-            if (!magazine?.item && !magazine?.compatibleTypeIds?.length) {
-                return;
-            }
-        }
-
-        modules.appendChild(
-            createWeaponModuleSlot(
-                definition.id,
-                module,
-                state
-            )
-        );
-    });
-
-    block.appendChild(modules);
-
-    return block;
 }
 
 function renderEquipment() {
-    elements.equipment.replaceChildren();
-
     const primarySlots = getPrimaryEquipmentSlots();
-
-    mainEquipmentLayout.forEach(definition => {
-        elements.equipment.appendChild(
-            createEquipmentBlock(
-                definition,
-                primarySlots
-            )
-        );
+    const groups = equipmentGroups.map(group => {
+        const row = createElement("div", "gear-" + group.name);
+        for (const definition of group.slots) {
+            row.appendChild(createGearSlot(definition, primarySlots));
+        }
+        return row;
     });
-
-    const row = createElement(
-        "div",
-        "equipment-row"
-    );
-
-    lowerEquipmentLayout.forEach(definition => {
-        row.appendChild(
-            createWeaponEquipmentBlock(
-                definition,
-                primarySlots
-            )
-        );
-    });
-
-    elements.equipment.appendChild(row);
+    elements.equipment.replaceChildren(...groups);
 }
 
 function setCharacterTab(tab) {
     activeCharacterTab = tab;
-    elements.equipment.hidden = tab !== "equipment";
-    document.getElementById("character-preview").hidden = tab !== "equipment";
+    document.getElementById("equipment-layout").hidden = tab !== "equipment";
     document.getElementById("profile-window").hidden = tab !== "characteristics";
     document.getElementById("achievements").hidden = tab !== "achievements";
     document.querySelectorAll("[data-character-tab]").forEach(button => {

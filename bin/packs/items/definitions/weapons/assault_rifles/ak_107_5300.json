@@ -120,7 +120,7 @@
     "DropPercent": 0.0
   },
   "resources": {
-    "IconName": "soGUI/maps/Icons/weapons/rifle/ak_rpk_groza/ak107.dds",
+    "IconName": "characters2/new_weapons/icons/item_5300-66b902f9fe3a5033331e9f21b7b887b00d2f43cb0014680c34a53b966062c193.dds",
     "InventorySound": "weapon",
     "LOD_MODEL": "characters2/basemodel/Basem/carabine_LOD.model",
     "ModelPath": "characters2/weapons/rifle/ak_rpk_groza/ak100_ba_lod1.model",

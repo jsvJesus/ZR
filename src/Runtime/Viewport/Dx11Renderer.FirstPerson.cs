@@ -216,6 +216,7 @@ namespace Runtime.Viewport
             _context.OutputMerger.SetBlendState(null);
 
             _context.Draw(vertices.Length, 0);
+            FrameProfiler.Frame.Count(vertices.Length / 3);
 
             _context.OutputMerger.SetDepthStencilState(null);
         }

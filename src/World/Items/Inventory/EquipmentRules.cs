@@ -190,6 +190,10 @@ namespace ZoneReborn.World.Items.Inventory
                 return Array.Empty<EquipmentSlot>();
             }
 
+            // A built-in belt reserves the belt slot, but the vest is equipped via Armor.
+            if (slots.Contains(EquipmentSlot.Armor) && slots.Contains(EquipmentSlot.Belt))
+                slots = slots.Where(slot => slot != EquipmentSlot.Belt).ToArray();
+
             return slots.Where(PlayerInventory.IsVisibleEquipmentSlot).ToArray();
         }
 
@@ -209,6 +213,10 @@ namespace ZoneReborn.World.Items.Inventory
             {
                 return [target];
             }
+
+            if (target == EquipmentSlot.Armor &&
+                GetOriginalClothingSlots(definition).Contains(EquipmentSlot.Belt))
+                return [.. allowed, EquipmentSlot.Belt];
 
             return allowed;
         }

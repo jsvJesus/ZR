@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/glasses/protective_zp1_80.dds",
+    "IconName": "characters2/new_clothing/icons/item_16040-5473d6892420c1143d16cde58561e9a706f1022f920d246a21652d3795710dab.dds",
     "IconShopItem": "soGUI/maps/Icons/store/protective_zp1_80.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -41,7 +41,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 0.16
+    "Weight": 0.16,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -77,6 +80,26 @@
     "exp_Level": 2,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/glasses/protective_zp1_80/protective_zp1_80_lod1.model",
+    "rotationX": 0,
+    "rotationY": -90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

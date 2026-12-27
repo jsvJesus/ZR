@@ -7,8 +7,7 @@
     const resolved = new Map();
 
     function visibleItems(snapshot) {
-        return [...snapshot.backpack, ...Object.values(snapshot.equipment),
-            ...Object.values(snapshot.combatEquipment)].filter(Boolean);
+        return [...snapshot.backpack, ...snapshot.equippedItems];
     }
 
     // A new snapshot contains static icons even when only the positions changed.

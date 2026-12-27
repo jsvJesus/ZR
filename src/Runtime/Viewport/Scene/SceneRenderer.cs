@@ -256,6 +256,7 @@ internal sealed partial class SceneRenderer : IDisposable
             UploadReadyTextures();
             RequestTextures();
             if (_worlds.Count == 0) return;
+            FrameProfiler.Frame.Objects(_worlds.Count);
             _context.MapSubresource(_instances, MapMode.WriteDiscard, SharpDX.Direct3D11.MapFlags.None, out DataStream stream);
             try { using (stream) stream.WriteRange(_worlds.ToArray()); }
             finally { _context.UnmapSubresource(_instances, 0); }
@@ -379,6 +380,7 @@ internal sealed partial class SceneRenderer : IDisposable
         _context.PixelShader.SetShaderResource(1, normal.View);
         _context.PixelShader.SetShaderResource(2, correction.View);
         _context.DrawIndexedInstanced(mesh.IndexCount, count, 0, 0, start);
+        FrameProfiler.Frame.Count(mesh.IndexCount / 3, count);
         if (!_itemIconMode)
         {
             RecordVelocityDraw(

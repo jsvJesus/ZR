@@ -180,6 +180,7 @@ namespace Runtime.Viewport.Vegetation
                 _context.InputAssembler.SetIndexBuffer(gpu.Indices[draw.Lod], Format.R32_UInt, 0);
                 _context.PixelShader.SetShaderResource(0, Texture(part.Diffuse, false).View);
                 _context.DrawIndexed(part.Lods[draw.Lod].Length, 0, 0);
+                FrameProfiler.Frame.Count(part.Lods[draw.Lod].Length / 3);
             }
 
             _context.PixelShader.SetShaderResource(0, null);

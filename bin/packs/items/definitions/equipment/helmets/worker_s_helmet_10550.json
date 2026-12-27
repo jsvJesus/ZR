@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_work_helmet.dds",
+    "IconName": "characters2/new_clothing/icons/item_10550-1e308edcf9348a947c01017931c5f11a377bc8f0776cbcc573bce9829d827235.dds",
     "IconShopItem": "",
     "InventorySound": "clothes",
     "ModelNames": {
@@ -56,7 +56,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 0.43
+    "Weight": 0.43,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -105,6 +108,26 @@
     "isColorizableByNPC": false,
     "isEmblem": false,
     "item_type": 10550,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_work_helmet/cap_work_helmet.model",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

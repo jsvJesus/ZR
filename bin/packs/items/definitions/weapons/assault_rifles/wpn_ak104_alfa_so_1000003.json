@@ -121,7 +121,7 @@
     "isOldItem": false
   },
   "resources": {
-    "IconName": "characters2/new_weapons/item_1000003.dds",
+    "IconName": "characters2/new_weapons/icons/item_1000003-ea70104a64e0352102728a1c43c5753bddce6dd7ec771463a4c52d18e3787ac6.dds",
     "InventorySound": "weapon",
     "LOD_MODEL": "characters2/basemodel/Basem/carabine_LOD.model",
     "ModelPath": "characters2/new_weapons/item_1000003/ak104_alfa_so.model",
@@ -3521,7 +3521,7 @@
   "iconRender": {
     "modelPath": "characters2/new_weapons/item_1000003/ak104_alfa_so.model",
     "rotationX": 0,
-    "rotationY": 0,
+    "rotationY": -45,
     "rotationZ": 0,
     "scale": 1,
     "offsetX": 0,

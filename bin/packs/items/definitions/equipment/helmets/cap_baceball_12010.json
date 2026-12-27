@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_baseball.dds",
+    "IconName": "characters2/new_clothing/icons/item_12010-b6a7026e34e15c9880c1e2ba9e25aabf0bfa7fd5a7ff69b68b1270695265934d.dds",
     "IconShopItem": "soGUI/maps/Icons/store/cap_baseball.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -44,7 +44,10 @@
     "RepairSpentItems": "HAT_BASIC"
   },
   "inventory": {
-    "Weight": 0.2
+    "Weight": 0.2,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -84,6 +87,26 @@
     "exp_Level": 1,
     "isColorizableByNPC": true,
     "isEmblem": true,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_baseball/cap_baseball.model",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

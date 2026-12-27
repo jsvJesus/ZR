@@ -169,6 +169,7 @@ internal sealed partial class SceneRenderer
         _context.InputAssembler.SetIndexBuffer(draw.Mesh.Indices, Format.R32_UInt, 0);
         _context.PixelShader.SetShaderResource(0, draw.Diffuse.View);
         _context.DrawIndexedInstanced(draw.Mesh.IndexCount, draw.Count, 0, 0, draw.Start);
+        FrameProfiler.Frame.Count(draw.Mesh.IndexCount / 3, draw.Count);
     }
 
     private void EnsureVelocityPipeline()

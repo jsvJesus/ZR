@@ -34,8 +34,9 @@ namespace ZoneReborn.World.Items.Inventory
                 : _database.Get(item.TypeId);
         }
 
-        private bool ValidateModuleEquipment(
-            IReadOnlyDictionary<EquipmentSlot, Guid> equipment)
+        private bool CollectDisplacedModules(
+            Dictionary<EquipmentSlot, Guid> equipment,
+            HashSet<Guid> displaced)
         {
             ItemDefinition? GetDefinition(EquipmentSlot slot)
             {
@@ -44,14 +45,18 @@ namespace ZoneReborn.World.Items.Inventory
                     : null;
             }
 
-            foreach (EquipmentSlot slot in equipment.Keys)
+            bool armorChanged = _equipment.GetValueOrDefault(EquipmentSlot.Armor) !=
+                equipment.GetValueOrDefault(EquipmentSlot.Armor);
+            foreach (var (slot, id) in equipment)
             {
-                if (!EquipmentModuleRules.IsSlotAvailable(
-                        slot,
-                        GetDefinition))
-                {
+                if (EquipmentModuleRules.IsSlotAvailable(slot, GetDefinition))
+                    continue;
+
+                if (!armorChanged || slot is not (EquipmentSlot.ArmorPlate or
+                    EquipmentSlot.Artifact1 or EquipmentSlot.Artifact2 or EquipmentSlot.Artifact3))
                     return false;
-                }
+
+                displaced.Add(id);
             }
 
             return true;
@@ -61,7 +66,7 @@ namespace ZoneReborn.World.Items.Inventory
             Guid instanceId,
             EquipmentSlot target,
             EquipmentSlot[] required,
-            Guid[] conflicts)
+            HashSet<Guid> conflicts)
         {
             if (!IsModuleSlotAvailable(target))
             {
@@ -99,16 +104,16 @@ namespace ZoneReborn.World.Items.Inventory
                 next[slot] = instanceId;
             }
 
-            return ValidateModuleEquipment(next);
+            return CollectDisplacedModules(next, conflicts);
         }
 
-        private bool CanUnequipWithModules(Guid instanceId)
+        private bool CanUnequipWithModules(Guid instanceId, HashSet<Guid> displaced)
         {
             var next = _equipment
                 .Where(pair => pair.Value != instanceId)
                 .ToDictionary(pair => pair.Key, pair => pair.Value);
 
-            return ValidateModuleEquipment(next);
+            return CollectDisplacedModules(next, displaced);
         }
     }
 }

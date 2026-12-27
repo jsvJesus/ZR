@@ -18,7 +18,7 @@
         ]
       }
     ],
-    "IconName": "soGUI/maps/Icons/clothing/vest/icon_bvd.dds",
+    "IconName": "characters2/new_clothing/icons/item_42650-d6107f8fb2cedf2ae5f72d9516aa80cad34c7b2ce5e4bc5dc096d8a26b208d76.dds",
     "InventorySound": "clothes",
     "ModelNames": {
       "$i:0": "characters2/clothing/vest/bvd/bvd.model"
@@ -50,7 +50,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 1.8
+    "Weight": 1.8,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "ArmorType": [],
@@ -87,6 +90,26 @@
     "exp_Level": 4,
     "isColorizableByNPC": true,
     "isEmblem": true,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/vest/bvd/bvd.model",
+    "rotationX": 0,
+    "rotationY": -180,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

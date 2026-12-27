@@ -674,19 +674,14 @@ namespace Runtime.UI.Inventory
                     item))
                 .ToArray();
 
-            var equipment = inventory.Equipment
-                .ToDictionary(
-                    pair => (int)pair.Key,
-                    pair => ReadItem(
-                        inventory,
-                        pair.Value));
-
-            var combatEquipment = inventory.CombatEquipment
-                .ToDictionary(
-                    pair => (int)pair.Key,
-                    pair => ReadItem(
-                        inventory,
-                        pair.Value));
+            var equipment = inventory.Equipment;
+            var equippedItems = equipment.Values
+                .DistinctBy(item => item.InstanceId)
+                .Select(item => ReadItem(inventory, item))
+                .ToArray();
+            var equippedSlots = equipment.ToDictionary(
+                pair => (int)pair.Key,
+                pair => pair.Value.InstanceId);
 
             EquipmentSlot[] moduleSlots =
             [
@@ -788,8 +783,8 @@ namespace Runtime.UI.Inventory
                 inventory.Columns,
                 inventory.AutoSort,
                 Backpack = backpack,
-                Equipment = equipment,
-                CombatEquipment = combatEquipment,
+                EquippedItems = equippedItems,
+                EquippedSlots = equippedSlots,
                 WeaponModules = weaponModules,
                 ModuleAvailability = moduleAvailability,
                 HelmetHasIntegratedVisor = inventory.HelmetHasIntegratedVisor,

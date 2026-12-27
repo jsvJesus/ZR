@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_ushanka_military.dds",
+    "IconName": "characters2/new_clothing/icons/item_13040-ac3b6cf49a5c6ee70fa281a91c030bb2f77a276553632a63c30fd0bdd3c144f8.dds",
     "IconShopItem": "soGUI/maps/Icons/store/cap_ushanka_military.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -45,7 +45,10 @@
     "RepairSpentItems": "HAT_USHANKA"
   },
   "inventory": {
-    "Weight": 0.4
+    "Weight": 0.4,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -80,6 +83,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_ushanka_military/cap_ushanka_military.model",
+    "rotationX": 0,
+    "rotationY": -45,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

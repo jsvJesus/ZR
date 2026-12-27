@@ -390,6 +390,25 @@ namespace Runtime.Viewport
             ResetPostProcessHistory();
         }
 
+        internal GraphicsSettings? Graphics { get; set; }
+        private FrameProfiler? _profiler;
+        internal string? Diagnostics => _profiler?.Report;
+        private bool ShadowsEnabled => Graphics != null ? Graphics.ShadowSize != 0 : _environmentSettings.ShadowsEnabled;
+        private bool TaaEnabled => Graphics?.Taa ?? _environmentSettings.TaaEnabled;
+
+        internal void SetDiagnostics(bool enabled)
+        {
+            if (enabled)
+            {
+                _profiler ??= new FrameProfiler(_device, _context);
+            }
+            else
+            {
+                _profiler?.Dispose();
+                _profiler = null;
+            }
+        }
+
         public void Render(
             FreeCamera camera,
             int width,
@@ -402,6 +421,7 @@ namespace Runtime.Viewport
                 return;
             }
 
+            using var frame = _profiler?.Begin(width, height);
             Resize(width, height);
 
             if (_target == null || _ambientTarget == null)
@@ -471,18 +491,21 @@ namespace Runtime.Viewport
                 camera.Position,
                 farPlane);
 
+            frame?.Mark();
             RenderEnvironmentShadows(
                 camera,
                 sunDirection,
                 farPlane,
                 playing);
 
+            frame?.Mark();
             RenderEnvironmentSky(
                 camera,
                 sunDirection,
                 daylight,
                 playing);
 
+            frame?.Mark();
             _terrain?.Render(camera, viewProjection);
 
             RenderRoadModels(
@@ -500,13 +523,16 @@ namespace Runtime.Viewport
                 viewProjection,
                 farPlane);
 
+            frame?.Mark();
             _trees?.Render(
                 camera,
                 viewProjection,
                 playing);
 
+            frame?.Mark();
             RenderGroundCover(camera, viewProjection);
 
+            frame?.Mark();
             _terrain?.RenderWater(
                 viewProjection,
                 camera.Position,
@@ -542,6 +568,7 @@ namespace Runtime.Viewport
                 _context.PixelShader.Set(_pixelShader);
 
                 _context.Draw(_vertexCount, 0);
+                FrameProfiler.Frame.Count(0);
             }
 
             if (!playing)
@@ -610,11 +637,13 @@ namespace Runtime.Viewport
                 RenderRoadOverlay(viewProjection);
             }
 
+            frame?.Mark();
             RenderPostProcessing(
                 viewProjection,
                 camera.Position,
                 sunDirection);
 
+            frame?.Mark();
             if (!playing &&
                 _actorDocument != null &&
                 _backBufferTarget != null)
@@ -645,7 +674,9 @@ namespace Runtime.Viewport
                 RenderInventory();
             }
 
-            _swapChain?.Present(1, PresentFlags.None);
+            frame?.Mark();
+            frame?.Dispose();
+            _swapChain?.Present(Graphics?.VSync == false ? 0 : 1, PresentFlags.None);
         }
 
         private static Matrix4x4 CreateViewMatrix(FreeCamera camera)
@@ -702,6 +733,7 @@ namespace Runtime.Viewport
 
         public void Dispose()
         {
+            SetDiagnostics(false);
             _context?.ClearState();
             DisposeHud();
             DisposeScope();

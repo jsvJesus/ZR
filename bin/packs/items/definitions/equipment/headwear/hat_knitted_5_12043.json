@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_knitted_5.dds",
+    "IconName": "characters2/new_clothing/icons/item_12043-0ec2f4cd9284f4ab00fc03f704ffcb01404494ce645775fff45916f83febdf65.dds",
     "IconShopItem": "soGUI/maps/Icons/store/cap_knitted_5.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -43,7 +43,10 @@
     "RepairSpentItems": "HAT_KNITTED"
   },
   "inventory": {
-    "Weight": 0.3
+    "Weight": 0.3,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "ArmorType": [],
@@ -82,6 +85,26 @@
     "exp_Level": 2,
     "isColorizableByNPC": false,
     "isEmblem": true,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_knitted/cap_knitted_5.model",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

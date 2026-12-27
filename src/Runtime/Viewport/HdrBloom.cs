@@ -230,6 +230,7 @@ namespace Runtime.Viewport
 
             context.PixelShader.Set(shader);
             context.Draw(3, 0);
+            FrameProfiler.Frame.Count(1);
 
             context.PixelShader.SetShaderResource(0, null);
             context.PixelShader.SetShaderResource(1, null);

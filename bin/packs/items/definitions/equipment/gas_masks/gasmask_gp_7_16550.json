@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/mask/icon_mask_gp7.dds",
+    "IconName": "characters2/new_clothing/icons/item_16550-d9e5fe96ccb0505e9aba1f835a77311169dc56baa8727444a58a29e5c70ef1eb.dds",
     "InventorySound": "",
     "ModelNames": {
       "$i:0": "characters2/clothing/mask/mask_gp7/mask_gp7.model"
@@ -60,7 +60,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 0.64
+    "Weight": 0.64,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "Action_anim_action": "use_mask_filter",
@@ -141,6 +144,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/mask/mask_gp7/mask_gp7.model",
+    "rotationX": 0,
+    "rotationY": -90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

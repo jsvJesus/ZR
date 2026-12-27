@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_adrenalin.dds",
+    "IconName": "characters2/new_clothing/icons/item_10559-b7c8f01b29a2b6a9b0dbb930836e913d5fe15f4f3222088d9895e1428916fbad.dds",
     "InventorySound": "clothes",
     "ModelNames": {
       "$i:0": "characters2/clothing/cap/cap_adrenalin/cap_adrenalin.model"
@@ -71,7 +71,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 5.0
+    "Weight": 5.0,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "Action_anim_action": "use_mask_filter",
@@ -136,6 +139,26 @@
     "isColorizableByNPC": false,
     "isEmblem": false,
     "item_type": 10559,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_adrenalin/cap_adrenalin.model",
+    "rotationX": 0,
+    "rotationY": -90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

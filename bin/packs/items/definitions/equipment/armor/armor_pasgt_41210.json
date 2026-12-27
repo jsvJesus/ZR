@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/armor/icon_armor_pasgt.dds",
+    "IconName": "characters2/new_clothing/icons/item_41210-77196ca5d9310e2671e0e5607a13e979065485aca3d38a59f45661720d2bc64a.dds",
     "IconShopItem": "soGUI/maps/Icons/store/armor_pasgt.dds",
     "InventorySound": "clothes",
     "ModelNames": {
@@ -78,7 +78,10 @@
     "RepairSpentItems": "BODYARMOR_6B13"
   },
   "inventory": {
-    "Weight": 4.6
+    "Weight": 4.6,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -128,6 +131,26 @@
     "exp_Level": 1,
     "isColorizableByNPC": true,
     "isEmblem": true,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/armor/armor_pasgt/armor_pasgt.model",
+    "rotationX": 0,
+    "rotationY": 180,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

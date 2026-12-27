@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/13070.dds",
+    "IconName": "characters2/new_clothing/icons/item_13070-d0c41b0f4f572d28c5b9d0a0b5e44b57d8e6d2664ac50efe731c96ad14d9d1b8.dds",
     "IconShopItem": "soGUI/maps/Icons/store/b_13070.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -43,7 +43,10 @@
     "RepairSpentItems": "HAT_KNITTED"
   },
   "inventory": {
-    "Weight": 0.28
+    "Weight": 0.28,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -84,6 +87,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_spetsnaz/cap_spetsnaz.model",
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

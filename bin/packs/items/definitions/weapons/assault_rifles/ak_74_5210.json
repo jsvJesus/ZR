@@ -120,7 +120,7 @@
     "DropPercent": 0.0
   },
   "resources": {
-    "IconName": "soGUI/maps/Icons/weapons/rifle/ak_rpk_groza/ak74.dds",
+    "IconName": "characters2/new_weapons/icons/item_5210-879a48cd798cf2b73d1938fbc3bba102628c26c649bbbeb6d8030b04d8b88bb4.dds",
     "InventorySound": "weapon",
     "LOD_MODEL": "characters2/basemodel/Basem/carabine_LOD.model",
     "ModelPath": "characters2/weapons/rifle/ak_rpk_groza/ak74_lod1.model",

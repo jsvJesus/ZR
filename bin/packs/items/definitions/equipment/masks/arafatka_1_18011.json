@@ -26,7 +26,7 @@
         ]
       }
     ],
-    "IconName": "soGUI/maps/Icons/clothing/mask/18011.dds",
+    "IconName": "characters2/new_clothing/icons/item_18011-653e59edad5ade44479d3bbee2c69a7970593f72ad15b7095b796a96ce6aabf3.dds",
     "IconShopItem": "soGUI/maps/Icons/store/b_18011.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -53,7 +53,10 @@
     "RepairSpentItems": "HAT_BASIC"
   },
   "inventory": {
-    "Weight": 0.02
+    "Weight": 0.02,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "ArmorType": [],
@@ -98,6 +101,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/mask/mask_tactical_scarf/tactical_scarf_close.model",
+    "rotationX": 0,
+    "rotationY": -45,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

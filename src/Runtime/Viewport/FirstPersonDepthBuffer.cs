@@ -151,6 +151,7 @@ namespace Runtime.Viewport
                     sceneDepth);
 
                 context.Draw(3, 0);
+                FrameProfiler.Frame.Count(1);
             }
             finally
             {

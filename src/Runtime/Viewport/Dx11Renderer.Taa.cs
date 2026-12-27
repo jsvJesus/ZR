@@ -27,7 +27,7 @@ namespace Runtime.Viewport
             bool playing)
         {
             bool enabled =
-                _environmentSettings.TaaEnabled &&
+                TaaEnabled &&
                 !_objectPreview;
 
             bool firstPerson =

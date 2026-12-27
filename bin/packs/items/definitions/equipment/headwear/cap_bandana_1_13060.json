@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_bandana.dds",
+    "IconName": "characters2/new_clothing/icons/item_13060-071d342463410266da18ab122ea12c7d966387c932b2f29a0c8edaf7faf84e31.dds",
     "IconShopItem": "soGUI/maps/Icons/store/cap_bandana.dds",
     "InventorySound": "",
     "ModelNames": {
@@ -43,7 +43,10 @@
     "RepairSpentItems": "HAT_SIMPLE"
   },
   "inventory": {
-    "Weight": 0.15
+    "Weight": 0.15,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -83,6 +86,26 @@
     "exp_Level": 1,
     "isColorizableByNPC": true,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_bandana/cap_bandana.model",
+    "rotationX": 0,
+    "rotationY": -90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

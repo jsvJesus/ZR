@@ -35,9 +35,6 @@ namespace Runtime.UI.Inventory
                 ["metal"] = Get(
                     "textures/materials/metal/metal_scrath_tile.dds"),
 
-                ["background"] = Get(
-                    "soGUI/frame/equipment/background.dds"),
-
                 ["broken"] = Get(
                     "soGUI/items/broken.dds"),
 
@@ -69,21 +66,14 @@ namespace Runtime.UI.Inventory
 
                 ["helmet"] = EquipmentIcon("head"),
                 ["mask"] = EquipmentIcon("mask"),
-                ["shirt"] = EquipmentIcon("shirt"),
-                ["pants"] = EquipmentIcon("pants"),
-                ["boots"] = EquipmentIcon("boots"),
+                ["glasses"] = Get("soGUI/maps/Icons/clothing/glasses/protective_ns_1.dds", trimTransparent: true),
+                ["melee"] = Get("soGUI/maps/Icons/gadjets/knifes/knife_m9.dds", trimTransparent: true),
                 ["hands"] = EquipmentIcon("hands"),
                 ["armor"] = EquipmentIcon("armor"),
+                ["belt"] = Get("soGUI/maps/Icons/clothing/vest/icon_chicom_belt.dds", trimTransparent: true),
                 ["backpack"] = EquipmentIcon("backpack"),
                 ["primary"] = EquipmentIcon("weapon_main"),
-                ["secondary"] = EquipmentIcon("weapon_pistol"),
-                ["headphones"] = Get(
-                    "soGUI/maps/Icons/clothing/headphones/gamma.dds"),
-                ["vest"] = Get(
-                    "soGUI/maps/Icons/clothing/vest/icon_chicom.dds"),
-                ["melee"] = Get(
-                    "soGUI/maps/Icons/gadjets/knifes/knife_m9.dds"),
-                ["gadget"] = EquipmentIcon("add_gadget")
+                ["secondary"] = EquipmentIcon("weapon_pistol")
             };
         }
 

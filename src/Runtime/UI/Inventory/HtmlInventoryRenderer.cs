@@ -309,9 +309,7 @@ namespace Runtime.UI.Inventory
                     _characterPreview.Render(
                         context,
                         asset,
-                        _browser.PreviewYaw,
-                        1f,
-                        bounds.Width / (float)bounds.Height);
+                        _browser.PreviewYaw);
 
                 _failedPreviewAsset = null;
 
@@ -452,6 +450,7 @@ namespace Runtime.UI.Inventory
                         context.Rasterizer.SetScissorRectangle(region.X, region.Y,
                             region.X + region.Width, region.Y + region.Height);
                         context.Draw(3, 0);
+                        Runtime.Viewport.FrameProfiler.Frame.Count(1);
                     }
                     context.PixelShader.SetShaderResource(0, null);
                 }
@@ -469,6 +468,7 @@ namespace Runtime.UI.Inventory
                 context.Draw(
                     3,
                     0);
+                Runtime.Viewport.FrameProfiler.Frame.Count(1);
             }
             finally
             {

@@ -47,6 +47,7 @@ namespace Editor.Play
 
             _viewport = new DxViewportHost
             {
+                ManagePlayWindow = true,
                 ShowGrid = false,
                 HorizontalAlignment =
                     HorizontalAlignment.Stretch,

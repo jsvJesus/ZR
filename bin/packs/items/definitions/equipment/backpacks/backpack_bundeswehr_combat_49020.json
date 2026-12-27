@@ -9,11 +9,14 @@
   },
   "inventory": {
     "AddInventorySlots": 120,
-    "Weight": 2.9
+    "Weight": 2.9,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/backpack/icon_backpack_bw.dds",
+    "IconName": "characters2/new_clothing/icons/item_49020-438157f1abd68dcd9b44e703422e2b333287dd1a6bf5be2d762126fd72275b50.dds",
     "IconShopItem": "soGUI/maps/Icons/store/backpack_bw.dds",
     "InventorySound": "clothes",
     "ModelNames": {
@@ -74,6 +77,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": true,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/backpack/backpack_bw/backpack_bw.model",
+    "rotationX": 0,
+    "rotationY": 90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

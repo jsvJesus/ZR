@@ -346,7 +346,8 @@ namespace ZoneReborn.World.Items.Inventory
         {
             return slot is EquipmentSlot.PrimaryWeapon or EquipmentSlot.SecondaryPrimaryWeapon or
                 EquipmentSlot.SecondaryWeapon or EquipmentSlot.Helmet or EquipmentSlot.Armor or
-                EquipmentSlot.Gloves or EquipmentSlot.Backpack or EquipmentSlot.Mouth or EquipmentSlot.Belt or
+                EquipmentSlot.Gloves or EquipmentSlot.Backpack or EquipmentSlot.Mouth or EquipmentSlot.Eyes or
+                EquipmentSlot.Belt or
                 EquipmentSlot.HelmetDevice or EquipmentSlot.HelmetVisor or EquipmentSlot.ArmorPlate or
                 EquipmentSlot.Artifact1 or EquipmentSlot.Artifact2 or EquipmentSlot.Artifact3;
         }

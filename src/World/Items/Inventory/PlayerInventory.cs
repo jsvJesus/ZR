@@ -171,15 +171,14 @@ namespace ZoneReborn.World.Items.Inventory
                 return false;
             }
 
-            Guid[] conflicts = required
+            var conflicts = required
                 .Where(slot =>
                     _equipment.ContainsKey(slot))
                 .Select(slot =>
                     _equipment[slot])
                 .Where(id =>
                     id != instanceId)
-                .Distinct()
-                .ToArray();
+                .ToHashSet();
 
             if (!CanEquipWithModules(
                     instanceId,
@@ -238,7 +237,8 @@ namespace ZoneReborn.World.Items.Inventory
                 return false;
             }
 
-            if (!CanUnequipWithModules(instanceId))
+            var displaced = new HashSet<Guid>();
+            if (!CanUnequipWithModules(instanceId, displaced))
             {
                 return false;
             }
@@ -246,11 +246,14 @@ namespace ZoneReborn.World.Items.Inventory
             int slotsAfter = EquippedBackpack?.InstanceId == instanceId ? BaseSlots : MaxSlots;
             var plan = _grid.Copy();
             if (!plan.TryResize(slotsAfter) ||
-                !plan.TryAdd(instanceId, GetFootprint(_items[instanceId]), position))
+                !plan.TryAdd(instanceId, GetFootprint(_items[instanceId]), position) ||
+                !displaced.All(id => plan.TryAdd(id, GetFootprint(_items[id]))))
                 return false;
 
             _grid = plan;
             ClearEquipmentSlots(instanceId);
+            foreach (Guid id in displaced)
+                ClearEquipmentSlots(id);
 
             NotifyChanged();
 

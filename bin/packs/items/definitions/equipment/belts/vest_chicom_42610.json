@@ -18,7 +18,7 @@
         ]
       }
     ],
-    "IconName": "soGUI/maps/Icons/clothing/vest/icon_chicom.dds",
+    "IconName": "characters2/new_clothing/icons/item_42610-0b40c08a255510dc8513abcd500befb18d859199559fcf65b73e55e27478a59c.dds",
     "InventorySound": "clothes",
     "ModelNames": {
       "$i:0": "characters2/clothing/vest/chicom/chicom.model"
@@ -49,7 +49,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 0.57
+    "Weight": 0.57,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "ArmorType": [],
@@ -85,6 +88,26 @@
     "exp_Level": 3,
     "isColorizableByNPC": true,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/vest/chicom/chicom.model",
+    "rotationX": 0,
+    "rotationY": 180,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

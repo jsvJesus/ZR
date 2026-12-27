@@ -456,6 +456,7 @@ namespace Runtime.UI.Scope
                     _sampler);
 
                 context.Draw(3, 0);
+                Runtime.Viewport.FrameProfiler.Frame.Count(1);
             }
             finally
             {

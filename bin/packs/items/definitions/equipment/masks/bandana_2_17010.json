@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_mask.dds",
+    "IconName": "characters2/new_clothing/icons/item_17010-d0b0d2064ae83150566b5aa3829abf231633dc245aa44db35d66e777b649f90b.dds",
     "InventorySound": "",
     "ModelNames": {
       "$i:0": "characters2/clothing/cap/cap_mask/cap_mask.model"
@@ -48,7 +48,10 @@
     "RepairSpentItems": "HAT_SIMPLE"
   },
   "inventory": {
-    "Weight": 0.001
+    "Weight": 0.001,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -85,6 +88,26 @@
     "exp_Level": 1,
     "isColorizableByNPC": true,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_mask/cap_mask.model",
+    "rotationX": 0,
+    "rotationY": -45,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

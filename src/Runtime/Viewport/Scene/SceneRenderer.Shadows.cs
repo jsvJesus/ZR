@@ -346,6 +346,7 @@ internal sealed partial class SceneRenderer
             0,
             0,
             start);
+        FrameProfiler.Frame.Count(mesh.IndexCount / 3, count);
     }
 
     private void DisposeShadowPipeline()

@@ -204,6 +204,8 @@ namespace Runtime.Viewport
                 _rotating = false;
             }
 
+            StopDiagnostics();
+            _graphicsWindow?.Close();
             _renderer?.Dispose();
             _renderer = null;
 
@@ -330,6 +332,7 @@ namespace Runtime.Viewport
                         _renderer.SetInteractionSnapshot(_interactionView);
                         PublishInventoryUi();
 
+                        UpdateGraphics();
                         _renderer.Render(
                             IsPlaying ? ActivePlayCamera : _camera,
                             width,
@@ -695,6 +698,16 @@ namespace Runtime.Viewport
                         HandleTreeKey((int)wParam, lParam) ||
                         HandleObjectKey((int)wParam, lParam))
                     {
+                        return nint.Zero;
+                    }
+
+                    if (IsPlaying && (int)wParam is 0x78 or 0x79)
+                    {
+                        if ((lParam.ToInt64() & (1L << 30)) == 0)
+                        {
+                            if ((int)wParam == 0x78) Dispatcher.UIThread.Post(ShowGraphics);
+                            else Dispatcher.UIThread.Post(ToggleDiagnostics);
+                        }
                         return nint.Zero;
                     }
 

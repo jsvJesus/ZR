@@ -9,7 +9,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/cap/icon_cap_k6_novisor.dds",
+    "IconName": "characters2/new_clothing/icons/item_15070-036176818a47162d245f80ba2d602c37be637480aff3a224bc13a7e5801ccb82.dds",
     "InventorySound": "clothes",
     "ModelNames": {
       "$i:0": "characters2/clothing/cap/cap_k6_z/cap_k6_novisor.model"
@@ -55,7 +55,10 @@
     "RepairSpentItems": ""
   },
   "inventory": {
-    "Weight": 3.5
+    "Weight": 3.5,
+    "gridWidth": 2,
+    "gridHeight": 2,
+    "canRotate": true
   },
   "source": {
     "AlternativeModels": {},
@@ -103,6 +106,26 @@
     "hit_sfx": "sfx/hits/armor_helmet.xml",
     "isColorizableByNPC": false,
     "isEmblem": false,
-    "onStepSoundAdditional": ""
+    "onStepSoundAdditional": "",
+    "_editor": {
+      "name": null,
+      "description": null,
+      "dropOnDeath": true,
+      "maxStack": 1,
+      "enabled": true,
+      "customClass": null,
+      "templateTypeId": null,
+      "properties": null
+    }
+  },
+  "iconRender": {
+    "modelPath": "characters2/clothing/cap/cap_k6_z/cap_k6_novisor.model",
+    "rotationX": 0,
+    "rotationY": -45,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

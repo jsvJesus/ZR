@@ -322,13 +322,37 @@ internal sealed partial class CharacterRenderer : IDisposable
         );
     }
 
+    internal ZoneReborn.World.Scene.SceneBounds GetItemIconBounds()
+    {
+        var minimum = new Vector3(float.PositiveInfinity);
+        var maximum = new Vector3(float.NegativeInfinity);
+        foreach (var mesh in _pose.Vertices)
+        foreach (var vertex in mesh)
+        {
+            minimum = Vector3.Min(minimum, vertex.Position);
+            maximum = Vector3.Max(maximum, vertex.Position);
+        }
+
+        return new(minimum, maximum);
+    }
+
+    internal void RenderItemIcon(Vector3 cameraPosition, Matrix4x4 viewProjection,
+        Matrix4x4 modelTransform, float exposure)
+    {
+        RenderMeshes(Matrix4x4.CreateTranslation(cameraPosition) * viewProjection,
+            cameraPosition, 1f, firstPerson: false, preview: true,
+            iconTransform: modelTransform, exposure: exposure);
+    }
+
     private void RenderMeshes(
         Matrix4x4 relativeViewProjection,
         Vector3 cameraPosition,
         float visibility,
         bool firstPerson,
         RasterizerState? shadowRasterizer = null,
-        bool preview = false)
+        bool preview = false,
+        Matrix4x4? iconTransform = null,
+        float exposure = 1f)
     {
         if (visibility <= 0.001f)
         {
@@ -337,14 +361,14 @@ internal sealed partial class CharacterRenderer : IDisposable
 
         bool fading = visibility < 0.999f;
 
-        var rotation = Matrix4x4.CreateRotationY(Yaw);
-        var offset = new Vector3(0f, _pose.FloorOffset, 0f);
+        var relativeWorld = iconTransform is { } model
+            ? model * Matrix4x4.CreateTranslation(-cameraPosition)
+            : Matrix4x4.CreateRotationY(Yaw) * Matrix4x4.CreateTranslation(
+                Position - cameraPosition + new Vector3(0f, _pose.FloorOffset, 0f));
 
         var constants = new Constants
         {
-            World = rotation * Matrix4x4.CreateTranslation(
-                Position - cameraPosition + offset
-            ),
+            World = relativeWorld,
             ViewProjection = relativeViewProjection
         };
 
@@ -361,15 +385,7 @@ internal sealed partial class CharacterRenderer : IDisposable
 
         float MeshDistance(int index)
         {
-            Vector3 centre = Vector3.Transform(
-                _meshes[index].Centre,
-                rotation
-            ) + Position + offset;
-
-            return Vector3.DistanceSquared(
-                centre,
-                cameraPosition
-            );
+            return Vector3.Transform(_meshes[index].Centre, relativeWorld).LengthSquared();
         }
 
         IEnumerable<int> orderedMeshes = Enumerable.Range(
@@ -437,7 +453,7 @@ internal sealed partial class CharacterRenderer : IDisposable
             );
             var xray = surface.XRay;
             bool xrayNormal = xray is { BumpPath.Length: > 0 };
-            constants.NormalOptions = new Vector4(xrayNormal || surface.NormalPath != null ? 1 : 0, 0, 0, 0);
+            constants.NormalOptions = new Vector4(xrayNormal || surface.NormalPath != null ? 1 : 0, 0, exposure, 0);
             constants.XRayParameters = xray?.ShaderParameters(xrayNormal, xray.CorrectionPath.Length > 0) ?? Vector4.Zero;
 
             _context.UpdateSubresource(ref constants, _constants);
@@ -504,6 +520,7 @@ internal sealed partial class CharacterRenderer : IDisposable
                 0,
                 0
             );
+            FrameProfiler.Frame.Count(source.Indices.Length / 3);
         }
 
         for (int slot = 0; slot < 6; slot++)

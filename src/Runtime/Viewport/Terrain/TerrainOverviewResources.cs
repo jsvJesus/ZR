@@ -184,6 +184,7 @@ internal sealed class TerrainOverviewResources : IDisposable
         if (shadowPass)
         {
             context.DrawIndexed(_indexCount, 0, 0);
+            FrameProfiler.Frame.Count(_indexCount / 3);
             return;
         }
 
@@ -192,6 +193,7 @@ internal sealed class TerrainOverviewResources : IDisposable
         context.PixelShader.SetShaderResource(1, materials.Get(
             farNormal ? terrain.FarNormalTexture : layer.NormalTexture, true).View);
         context.DrawIndexed(_indexCount, 0, 0);
+        FrameProfiler.Frame.Count(_indexCount / 3);
     }
 
     public void Dispose()

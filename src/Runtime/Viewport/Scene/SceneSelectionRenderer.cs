@@ -89,6 +89,7 @@ internal sealed class SceneSelectionRenderer : IDisposable
             _context.OutputMerger.SetDepthStencilState(_depth);
             _context.Rasterizer.State = _raster;
             _context.Draw(vertices.Length, 0);
+            FrameProfiler.Frame.Count(0);
         }
         finally
         {

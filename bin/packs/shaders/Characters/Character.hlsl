@@ -208,6 +208,7 @@ SurfaceOutput PSMain(PixelInput input, bool frontFace : SV_IsFrontFace)
         float3 halfway = normalize(keyDirection + view);
         color.rgb += surface.Gloss * pow(saturate(dot(normal, halfway)), surface.SpecularPower) * keyLight;
 
+        color.rgb *= NormalOptions.z;
         if (SurfaceOptions.w < 1.5f)
         {
             color.a = 1.0f;

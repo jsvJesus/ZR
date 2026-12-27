@@ -213,6 +213,7 @@ internal sealed class TerrainWaterSurfaceRenderer : IDisposable
                     _constants);
 
                 _context.Draw(6, 0);
+                FrameProfiler.Frame.Count(2);
             }
         }
         finally

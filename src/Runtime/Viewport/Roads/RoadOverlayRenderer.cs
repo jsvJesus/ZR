@@ -205,6 +205,7 @@ internal sealed partial class RoadOverlayRenderer : IDisposable
             _context.Rasterizer.State = _raster;
 
             _context.Draw(_lines.Count, 0);
+            FrameProfiler.Frame.Count(0);
         }
         finally
         {

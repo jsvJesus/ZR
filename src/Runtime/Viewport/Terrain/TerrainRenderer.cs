@@ -468,6 +468,7 @@ internal sealed partial class TerrainRenderer : IDisposable
             tile.IndexCount,
             0,
             0);
+        FrameProfiler.Frame.Count(tile.IndexCount / 3);
 
         for (int edge = 0; edge < 4; edge++)
         {
@@ -480,6 +481,7 @@ internal sealed partial class TerrainRenderer : IDisposable
                 tile.EdgeIndexCount,
                 tile.IndexCount + edge * tile.EdgeIndexCount,
                 0);
+            FrameProfiler.Frame.Count(tile.EdgeIndexCount / 3);
         }
     }
 

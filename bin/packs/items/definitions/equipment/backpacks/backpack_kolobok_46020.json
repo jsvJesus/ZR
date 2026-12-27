@@ -16,7 +16,7 @@
   },
   "resources": {
     "AlternativeModelsList": [],
-    "IconName": "soGUI/maps/Icons/clothing/backpack/icon_backpack_kolobok.dds",
+    "IconName": "characters2/new_clothing/icons/item_46020-dccf280bf41f3a5d07313c8b0788ce36db57f1bb5df36cdc9ee741ea294d9165.dds",
     "IconShopItem": "soGUI/maps/Icons/store/backpack_kolobok.dds",
     "InventorySound": "clothes",
     "ModelNames": {
@@ -87,5 +87,15 @@
       "templateTypeId": null,
       "properties": null
     }
+  },
+  "iconRender": {
+    "modelPath": "",
+    "rotationX": 0,
+    "rotationY": 90,
+    "rotationZ": 0,
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0,
+    "exposure": 1
   }
 }

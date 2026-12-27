@@ -726,7 +726,8 @@ public sealed partial class ItemEditorWindow
                             resolution.Width,
                             resolution.Height,
                             cancellation.Token,
-                            settings);
+                            settings,
+                            item);
                     }
                     finally
                     {

@@ -2,6 +2,19 @@ namespace ZoneReborn.World.Characters
 {
     public sealed partial class CharacterEquipmentCatalog
     {
+        internal CharacterPartSelection[] ComposeStarterAppearance(
+            int torsoType, int legsType, int bootsType)
+        {
+            // Starter clothing is selected by appearance slot, independently of inventory eligibility.
+            CharacterEquipmentItem[] clothing =
+            [
+                GetAppearanceItem(torsoType, 117),
+                GetAppearanceItem(legsType, 119),
+                GetAppearanceItem(bootsType, 123)
+            ];
+            return ComposeParts(clothing, raisedHoodType: null, weaponType: null);
+        }
+
         public CharacterEquipmentItem GetAppearanceItem(
             int typeId,
             int expectedSlot)
