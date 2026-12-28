@@ -34,6 +34,7 @@ public sealed record SceneMaterial(string Name, string Diffuse, string Normal, V
 {
     public ZoneReborn.World.Textures.XRayMaterial? XRay { get; init; }
     public float AlphaCutoff { get; init; } = 0.4f;
+    public ZoneReborn.World.Terrain.Models.TerrainSurfaceType? RoadSurface { get; init; }
 }
 
 public sealed record SceneMesh(SceneVertex[] Vertices, int[] Indices, SceneMaterial Material);

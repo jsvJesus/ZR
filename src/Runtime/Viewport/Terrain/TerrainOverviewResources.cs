@@ -153,7 +153,7 @@ internal sealed class TerrainOverviewResources : IDisposable
         _indexCount = indices.Count;
     }
 
-    public void Render(DeviceContext context, Matrix4x4 viewProjection, TerrainMaterialCache materials, bool painted, bool shadowPass = false)
+    public void Render(DeviceContext context, Matrix4x4 viewProjection, TerrainMaterialCache materials, bool painted, SurfaceWeather weather, bool shadowPass)
     {
         if (_indexCount == 0) return;
         var terrain = _level.Manifest.Terrain;
@@ -171,7 +171,10 @@ internal sealed class TerrainOverviewResources : IDisposable
                 farDiffuse ? 1 : layer.ScaleV,
                 farNormal ? 1 : layer.ScaleU * layer.NormalUvMultiplier,
                 farNormal ? 1 : layer.ScaleV * layer.NormalUvMultiplier),
-            MapMode = new Vector4(farDiffuse ? 1 : 0, farNormal ? 1 : 0, painted ? 1 : 0, 0)
+            MapMode = new Vector4(farDiffuse ? 1 : 0, farNormal ? 1 : 0, painted ? 1 : 0, 0),
+            WeatherSurface = weather.Surface,
+            WeatherPattern = weather.Pattern,
+            WeatherOptions = weather.Options
         };
         context.UpdateSubresource(ref constants, _constants);
         context.InputAssembler.InputLayout = _layout;
@@ -220,5 +223,6 @@ internal sealed class TerrainOverviewResources : IDisposable
         public Vector4 WorldExtent;
         public Vector4 Material;
         public Vector4 MapMode;
+        public Vector4 WeatherSurface, WeatherPattern, WeatherOptions;
     }
 }

@@ -112,6 +112,9 @@ internal sealed class TerrainWaterSurfaceRenderer : IDisposable
             blend.RenderTarget[0].AlphaBlendOperation =
                 BlendOperation.Add;
 
+            blend.IndependentBlendEnable = true;
+            blend.RenderTarget[1] = blend.RenderTarget[0];
+            blend.RenderTarget[2].RenderTargetWriteMask = ColorWriteMaskFlags.All;
             _blend = new BlendState(device, blend);
 
             var depth = DepthStencilStateDescription.Default();

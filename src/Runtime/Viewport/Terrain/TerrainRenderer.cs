@@ -114,6 +114,10 @@ internal sealed partial class TerrainRenderer : IDisposable
             blend.RenderTarget[0].DestinationAlphaBlend = BlendOption.One;
             blend.RenderTarget[0].AlphaBlendOperation = BlendOperation.Add;
             blend.RenderTarget[0].RenderTargetWriteMask = ColorWriteMaskFlags.All;
+            blend.IndependentBlendEnable = true;
+            blend.RenderTarget[1] = blend.RenderTarget[0];
+            blend.RenderTarget[2] = blend.RenderTarget[0];
+            blend.RenderTarget[2].SourceAlphaBlend = BlendOption.One;
             _add = new BlendState(device, blend);
             _overview = new TerrainOverviewResources(device, level, assets);
             if (level.TerrainDocument?.Holes.Any == true) _holes = TerrainTexture.Holes(device, level.TerrainDocument.Holes);
@@ -273,7 +277,9 @@ internal sealed partial class TerrainRenderer : IDisposable
         {
             _context.PixelShader.SetShaderResource(6, _paintOverview?.View);
         }
-        _overview.Render(_context, viewProjection, _materials, _paintOverview != null, shadowRasterizer != null);
+        var baseLayer = _level.Layers[0];
+        _overview.Render(_context, viewProjection, _materials, _paintOverview != null,
+            WeatherFor(baseLayer, baseLayer.Settings.SurfaceType), shadowRasterizer != null);
         _context.InputAssembler.InputLayout = _layout;
         _context.InputAssembler.PrimitiveTopology = PrimitiveTopology.TriangleList;
         _context.VertexShader.Set(_vertexShader);
@@ -307,6 +313,7 @@ internal sealed partial class TerrainRenderer : IDisposable
             }
 
             _context.PixelShader.SetShaderResource(2, tile.Normals.View);
+            _context.PixelShader.SetShaderResource(22, tile.Elevation.View);
             _context.PixelShader.SetShaderResource(4, tile.WeightSum.View);
             _context.OutputMerger.SetBlendState(null);
             _context.OutputMerger.SetDepthStencilState(_depthWrite);
@@ -320,7 +327,7 @@ internal sealed partial class TerrainRenderer : IDisposable
             }
         }
 
-        for (int index = 0; index <= 21; index++)
+        for (int index = 0; index <= 22; index++)
         {
             if (index == 7)
             {
@@ -360,23 +367,10 @@ internal sealed partial class TerrainRenderer : IDisposable
         var visual = layer.Settings.Visual;
         var blend = layer.Settings.Blend;
 
-        var weather = layer.Settings.Weather;
-
-        float wetness = weather.ReactToRain
-            ? _level.TerrainDocument?.MaterialWetness(layer.Index) ?? 0f
-            : 0f;
-
-        constants.WeatherSurface = new Vector4(
-            wetness,
-            weather.Darkening,
-            weather.WetRoughness,
-            weather.WetSpecular);
-
-        constants.WeatherPattern = new Vector4(
-            weather.UniformWetness ? 0f : weather.Patchiness,
-            weather.PatchScaleMeters,
-            weather.PuddleStrength,
-            weather.UniformWetness ? 1f : 0f);
+        var weather = WeatherFor(layer, layer.Settings.SurfaceType);
+        constants.WeatherSurface = weather.Surface;
+        constants.WeatherPattern = weather.Pattern;
+        constants.WeatherOptions = weather.Options;
 
         constants.Layer = new Vector4(
             layer.ScaleU,
@@ -387,8 +381,8 @@ internal sealed partial class TerrainRenderer : IDisposable
         constants.LayerPassParameters = new Vector4(
             isBase ? 1f : 0f,
             isBase ? 0f : (layer.Index - 1) % 3,
-            0f,
-            0f);
+            tile.Surface.Side,
+            _level.Manifest.Terrain.CellSize * _level.Manifest.Terrain.MeshStep);
 
         constants.PbrProperties = new Vector4(
             visual.Roughness,
@@ -647,5 +641,6 @@ internal sealed partial class TerrainRenderer : IDisposable
 
         public Vector4 WeatherSurface;
         public Vector4 WeatherPattern;
+        public Vector4 WeatherOptions;
     }
 }

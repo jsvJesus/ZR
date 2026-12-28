@@ -27,6 +27,7 @@ namespace Runtime.Viewport.Environment
         private TerrainTexture? _cumulus;
         private TerrainTexture? _cirrus;
         private TerrainTexture? _storm;
+        private TerrainTexture? _horizon;
 
         public SkyRenderer(
             Device device,
@@ -103,6 +104,8 @@ namespace Runtime.Viewport.Environment
                     device,
                     assets,
                     "weather/maps/storm_overhead_cloud.dds");
+
+                _horizon = LoadTexture(device, assets, "weather/maps/horizon_cloud_light.dds");
             }
             catch
             {
@@ -156,8 +159,8 @@ namespace Runtime.Viewport.Environment
                 Weather = new Vector4(
                     settings.WindDirection * MathF.PI / 180f,
                     settings.WindSpeed,
-                    settings.SunIntensity,
-                    settings.FogDensity),
+                    settings.SunIntensity * weather.SunMultiplier,
+                    weather.FogDensity),
                 Textures = new Vector4(
                     _cumulus != null ? 1f : 0f,
                     _cirrus != null ? 1f : 0f,
@@ -171,7 +174,7 @@ namespace Runtime.Viewport.Environment
                     (float)night.Phase,
                     night.BrightnessFactor,
                     night.Illumination,
-                    0f),
+                    _horizon != null ? 1f : 0f),
 
                 Jitter = new Vector4(
                     jitterPixels.X,
@@ -203,6 +206,7 @@ namespace Runtime.Viewport.Environment
             _context.PixelShader.SetShaderResource(
                 2,
                 _storm?.View);
+            _context.PixelShader.SetShaderResource(3, _horizon?.View);
 
             _context.Rasterizer.State = _rasterizer;
             _context.OutputMerger.SetDepthStencilState(_depthDisabled);
@@ -214,6 +218,7 @@ namespace Runtime.Viewport.Environment
             _context.PixelShader.SetShaderResource(0, null);
             _context.PixelShader.SetShaderResource(1, null);
             _context.PixelShader.SetShaderResource(2, null);
+            _context.PixelShader.SetShaderResource(3, null);
 
             _context.OutputMerger.SetDepthStencilState(null);
             _context.Rasterizer.State = null;
@@ -245,6 +250,7 @@ namespace Runtime.Viewport.Environment
 
         public void Dispose()
         {
+            _horizon?.Dispose();
             _storm?.Dispose();
             _cirrus?.Dispose();
             _cumulus?.Dispose();

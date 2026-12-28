@@ -53,6 +53,7 @@ namespace Runtime.Viewport
         public float AoRadius { get; set; } = 1.2f;
         public int AoQuality { get; set; } = 2;
 
+        public int ReflectionQuality { get; set; }
         public bool TaaEnabled { get; set; } = true;
         public float TaaFeedback { get; set; } = 0.88f;
         public Vector2 TaaJitterPixels { get; set; }
@@ -161,7 +162,7 @@ namespace Runtime.Viewport
             ShaderResourceView depth,
             RenderTargetView normal,
             ShaderResourceView normalResource,
-            RenderTargetView roughness,
+            ShaderResourceView reflection,
             RenderTargetView motion,
             ShaderResourceView motionResource,
             RenderTargetView reactive,
@@ -196,7 +197,7 @@ namespace Runtime.Viewport
                 InverseViewProjection = inverseViewProjection,
                 PreviousViewProjection = previousViewProjection,
                 CurrentViewProjection = viewProjection,
-                AoSettings = new Vector4(Math.Clamp(AoIntensity, 0f, 2f), AoEnabled ? 1f : 0f, 0f, 0f),
+                AoSettings = new Vector4(Math.Clamp(AoIntensity, 0f, 2f), AoEnabled ? 1f : 0f, ReflectionQuality, 0f),
                 Parameters = new Vector4(width, height, Math.Clamp(Exposure, 0.01f, 16f),
                     ToneMappingEnabled ? 1f : 0f),
                 Camera = new Vector4(cameraPosition, Math.Clamp(contactStrength, 0f, 1f)),
@@ -213,7 +214,7 @@ namespace Runtime.Viewport
                 context.ClearRenderTargetView(reactive,
                     new SharpDX.Mathematics.Interop.RawColor4(0f, 0f, 0f, 0f));
                 BindFullscreen(context, width, height);
-                context.OutputMerger.SetRenderTargets(null, normal, roughness, motion);
+                context.OutputMerger.SetRenderTargets(null, normal, motion);
                 context.PixelShader.SetShaderResource(0, depth);
                 context.PixelShader.Set(_surfacePixel);
                 context.Draw(3, 0);
@@ -260,6 +261,7 @@ namespace Runtime.Viewport
                 context.PixelShader.SetShaderResource(2, normalResource);
                 context.PixelShader.SetShaderResource(5, aoResource);
                 context.PixelShader.SetShaderResource(6, ambient);
+                context.PixelShader.SetShaderResource(9, reflection);
                 if (contactAvailable)
                 {
                     context.PixelShader.SetConstantBuffer(2, sunShadowConstants);

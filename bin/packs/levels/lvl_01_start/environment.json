@@ -1,5 +1,5 @@
 {
-  "TimeOfDay": 15.048622,
+  "TimeOfDay": 15.055164,
   "RunTimeOfDay": true,
   "SecondsPerGameHour": 3600,
   "SunAzimuth": 106.206894,
@@ -24,7 +24,7 @@
   "ShadowStrength": 1,
   "CloudCoverage": 0.45,
   "CloudSpeed": 0.8237548,
-  "Weather": "Clear",
+  "Weather": "Rain",
   "WeatherTransitionSeconds": 12.873563,
   "LightningEnabled": true,
   "WindDirection": 30,

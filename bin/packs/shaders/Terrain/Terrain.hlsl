@@ -21,7 +21,10 @@ cbuffer TerrainBuffer : register(b0)
 	
 	float4 WeatherSurface;
 	float4 WeatherPattern;
+    float4 WeatherOptions;
 };
+
+#include "Terrain/WetSurface.hlsli"
 
 Texture2D Albedo0 : register(t0);
 Texture2D Normal0 : register(t1);
@@ -31,6 +34,7 @@ Texture2D LayerMask : register(t3);
 Texture2D WeightSum : register(t4);
 
 Texture2D Roughness0 : register(t21);
+Texture2D<float> TerrainElevation : register(t22);
 Texture2D Height0 : register(t8);
 
 Texture2D Albedo1 : register(t9);
@@ -302,107 +306,22 @@ float3 FresnelSchlick(
         pow(1.0 - saturate(voH), 5.0);
 }
 
-float CalculateSurfaceWetness(
-    float3 world,
-    float3 surface,
-    out float puddle)
+// Use the original mesh heights, not the block-compressed lighting normals.
+// A centred difference gives a continuous downhill vector across each cell.
+float3 WaterSlope(float2 tileUv, out float depression)
 {
-    float wetness = saturate(WeatherSurface.x);
-
-    puddle = 0.0;
-
-    if (wetness <= 0.0001)
-    {
-        return 0.0;
-    }
-
-    float patchScale = max(
-        WeatherPattern.y,
-        1.0);
-
-    float2 patchUv = world.xz / patchScale;
-
-    float largeNoise = Noise(patchUv);
-    float detailNoise = Noise(
-        patchUv * 3.2 + float2(13.7, 27.4));
-
-    float pattern = saturate(
-        largeNoise * 0.82 +
-        detailNoise * 0.18);
-
-    float wetAreas = smoothstep(
-        0.25,
-        0.75,
-        pattern);
-
-    float localWetness = wetness * lerp(
-        1.0,
-        wetAreas,
-        saturate(WeatherPattern.x));
-
-    float flatness = smoothstep(
-        0.68,
-        0.96,
-        saturate(surface.y));
-
-    float threshold = lerp(
-        0.85,
-        0.46,
-        wetness);
-
-    float puddleMask = smoothstep(
-        threshold - 0.035,
-        threshold + 0.045,
-        pattern);
-
-    puddle = saturate(
-        puddleMask *
-        flatness *
-        wetness *
-        saturate(WeatherPattern.z));
-
-    return saturate(
-        localWetness + puddle * 0.2);
-}
-
-float3 PuddleSkyReflection(
-    float3 world,
-    float3 view,
-    float3 waterNormal)
-{
-    float3 reflected = reflect(
-        -view,
-        waterNormal);
-
-    float skyFacing = saturate(reflected.y);
-
-    float daylight = saturate(EnvironmentSun.w);
-
-    float3 nightSky = float3(
-        0.012,
-        0.018,
-        0.028);
-
-    float3 daySky = lerp(
-        float3(0.12, 0.16, 0.19),
-        float3(0.25, 0.33, 0.39),
-        skyFacing);
-
-    float3 sky = lerp(
-        nightSky,
-        daySky,
-        daylight);
-
-    float clouds = Noise(
-        world.xz * 0.028 +
-        reflected.xz * 2.5);
-
-    sky *= lerp(
-        0.82,
-        1.18,
-        clouds);
-
-    return sky;
+    float side = LayerPassParameters.z;
+    float spacing = max(LayerPassParameters.w, 0.001f);
+    float2 uv = (saturate(tileUv) * (side - 1.0f) + 0.5f) / side;
+    float2 stepUv = float2(1.0f / side, 0.0f);
+    float center = TerrainElevation.SampleLevel(TileSampler, uv, 0);
+    float left = TerrainElevation.SampleLevel(TileSampler, uv - stepUv.xy, 0);
+    float right = TerrainElevation.SampleLevel(TileSampler, uv + stepUv.xy, 0);
+    float top = TerrainElevation.SampleLevel(TileSampler, uv - stepUv.yx, 0);
+    float bottom = TerrainElevation.SampleLevel(TileSampler, uv + stepUv.yx, 0);
+    float2 gradient = float2(left - right, top - bottom) / (2.0f * spacing);
+    depression = saturate(((left + right + top + bottom) * 0.25f - center) / 0.08f);
+    return normalize(float3(gradient.x, 1.0f, gradient.y));
 }
 
 SurfaceOutput PSMain(PixelInput input)
@@ -460,15 +379,21 @@ SurfaceOutput PSMain(PixelInput input)
         uv2,
         uv3);
 
+    if (layerWeight <= 0.0001f && LayerPassParameters.x < 0.5f) discard;
+
     float3 albedo = Albedo0.Sample(
         MaterialSampler, uv0).rgb * weights.x;
 		
-	float puddle = 0.0;
-
-	float surfaceWetness = CalculateSurfaceWetness(
-		input.World,
-		surface,
-		puddle);
+    float depression = 0.0f;
+    float3 waterSlope = surface;
+    if (WeatherPattern.w > 0.001f || (WeatherOptions.x > 0.5f && EnvironmentAmbient.w > 0.01f))
+    {
+        waterSlope = WaterSlope(input.TileUv, depression);
+    }
+    WetSurface wet = EvaluateWetSurface(input.World, waterSlope, depression);
+    surface = lerp(surface, waterSlope, saturate(wet.wetness + wet.puddle));
+    float surfaceWetness = wet.wetness;
+    float puddle = wet.puddle;
 
     float3 detail = (
         Normal0.Sample(
@@ -572,17 +497,7 @@ SurfaceOutput PSMain(PixelInput input)
         bitangent * detail.y +
         surface * detail.z);
 		
-	float3 puddleNormal = normalize(
-		lerp(
-			surface,
-			float3(0.0, 1.0, 0.0),
-			0.92));
-
-	normal = normalize(
-		lerp(
-			normal,
-			puddleNormal,
-			saturate(puddle)));
+    normal = WetNormal(normal, wet);
 
     float roughness = clamp(
         saturate(PbrProperties.x) * roughnessValue,
@@ -664,7 +579,7 @@ SurfaceOutput PSMain(PixelInput input)
         visibility);
 
     float3 directSpecular =
-        specular *
+        EnvironmentSunColor.rgb * specular *
         noL *
         EnvironmentSun.w *
         visibility *
@@ -673,35 +588,10 @@ SurfaceOutput PSMain(PixelInput input)
     float3 finalColor =
         diffuseLighting + directSpecular;
 		
-	float viewFacing = saturate(
-		dot(view, puddleNormal));
-
-	float waterFresnel =
-		0.04 +
-		0.96 * pow(
-			1.0 - viewFacing,
-			5.0);
-
-	float3 reflectedSky = PuddleSkyReflection(
-		input.World,
-		view,
-		puddleNormal);
-
-	float reflectionAmount = saturate(
-		0.58 + waterFresnel * 0.42);
-
-	float3 waterColor = lerp(
-		finalColor * 0.22,
-		reflectedSky,
-		reflectionAmount);
-
-	finalColor = lerp(
-		finalColor,
-		waterColor,
-		saturate(puddle));
-
-    ambient *= lerp(1.0f, 0.22f * (1.0f - reflectionAmount), saturate(puddle));
-    return MakeSurfaceOutput(
+    float4 reflection = ApplySurfaceWater(input.World, view, normal, wet, finalColor, ambient);
+    SurfaceOutput output = MakeSurfaceOutput(
         float4(finalColor * layerWeight, LayerPassParameters.x > 0.5 ? 1.0 : 0.0),
         ambient * layerWeight);
+    output.Reflection = reflection * layerWeight;
+    return output;
 }

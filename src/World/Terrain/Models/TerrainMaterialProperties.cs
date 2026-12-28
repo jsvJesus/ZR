@@ -33,7 +33,9 @@ public sealed record TerrainVisualProperties
 public sealed record TerrainWeatherProperties
 {
     public bool ReactToRain { get; init; } = true;
-    public bool UniformWetness { get; init; }
+    public bool PuddlesEnabled { get; init; } = true;
+    public bool WetnessEnabled { get; init; } = true;
+    public bool ReflectionsEnabled { get; init; } = true;
 
     public float SoakSeconds { get; init; } = 35f;
     public float DrySeconds { get; init; } = 180f;

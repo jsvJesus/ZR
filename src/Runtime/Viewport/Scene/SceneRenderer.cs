@@ -59,6 +59,7 @@ internal sealed partial class SceneRenderer : IDisposable
     private bool _disposed, _preparedFrame;
     public float DistanceFadeEnd { get; set; }
     public bool ForceCutout { get; set; }
+    internal TerrainRenderer? RoadTerrain { get; set; }
 
     public SceneRenderer(
         Device device,
@@ -358,8 +359,14 @@ internal sealed partial class SceneRenderer : IDisposable
         string normalPath = xray is { BumpPath.Length: > 0 } ? xray.BumpPath : material.Normal;
         var normal = Texture(normalPath, _flatNormal, out bool normalReady);
         var correction = Texture(xray?.CorrectionPath ?? "", _white, out bool correctionReady);
+        SurfaceWeather weather = material.RoadSurface is { } type && RoadTerrain != null
+            ? RoadTerrain.RoadWeather(type)
+            : default;
         var constants = new Constants
         {
+            WeatherSurface = weather.Surface,
+            WeatherPattern = weather.Pattern,
+            WeatherOptions = weather.Options,
             ViewProjection = viewProjection, Color = material.Color,
             CameraPosition = new Vector4(
                 camera,
@@ -689,6 +696,7 @@ internal sealed partial class SceneRenderer : IDisposable
     {
         public Matrix4x4 ViewProjection;
         public Vector4 Color, CameraPosition, Parameters, XRayParameters;
+        public Vector4 WeatherSurface, WeatherPattern, WeatherOptions;
     }
 
     private sealed class DrawGroup(string model, bool mirrored)

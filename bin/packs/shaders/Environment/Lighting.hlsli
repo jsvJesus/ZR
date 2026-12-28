@@ -4,9 +4,9 @@ cbuffer EnvironmentLighting : register(b1)
 {
     float4 EnvironmentSun;
     float4 EnvironmentSunColor;
-    float4 EnvironmentAmbient;
+    float4 EnvironmentAmbient; // rgb: ambient light, w: rain intensity
     float4 EnvironmentFog;
-    float4 EnvironmentCamera;
+    float4 EnvironmentCamera; // xyz: position, w: elapsed seconds
 };
 
 #include "Environment/SunShadow.hlsli"

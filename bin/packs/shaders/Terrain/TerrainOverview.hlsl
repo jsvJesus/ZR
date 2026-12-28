@@ -8,7 +8,12 @@ cbuffer TerrainOverviewBuffer : register(b0)
     float4 WorldExtent;
     float4 Material;
     float4 MapMode;
+    float4 WeatherSurface;
+    float4 WeatherPattern;
+    float4 WeatherOptions;
 };
+
+#include "Terrain/WetSurface.hlsli"
 
 Texture2D Diffuse : register(t0);
 Texture2D DetailNormal : register(t1);
@@ -120,6 +125,9 @@ SurfaceOutput PSMain(PixelInput input)
             paint.a);
     }
 
+    WetSurface wet = EvaluateWetSurface(input.World, surface, 0.0f);
+    normal = WetNormal(normal, wet);
+    color *= 1.0f - wet.wetness * WeatherSurface.y;
     float3 ambient;
     color = ShadeEnvironment(
         color,
@@ -127,5 +135,9 @@ SurfaceOutput PSMain(PixelInput input)
         input.World,
         ambient);
 
-    return MakeSurfaceOutput(float4(color, 1), ambient);
+    float3 view = normalize(EnvironmentCamera.xyz - input.World);
+    float4 reflection = ApplySurfaceWater(input.World, view, normal, wet, color, ambient);
+    SurfaceOutput output = MakeSurfaceOutput(float4(color, 1), ambient);
+    output.Reflection = reflection;
+    return output;
 }

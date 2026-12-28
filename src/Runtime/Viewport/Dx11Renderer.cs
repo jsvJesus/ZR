@@ -424,13 +424,14 @@ namespace Runtime.Viewport
             using var profileFrame = _profiler?.Begin(width, height);
             Resize(width, height);
 
-            if (_target == null || _ambientTarget == null)
+            if (_target == null || _ambientTarget == null || _reflectionTarget == null)
             {
                 return;
             }
 
             _firstPersonDepthActive = false;
-            _context.OutputMerger.SetRenderTargets(_depthTarget, _target, _ambientTarget);
+            _context.OutputMerger.SetRenderTargets(_depthTarget, _target, _ambientTarget, _reflectionTarget);
+            _context.ClearRenderTargetView(_reflectionTarget, new RawColor4(0f, 0f, 0f, 0f));
             _context.ClearRenderTargetView(_ambientTarget, new RawColor4(0f, 0f, 0f, 0f));
             _context.ClearDepthStencilView(_depthTarget!, DepthStencilClearFlags.Depth, 1f, 0);
 

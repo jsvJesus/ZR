@@ -65,6 +65,7 @@ namespace Runtime.Viewport
                 _depthShaderResource == null ||
                 _target == null ||
                 _ambientTarget == null ||
+                _reflectionTarget == null ||
                 _firstPersonDepth == null)
             {
                 return;
@@ -87,6 +88,7 @@ namespace Runtime.Viewport
                 _depthShaderResource,
                 _target,
                 _ambientTarget,
+                _reflectionTarget,
                 _width,
                 _height,
                 worldNearPlane,
@@ -119,7 +121,8 @@ namespace Runtime.Viewport
                 _context.OutputMerger.SetRenderTargets(
                     _depthTarget,
                     _target,
-                    _ambientTarget);
+                    _ambientTarget,
+                    _reflectionTarget);
 
                 _context.Rasterizer.SetViewport(
                     0,

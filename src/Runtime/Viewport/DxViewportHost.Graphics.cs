@@ -127,6 +127,7 @@ public sealed partial class DxViewportHost
         var shadowDistance = Choice(Text("Дальность теней", "Shadow distance"), meters);
         var grass = Choice(Text("Дальность травы", "Grass distance"), [off, .. meters]);
         var ao = Choice("GTAO", off, "1", "2", "3");
+        var reflections = Choice(Text("Отражения", "Reflections"), off, Text("Средние", "Medium"), Text("Высокие", "High"));
         var taa = Choice("TAA", off, Text("Вкл.", "On"));
         var bloom = Choice(Text("Свечение", "Bloom"), off, Text("Вкл.", "On"));
         var vsync = Choice(Text("Вертикальная синхронизация", "VSync"), off, Text("Вкл.", "On"));
@@ -154,6 +155,7 @@ public sealed partial class DxViewportHost
             shadowDistance.SelectedIndex = Array.IndexOf(distances, settings.ShadowDistance);
             grass.SelectedIndex = settings.GrassDistance == 0 ? 0 : Array.IndexOf(distances, settings.GrassDistance) + 1;
             ao.SelectedIndex = settings.AmbientOcclusion;
+            reflections.SelectedIndex = settings.Reflections;
             taa.SelectedIndex = settings.Taa ? 1 : 0;
             bloom.SelectedIndex = settings.Bloom ? 1 : 0;
             vsync.SelectedIndex = settings.VSync ? 1 : 0;
@@ -171,7 +173,7 @@ public sealed partial class DxViewportHost
                 Display(GraphicsSettings.Presets[preset.SelectedIndex]);
             }
         };
-        foreach (var choice in new[] { shadows, shadowDistance, grass, ao, taa, bloom, vsync, limit })
+        foreach (var choice in new[] { shadows, shadowDistance, grass, ao, reflections, taa, bloom, vsync, limit })
         {
             choice.SelectionChanged += (_, _) =>
             {
@@ -189,6 +191,7 @@ public sealed partial class DxViewportHost
                 ShadowDistance = distances[shadowDistance.SelectedIndex],
                 GrassDistance = grass.SelectedIndex == 0 ? 0 : distances[grass.SelectedIndex - 1],
                 AmbientOcclusion = ao.SelectedIndex,
+                Reflections = reflections.SelectedIndex,
                 Taa = taa.SelectedIndex == 1,
                 Bloom = bloom.SelectedIndex == 1,
                 VSync = vsync.SelectedIndex == 1,

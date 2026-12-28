@@ -47,7 +47,7 @@ public sealed partial class TerrainDocument
 
             var settings = layer.Settings.Weather;
 
-            if (!settings.ReactToRain)
+            if (!settings.WetnessEnabled && !settings.PuddlesEnabled)
             {
                 _weatherWetness[layer.Index] = 0f;
                 continue;
@@ -182,7 +182,7 @@ public sealed partial class TerrainDocument
         var physics = layer.Settings.Physics;
         var weather = layer.Settings.Weather;
 
-        float wetness = MaterialWetness(dominantIndex);
+        float wetness = weather.WetnessEnabled ? MaterialWetness(dominantIndex) : 0f;
 
         float friction = physics.Friction +
             (weather.WetFriction - physics.Friction) * wetness;

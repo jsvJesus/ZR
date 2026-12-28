@@ -18,6 +18,7 @@ internal sealed class TerrainTileResources : IDisposable
     public Buffer Vertices { get; private set; } = null!;
     public Buffer Indices { get; private set; } = null!;
     public TerrainTexture Normals { get; private set; } = null!;
+    public TerrainTexture Elevation { get; private set; } = null!;
     public TerrainTexture WeightSum { get; private set; } = null!;
     public Dictionary<int, TerrainTexture> Masks { get; } = [];
     public byte[] ActiveLayers { get; private set; }
@@ -54,6 +55,7 @@ internal sealed class TerrainTileResources : IDisposable
             IndexCount = mesh.MainIndexCount;
             EdgeIndexCount = mesh.EdgeIndexCount;
             Normals = TerrainTexture.Bc1(device, tile.Normals);
+            Elevation = TerrainTexture.Elevation(device, Surface);
             WeightSum = TerrainTexture.WeightSum(device, TerrainMeshBuilder.BuildWeightSum(tile, layerCount));
             foreach (var mask in tile.Masks) Masks.Add(mask.Group, TerrainTexture.Mask(device, mask.Data));
         }
@@ -184,6 +186,7 @@ internal sealed class TerrainTileResources : IDisposable
         foreach (var mask in Masks.Values) mask.Dispose();
         Masks.Clear();
         WeightSum?.Dispose();
+        Elevation?.Dispose();
         Normals?.Dispose();
         Indices?.Dispose();
         Vertices?.Dispose();

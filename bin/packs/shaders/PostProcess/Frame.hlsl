@@ -27,8 +27,11 @@ Texture2D<float4> BloomTexture : register(t3);
 Texture2D<float4> ColorLutTexture : register(t4);
 Texture2D<float4> AmbientOcclusionTexture : register(t5);
 Texture2D<float4> AmbientLightingTexture : register(t6);
+Texture2D<float4> ReflectionTexture : register(t9);
 
 SamplerState PostLinearSampler : register(s0);
+
+#include "PostProcess/Reflections.hlsli"
 
 struct PixelInput
 {
@@ -39,8 +42,7 @@ struct PixelInput
 struct SurfaceOutput
 {
     float4 Normal : SV_Target0;
-    float Roughness : SV_Target1;
-    float4 Motion : SV_Target2;
+    float4 Motion : SV_Target1;
 };
 
 PixelInput VSMain(uint vertexId : SV_VertexID)
@@ -111,7 +113,6 @@ SurfaceOutput PSSurface(PixelInput input)
             1.0f,
             0.0f);
 
-        output.Roughness = 1.0f;
         output.Motion = float4(0.0f, 0.0f, 0.0f, 0.0f);
 
         return output;
@@ -201,7 +202,6 @@ SurfaceOutput PSSurface(PixelInput input)
         normal * 0.5f + 0.5f,
         1.0f);
 
-    output.Roughness = 0.75f;
 
     float4 previousClip = mul(
         float4(world, 1.0f),
@@ -478,6 +478,10 @@ float4 PSComposite(PixelInput input) : SV_Target
             remaining *= 1.0f - saturate(shadow * Camera.w);
         }
         hdr = ambient + remaining;
+    }
+    if (AoSettings.z > 0.5f)
+    {
+        hdr = ApplyReflection(hdr, world, pixel);
     }
     return float4(hdr, depth < 0.999999f ? 1.0f : 0.0f);
 }

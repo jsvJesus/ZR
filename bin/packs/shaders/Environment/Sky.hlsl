@@ -18,6 +18,7 @@ cbuffer SkyConstants : register(b0)
 Texture2D Cumulus : register(t0);
 Texture2D Cirrus : register(t1);
 Texture2D StormCloud : register(t2);
+Texture2D HorizonCloud : register(t3);
 
 SamplerState CloudSampler : register(s0);
 
@@ -336,8 +337,10 @@ SurfaceOutput PSMain(PixelInput input)
 
     float3 dayCloud = lerp(
         float3(0.62f, 0.65f, 0.67f),
-        float3(0.29f, 0.31f, 0.32f),
+        float3(0.20f, 0.24f, 0.29f),
         Cloud.w);
+    dayCloud *= lerp(0.70f, 1.25f, saturate(cloudNoise));
+    dayCloud += float3(0.27f, 0.12f, 0.045f) * sunset * (1.0f - Cloud.w);
 
     float3 nightCloud =
         float3(0.014f, 0.020f, 0.029f) *
@@ -355,6 +358,25 @@ SurfaceOutput PSMain(PixelInput input)
         sky,
         cloudColor,
         cloudOpacity);
+
+    // A separate horizon layer avoids stretching overhead clouds down to the ground.
+    if (MoonSettings.w > 0.5f && altitude < 0.43f)
+    {
+        float azimuth = atan2(direction.z, direction.x) / (2.0f * PI);
+        float2 uv = float2(azimuth + Cloud.z * Cloud.y * 0.0004f,
+            saturate(1.0f - altitude * 2.4f));
+        float4 bank = HorizonCloud.SampleLevel(CloudSampler, uv, 0.0f);
+        float horizonOpacity = bank.a * smoothstep(-0.03f, 0.08f, altitude) *
+            (1.0f - smoothstep(0.25f, 0.43f, altitude)) * Cloud.x;
+        float3 bankColor = cloudColor * lerp(0.58f, 1.12f, dot(bank.rgb, float3(0.3f, 0.59f, 0.11f)));
+        sky = lerp(sky, bankColor, horizonOpacity);
+        cloudOpacity = saturate(cloudOpacity + horizonOpacity * (1.0f - cloudOpacity));
+    }
+
+    float haze = saturate(Weather.w * 60.0f);
+    float horizonHaze = exp(-abs(altitude) * 5.0f);
+    float3 hazeColor = lerp(horizonColor, float3(0.58f, 0.64f, 0.69f), daylight * haze);
+    sky = lerp(sky, hazeColor, horizonHaze * (0.25f + 0.65f * haze));
 
     float sunAmount = dot(
         direction,
@@ -374,10 +396,10 @@ SurfaceOutput PSMain(PixelInput input)
         saturate(Weather.z) *
         (1.0f - cloudOpacity * 0.97f);
 
-    sky += float3(1.0f, 0.78f, 0.54f) *
-        (sunDisc * 1.65f +
-        sunGlow * 0.16f) *
-        sunlightVisibility;
+    float3 sunTint = lerp(float3(1.0f, 0.93f, 0.78f), float3(1.0f, 0.56f, 0.25f), sunset);
+    float aureole = pow(saturate(sunAmount), 12.0f);
+    sky += sunTint * (sunDisc * 3.0f + sunGlow * 0.28f + aureole * 0.11f) *
+        sunlightVisibility * (1.0f - haze * 0.85f);
 
     sky += MoonDisc(
         direction,
@@ -393,6 +415,6 @@ SurfaceOutput PSMain(PixelInput input)
         lightning * 0.85f;
 
     return MakeSurfaceOutput(
-        float4(saturate(sky), 1.0f),
+        float4(max(sky, 0.0f), 1.0f),
         float3(0.0f, 0.0f, 0.0f));
 }

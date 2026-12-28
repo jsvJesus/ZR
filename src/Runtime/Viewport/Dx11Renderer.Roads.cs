@@ -83,6 +83,7 @@ public sealed partial class Dx11Renderer
             assets,
             _roadScene);
 
+        _roadModelRenderer.RoadTerrain = _terrain;
         _roadModelRenderer.SetTransientInstances([]);
     }
 

@@ -668,7 +668,8 @@ namespace Runtime.Viewport
             _context.OutputMerger.SetRenderTargets(
                 _depthTarget,
                 _target,
-                _ambientTarget);
+                _ambientTarget,
+                _reflectionTarget);
 
             _context.Rasterizer.SetViewport(
                 0,

@@ -77,12 +77,26 @@ internal sealed class TerrainTexture : IDisposable
         );
     }
 
-    public static TerrainTexture WeightSum(Device device, float[] weights)
+    public static TerrainTexture Elevation(Device device, TerrainSurfaceGrid grid)
     {
-        var bytes = new byte[weights.Length * sizeof(float)];
-        System.Buffer.BlockCopy(weights, 0, bytes, 0, bytes.Length);
-        return new TerrainTexture(device, 256, 256, Format.R32_Float,
-            new[] { new DdsMipLevel(256, 256, 256 * sizeof(float), bytes) });
+        var heights = new float[grid.Positions.Length];
+        for (int i = 0; i < heights.Length; i++)
+        {
+            heights[i] = grid.Positions[i].Y;
+        }
+
+        return FloatGrid(device, grid.Side, heights);
+    }
+
+    public static TerrainTexture WeightSum(Device device, float[] weights) =>
+        FloatGrid(device, 256, weights);
+
+    private static TerrainTexture FloatGrid(Device device, int side, float[] values)
+    {
+        var bytes = new byte[values.Length * sizeof(float)];
+        System.Buffer.BlockCopy(values, 0, bytes, 0, bytes.Length);
+        return new TerrainTexture(device, side, side, Format.R32_Float,
+            new[] { new DdsMipLevel(side, side, side * sizeof(float), bytes) });
     }
 
     public static TerrainTexture Solid(Device device, byte red, byte green, byte blue) => new(device,

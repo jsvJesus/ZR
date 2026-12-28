@@ -1,4 +1,5 @@
-#include "Environment/SurfaceOutput.hlsli"
+#include "Environment/Lighting.hlsli"
+#include "Terrain/RainRipples.hlsli"
 
 cbuffer WaterBuffer : register(b0)
 {
@@ -90,6 +91,13 @@ SurfaceOutput PSMain(PixelInput input)
             1.0,
             waveB * 0.045));
 
+    if (EnvironmentAmbient.w > 0.01f)
+    {
+        float exposure = SkyVisibility(input.World + float3(0.0f, 0.05f, 0.0f));
+        normal.xz += RainRippleSlope(input.World, exposure);
+    }
+    normal = normalize(normal);
+
     float3 view = normalize(
         CameraTime.xyz - input.World);
 
@@ -159,5 +167,8 @@ SurfaceOutput PSMain(PixelInput input)
     float alpha = saturate(
         0.76 + fresnel * 0.18);
 
-    return MakeSurfaceOutput(float4(color, alpha), 0);
+    SurfaceOutput output = MakeSurfaceOutput(float4(color, alpha), 0);
+    float reflectionWeight = saturate(0.38f + fresnel * 0.62f);
+    output.Reflection = float4(normal.xz, input.World.y, 1.0f) * reflectionWeight;
+    return output;
 }

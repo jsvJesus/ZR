@@ -26,9 +26,9 @@ namespace Runtime.Viewport
         private RenderTargetView? _normalTarget;
         private ShaderResourceView? _normalResource;
 
-        private Texture2D? _roughnessTexture;
-        private RenderTargetView? _roughnessTarget;
-        private ShaderResourceView? _roughnessResource;
+        private Texture2D? _reflectionTexture;
+        private RenderTargetView? _reflectionTarget;
+        private ShaderResourceView? _reflectionResource;
 
         private Texture2D? _motionTexture;
         private RenderTargetView? _motionTarget;
@@ -49,8 +49,8 @@ namespace Runtime.Viewport
         internal ShaderResourceView? SceneNormalResource =>
             _normalResource;
 
-        internal ShaderResourceView? SceneRoughnessResource =>
-            _roughnessResource;
+        internal ShaderResourceView? SceneReflectionResource =>
+            _reflectionResource;
 
         internal ShaderResourceView? SceneMotionResource =>
             _motionResource;
@@ -150,11 +150,11 @@ namespace Runtime.Viewport
                     Format.R16G16B16A16_Float);
 
                 (
-                    _roughnessTexture,
-                    _roughnessTarget,
-                    _roughnessResource
+                    _reflectionTexture,
+                    _reflectionTarget,
+                    _reflectionResource
                 ) = CreateColorSurface(
-                    Format.R8_UNorm);
+                    Format.R16G16B16A16_Float);
 
                 (
                     _motionTexture,
@@ -239,7 +239,7 @@ namespace Runtime.Viewport
                 _motionResource == null ||
                 _normalTarget == null ||
                 _normalResource == null ||
-                _roughnessTarget == null ||
+                _reflectionResource == null ||
                 _motionTarget == null ||
                 _reactiveTarget == null ||
                 _reactiveResource == null)
@@ -269,6 +269,7 @@ namespace Runtime.Viewport
             _postProcessManager.AoRadius = _environmentSettings.AoRadius;
             _postProcessManager.AoQuality = Graphics?.AmbientOcclusion ?? _environmentSettings.AoQuality;
 
+            _postProcessManager.ReflectionQuality = _objectPreview ? 0 : Graphics?.Reflections ?? 1;
             _postProcessManager.TaaEnabled = TaaEnabled && !_objectPreview;
             _postProcessManager.TaaFeedback = _environmentSettings.TaaFeedback;
             _postProcessManager.TaaJitterPixels = _taaJitterPixels;
@@ -373,7 +374,7 @@ namespace Runtime.Viewport
                     : _depthShaderResource,
                 _normalTarget,
                 _normalResource,
-                _roughnessTarget,
+                _reflectionResource,
                 _motionTarget,
                 _motionResource,
                 _reactiveTarget,
@@ -418,14 +419,14 @@ namespace Runtime.Viewport
             _motionTexture?.Dispose();
             _motionTexture = null;
 
-            _roughnessResource?.Dispose();
-            _roughnessResource = null;
+            _reflectionResource?.Dispose();
+            _reflectionResource = null;
 
-            _roughnessTarget?.Dispose();
-            _roughnessTarget = null;
+            _reflectionTarget?.Dispose();
+            _reflectionTarget = null;
 
-            _roughnessTexture?.Dispose();
-            _roughnessTexture = null;
+            _reflectionTexture?.Dispose();
+            _reflectionTexture = null;
 
             _normalResource?.Dispose();
             _normalResource = null;

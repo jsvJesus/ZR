@@ -8,13 +8,12 @@ public sealed partial class TerrainEditorPanel
 {
     private readonly CheckBox _weatherEnabled = new()
     {
-        Content = "Реагирует на дождь"
+        Content = "Реагирует на дождь (капли)"
     };
 
-    private readonly CheckBox _weatherUniform = new()
-    {
-        Content = "Равномерное намокание материала"
-    };
+    private readonly CheckBox _weatherPuddleToggle = new() { Content = "Образование луж" };
+    private readonly CheckBox _weatherWetness = new() { Content = "Намокание всей поверхности" };
+    private readonly CheckBox _weatherReflections = new() { Content = "Отражения" };
 
     private readonly TextBox _weatherSoak = new();
     private readonly TextBox _weatherDry = new();
@@ -35,7 +34,9 @@ public sealed partial class TerrainEditorPanel
         };
 
         controls.Children.Add(_weatherEnabled);
-        controls.Children.Add(_weatherUniform);
+        controls.Children.Add(_weatherPuddleToggle);
+        controls.Children.Add(_weatherWetness);
+        controls.Children.Add(_weatherReflections);
 
         AddWeatherField(
             controls,
@@ -64,12 +65,12 @@ public sealed partial class TerrainEditorPanel
 
         AddWeatherField(
             controls,
-            "Влажные пятна — интенсивность",
+            "Неоднородность луж",
             _weatherPatchiness);
 
         AddWeatherField(
             controls,
-            "Размер влажных пятен, м",
+            "Размер луж, м",
             _weatherPatchScale);
 
         AddWeatherField(
@@ -156,7 +157,9 @@ public sealed partial class TerrainEditorPanel
         var weather = layer.Settings.Weather;
 
         _weatherEnabled.IsChecked = weather.ReactToRain;
-        _weatherUniform.IsChecked = weather.UniformWetness;
+        _weatherPuddleToggle.IsChecked = weather.PuddlesEnabled;
+        _weatherWetness.IsChecked = weather.WetnessEnabled;
+        _weatherReflections.IsChecked = weather.ReflectionsEnabled;
         _weatherSoak.Text = Format(weather.SoakSeconds);
         _weatherDry.Text = Format(weather.DrySeconds);
         _weatherDarkening.Text = Format(weather.Darkening);
@@ -182,7 +185,9 @@ public sealed partial class TerrainEditorPanel
         var weather = new TerrainWeatherProperties
         {
             ReactToRain = _weatherEnabled.IsChecked == true,
-            UniformWetness = _weatherUniform.IsChecked == true,
+            PuddlesEnabled = _weatherPuddleToggle.IsChecked == true,
+            WetnessEnabled = _weatherWetness.IsChecked == true,
+            ReflectionsEnabled = _weatherReflections.IsChecked == true,
 
             SoakSeconds = Parse(
                 _weatherSoak, 1, 3600, "Время намокания"),

@@ -94,6 +94,10 @@ namespace Runtime.Viewport
             blend.RenderTarget[0].AlphaBlendOperation =
                 BlendOperation.Add;
 
+            // Rain is a color overlay. Preserve the underlying material and reflection data.
+            blend.IndependentBlendEnable = true;
+            blend.RenderTarget[1].RenderTargetWriteMask = (ColorWriteMaskFlags)0;
+            blend.RenderTarget[2].RenderTargetWriteMask = (ColorWriteMaskFlags)0;
             _weatherBlend = new BlendState(_device, blend);
 
             var depth = DepthStencilStateDescription.Default();
@@ -194,7 +198,7 @@ namespace Runtime.Viewport
 
                 Ambient = new Vector4(
                     _celestialFrame.Ambient,
-                    1f),
+                    Math.Clamp(_weatherFrame.Rain * _environmentSettings.Precipitation, 0f, 1f)),
 
                 Fog = new Vector4(
                     _celestialFrame.FogColor,
@@ -202,7 +206,7 @@ namespace Runtime.Viewport
 
                 Camera = new Vector4(
                     cameraPosition,
-                    1f)
+                    _environmentTime)
             };
 
             _context.UpdateSubresource(
@@ -304,7 +308,7 @@ namespace Runtime.Viewport
                 2f);
 
             int particleCount = Math.Clamp(
-                (int)(_particleRate * 5f * intensity),
+                (int)(_particleRate * (snow ? 5f : 8f) * intensity),
                 0,
                 MaximumWeatherParticles);
 
@@ -329,7 +333,7 @@ namespace Runtime.Viewport
                 _particleFallSpeed,
                 0.5f);
 
-            float extent = snow ? 35f : 28f;
+            float extent = snow ? 35f : 18f;
 
             Vector3 forward = Vector3.Normalize(
                 camera.LookDirection);
@@ -349,7 +353,7 @@ namespace Runtime.Viewport
 
             RawColor4 color = snow
                 ? new RawColor4(0.94f, 0.96f, 1f, 0.85f)
-                : new RawColor4(0.7f, 0.8f, 0.92f, 0.48f);
+                : new RawColor4(0.60f, 0.69f, 0.78f, 0.3f);
 
             int vertexCount = 0;
 
@@ -364,12 +368,13 @@ namespace Runtime.Viewport
                 float phase = Hash(i * 43 + 11)
                     * extent;
 
+                float speed = snow ? fallSpeed : fallSpeed * (0.72f + 0.46f * Hash(i * 61 + 19));
                 float y = PositiveModulo(
-                    phase - _environmentTime * fallSpeed,
+                    phase - _environmentTime * speed,
                     extent) - extent * 0.5f;
 
                 float fallTime = (extent * 0.5f - y)
-                    / fallSpeed;
+                    / speed;
 
                 Vector3 position = camera.Position +
                     new Vector3(x, y, z) +
@@ -382,13 +387,10 @@ namespace Runtime.Viewport
                     continue;
                 }
 
+                float duration = 0.009f + Hash(i * 79 + 31) * 0.014f;
                 Vector3 offset = snow
-                    ? right * 0.09f +
-                      new Vector3(0f, -0.09f, 0f)
-                    : new Vector3(
-                        wind.X * 0.025f,
-                        -0.65f,
-                        wind.Z * 0.025f);
+                    ? right * 0.09f + new Vector3(0f, -0.09f, 0f)
+                    : (wind * 0.18f - Vector3.UnitY * speed) * duration;
 
                 Vector3 end = position + offset;
 
@@ -399,13 +401,21 @@ namespace Runtime.Viewport
                     continue;
                 }
 
-                vertices[vertexCount++] = new GridVertex(
-                    position,
-                    color);
+                RawColor4 tail = color;
+                RawColor4 head = color;
+                if (!snow)
+                {
+                    float distance = Vector3.Distance(position, camera.Position);
+                    float fade = Math.Clamp((distance - 0.35f) / 1.2f, 0f, 1f) *
+                        Math.Clamp((extent - distance) / 6f, 0f, 1f);
+                    float opacity = fade * (0.13f + 0.23f * Hash(i * 97 + 37));
+                    float light = 0.36f + 0.64f * _celestialFrame.Daylight;
+                    head = new RawColor4(0.60f * light, 0.69f * light, 0.78f * light, opacity);
+                    tail = new RawColor4(head.R, head.G, head.B, opacity * 0.12f);
+                }
 
-                vertices[vertexCount++] = new GridVertex(
-                    end,
-                    color);
+                vertices[vertexCount++] = new GridVertex(position, tail);
+                vertices[vertexCount++] = new GridVertex(end, head);
             }
 
             if (vertexCount == 0)

@@ -1,6 +1,7 @@
 using System.Numerics;
 using ZoneReborn.World.Scene;
 using ZoneReborn.World.Terrain;
+using ZoneReborn.World.Terrain.Models;
 
 namespace ZoneReborn.World.Roads;
 
@@ -221,7 +222,12 @@ public static class RoadSurfaceBuilder
             true,
             false,
             false,
-            0.15f);
+            0.15f)
+        {
+            RoadSurface = shoulder || road.Category == RoadCategory.Dirt
+                ? TerrainSurfaceType.Soil
+                : TerrainSurfaceType.Asphalt
+        };
 
         for (int row = 0; row < along; row++)
         {

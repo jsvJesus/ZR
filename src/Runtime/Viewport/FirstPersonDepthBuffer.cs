@@ -87,6 +87,7 @@ namespace Runtime.Viewport
             ShaderResourceView sceneDepth,
             RenderTargetView sceneColor,
             RenderTargetView sceneAmbient,
+            RenderTargetView sceneReflection,
             int width,
             int height,
             float worldNear,
@@ -120,7 +121,7 @@ namespace Runtime.Viewport
                     1f,
                     0);
 
-                // This pass writes depth only; preserve both HDR color targets.
+                // This pass writes depth only; preserve scene color, ambient and reflection data.
                 context.OutputMerger.SetRenderTargets(_target);
 
                 context.Rasterizer.SetViewport(
@@ -161,7 +162,8 @@ namespace Runtime.Viewport
             context.OutputMerger.SetRenderTargets(
                 _target,
                 sceneColor,
-                sceneAmbient);
+                sceneAmbient,
+                sceneReflection);
 
             context.Rasterizer.SetViewport(
                 0,

@@ -8,7 +8,12 @@ cbuffer SceneConstants : register(b0)
     float4 CameraPosition;
     float4 Parameters;
     float4 XRayParameters;
+    float4 WeatherSurface;
+    float4 WeatherPattern;
+    float4 WeatherOptions;
 };
+
+#include "Terrain/WetSurface.hlsli"
 
 Texture2D Diffuse : register(t0);
 Texture2D NormalMap : register(t1);
@@ -113,6 +118,17 @@ SurfaceOutput PSMain(
     if (!frontFace)
         n = -n;
 
+    // Road strips use an up normal for lighting. Their actual slope comes from geometry.
+    float3 face = cross(ddx(input.WorldPosition), ddy(input.WorldPosition));
+    float3 slopeNormal = dot(face, face) > 1e-16f ? normalize(face) : float3(0, 1, 0);
+    if (slopeNormal.y < 0.0f) slopeNormal = -slopeNormal;
+    WetSurface wet = EvaluateWetSurface(input.WorldPosition, slopeNormal, 0.0f);
+    if (wet.wetness > 0.0f || wet.puddle > 0.0f || any(wet.drops != 0.0f))
+    {
+        n = WetNormal(n, wet);
+        color.rgb *= 1.0f - wet.wetness * WeatherSurface.y;
+    }
+
     float3 lightDirection = normalize(
         EnvironmentSun.xyz);
 
@@ -140,13 +156,18 @@ SurfaceOutput PSMain(
     halfway *= rsqrt(
         max(dot(halfway, halfway), 0.000001));
 
-    float specular = surface.Gloss
-        * pow(saturate(dot(n, halfway)), surface.SpecularPower)
+    float gloss = lerp(surface.Gloss, WeatherSurface.w, wet.wetness);
+    float power = lerp(surface.SpecularPower, 2.0f / max(0.01f, WeatherSurface.z * WeatherSurface.z), wet.wetness);
+    float specular = gloss
+        * pow(saturate(dot(n, halfway)), power)
         * facingLight
         * visibility
         * EnvironmentSun.w;
 
     color.rgb += specular;
 
-    return MakeSurfaceOutput(color, ambient);
+    float4 reflection = ApplySurfaceWater(input.WorldPosition, viewDirection, n, wet, color.rgb, ambient);
+    SurfaceOutput output = MakeSurfaceOutput(color, ambient);
+    output.Reflection = reflection;
+    return output;
 }
